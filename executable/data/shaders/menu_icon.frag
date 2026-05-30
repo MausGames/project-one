@@ -43,6 +43,7 @@ void FragmentMain()
 
     // 
     gl_FragColor.rgb = vec3(dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114))) + vec3(0.191, -0.054, -0.221);
+    gl_FragColor.rgb *= 1.15;
 
 #endif
 }

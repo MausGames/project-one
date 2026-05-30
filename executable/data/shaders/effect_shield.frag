@@ -6,6 +6,7 @@
 //| Released under the zlib License                 |//
 //*-------------------------------------------------*//
 ///////////////////////////////////////////////////////
+#include "engine/util_color.glsl"
 
 
 // shader input
@@ -21,4 +22,11 @@ void FragmentMain()
     // 
     gl_FragColor.rgb = u_v4Color.rgb * (v1Value + v_v1Blink);
     gl_FragColor.a   = u_v4Color.a   * min(v1Value, 1.0);
+
+#if defined(_P1_SHADING_RETRO_)
+
+    // 
+    gl_FragColor.rgb = vec3(coreLuminance(gl_FragColor.rgb));
+
+#endif
 }

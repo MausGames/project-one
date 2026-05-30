@@ -85,15 +85,30 @@ void FragmentMain()
     vec2 v2Factor    = m2Rota * (v2ObjScale * v2ResScale / round(v2ResScale / mix(50.0, 220.0, u_v4Color.r)));
     vec2 v2ForeCoord = (floor(v2TexCoord * v2Factor) + 0.5) / v2Factor;
 
+#if (_CORE_QUALITY_ >= 1)
+
+    // 
+    const float A = 0.0003;
+    vec4 v4Foreground = (coreTextureBase2D(0, v2ForeCoord + vec2(-A, -A)) +
+                         coreTextureBase2D(0, v2ForeCoord + vec2(-A,  A)) +
+                         coreTextureBase2D(0, v2ForeCoord + vec2( A, -A)) +
+                         coreTextureBase2D(0, v2ForeCoord + vec2( A,  A))) / 4.0;
+
 #else
 
     // 
-    vec2 v2ForeCoord = v2TexCoord;
+    vec4 v4Foreground = coreTextureBase2D(0, v2ForeCoord);
+
+#endif
+
+#else
+
+    // 
+    vec4 v4Foreground = coreTextureBase2D(0, v2TexCoord);
 
 #endif
 
     // lookup textures
-    vec4 v4Foreground  = coreTextureBase2D(0, v2ForeCoord);
     vec3 v3Environment = coreTextureBase2D(1, v2TexCoord).rgb;
     vec3 v3Glow        = coreTextureBase2D(2, v2TexCoord).rgb;   // # low-res
 
@@ -112,13 +127,6 @@ void FragmentMain()
 
 #endif
 
-#if defined(_P1_SHADING_SEPIA_)
-
-    // 
-    v3Environment *= mix(1.0, 0.85, u_v4Color.r);
-
-#endif
-
 #if !defined(_P1_GLOW_)
 
     // ignore glow map
@@ -128,6 +136,14 @@ void FragmentMain()
 
     // apply vignetting effect
     float v1Intensity = 1.0 - u_v4Color.b * coreLengthSq(v_v2CenterCoord);
+
+#if defined(_P1_SHADING_SEPIA_)
+
+    // 
+    v4Foreground.rgb *= 1.15;   // keep bright
+    v3Environment    *= mix(1.0, 0.85, u_v4Color.r);
+
+#endif
 
     // draw blend between all textures (glow only on environment for high contrast)
     vec3 v3Blend = ((max((v3Environment - vec3(0.06)) * v1Intensity - vec3(coreLuminance(v3Glow) * 1.5), 0.0) + v3Glow) * (1.0 - v4Foreground.a) + v4Foreground.rgb * 1.05);
