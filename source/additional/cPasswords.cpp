@@ -182,52 +182,59 @@ coreBool ApplyPassword(const coreChar* pcText)
 // 
 void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
 {
-    constexpr const coreChar* acShaderList[] =
+    struct sShader final
     {
-        "effect_decal.frag",
-        "effect_decal_inst.frag",
-        "effect_particle_smoke.frag",
-        "effect_particle_color.frag",
-        "effect_particle_dark.frag",
-        "effect_particle_fire.frag",
-        "effect_energy.frag",
-        "effect_energy_blink.frag",
-        "effect_energy_inst.frag",
-        "effect_outline.frag",
-        "effect_outline_light.frag",
-        "effect_outline_direct.frag",
-        "effect_outline_inst.frag",
-        "effect_outline_light_inst.frag",
-        "effect_outline_direct_inst.frag",
-        "full_post.frag",
-        "full_post_distorted.frag",
-        //"full_post_transparent.frag",   # skip due to double-rendering
-        "full_post_chroma.frag",
-        "full_post_layer.frag",
-        "full_post_debug.frag",
-        "menu_icon.vert",
-        "menu_icon.frag",
-        "object_board.frag",
-        "object_board_inst.frag",
-        "object_ice.frag",
-        "object_meteor.frag",
-        "object_meteor_blink.frag",
-        "object_meteor_inst.frag",
-        "object_meteor_blink_inst.frag",
-        "object_plate.frag",
-        "object_plate_inst.frag",
-        "object_ship.frag",
-        "object_ship_glow.frag",
-        "object_ship_depth.frag",
-        "object_ship_detail.frag",
-        "object_ship_blink.frag",
-        "object_ship_darkness.frag",
-        "object_ship_glow_inst.frag",
-        "object_ship_depth_inst.frag",
-        "object_ship_detail_inst.frag",
-        "object_ship_blink_inst.frag",
-        "object_tile.frag",
-        "object_tile_inst.frag"
+        const coreChar* pcName;
+        const coreBool  bPriority;
+    };
+
+    alignas(ALIGNMENT_CACHE) constexpr sShader acShaderList[] =
+    {
+        {"effect_decal.frag",               false},
+        {"effect_decal_inst.frag",          true},
+        {"effect_energy.frag",              false},
+        {"effect_energy_blink.frag",        false},
+        {"effect_energy_inst.frag",         true},
+        {"effect_outline.frag",             false},
+        {"effect_outline_light.frag",       false},
+        {"effect_outline_direct.frag",      false},
+        {"effect_outline_inst.frag",        true},
+        {"effect_outline_light_inst.frag",  false},
+        {"effect_outline_direct_inst.frag", false},
+        {"effect_particle_smoke.frag",      false},
+        {"effect_particle_color.frag",      false},
+        {"effect_particle_dark.frag",       false},
+        {"effect_particle_fire.frag",       true},
+        {"effect_shield.frag",              false},
+        {"full_post.frag",                  true},
+        {"full_post_distorted.frag",        false},
+        //{"full_post_transparent.frag",      false},   // # skip due to double-rendering
+        {"full_post_chroma.frag",           false},
+        {"full_post_layer.frag",            false},
+        {"full_post_debug.frag",            false},
+        {"menu_icon.vert",                  true},   // vert
+        {"menu_icon.frag",                  true},
+        {"object_board.frag",               false},
+        {"object_board_inst.frag",          false},
+        {"object_ice.frag",                 false},
+        {"object_meteor.frag",              false},
+        {"object_meteor_blink.frag",        false},
+        {"object_meteor_inst.frag",         true},
+        {"object_meteor_blink_inst.frag",   false},
+        {"object_plate.frag",               false},
+        {"object_plate_inst.frag",          false},
+        {"object_ship.frag",                false},
+        {"object_ship_glow.frag",           false},
+        {"object_ship_depth.frag",          false},
+        {"object_ship_detail.frag",         false},
+        {"object_ship_blink.frag",          false},
+        {"object_ship_darkness.frag",       false},
+        {"object_ship_glow_inst.frag",      false},
+        {"object_ship_depth_inst.frag",     false},
+        {"object_ship_detail_inst.frag",    false},
+        {"object_ship_blink_inst.frag",     false},
+        {"object_tile.frag",                false},
+        {"object_tile_inst.frag",           false}
     };
 
     // 
@@ -238,7 +245,7 @@ void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
     coreWorkString sWork;
     for(coreUintW i = 0u; i < ARRAY_SIZE(acShaderList); ++i)
     {
-        coreResourceHandle* pHandle = Core::Manager::Resource->Get(acShaderList[i]);
+        coreResourceHandle* pHandle = Core::Manager::Resource->Get(acShaderList[i].pcName);
 
         pHandle->LockResource([&](coreShader* OUTPUT pShader)
         {
@@ -257,9 +264,45 @@ void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
     }
 
     // 
-    Core::Manager::Resource->Reset();
+    const auto nNullifyFunc = [&](const coreBool bPriority)
+    {
+        Core::Manager::Resource->ForEachResource([&](coreResourceHandle* pHandle)
+        {
+            const coreResourceType eType = pHandle->GetRawResource()->GetResourceType();
 
-    // finish now
+            if(HAS_FLAG(eType, CORE_RESOURCE_TYPE_SHADER))
+            {
+                if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const sShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pHandle->GetName()));}))
+                {
+                    pHandle->Nullify();
+                }
+            }
+            else if(HAS_FLAG(eType, CORE_RESOURCE_TYPE_PROGRAM))
+            {
+                const coreProgram* pProgram = d_cast<coreProgram*>(pHandle->GetRawResource());
+
+                for(coreUintW i = 0u, ie = LOOP_NONZERO(pProgram->GetNumShaders()); i < ie; ++i)
+                {
+                    if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const sShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pProgram->GetShaderHandle(i)->GetName()));}))
+                    {
+                        pHandle->Nullify();
+                        break;
+                    }
+                }
+            }
+        });
+    };
+
+    // 
+    nNullifyFunc(true);
+
+    // 
     coreSync::Finish();
-    Core::Manager::Resource->UpdateWait();
+    Core::Manager::Resource->UpdateWait(3.0f);   // may block if switching too fast
+
+    // 
+    nNullifyFunc(false);
+
+    // 
+    g_pSpecialEffects->MarkIconsDirty();
 }
