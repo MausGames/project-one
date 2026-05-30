@@ -613,13 +613,14 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
     const coreUint8 iPureValue       = m_FilterPure      .GetCurValue();
     const coreUint8 iDifficultyValue = m_FilterDifficulty.GetCurValue();
 
-    const coreBool bMission = (iMissionValue < SAVE_MISSIONS);
-    const coreBool bSegment = (iSegmentValue < SAVE_SEGMENTS);
+    const coreBool bArcade  = (iMissionValue >= SAVE_MISSIONS);
+    const coreBool bMission =  bArcade && (iSegmentValue < SAVE_MISSIONS);
+    const coreBool bSegment = !bArcade && (iSegmentValue < SAVE_SEGMENTS);
 
     const coreChar* pcDifficulty  = (iDifficultyValue)   ? "normal" : "easy";
     const coreChar* pcPure        = (iPureValue == 255u) ? "_pure"  : "";
-    const coreChar* pcLeaderboard = bMission ? PRINT("stage_score_solo_%s_%02u_%02u%s", pcDifficulty, iMissionValue, iSegmentValue + 1u, pcPure) :
-                                    bSegment ? PRINT("area_score_solo_%s_%02u%s",       pcDifficulty, iSegmentValue, pcPure) :   // # segment value is used as mission index
+    const coreChar* pcLeaderboard = bSegment ? PRINT("stage_score_solo_%s_%02u_%02u%s", pcDifficulty, iMissionValue, iSegmentValue + 1u, pcPure) :
+                                    bMission ? PRINT("area_score_solo_%s_%02u%s",       pcDifficulty, iSegmentValue, pcPure) :   // # segment value is used as mission index
                                                PRINT("arcade_score_solo_%s%s",          pcDifficulty, pcPure);
 
     m_iCurRequest += 1u;
