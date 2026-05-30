@@ -159,15 +159,23 @@ void cPostProcessing::Render()
         if(g_bOverdrawMode) m_fOverdrawAlpha.UpdateMax(-1.0f, 0.0f);
                        else m_fOverdrawAlpha.UpdateMin( 1.0f, 1.0f);
 
-        // 
-        const coreVector3 vBrightCorrection = coreVector3(1.0f,1.0f,1.0f) / (g_bOverdrawMode ? m_avData[0].y : 1.0f);
-        for(coreUintW i = 0u; i < POST_WALLS; ++i) m_aWall[i].SetColor3(vBrightCorrection);
+        if(g_bOverdrawMode)
+        {
+            // 
+            const coreVector3 vBrightCorrection = coreVector3(1.0f,1.0f,1.0f) / m_avData[0].y;
+            for(coreUintW i = 0u; i < POST_WALLS; ++i) m_aWall[i].SetColor3(vBrightCorrection);
+        }
 
         if((m_fFrameValue < 2.0f) && (!coreMath::IsNear(Core::System->GetResolution().AspectRatio(), 1.0f) || m_bOffsetActive))
         {
             // render wallpapers
             for(coreUintW i = m_bOffsetActive ? 0u : POST_WALLS_BASE; i < POST_WALLS; ++i)
                 m_aWall[i].Render();
+        }
+
+        if(g_bOverdrawMode)
+        {
+            for(coreUintW i = 0u; i < POST_WALLS; ++i) m_aWall[i].SetColor3(coreVector3(1.0f,1.0f,1.0f));
         }
     }
     if(bDisableBlend) glEnable(GL_BLEND);
