@@ -168,7 +168,14 @@ void FragmentMain()
 #endif
 
     // 
-    gl_FragColor = vec4(coreSaturate(v4Intermediate.rgb * u_v4Color.g + vec3(coreDither() / 50.0)), v4Intermediate.a);
+#if defined(_P1_TRANSPARENT_)
+    const float v1Brightness = 1.0;
+#else
+    float v1Brightness = u_v4Color.g;
+#endif
+
+    // 
+    gl_FragColor = vec4(coreSaturate(v4Intermediate.rgb * v1Brightness + vec3(coreDither() / 50.0)), v4Intermediate.a);
 
 #if defined(_P1_DEBUG_)
 
