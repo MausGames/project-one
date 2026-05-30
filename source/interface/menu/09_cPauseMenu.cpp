@@ -235,9 +235,9 @@ void cPauseMenu::LoadDescriptions()
     // 
     const auto& oProgress = g_pSave->GetHeader().oProgress;
 
-    const coreBool         bValid         = (iSegmentIndex < SEGMENTS) && (oProgress.aiAdvance[iMissionIndex] > iSegmentIndex + 1u) && (iMissionIndex < MISSION_ATER);
-    const coreObjectEnable eEnabledBadge  = (bValid && !bBoss)          ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
-    const coreObjectEnable eEnabledTrophy = (bValid && !g_bDemoVersion) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
+    const coreBool         bValid         = !g_bDemoVersion && (iSegmentIndex < SEGMENTS) && (oProgress.aiAdvance[iMissionIndex] > iSegmentIndex + 1u) && (iMissionIndex < MISSION_ATER);
+    const coreObjectEnable eEnabledBadge  = (bValid && !bBoss) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
+    const coreObjectEnable eEnabledTrophy = (bValid)           ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
 
     for(coreUintW i = 0u; i < MENU_PAUSE_BADGES; ++i)
     {
@@ -274,7 +274,7 @@ void cPauseMenu::LoadDescriptions()
         m_aBadge[i].SetTexOffset(coreVector2(bState ? 0.0f : 0.5f, 0.0f));
         m_aBadge[i].SetColor3   (coreVector3(1.0f,1.0f,1.0f) * (bState ? 1.0f : 0.5f));
 
-        m_aBadgeWave[i].SetEnabled(bState ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
+        m_aBadgeWave[i].SetEnabled(bState ? eEnabledBadge : CORE_OBJECT_ENABLE_NOTHING);
 
         const coreChar* pcString = Core::Language->GetString(bVisible ? PRINT("BADGE_%02d_%02zu_%02zu_DESC", oData.iID, iSegmentIndex + 1u, i + 1u) : "UNKNOWN");
         const coreChar* pcBreak  = std::strchr(pcString, '#');
@@ -294,7 +294,7 @@ void cPauseMenu::LoadDescriptions()
     const coreBool bTrophyReceived = HAS_BIT(oProgress.aaiBadge[iMissionIndex][iSegmentIndex], 3u);
     const coreBool bTrophyFailed   = g_pGame->GetCurMission()->GetTrophyFailed();
 
-    m_TrophyWave.SetEnabled(bTrophyReceived ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
+    m_TrophyWave.SetEnabled(bTrophyReceived ? eEnabledTrophy : CORE_OBJECT_ENABLE_NOTHING);
 
     m_Trophy.SetColor3(coreVector3(1.0f,1.0f,1.0f) * (bTrophyReceived ? 1.0f : 0.5f) * 0.95f);
 
@@ -324,7 +324,7 @@ void cPauseMenu::LoadDescriptions()
         m_TrophyMark.SetColor3(COLOR_MENU_RED);
         m_TrophyMark.SetText  (ICON_TIMES);
     }
-    m_TrophyMark.SetEnabled((bTrophyReceived || bTrophyFailed) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
+    m_TrophyMark.SetEnabled((bTrophyReceived || bTrophyFailed) ? eEnabledTrophy : CORE_OBJECT_ENABLE_NOTHING);
 
     ASSERT(m_aaBadgeDesc[0][0].GetFont().IsUsable())
 
