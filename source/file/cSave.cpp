@@ -547,6 +547,15 @@ void cSave::__CheckHeader(sHeader* OUTPUT pHeader)
     if(!HAS_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_WEAPON_PULSE)) for(coreUintW i = 0u; i < SAVE_PLAYERS; ++i) pHeader->oOptions.aaiWeapon[i][0] = MIN(pHeader->oOptions.aaiWeapon[i][0], 1u);
     if(!HAS_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_WEAPON_WAVE))  for(coreUintW i = 0u; i < SAVE_PLAYERS; ++i) pHeader->oOptions.aaiWeapon[i][0] = MIN(pHeader->oOptions.aaiWeapon[i][0], 2u);
 
+    // 
+    if(!HAS_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_RENDERSTYLE) && ALL_MEDAL_SEGMENT(aaiMedal) {return aaiMedal[8][6];}))
+    {
+        ADD_BIT_EX(pHeader->oProgress.aiNew, NEW_MAIN_EXTRA)
+        ADD_BIT_EX(pHeader->oProgress.aiNew, NEW_EXTRA_OTHER)
+        ADD_BIT_EX(pHeader->oProgress.aiNew, NEW_EXTRA_RENDERSTYLE)   // TODO 1: remove, once it has it's own unlock event
+        ADD_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_RENDERSTYLE)   // TODO 1: remove, once it has it's own unlock event
+    }
+
 #if defined(_CORE_DEBUG_)
     ADD_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_WEAPON_TESLA)
     ADD_BIT_EX(pHeader->oProgress.aiUnlock, UNLOCK_WEAPON_ANTI)
