@@ -90,13 +90,12 @@ void cIcon::Update()
     if(!g_pMenu->IsPaused() && (m_fStorage >= 0.0f)) {m_fAnimation = m_fStorage; m_fStorage = -1.0f;}
     
     // 
-    m_fAnimation.UpdateMod(0.1f, 1.0f);
+    if((g_CurConfig.Graphics.iRender != 0u) || !m_bDirty) m_fAnimation.UpdateMod(0.1f, 1.0f);
     
     if(g_CurConfig.Graphics.iRender == 0u)
     {
-        if(Core::Manager::Resource->IsLoading()) return;
         if(!m_bDirty) return;
-        m_bDirty = false;
+        if(!Core::Manager::Resource->IsLoading()) m_bDirty = false;
     }
     
 

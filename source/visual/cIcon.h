@@ -53,6 +53,7 @@ public:
 
     // 
     void SetIndex(const coreUintW iIndex) {m_iIndex = iIndex;}
+    void SetDirty(const coreBool  bDirty) {m_bDirty = bDirty;}
 
     // access frame buffer
     inline coreFrameBuffer* GetFrameBuffer() {return &m_ResolvedTexture;}

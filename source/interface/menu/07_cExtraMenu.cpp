@@ -251,6 +251,13 @@ cExtraMenu::cExtraMenu()noexcept
     m_Style.SetEndless  (true);
     m_Style.GetCaption()->SetColor3(COLOR_MENU_WHITE);   // for locked override
 
+    m_StylePreview.DefineTexture(0u, g_pSpecialEffects->GetIconTexture(0u));
+    m_StylePreview.DefineProgram("menu_icon_program");
+    m_StylePreview.SetPosition  (m_Style.GetPosition() + coreVector2(-0.29f,0.0f));
+    m_StylePreview.SetSize      (coreVector2(1.0f,1.0f) * 0.07f);
+    m_StylePreview.SetAlignment (coreVector2(-1.0f,0.0f));
+    m_StylePreview.SetTexSize   (ICON_TEXSIZE);
+
     m_NoLeaderboards.Construct      (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
     m_NoLeaderboards.SetPosition    (m_Background.GetPosition() + m_Background.GetSize()*coreVector2(0.0f,-0.5f) + coreVector2(0.0f,0.045f));
     m_NoLeaderboards.SetColor3      (COLOR_MENU_RED);
@@ -372,6 +379,7 @@ cExtraMenu::cExtraMenu()noexcept
     this->BindObject(SURFACE_EXTRA_OTHER, &m_Credits);
     this->BindObject(SURFACE_EXTRA_OTHER, &m_Music);
     this->BindObject(SURFACE_EXTRA_OTHER, &m_Style);
+    this->BindObject(SURFACE_EXTRA_OTHER, &m_StylePreview);
     this->BindObject(SURFACE_EXTRA_OTHER, &m_NoLeaderboards);
     this->BindObject(SURFACE_EXTRA_OTHER, &m_MusicBoxNew);
     this->BindObject(SURFACE_EXTRA_OTHER, &m_RenderStyleNew);
@@ -560,6 +568,12 @@ void cExtraMenu::Move()
             case 3u: m_Style.GetCaption()->SetColor3(COLOR_MENU_YELLOW); break;
             case 4u: m_Style.GetCaption()->SetColor3(COLOR_MENU_RED);    break;
             }
+
+            const coreFloat fRotation2 = Core::System->GetTotalTimeFloat(2.0*PI_D);
+
+            // 
+            m_StylePreview.SetDirection(coreVector2::Direction(fRotation2 * -1.0f));
+            m_StylePreview.SetTexOffset(ICON_TEXOFFSET * ((m_Style.GetCurValue() == 4u) ? 0.5f : 0.0f));
 
             // 
             m_NoLeaderboards.SetEnabled(((m_Style.GetCurValue() == 4u) && g_bLeaderboards) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
@@ -821,11 +835,15 @@ void cExtraMenu::LoadMissions()
 
         m_Style.SetOverride(0);
         m_Style.Next(); m_Style.Previous();
+
+        m_StylePreview.SetEnabled(CORE_OBJECT_ENABLE_ALL);
     }
     else
     {
         m_Style.SetOverride(-1);
         m_Style.GetCaption()->SetText("-");
+
+        m_StylePreview.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
     }
 
     if(!m_Style.SelectValue(iValue)) m_Style.SelectFirst();

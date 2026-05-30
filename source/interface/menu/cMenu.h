@@ -929,7 +929,8 @@ private:
     cGuiButton    m_Music;                            // 
     cGuiSwitchBox m_Style;                            // 
 
-    cGuiLabel m_NoLeaderboards;                       // 
+    cGuiObject m_StylePreview;                        // 
+    cGuiLabel  m_NoLeaderboards;                      // 
 
     cGuiLabel m_PasswordHeader;                       // 
 
