@@ -987,6 +987,9 @@ coreInt32 cPlayer::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement,
             if(iShieldDamage)
             {
                 // 
+                if(g_eCheatRender != CHEAT_RENDER_DEFAULT) this->SetDesaturate(PLAYER_DESATURATE * 0.5f);
+
+                // 
                 this->StartIgnoring(m_iCurShield ? 0u : 1u);
 
                 // 
@@ -1217,6 +1220,17 @@ void cPlayer::StartRolling(const coreVector2 vDirection)
 
     // 
     //this->EnableWind(vDirection);
+    
+    if(g_eCheatRender == CHEAT_RENDER_SEPIA)
+    {
+        g_pDistortion    ->CreateWave       (this->GetPosition(), DISTORTION_WAVE_BIG);
+        g_pSpecialEffects->CreateSplashColor(this->GetPosition(), SPECIAL_SPLASH_SMALL, COLOR_ENERGY_WHITE);
+    }
+    else
+    {
+        g_pDistortion    ->CreateWave       (this->GetPosition(), DISTORTION_WAVE_SMALL);
+        g_pSpecialEffects->CreateSplashColor(this->GetPosition(), SPECIAL_SPLASH_TINY, this->GetEnergyColor());
+    }
 }
 
 void cPlayer::StartRolling()
