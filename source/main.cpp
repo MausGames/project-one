@@ -40,6 +40,8 @@ static coreProtect<coreUint64> s_iOldPerfTime  = 0u;      // last measured high-
 static coreProtect<coreFloat>  s_fLogicalRate  = 0.0f;    // logical frame rate
 static coreProtect<coreFloat>  s_fLogicalTime  = 0.0f;    // logical frame time (simulation rate)
 static coreProtect<coreDouble> s_dPhysicalTime = 0.0;     // physical frame time (display rate)
+static coreFloat               s_fMeasuredTime = 0.0f;    // 
+static coreBool                s_bSwapEnabled  = false;   // manually track enabled vsync, to handle external vsync locking (e.g. Steam Deck, Wayland, driver)
 static coreBool                s_bUseLogical   = false;   // 
 static coreBool                s_bMenuMusic    = false;   // 
 
@@ -337,6 +339,9 @@ void CoreApp::Move()
 
 #endif
 
+    // 
+    if(TIME && !STATIC_ISVALID(g_pGame)) s_fMeasuredTime = LERP(s_fMeasuredTime, TIME, 1.0f / 10.0f);
+
     // reshape and resize game
     if(Core::System->GetWinSizeChanged()) ReshapeGame();
     
@@ -523,21 +528,50 @@ void InitDirection()
 
 // ****************************************************************
 // init frame rate properties
-void InitFramerate(const coreUint16 iUpdateFreq, const coreUint8 iGameSpeed)
+void InitFramerate(const coreUint16 iUpdateFreq, const coreUint8 iGameSpeed, const coreBool bSkip)
 {
     // get current display mode
     const SDL_DisplayMode* pMode     = SDL_GetCurrentDisplayMode(Core::System->GetDisplayData(Core::System->GetDisplayIndex()).iDisplayID);
     coreUint16             iModeRate = pMode ? F_TO_UI(ROUND(pMode->refresh_rate)) : 0u;
 
+    coreUint16 iRealModeRate;
+    coreBool   bLocked;
+
 #if defined(_CORE_EMSCRIPTEN_)
 
+    // TODO 1: cannot be below 60FPS because skipping is not supported and disabling vsync sucks, can this be improved/fixed ? (in engine ?)
+
     // 
-    if(!iModeRate) iModeRate = s_fEmscriptenTime ? F_TO_UI(ROUND(1.0f / s_fEmscriptenTime)) : F_TO_UI(FRAMERATE_MIN);
+    if(!iModeRate) iModeRate = s_fEmscriptenTime ? MAX(F_TO_UI(ROUND(1.0f / s_fEmscriptenTime)), F_TO_UI(FRAMERATE_MIN)) : F_TO_UI(FRAMERATE_MIN);
+
+    // 
+    iRealModeRate = iModeRate;
+    bLocked       = false;
 
 #elif defined(_CORE_SWITCH_)
 
     // 
     if(!iModeRate) iModeRate = 60u;
+
+    // 
+    iRealModeRate = iModeRate;
+    bLocked       = false;
+
+#else
+
+    // 
+    iRealModeRate = iModeRate;
+
+    // 
+    if(s_fMeasuredTime)
+    {
+        const coreUint16 iMeasuredRate = F_TO_UI(ROUND(1.0f / s_fMeasuredTime));
+        if(iMeasuredRate <= 55u) iModeRate = MIN(iModeRate, iMeasuredRate);   // # everything above this but below minimum will just run a bit slower
+    }
+
+    // 
+    SDL_GL_SetSwapInterval(0);
+    bLocked = (SDL_GL_GetSwapIntervalInline() > 0);
 
 #endif
 
@@ -557,22 +591,36 @@ void InitFramerate(const coreUint16 iUpdateFreq, const coreUint8 iGameSpeed)
         s_fLogicalTime  = coreFloat(1.0 / dFixedRate);
         s_dPhysicalTime = 1.0 / ROUND(dFixedRate * dGameSpeed);
 
-        const coreUint8 iSkip = iModeRate ? (F_TO_UI(ROUND(dFixedRate * dGameSpeed)) / iModeRate) : 0u;
-        Core::Graphics->SetSkipFrame(iSkip ? (iSkip - 1u) : 0u);
-
         g_adGameTime[0] = 1.0 / dFixedRate;
         g_adGameTime[1] = s_dPhysicalTime;
+
+        coreUint8 iSkip = 0u;
+        if(bSkip && iModeRate && !DEFINED(_CORE_EMSCRIPTEN_))
+        {
+            if(bLocked)
+            {
+                iSkip = coreMath::DivUp(F_TO_UI(ROUND(dFixedRate * dGameSpeed)), iModeRate);   // round up
+            }
+            else
+            {
+                iSkip = F_TO_UI(ROUND(dFixedRate * dGameSpeed)) / iModeRate;   // round down
+            }
+        }
+
+        Core::Graphics->SetSkipFrame(iSkip ? (iSkip - 1u) : 0u);
     }
 
     // override vertical synchronization
     ASSERT(s_dPhysicalTime)
-    if(Core::Config->GetInt(CORE_CONFIG_SYSTEM_VSYNC) && (iModeRate * (1u + Core::Graphics->GetSkipFrame()) == F_TO_UI(1.0 / s_dPhysicalTime)))
+    if(Core::Config->GetInt(CORE_CONFIG_SYSTEM_VSYNC) && (iRealModeRate * (1u + Core::Graphics->GetSkipFrame()) == F_TO_UI(1.0 / s_dPhysicalTime)))
     {
         SDL_GL_SetSwapInterval(1);
+        s_bSwapEnabled = true;
     }
     else
     {
         SDL_GL_SetSwapInterval(0);
+        s_bSwapEnabled = false;
     }
 
     // 
@@ -610,7 +658,7 @@ static void LockFramerate()
 {
 #if !defined(_CORE_SWITCH_)
 
-    if(!Core::Debug->IsEnabled() && !SDL_GL_GetSwapIntervalInline())
+    if(!Core::Debug->IsEnabled() && STATIC_ISVALID(g_pGame) && !s_bSwapEnabled)
     {
         coreUint64 iNewPerfTime;
         coreDouble dDifference;
@@ -786,7 +834,7 @@ static void DebugGame()
                 g_pEnvironment->Activate();
                 g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f); 
 
-                InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed());
+                InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed(), true);
 
                 g_bOverdrawMode = REPLAY_WRAP_CHEAT_OVERDRAW;
             };

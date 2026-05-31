@@ -1599,7 +1599,7 @@ void cMenu::__Reset(const coreResourceReset eInit)
 void cMenu::__StartGame()
 {
     // 
-    InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed());
+    InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed(), true);
 
     // 
     g_bOverdrawMode = REPLAY_WRAP_CHEAT_OVERDRAW;

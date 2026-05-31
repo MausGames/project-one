@@ -40,7 +40,7 @@ void cReplay::CreateGame()
     ASSERT(!STATIC_ISVALID(g_pGame) && this->__CanStartPlayback())
 
     // 
-    InitFramerate(m_Header.iConfigUpdateFreq, m_Header.iConfigGameSpeed);
+    InitFramerate(m_Header.iConfigUpdateFreq, m_Header.iConfigGameSpeed, true);
 
     // 
     g_bOverdrawMode = HAS_BIT(m_Header.iStatus, REPLAY_STATUS_CHEAT_OVERDRAW);

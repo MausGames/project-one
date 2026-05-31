@@ -343,9 +343,9 @@ enum eBadge : coreUint8
     BADGE_ACHIEVEMENT
 };
 
-extern void InitResolution(const coreVector2 vResolution);                                       // init resolution properties (1:1)
-extern void InitDirection();                                                                     // 
-extern void InitFramerate(const coreUint16 iUpdateFreq = 0u, const coreUint8 iGameSpeed = 0u);   // init frame rate properties (lock)
+extern void InitResolution(const coreVector2 vResolution);                                                                     // init resolution properties (1:1)
+extern void InitDirection();                                                                                                   // 
+extern void InitFramerate(const coreUint16 iUpdateFreq = 0u, const coreUint8 iGameSpeed = 0u, const coreBool bSkip = false);   // init frame rate properties (lock)
 
 extern coreFloat RoundFreq(const coreFloat fFreq);
 
