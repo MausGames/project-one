@@ -316,7 +316,10 @@ void cDesertBackground::__InitOwn()
     m_pBaseSound = Core::Manager::Resource->Get("environment_desert.wav");
     m_iToken = m_pBaseSound.OnUsableOnce([this, pResource = m_pBaseSound]()
     {
-        pResource->PlayRelative(this, 0.0f, 1.0f, true, SOUND_AMBIENT, CORE_AUDIO_EFFECT_NONE);
+        pResource.GetHandle()->LockResource([this](coreSound* OUTPUT pSound)
+        {
+            pSound->PlayRelative(this, 0.0f, 1.0f, true, SOUND_AMBIENT, CORE_AUDIO_EFFECT_NONE);
+        });
     });
 }
 
@@ -403,11 +406,14 @@ void cDesertBackground::__MoveOwn()
     m_Veil.Move();
 
     // 
-    if(m_pBaseSound.IsUsable() && m_pBaseSound->EnableRef(this))
+    if(m_pBaseSound.IsUsable()) m_pBaseSound.GetHandle()->LockResource([this](coreSound* OUTPUT pSound)
     {
-        m_pBaseSound->SetVolume(g_pEnvironment->RetrieveTransitionBlend(this));
-        m_pBaseSound->SetPitch (1.0f + 0.1f * (m_vSandMove.Length() - 1.0f));
-    }
+        if(pSound->EnableRef(this))
+        {
+            pSound->SetVolume(g_pEnvironment->RetrieveTransitionBlend(this));
+            pSound->SetPitch (1.0f + 0.1f * (m_vSandMove.Length() - 1.0f));
+        }
+    });
     
     
     

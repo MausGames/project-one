@@ -124,7 +124,10 @@ void cSpaceBackground::__InitOwn()
     m_pBaseSound = Core::Manager::Resource->Get("environment_space.wav");
     m_iToken = m_pBaseSound.OnUsableOnce([this, pResource = m_pBaseSound]()
     {
-        pResource->PlayRelative(this, 0.0f, 1.0f, true, SOUND_AMBIENT, CORE_AUDIO_EFFECT_NONE);
+        pResource.GetHandle()->LockResource([this](coreSound* OUTPUT pSound)
+        {
+            pSound->PlayRelative(this, 0.0f, 1.0f, true, SOUND_AMBIENT, CORE_AUDIO_EFFECT_NONE);
+        });
     });
 }
 
@@ -251,8 +254,11 @@ void cSpaceBackground::__MoveOwn()
     m_Nebula.Move();
 
     // adjust volume of the base sound-effect
-    if(m_pBaseSound.IsUsable() && m_pBaseSound->EnableRef(this))
+    if(m_pBaseSound.IsUsable()) m_pBaseSound.GetHandle()->LockResource([this](coreSound* OUTPUT pSound)
     {
-        m_pBaseSound->SetVolume(g_pEnvironment->RetrieveTransitionBlend(this));
-    }
+        if(pSound->EnableRef(this))
+        {
+            pSound->SetVolume(g_pEnvironment->RetrieveTransitionBlend(this));
+        }
+    });
 }
