@@ -18,7 +18,7 @@ cSeaBackground::cSeaBackground()noexcept
 , m_fOverdriveTime  (0.0f)
 , m_vOverdriveCount (0u)
 , m_bOverdrive      (false)
-, m_iToken          (0u)
+, m_iToken          (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
     coreBatchList* pList2;

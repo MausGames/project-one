@@ -15,7 +15,7 @@ cGrassBackground::cGrassBackground()noexcept
 : cBackground (false)
 , m_fLeafTime (Core::Rand->Float(10.0f))
 , m_fOffset   (0.0f)
-, m_iToken    (0u)
+, m_iToken    (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
     coreBatchList* pList2;

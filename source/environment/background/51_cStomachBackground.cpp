@@ -13,7 +13,7 @@
 // constructor
 cStomachBackground::cStomachBackground()noexcept
 : cBackground (false)
-, m_iToken    (0u)
+, m_iToken    (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
 

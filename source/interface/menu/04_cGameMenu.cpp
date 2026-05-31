@@ -2969,8 +2969,8 @@ void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW 
     
     m_aArmoryStartArrow[0].SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
     m_aArmoryStartArrow[1].SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
-    m_ArmoryStartLabel.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
-    m_ArmoryStartBack.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
+    m_ArmoryStartLabel    .SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
+    m_ArmoryStartBack     .SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
     
     
     

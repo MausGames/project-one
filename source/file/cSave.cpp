@@ -15,7 +15,7 @@ cSave::cSave()noexcept
 : m_Header    {}
 , m_sPath     (coreData::UserFolderPrivate(SAVE_FILE_FOLDER "save."      SAVE_FILE_EXTENSION))
 , m_sPathDemo (coreData::UserFolderPrivate(SAVE_FILE_FOLDER "save_demo." SAVE_FILE_EXTENSION))
-, m_iToken    (0u)
+, m_iToken    (CORE_THREAD_TOKEN_INVALID)
 , m_bIgnore   (false)
 , m_eStatus   (SAVE_STATUS_OK)
 , m_iActive   (0u)

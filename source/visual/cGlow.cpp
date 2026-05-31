@@ -24,7 +24,7 @@ void cGlow::Update()
 {
     if(!g_CurConfig.Graphics.iGlow || (!TIME && Core::System->GetCurFrame()))
     {
-        m_Blur.Clear();
+        if(!DEFINED(_CORE_DEBUG_)) m_Blur.Clear();
         // 
         m_bActive = false;
         return;

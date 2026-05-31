@@ -311,6 +311,8 @@ void cPostProcessing::Recompile()
 {
 #if !defined(CONFIG_FORCE)
 
+    WARN_IF(true) return;   // TODO 1: not correct anymore
+
     const coreChar* pcConfig1 =               g_CurConfig.Graphics.iGlow       ? SHADER_GLOW       : "";
     const coreChar* pcConfig2 = PRINT("%s%s", g_CurConfig.Graphics.iDistortion ? SHADER_DISTORTION : "", pcConfig1);
     const coreChar* pcConfig3 = PRINT("%s%s",                                    SHADER_TRANSPARENT,     pcConfig1);

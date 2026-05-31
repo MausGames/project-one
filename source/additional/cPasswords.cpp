@@ -20,7 +20,7 @@ coreBool ApplyPassword(const coreChar* pcText)
     coreBool bRestart = false;
 
     // 
-    ASSERT(pcText)
+    ASSERT(pcText && coreData::StrIsUpper(pcText))
     const coreUint64 iHash = coreHashXXH64(pcText);
 
     // 

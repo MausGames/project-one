@@ -82,6 +82,9 @@ void cLayer::End()
     m_Fullscreen.Render();
 
     // 
+    m_Fullscreen.DefineTexture(POST_TEXTURE_UNIT_DISTORTION, NULL);
+
+    // 
     m_ResolvedTexture.Invalidate(CORE_FRAMEBUFFER_TARGET_COLOR);
 }
 

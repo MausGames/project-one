@@ -285,14 +285,14 @@ public:
 class cGrassBackground final : public cBackground
 {
 private:
-    coreFlow  m_fLeafTime;       // 
-    coreUintW m_iLeafNum;        // 
+    coreFlow  m_fLeafTime;          // 
+    coreUintW m_iLeafNum;           // 
 
-    coreFullscreen m_Cover;      // 
-    coreFlow       m_fOffset;    // 
+    coreFullscreen m_Cover;         // 
+    coreFlow       m_fOffset;       // 
 
-    coreSoundPtr m_pBaseSound;   // base sound-effect
-    coreUint32   m_iToken;       // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -312,9 +312,7 @@ protected:
     void __ExitOwn        ()final;
     void __RenderOwnBefore()final;
     void __MoveOwn        ()final;
-    
-    
-    void __UpdateOwn()final;
+    void __UpdateOwn      ()final;
 };
 
 
@@ -323,17 +321,17 @@ protected:
 class cSeaBackground final : public cBackground
 {
 private:
-    coreFlow m_fWaveTime;        // 
+    coreFlow m_fWaveTime;           // 
 
-    coreFlow  m_fAlgaeTime;      // 
-    coreUintW m_iAlgaeNum;       // 
-    
-    coreFlow  m_fOverdriveTime;   // 
-    coreUint8 m_vOverdriveCount;   // 
-    coreBool  m_bOverdrive;      // 
+    coreFlow  m_fAlgaeTime;         // 
+    coreUintW m_iAlgaeNum;          // 
 
-    coreSoundPtr m_pBaseSound;   // base sound-effect
-    coreUint32   m_iToken;       // 
+    coreFlow  m_fOverdriveTime;     // 
+    coreUint8 m_vOverdriveCount;    // 
+    coreBool  m_bOverdrive;         // 
+
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -375,8 +373,8 @@ private:
     
     coreVector2 m_vGroundPos;
 
-    coreSoundPtr m_pBaseSound;    // base sound-effect
-    coreUint32   m_iToken;        // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -412,20 +410,20 @@ private:
 class cSpaceBackground final : public cBackground
 {
 private:
-    coreObject2D m_Cover;         // (# not fullscreen) 
-    coreObject2D m_Cover2;        // (# not fullscreen) 
-    coreVector2  m_vCoverDir;     // 
-    coreFloat    m_fCoverScale;   // 
+    coreObject2D m_Cover;           // (# not fullscreen) 
+    coreObject2D m_Cover2;          // (# not fullscreen) 
+    coreVector2  m_vCoverDir;       // 
+    coreFloat    m_fCoverScale;     // 
 
-    coreFloat  m_fMeteorSpeed;    // 
-    coreUint16 m_iCopyLower;      // 
-    coreUint16 m_iCopyUpper;      // 
+    coreFloat  m_fMeteorSpeed;      // 
+    coreUint16 m_iCopyLower;        // 
+    coreUint16 m_iCopyUpper;        // 
 
-    coreObject2D m_Nebula;        // (# not fullscreen) 
-    coreVector2  m_vNebulaMove;   // 
+    coreObject2D m_Nebula;          // (# not fullscreen) 
+    coreVector2  m_vNebulaMove;     // 
 
-    coreSoundPtr m_pBaseSound;    // base sound-effect
-    coreUint32   m_iToken;        // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -460,7 +458,7 @@ private:
 class cVolcanoBackground final : public cBackground
 {
 private:
-    cLava m_Lava;                           // 
+    cLava m_Lava;                   // 
 
     coreParticleSystem m_Smoke;
     coreList<coreParticleEffect> m_aSmokeEffect;
@@ -468,8 +466,8 @@ private:
     coreFlow  m_fSparkTime;         // 
     coreUintW m_iSparkNum;          // 
 
-    coreSoundPtr m_pBaseSound;   // base sound-effect
-    coreUint32   m_iToken;       // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -494,12 +492,12 @@ protected:
 class cSnowBackground final : public cBackground
 {
 private:
-    coreFullscreen m_Snow;        // 
-    coreVector2    m_vSnowMove;   // 
-    coreFlow       m_fSnowWave;   // 
+    coreFullscreen m_Snow;          // 
+    coreVector2    m_vSnowMove;     // 
+    coreFlow       m_fSnowWave;     // 
 
-    coreSoundPtr m_pBaseSound;    // base sound-effect
-    coreUint32   m_iToken;        // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:
@@ -539,8 +537,8 @@ private:
     coreFlow     m_fThunderDelay;       // 
     coreUint8    m_iThunderIndex;       // 
 
-    coreSoundPtr m_pBaseSound;          // base sound-effect
-    coreUint32   m_iToken;              // 
+    coreSoundPtr    m_pBaseSound;       // base sound-effect
+    coreThreadToken m_iToken;           // 
 
     cHeadlight m_Headlight;             // 
 
@@ -611,8 +609,8 @@ private:
     coreVector3 m_vColor;                     // 
     coreVector3 m_vColor2;                    // 
 
-    coreSoundPtr m_pBaseSound;                // base sound-effect
-    coreUint32   m_iToken;                    // 
+    coreSoundPtr    m_pBaseSound;             // base sound-effect
+    coreThreadToken m_iToken;                 // 
 
     coreFullscreen m_Lightning;               // 
     coreFlow       m_fLightningFlash;         // 
@@ -677,10 +675,10 @@ private:
 class cStomachBackground final : public cBackground
 {
 private:
-    cHeadlight m_Headlight;      // 
+    cHeadlight m_Headlight;        // 
 
-    coreSoundPtr m_pBaseSound;   // base sound-effect
-    coreUint32   m_iToken;       // 
+    coreSoundPtr    m_pBaseSound;  // base sound-effect
+    coreThreadToken m_iToken;      // 
 
 
 public:
@@ -709,14 +707,14 @@ private:
 class cCloudBackground final : public cBackground
 {
 private:
-    coreFullscreen m_Rain;        // 
-    coreVector2    m_vRainMove;   // 
+    coreFullscreen m_Rain;          // 
+    coreVector2    m_vRainMove;     // 
 
-    coreFullscreen m_Cover;       // 
-    coreFlow       m_fOffset;     // 
+    coreFullscreen m_Cover;         // 
+    coreFlow       m_fOffset;       // 
 
-    coreSoundPtr m_pBaseSound;    // base sound-effect
-    coreUint32   m_iToken;        // 
+    coreSoundPtr    m_pBaseSound;   // base sound-effect
+    coreThreadToken m_iToken;       // 
 
 
 public:

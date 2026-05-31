@@ -351,15 +351,7 @@ void cArcadeInput::__SetText(const coreChar* pcText)
 void cArcadeInput::__PopCharacter()
 {
     // remove last character
-    if(!m_sTextValue.empty())
-    {
-        if(HAS_FLAG(m_sTextValue.back(), 0x80u))
-        {
-            // handle UTF-8 encoding
-            while(!HAS_FLAG(m_sTextValue.back(), 0xC0u)) m_sTextValue.pop_back();
-        }
-        m_sTextValue.pop_back();
-    }
+    if(!m_sTextValue.empty()) m_sTextValue.pop_back_utf8();
 }
 
 

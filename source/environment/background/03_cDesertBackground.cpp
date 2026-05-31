@@ -20,7 +20,7 @@ cDesertBackground::cDesertBackground()noexcept
 , m_fTrailBlend (0.0f)
 , m_bTrail      (false)
 , m_vGroundPos  (coreVector2(0.0f,0.0f))
-, m_iToken      (0u)
+, m_iToken      (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
     coreBatchList* pList2;

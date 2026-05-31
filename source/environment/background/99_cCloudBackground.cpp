@@ -15,7 +15,7 @@ cCloudBackground::cCloudBackground()noexcept
 : cBackground (false)
 , m_vRainMove (coreVector2(-0.5f,-1.2f))
 , m_fOffset   (0.0f)
-, m_iToken    (0u)
+, m_iToken    (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
 

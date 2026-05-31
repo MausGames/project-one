@@ -274,8 +274,8 @@ private:
     coreString m_sPath;                      // 
     coreString m_sPathDemo;                  // 
 
-    coreUint32 m_iToken;                     // 
-    coreBool   m_bIgnore;                    // 
+    coreThreadToken m_iToken;                // 
+    coreBool        m_bIgnore;               // 
 
     coreSet<sScorePack*>  m_apScoreQueue;    // 
     coreSet<sReplayPack*> m_apReplayQueue;   // 

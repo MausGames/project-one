@@ -597,7 +597,7 @@ void cInterface::Move()
             oView.aShieldBar[2].SetTexOffset(coreVector2((oView.aShieldBar[2].GetAlignment().x < 0.0f) ? 0.0f : fPercent, 0.0f));
 
             // set shield bar color
-            const coreVector3 vColor = bInGame ? LERP((pPlayer->GetEnergyColor() * 2.08f) + ((fBase <= 0.2f) ? (fDanger * 0.5f) : 0.0f), coreVector3(1.0f,1.0f,1.0f), fBump) :( COLOR_PLAYER_BLUE * 2.08f);
+            const coreVector3 vColor = bInGame ? LERP((pPlayer->GetEnergyColor() * 2.08f) + ((fBase <= 0.2f) ? (fDanger * 0.5f) : 0.0f), coreVector3(1.0f,1.0f,1.0f), fBump) : (COLOR_PLAYER_BLUE * 2.08f);
             oView.aShieldBar[1].SetColor3(vColor * 1.0f);
             oView.aShieldBar[2].SetColor3(vColor * 0.3f);
 

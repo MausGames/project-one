@@ -19,7 +19,7 @@ cSpaceBackground::cSpaceBackground()noexcept
 , m_iCopyLower   (0u)
 , m_iCopyUpper   (0u)
 , m_vNebulaMove  (coreVector2(0.0f,0.0f))
-, m_iToken       (0u)
+, m_iToken       (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
 

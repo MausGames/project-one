@@ -15,7 +15,7 @@ cSnowBackground::cSnowBackground()noexcept
 : cBackground (false)
 , m_vSnowMove (coreVector2(0.0f,0.0f))
 , m_fSnowWave (0.0f)
-, m_iToken    (0u)
+, m_iToken    (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
 

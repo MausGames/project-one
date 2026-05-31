@@ -27,7 +27,7 @@ cOutdoor::cOutdoor()noexcept
 , m_afLerpAdd     {}
 , m_aiLerpRange   {}
 , m_afLerpData    {}
-, m_iToken        (0u)
+, m_iToken        (CORE_THREAD_TOKEN_INVALID)
 {
 }
 
@@ -306,7 +306,7 @@ void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, 
         pBuffer->DefineAttribute(OUTDOOR_SHADER_ATTRIBUTE_POSITION_NUM, CORE_VERTEX_SPEC_FLOAT_2X32, 0u, 0u);
     }
 
-    Core::Log->Info("Outdoor-Geometry (%u, %.1f) loaded", iAlgorithm, fGrade);
+    Core::Log->Info("Outdoor-Geometry (algorithm %u, grad %.1f) loaded", iAlgorithm, fGrade);
 }
 
 

@@ -152,17 +152,19 @@ cConfigMenu::cConfigMenu()noexcept
     #if defined(_CORE_EMSCRIPTEN_)
         if(i == ENTRY_AUDIO_MODE)            ++iOffset;
         if(i == ENTRY_GAME_PUREMODE)         ++iOffset;
-    #else
-        if(i == ENTRY_VIDEO_ANTIALIASING)    ++iOffset;
     #endif
 
     #if defined(_CORE_SWITCH_)
         if(i == ENTRY_AUDIO_MODE)            ++iOffset;
         if(i == ENTRY_GAME_PUREMODE)         ++iOffset;
     #else
-        if(i == ENTRY_VIDEO_BRIGHTNESS)      ++iOffset;
+        if(i == ENTRY_VIDEO_ANTIALIASING)    ++iOffset;
         if(i == ENTRY_INPUT_RUMBLE)          ++iOffset;
         if(i == ENTRY_GAME_UPDATEFREQ)       ++iOffset;
+    #endif
+
+    #if !defined(_CORE_EMSCRIPTEN_) && !defined(_CORE_SWITCH_)
+        if(i == ENTRY_VIDEO_BRIGHTNESS)      ++iOffset;
     #endif
 
         m_aLabel[i].Construct   (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);

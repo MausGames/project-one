@@ -195,7 +195,6 @@ cSummaryMenu::cSummaryMenu()noexcept
         m_aContinueImage[i].SetTexSize   (ICON_TEXSIZE);
         m_aContinueImage[i].SetTexOffset (ICON_TEXOFFSET * I_TO_F(i + 1u));
     }
-    
 
     m_aHeader[0].Construct  (MENU_FONT_DYNAMIC_2, MENU_OUTLINE_SMALL);
     m_aHeader[0].SetPosition(coreVector2(0.0f,0.4f));

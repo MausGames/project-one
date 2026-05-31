@@ -56,7 +56,7 @@ static void UpgradeConfig()
 
         if(__UPGRADE(2))
         {
-            if(GetSystemGpuIndex() == 3u)
+            if((GetSystemGpuIndex() == 3u) || DEFINED(_CORE_EMSCRIPTEN_))
             {
                 Core::Config->SetInt (CORE_CONFIG_GRAPHICS_ANTIALIASING,      MIN(Core::Config->GetInt(CORE_CONFIG_GRAPHICS_ANTIALIASING),      2));
                 Core::Config->SetInt (CORE_CONFIG_GRAPHICS_TEXTUREANISOTROPY, MIN(Core::Config->GetInt(CORE_CONFIG_GRAPHICS_TEXTUREANISOTROPY), 4));

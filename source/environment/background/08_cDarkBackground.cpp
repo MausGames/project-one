@@ -22,7 +22,7 @@ cDarkBackground::cDarkBackground()noexcept
 , m_afFade          {}
 , m_vColor          (cDarkBackground::Color)
 , m_vColor2         (cDarkBackground::Color2)
-, m_iToken          (0u)
+, m_iToken          (CORE_THREAD_TOKEN_INVALID)
 , m_fLightningFlash (0.0f)
 {
     // 

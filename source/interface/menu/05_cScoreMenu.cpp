@@ -387,7 +387,12 @@ void cScoreMenu::Move()
             }
 
             // 
-            m_FilterMission.GetCaption()->SetColor3((m_FilterMission.GetCurValue() < ARRAY_SIZE(g_aMissionData)) ? g_aMissionData[m_FilterMission.GetCurValue()].vColor : COLOR_MENU_WHITE);
+            const coreBool bValidMission = (m_FilterMission.GetCurValue() < ARRAY_SIZE(g_aMissionData));
+            const coreBool bValidSegment = (m_FilterSegment.GetCurValue() < ARRAY_SIZE(g_aMissionData));
+
+            // 
+            m_FilterMission.GetCaption()->SetColor3((bValidMission)                   ? g_aMissionData[m_FilterMission.GetCurValue()].vColor : COLOR_MENU_WHITE);
+            m_FilterSegment.GetCaption()->SetColor3((bValidSegment && !bValidMission) ? g_aMissionData[m_FilterSegment.GetCurValue()].vColor : COLOR_MENU_WHITE);
 
             // 
             m_FilterIcon.SetAlpha(m_FilterIcon.GetAlpha() * 0.6f);

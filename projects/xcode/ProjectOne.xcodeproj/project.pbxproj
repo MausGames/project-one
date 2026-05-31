@@ -300,6 +300,12 @@
 		5B6CED6B2961DDBC0057D158 /* cIcon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B6CED682961DDBC0057D158 /* cIcon.cpp */; };
 		5B6CED6E2961DDED0057D158 /* cFigure.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B6CED6C2961DDED0057D158 /* cFigure.cpp */; };
 		5B6CED6F2961DDED0057D158 /* cFigure.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B6CED6C2961DDED0057D158 /* cFigure.cpp */; };
+		5B8BA11D2FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
+		5B8BA11E2FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
+		5B8BA11F2FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
+		5B8BA1202FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
+		5B8BA1212FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
+		5B8BA1222FBFB4DB0026E082 /* cLayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */; };
 		5B979F6E2A3C668100C5292D /* cPasswords.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5B6A6FD52998FE12000925EF /* cPasswords.cpp */; };
 		5B979F6F2A3C668100C5292D /* cNewIndicator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5BEBF1432987D76C0012A467 /* cNewIndicator.cpp */; };
 		5B979F702A3C668100C5292D /* cAchievements.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5BEBF1402987D75B0012A467 /* cAchievements.cpp */; };
@@ -774,6 +780,7 @@
 		5B5B7C7C27D2A145003FD836 /* libzstd.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libzstd.dylib; path = ../../../core-engine/libraries/bin/macos/libzstd.dylib; sourceTree = "<group>"; };
 		5B5B7C7F27D2A146003FD836 /* libopenal.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libopenal.dylib; path = ../../../core-engine/libraries/bin/macos/libopenal.dylib; sourceTree = "<group>"; };
 		5B5B801E27D2A4BA003FD836 /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = data; path = ../../executable/data; sourceTree = "<group>"; };
+		5B5FAF482FBE6E5400DEDFF0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5B627A2329FE88D900AD5B3C /* Eigengrau_Epic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Eigengrau_Epic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B6A0954292C35F100C2F8A4 /* cTracker.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = cTracker.cpp; sourceTree = "<group>"; };
 		5B6A0955292C35F100C2F8A4 /* cTracker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cTracker.h; sourceTree = "<group>"; };
@@ -785,6 +792,8 @@
 		5B6CED692961DDBC0057D158 /* cIcon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cIcon.h; sourceTree = "<group>"; };
 		5B6CED6C2961DDED0057D158 /* cFigure.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = cFigure.cpp; sourceTree = "<group>"; };
 		5B6CED6D2961DDED0057D158 /* cFigure.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cFigure.h; sourceTree = "<group>"; };
+		5B8BA11B2FBFB4DB0026E082 /* cLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cLayer.h; sourceTree = "<group>"; };
+		5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = cLayer.cpp; sourceTree = "<group>"; };
 		5B979FC52A3C668100C5292D /* EigengrauDemo_Epic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EigengrauDemo_Epic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5BA975622D8DF18D00D916E6 /* libSDL3_ttf.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libSDL3_ttf.dylib; path = ../../../core-engine/libraries/bin/macos/libSDL3_ttf.dylib; sourceTree = "<group>"; };
 		5BA975632D8DF18D00D916E6 /* libSDL3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libSDL3.dylib; path = ../../../core-engine/libraries/bin/macos/libSDL3.dylib; sourceTree = "<group>"; };
@@ -941,6 +950,8 @@
 				5B6CED692961DDBC0057D158 /* cIcon.h */,
 				5B06DE9527CAAA260036BB19 /* cInk.cpp */,
 				5B06DE9327CAAA260036BB19 /* cInk.h */,
+				5B8BA11C2FBFB4DB0026E082 /* cLayer.cpp */,
+				5B8BA11B2FBFB4DB0026E082 /* cLayer.h */,
 				5B06DE9427CAAA260036BB19 /* cOutline.cpp */,
 				5B06DE8C27CAAA260036BB19 /* cOutline.h */,
 				5B06DEA427CAAA260036BB19 /* cPostProcessing.cpp */,
@@ -1201,6 +1212,7 @@
 			children = (
 				5B42D8E827D3A01F0075F2A6 /* Assets.xcassets */,
 				5B42D8E927D3A01F0075F2A6 /* Entitlements.entitlements */,
+				5B5FAF482FBE6E5400DEDFF0 /* Info.plist */,
 			);
 			path = configuration;
 			sourceTree = "<group>";
@@ -1323,7 +1335,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 2610;
+				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					5B06DE7527CAA48E0036BB19 = {
 						CreatedOnToolsVersion = 13.2.1;
@@ -1442,6 +1454,7 @@
 				5B06DFD727CAB6A80036BB19 /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5B06DF4827CAAA260036BB19 /* cSpecialEffects.cpp in Sources */,
 				5B06DFAC27CAAA260036BB19 /* cItem.cpp in Sources */,
+				5B8BA11D2FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5B06DF6527CAAA260036BB19 /* cBackground.cpp in Sources */,
 				5B06DFAF27CAAA260036BB19 /* cReplay.cpp in Sources */,
 				5B06DFAE27CAAA260036BB19 /* cSave.cpp in Sources */,
@@ -1514,6 +1527,7 @@
 				5B18B18C2A2DD34400C189C3 /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5B18B18D2A2DD34400C189C3 /* cSpecialEffects.cpp in Sources */,
 				5B18B18E2A2DD34400C189C3 /* cItem.cpp in Sources */,
+				5B8BA11E2FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5B18B18F2A2DD34400C189C3 /* cBackground.cpp in Sources */,
 				5B18B1902A2DD34400C189C3 /* cReplay.cpp in Sources */,
 				5B18B1912A2DD34400C189C3 /* cSave.cpp in Sources */,
@@ -1586,6 +1600,7 @@
 				5B18B1E42A2DD34F00C189C3 /* cGame.cpp in Sources */,
 				5B18B1E52A2DD34F00C189C3 /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5B18B1E62A2DD34F00C189C3 /* cSpecialEffects.cpp in Sources */,
+				5B8BA1202FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5B18B1E72A2DD34F00C189C3 /* cItem.cpp in Sources */,
 				5B18B1E82A2DD34F00C189C3 /* cBackground.cpp in Sources */,
 				5B18B1E92A2DD34F00C189C3 /* cReplay.cpp in Sources */,
@@ -1658,6 +1673,7 @@
 				5B6279E329FE88D900AD5B3C /* cGame.cpp in Sources */,
 				5B6279E429FE88D900AD5B3C /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5B6279E529FE88D900AD5B3C /* cSpecialEffects.cpp in Sources */,
+				5B8BA1212FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5B6279E629FE88D900AD5B3C /* cItem.cpp in Sources */,
 				5B6279E729FE88D900AD5B3C /* cBackground.cpp in Sources */,
 				5B6279E829FE88D900AD5B3C /* cReplay.cpp in Sources */,
@@ -1730,6 +1746,7 @@
 				5B979F852A3C668100C5292D /* cGame.cpp in Sources */,
 				5B979F862A3C668100C5292D /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5B979F872A3C668100C5292D /* cSpecialEffects.cpp in Sources */,
+				5B8BA1222FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5B979F882A3C668100C5292D /* cItem.cpp in Sources */,
 				5B979F892A3C668100C5292D /* cBackground.cpp in Sources */,
 				5B979F8A2A3C668100C5292D /* cReplay.cpp in Sources */,
@@ -1802,6 +1819,7 @@
 				5BB417C3293DFB02006F0B6E /* cGame.cpp in Sources */,
 				5BB417C4293DFB02006F0B6E /* A1_cBonus1Mission_setup.cpp in Sources */,
 				5BB417C5293DFB02006F0B6E /* cSpecialEffects.cpp in Sources */,
+				5B8BA11F2FBFB4DB0026E082 /* cLayer.cpp in Sources */,
 				5BB417C6293DFB02006F0B6E /* cItem.cpp in Sources */,
 				5BB417C7293DFB02006F0B6E /* cBackground.cpp in Sources */,
 				5BB417C8293DFB02006F0B6E /* cReplay.cpp in Sources */,
@@ -1895,6 +1913,7 @@
 					../../../core-engine/libraries/include,
 					../../../core-engine/source,
 				);
+				INFOPLIST_FILE = configuration/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2010, 2023 Martin Mauersics";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
@@ -1970,6 +1989,7 @@
 					../../../core-engine/libraries/include,
 					../../../core-engine/source,
 				);
+				INFOPLIST_FILE = configuration/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2010, 2023 Martin Mauersics";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
@@ -1981,6 +2001,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 1.3.10;
 				OTHER_CFLAGS = (
+					"-ftrivial-auto-var-init=uninitialized",
 					"-fno-strict-overflow",
 					"-ffinite-math-only",
 					"-fno-signed-zeros",
@@ -2025,8 +2046,6 @@
 		5B18B1C82A2DD34400C189C3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2010, 2023 Martin Mauersics";
 				PRODUCT_BUNDLE_IDENTIFIER = MausGames.ProjectOneDemo;
 				PRODUCT_NAME = EigengrauDemo;
 			};
@@ -2035,8 +2054,6 @@
 		5B18B1C92A2DD34400C189C3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2010, 2023 Martin Mauersics";
 				PRODUCT_BUNDLE_IDENTIFIER = MausGames.ProjectOneDemo;
 				PRODUCT_NAME = EigengrauDemo;
 			};

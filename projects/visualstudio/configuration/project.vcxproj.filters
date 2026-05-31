@@ -42,6 +42,9 @@
     <ClCompile Include="..\..\..\source\visual\cForeground.cpp">
       <Filter>visual</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\source\visual\cLayer.cpp">
+      <Filter>visual</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\source\visual\cGlow.cpp">
       <Filter>visual</Filter>
     </ClCompile>
@@ -412,6 +415,9 @@
       <Filter>game\mission</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\source\visual\cForeground.h">
+      <Filter>visual</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\source\visual\cLayer.h">
       <Filter>visual</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\source\visual\cGlow.h">
