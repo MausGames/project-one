@@ -570,8 +570,9 @@ void cGeluMission::EnableShine(const coreUintW iIndex)
     m_afShineTime[iIndex] = 0.0f;
 
     // 
-    oShine.SetAlpha  (0.0f);
-    oShine.SetEnabled(CORE_OBJECT_ENABLE_ALL);
+    oShine.SetPosition(m_aOrbRaw[iIndex].GetPosition());
+    oShine.SetAlpha   (0.0f);
+    oShine.SetEnabled (CORE_OBJECT_ENABLE_ALL);
 }
 
 
