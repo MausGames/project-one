@@ -453,7 +453,24 @@ void CoreApp::Move()
 
     // 
     Core::Platform->SetGameState(STATIC_ISVALID(g_pGame) ? ((HAS_FLAG(g_pGame->GetStatus(), GAME_STATUS_PLAY) && !g_pMenu->IsPaused()) ? CORE_PLATFORM_STATE_ACTIVE : CORE_PLATFORM_STATE_INACTIVE) : CORE_PLATFORM_STATE_MENU);
-    
+
+    // 
+    if(STATIC_ISVALID(g_pGame))
+    {
+        const coreUintW iMissionIndex = g_pGame->GetCurMissionIndex();
+        const coreUintW iSegmentIndex = g_pGame->GetCurMission()->GetCurSegmentIndex();
+        const coreBool  bAter         = (iMissionIndex == MISSION_ATER);
+
+        if(iSegmentIndex != MISSION_NO_SEGMENT)
+        {
+            const coreUintW iProgress = iMissionIndex * 6u + iSegmentIndex - (bAter ? 5u : 0u) + 1u;
+            Core::System->SetWindowProgress(I_TO_F(iProgress) / 50.0f);
+        }
+    }
+    else
+    {
+        Core::System->SetWindowProgress(0.0f);
+    }
     
     cBackground* pCurBackground = g_pEnvironment->GetBackground();
     cBackground* pOldBackground = g_pEnvironment->GetOldBackground();
