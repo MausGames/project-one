@@ -1922,7 +1922,7 @@
 					../../../core-engine/libraries/bin/macos/optional,
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				MARKETING_VERSION = 1.3.10;
+				MARKETING_VERSION = 1.3.11;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = "-ftrivial-auto-var-init=pattern";
 				OTHER_LDFLAGS = (
@@ -1999,7 +1999,7 @@
 				);
 				LLVM_LTO = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				MARKETING_VERSION = 1.3.10;
+				MARKETING_VERSION = 1.3.11;
 				OTHER_CFLAGS = (
 					"-ftrivial-auto-var-init=uninitialized",
 					"-fno-strict-overflow",

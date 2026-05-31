@@ -5,7 +5,7 @@ set(ENGINE_DIRECTORY ${BASE_DIRECTORY}/../core-engine)
 
 project(
     ProjectOne
-    VERSION 1.3.10
+    VERSION 1.3.11
     DESCRIPTION "Colorful shoot 'em up with varied and diverse gameplay"
     HOMEPAGE_URL "https://www.maus-games.at/eigengrau"
     LANGUAGES C CXX
