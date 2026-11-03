@@ -126,8 +126,7 @@ void cMsgBox::Move()
     if(!m_fFade && !this->IsVisible()) return;
 
     // 
-    if(this->IsVisible()) m_fFade.UpdateMin( 10.0f, 1.0f);
-                     else m_fFade.UpdateMax(-10.0f, 0.0f);
+    m_fFade.UpdateClamp01(POS(this->IsVisible()) * 10.0f);
 
     // (before mouse-position override) 
     m_Navigator.SetAlpha(m_fFade);

@@ -1084,8 +1084,7 @@ void cEigengrauBoss::__MoveOwn()
         if(oParasite.HasStatus(ENEMY_STATUS_DEAD)) continue;
 
         // 
-        if(oParasite.HasStatus(ENEMY_STATUS_GHOST)) m_afParasiteAlpha[i].UpdateMax(-1.0f, 0.0f);
-                                               else m_afParasiteAlpha[i].UpdateMin( 1.0f, 1.0f);
+        m_afParasiteAlpha[i].UpdateClamp01(NEG(oParasite.HasStatus(ENEMY_STATUS_GHOST)) * 1.0f);
 
         if(!m_afParasiteAlpha[i]) oParasite.Kill(false);
 
@@ -1129,8 +1128,7 @@ void cEigengrauBoss::__MoveOwn()
         if(oFollower.HasStatus(ENEMY_STATUS_DEAD)) continue;
 
         // 
-        if(oFollower.HasStatus(ENEMY_STATUS_GHOST)) m_afFollowerAlpha[i].UpdateMax(-1.0f, 0.0f);
-                                               else m_afFollowerAlpha[i].UpdateMin( 1.0f, 1.0f);
+        m_afFollowerAlpha[i].UpdateClamp01(NEG(oFollower.HasStatus(ENEMY_STATUS_GHOST)) * 1.0f);
 
         if(!m_afFollowerAlpha[i]) oFollower.Kill(false);
 
@@ -1159,7 +1157,7 @@ void cEigengrauBoss::__MoveOwn()
         {
             // circle wave
             const coreUintW   iIndex = i - 20u;
-            const coreVector2 vDir   = coreVector2::Direction(((I_TO_F(iIndex) / 32.0f) - fTime * 0.11f * ((iIndex % 2u) ? -1.0f : 1.0f)) * (2.0f*PI));
+            const coreVector2 vDir   = coreVector2::Direction(((I_TO_F(iIndex) / 32.0f) - fTime * 0.11f * NEG(iIndex % 2u)) * (2.0f*PI));
             const coreFloat   fLen   = LERPB(2.0f, 0.55f, MIN1(fTime * 0.3f)) * ((iIndex % 2u) ? 0.7f : 1.0f);
 
             vPos = vDir * fLen;
@@ -1309,7 +1307,7 @@ void cEigengrauBoss::__MoveOwn()
     });
 
     // 
-    m_fLightningDelay.UpdateMax(-1.0f, 0.0f);
+    m_fLightningDelay.UpdateMax0(-1.0f);
 
     // 
     m_Lightning.SetSize   (coreVector2(1.0f,1.0f) * MaxAspectRatio(Core::System->GetResolution()));
@@ -1319,7 +1317,7 @@ void cEigengrauBoss::__MoveOwn()
     m_Lightning.Move();
 
     // 
-    m_fChromaValue.UpdateMax(-m_fChromaSpeed, 0.0f);
+    m_fChromaValue.UpdateMax0(-m_fChromaSpeed);
     g_pPostProcessing->SetChroma(BLENDBR(m_fChromaValue) * 1.5f);
 }
 

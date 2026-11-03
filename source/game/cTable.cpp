@@ -296,7 +296,7 @@ void cScoreTable::Update()
     // 
     if(m_fCooldown && !g_pGame->GetCurMission()->GetDelay())
     {
-        m_fCooldown.UpdateMax(-1.0f/2.0f, 0.0f);
+        m_fCooldown.UpdateMax0(-1.0f/2.0f);
         if(!m_fCooldown) this->CancelCooldown();
     }
 }

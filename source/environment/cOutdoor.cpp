@@ -547,7 +547,7 @@ void cOutdoor::LerpHeightNow(const coreFloat fMul, const coreFloat fAdd)
     // 
     m_afLerpData[0] = m_afLerpData[2] = m_afLerpData[4] = fMul;
     m_afLerpData[1] = m_afLerpData[3] = m_afLerpData[5] = fAdd;
-    m_afLerpData[6] = CORE_MATH_PRECISION;
+    m_afLerpData[6] = EPSILON;
 }
 
 
@@ -630,7 +630,7 @@ void cOutdoor::SetFlyOffset(const coreFloat fFlyOffset)
         m_afLerpData[6] = bBegin ? (1.0f - (I_TO_F(A) / I_TO_F(OUTDOOR_VIEW))) : (bEnd ? (I_TO_F(B - A) / I_TO_F(OUTDOOR_VIEW)) : 1.0f);
 
         // 
-        m_afLerpData[6] = CLAMP(m_afLerpData[6], CORE_MATH_PRECISION, 1.0f - CORE_MATH_PRECISION);
+        m_afLerpData[6] = CLAMP(m_afLerpData[6], EPSILON, 1.0f - EPSILON);
 
         // 
         if((m_fFlyOffset > fFlyOffset) && ((m_fFlyOffset - fFlyOffset) < I_TO_F(OUTDOOR_VIEW)))

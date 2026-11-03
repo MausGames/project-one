@@ -489,21 +489,21 @@ void cBackground::_StoreNormalList(const coreBatchList* pObjectList)
 // create infinite looking object list
 void cBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUintW iReserve)
 {
-    coreSet<coreObject3D*>* pContent = pObjectList->List();
-    WARN_IF(pContent->size() <= 1u) return;
+    coreSet<coreObject3D*>* papList = pObjectList->List();
+    WARN_IF(papList->size() <= 1u) return;
 
     // 
-    ASSERT((pContent->size() <= 2u) || (((*pContent)[0]->GetPosition().y > (*pContent)[1]->GetPosition().y) == ((*pContent)[1]->GetPosition().y > (*pContent)[2]->GetPosition().y)))
-    if((*pContent)[0]->GetPosition().y > (*pContent)[1]->GetPosition().y)
-        std::reverse(pContent->begin(), pContent->end());
+    ASSERT((papList->size() <= 2u) || (((*papList)[0]->GetPosition().y > (*papList)[1]->GetPosition().y) == ((*papList)[1]->GetPosition().y > (*papList)[2]->GetPosition().y)))
+    if((*papList)[0]->GetPosition().y > (*papList)[1]->GetPosition().y)
+        std::reverse(papList->begin(), papList->end());
 
     // 
-    FOR_EACH(it, *pContent) (*it)->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
+    FOR_EACH(it, *papList) (*it)->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
 
     // loop through all objects
-    for(coreUintW i = 0u, ie = pContent->size(); i < ie; ++i)
+    for(coreUintW i = 0u, ie = papList->size(); i < ie; ++i)
     {
-        const coreObject3D* pOldObject = (*pContent)[i];
+        const coreObject3D* pOldObject = (*papList)[i];
 
         // check for position at the start area
         if(pOldObject->GetPosition().y < I_TO_F(OUTDOOR_VIEW / 2u) * OUTDOOR_DETAIL)
@@ -513,7 +513,7 @@ void cBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUin
             pNewObject->SetPosition(pNewObject->GetPosition() + coreVector3(0.0f, I_TO_F(OUTDOOR_HEIGHT) * OUTDOOR_DETAIL, 0.0f));
 
             // bind the new object
-            pObjectList->BindObject(pNewObject);
+            pObjectList->BindObject(pNewObject);   // # modifies container
         }
         else break;
     }
@@ -528,11 +528,11 @@ void cBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUin
 // 
 void cBackground::_SortBackToFront(coreBatchList* OUTPUT pObjectList)
 {
-    coreSet<coreObject3D*>* pContent = pObjectList->List();
-    WARN_IF(pContent->size() < 2u) return;
+    const std::span apSpan = (*pObjectList->List());
+    WARN_IF(apSpan.size() < 2u) return;
 
     // 
-    std::sort(pContent->begin(), pContent->end(), [](const coreObject3D* A, const coreObject3D* B)
+    std::sort(apSpan.begin(), apSpan.end(), [](const coreObject3D* A, const coreObject3D* B)
     {
         return (A->GetPosition().z < B->GetPosition().z);
     });
@@ -547,15 +547,15 @@ void cBackground::_BindSorted(coreBatchList* OUTPUT pObjectList, coreObject3D* p
     pObjectList->BindObject(pObject);
 
     // 
-    coreSet<coreObject3D*>* pContent = pObjectList->List();
-    if(pContent->size() >= 2u)
+    const std::span apSpan = (*pObjectList->List());
+    if(apSpan.size() >= 2u)
     {
-        coreUintW iIndex = pContent->size() - 1u;
+        coreUintW iIndex = apSpan.size() - 1u;
 
         // 
-        while(iIndex && ((*pContent)[iIndex - 1u]->GetPosition().y > (*pContent)[iIndex]->GetPosition().y))
+        while(iIndex && (apSpan[iIndex - 1u]->GetPosition().y > apSpan[iIndex]->GetPosition().y))
         {
-            std::swap((*pContent)[iIndex - 1u], (*pContent)[iIndex]);
+            std::swap(apSpan[iIndex - 1u], apSpan[iIndex]);
             iIndex -= 1u;
         }
     }
@@ -566,14 +566,14 @@ void cBackground::_BindSorted(coreBatchList* OUTPUT pObjectList, coreObject3D* p
 // check for intersection with other objects
 coreBool cBackground::_CheckIntersection(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
 {
-    const coreSet<coreObject3D*>* pList = pObjectList->List();
+    const coreSet<coreObject3D*>* papList = pObjectList->List();
 
     // find first relevant object with binary search
-    ASSERT(std::is_sorted(pList->begin(), pList->end(), [](const coreObject3D* A, const coreObject3D* B) {return (A->GetPosition().y < B->GetPosition().y);}))
-    auto et = std::lower_bound(pList->begin(), pList->end(), vNewPos.y - fDistanceSq, [](const coreObject3D* pObject, const coreFloat fValue) {return (pObject->GetPosition().y < fValue);});
+    ASSERT(std::is_sorted(papList->begin(), papList->end(), [](const coreObject3D* A, const coreObject3D* B) {return (A->GetPosition().y < B->GetPosition().y);}))
+    const auto et = std::lower_bound(papList->begin(), papList->end(), vNewPos.y - fDistanceSq, [](const coreObject3D* pObject, const coreFloat fValue) {return (pObject->GetPosition().y < fValue);});
 
     // loop through all objects
-    FOR_EACH_SET(it, et, *pList)
+    FOR_EACH_SET(it, et, *papList)
     {
         const coreVector2 vDiff = (*it)->GetPosition().xy() - vNewPos;
 
@@ -590,10 +590,10 @@ coreBool cBackground::_CheckIntersection(const coreBatchList* pObjectList, const
 
 coreBool cBackground::_CheckIntersectionQuick(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
 {
-    const coreSet<coreObject3D*>* pList = pObjectList->List();
+    const coreSet<coreObject3D*>* papList = pObjectList->List();
 
     // compare only with last few objects
-    FOR_EACH_REV(it, *pList)
+    FOR_EACH_REV(it, *papList)
     {
         const coreVector2 vDiff = (*it)->GetPosition().xy() - vNewPos;
 
@@ -610,10 +610,10 @@ coreBool cBackground::_CheckIntersectionQuick(const coreBatchList* pObjectList, 
 
 coreBool cBackground::_CheckIntersectionQuick3(const coreBatchList* pObjectList, const coreVector3 vNewPos, const coreFloat fDistanceSq)
 {
-    const coreSet<coreObject3D*>* pList = pObjectList->List();
+    const coreSet<coreObject3D*>* papList = pObjectList->List();
 
     // compare only with last few objects
-    FOR_EACH_REV(it, *pList)
+    FOR_EACH_REV(it, *papList)
     {
         const coreVector3 vDiff = (*it)->GetPosition() - vNewPos;
 

@@ -1283,7 +1283,7 @@ void cTorusBoss::__MoveOwn()
         {
             const coreVector2 vPos = this->GetPosition().xy();
             const coreVector2 vDir = this->AimAtPlayerDual(1u - F_TO_UI(m_avVector[MIRROR_LERP].y)).Normalized();
-            const coreVector2 vTan = vDir.Rotated90() * ((iTick % 2u) ? -1.0f : 1.0f);
+            const coreVector2 vTan = vDir.Rotated90() * NEG(iTick % 2u);
 
             g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.2f, this, vPos, (vDir + vTan * 0.01f).Normalized())->ChangeSize(1.8f);
 
@@ -1395,7 +1395,7 @@ void cTorusBoss::__MoveOwn()
 
         PHASE_CONTROL_TIMER(1u, 0.5f, LERP_LINEAR)
         {
-            const coreVector3 vNewColor = COLOR_ENERGY_WHITE * LERP(0.3f, 0.05f, 0.5f + 0.5f * SIN(fTime * (10.0f*PI)));
+            const coreVector3 vNewColor = COLOR_ENERGY_WHITE * LERP(0.3f, 0.05f, SIN01(fTime * (10.0f*PI)));
 
             for(coreUintW i = 0u; i < ARRAY_SIZE(m_aCircle); ++i)
                 m_aCircle[i].SetColor3(vNewColor);
@@ -1416,7 +1416,7 @@ void cTorusBoss::__MoveOwn()
             const coreFloat   fTime  = FRACT(MAX0(m_avVector[BARRIER_ANGLE].x * 0.2f - I_TO_F(i / 2u) * 0.25f));
             const coreFloat   fLen   = fTime * 1.1f * SQRT2 * FOREGROUND_AREA.x;
             const coreFloat   fScale = fTime * 5.0f;
-            const coreVector2 vDir   = coreVector2::Direction(m_avVector[BARRIER_ANGLE].x * (0.1f*PI) * (((i % 4u) < 2u) ? -1.0f : 1.0f)) * ((i % 2u) ? -1.0f : 1.0f);
+            const coreVector2 vDir   = coreVector2::Direction(m_avVector[BARRIER_ANGLE].x * (0.1f*PI) * NEG((i % 4u) < 2u)) * NEG(i % 2u);
             const coreVector2 vPos   = fScale ? (vDir * fLen) : HIDDEN_POS;
 
             pBarrier->SetPosition (coreVector3(vPos, 0.0f));
@@ -1467,7 +1467,7 @@ void cTorusBoss::__MoveOwn()
             const coreVector3 vSize = pTurret->GetSize();
 
             // 
-            const coreFloat   fMoveSide = HAS_BIT(m_iTurretMove, i) ? -1.0f : 1.0f;
+            const coreFloat   fMoveSide = NEG(HAS_BIT(m_iTurretMove, i));
             const coreVector2 vMoveDir  = coreVector2(fMoveSide * FOREGROUND_AREA.x * 0.5f * TIME, 0.0f);
             coreVector2       vNewPos   = pTurret->GetPosition().xy() + (m_aiCounter[TURRET_DIR] ? vMoveDir.yx() : vMoveDir);
 
@@ -2355,8 +2355,8 @@ void cTorusBoss::__CreateOverdrive(const coreVector3 vIntersect)
                 pObject->DefineProgram("effect_decal_single_program");
 
                 // set object properties
-                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
                 pObject->SetColor3   (coreVector3(0.0f,0.0f,0.0f));
 
                 // 

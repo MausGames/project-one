@@ -342,7 +342,7 @@ void cSpecialEffects::Move()
             
                 const coreVector2 vRadialDir = coreVector2::Direction(m_afGustSide[iIndex] * (2.0f*PI));
                 
-                const coreVector2 vPos   = Core::Graphics->GetCamPosition().xy() + MapToAxis(coreVector2(0.0f, LERP(-1.0f, -1.5f, 0.5f + 0.5f * SIN(m_afGustSide[iIndex] * (15.0f*PI)))) * FOREGROUND_AREA, vRadialDir);
+                const coreVector2 vPos   = Core::Graphics->GetCamPosition().xy() + MapToAxis(coreVector2(0.0f, LERP(-1.0f, -1.5f, SIN01(m_afGustSide[iIndex] * (15.0f*PI)))) * FOREGROUND_AREA, vRadialDir);
                 const coreFloat   fScale = 7.0f * (1.0f + 5.0f * SIN(fTime * (1.0f*PI)));
                 
                 pGust->SetPosition (coreVector3(vPos, LERPS(-1.2f, 1.2f, fTime) * 50.0f));
@@ -438,7 +438,7 @@ void cSpecialEffects::Move()
         else
         {
             // 
-            vBase = g_vHudDirection * ((m_iShakeCount & 0x01u) ? 1.0f : -1.0f);
+            vBase = g_vHudDirection * POS(m_iShakeCount & 0x01u);
         }
 
         // 
@@ -469,7 +469,7 @@ void cSpecialEffects::MoveAlways()
     // 
     for(coreUintW i = 0u; i < SPECIAL_PLAYERS; ++i)
     {
-        m_afRumbleTime[i].UpdateMax(-1.0f, 0.0f);
+        m_afRumbleTime[i].UpdateMax0(-1.0f);
         if(!m_afRumbleTime[i]) m_afRumbleStrength[i] = 0.0f;
     }
 }

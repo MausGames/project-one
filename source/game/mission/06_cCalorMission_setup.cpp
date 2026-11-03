@@ -279,7 +279,7 @@ void cCalorMission::__SetupOwn()
                 coreFloat fFactor = 0.0f;
                 if(i < 56u)
                 {
-                    const coreFloat   fSide   = (i < 50u) ? -1.0f : 1.0f;
+                    const coreFloat   fSide   = NEG(i < 50u);
                     const coreFloat   fHeight = (I_TO_F((i - 44u) % 6u) - 1.5f) * 0.2f;
                     const coreVector2 vFrom   = coreVector2(((i % 2u) ?  0.85f :  0.95f) * fSide, fHeight);
                     const coreVector2 vTo     = coreVector2(((i % 2u) ? -0.95f : -0.85f) * fSide, fHeight);
@@ -909,11 +909,11 @@ void cCalorMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, 1.0f, 0.5f * ((i < 4u) ? 0.0f : ((i < 8u) ? I_TO_F((i - 4u) % 2u) : I_TO_F((i - 8u) % 3u))) + ((i >= 11u && i < 14u) ? 4.0f : 0.0f))
 
-                const coreFloat fValue = 0.5f + 0.5f * SIN(MAX(fLifeTime, 0.0f) + 0.5f*PI);
+                const coreFloat fValue = SIN01(MAX(fLifeTime, 0.0f) + 0.5f*PI);
 
                 if(i < 4u)
                 {
-                    pEnemy->SetPosition(coreVector3(((i < 2u) ? 0.6f : 0.2f) * ((i % 2u) ? 1.0f : -1.0f), LERP(-0.8f, 1.3f, fValue), 0.0f) * FOREGROUND_AREA3);
+                    pEnemy->SetPosition(coreVector3(((i < 2u) ? 0.6f : 0.2f) * POS(i % 2u), LERP(-0.8f, 1.3f, fValue), 0.0f) * FOREGROUND_AREA3);
 
                     if(pEnemy->ReachedDeath())
                     {
@@ -922,7 +922,7 @@ void cCalorMission::__SetupOwn()
                 }
                 else if(i < 8u)
                 {
-                    pEnemy->SetPosition(coreVector3(LERP(-0.8f, 1.3f, fValue) * ((i < 6u) ? 1.0f : -1.0f), ((i - 4u) % 2u) ? 0.4f : 0.8f, 0.0f) * FOREGROUND_AREA3);
+                    pEnemy->SetPosition(coreVector3(LERP(-0.8f, 1.3f, fValue) * POS(i < 6u), ((i - 4u) % 2u) ? 0.4f : 0.8f, 0.0f) * FOREGROUND_AREA3);
 
                     if(pEnemy->ReachedDeath())
                     {
@@ -931,7 +931,7 @@ void cCalorMission::__SetupOwn()
                 }
                 else
                 {
-                    pEnemy->SetPosition(coreVector3((I_TO_F((i - 8u) % 3u) - 1.0f) * ((i < 11u) ? 0.6f : -0.6f), LERP(0.0f, 1.3f, fValue), 0.0f) * FOREGROUND_AREA3);
+                    pEnemy->SetPosition(coreVector3((I_TO_F((i - 8u) % 3u) - 1.0f) * (POS(i < 11u) * 0.6f), LERP(0.0f, 1.3f, fValue), 0.0f) * FOREGROUND_AREA3);
 
                     if(pEnemy->ReachedDeath())
                     {
@@ -982,7 +982,7 @@ void cCalorMission::__SetupOwn()
                 }
                 else
                 {
-                    const coreFloat   fSide = (i < 20u) ? -1.0f : 1.0f;
+                    const coreFloat   fSide = NEG(i < 20u);
                     const coreVector2 vDir  = coreVector2::Direction((fLifeTime - I_TO_F((i - 18u) % 2u) * (1.0f*PI)) * fSide);
                     const coreFloat   fLen  = LERPB(1.3f, 0.6f, MIN1(fLifeTime * 0.1f)) * FOREGROUND_AREA.x;
 
@@ -1640,7 +1640,7 @@ void cCalorMission::__SetupOwn()
 
                     if(i < 8u)   // two blocks
                     {
-                        const coreVector2 vBase   = nPositionFunc(0, 4, coreVector2(0.0f, (i / 4u) ? -0.25f : 0.25f));
+                        const coreVector2 vBase   = nPositionFunc(0, 4, coreVector2(0.0f, NEG(i / 4u) * 0.25f));
                         const coreVector2 vOffset = coreVector2(I_TO_F(i % 2u) - 0.5f, I_TO_F((i / 2u) % 2u) - 0.5f) * 0.11f * FOREGROUND_AREA;
                         const coreFloat   fHeight = SIN(m_fStageSubTime * (1.0f*PI) + I_TO_F(i / 4u) * (1.0f*PI)) * 10.0f;
 
@@ -2141,7 +2141,7 @@ void cCalorMission::__SetupOwn()
             {
                 const coreSpline2* pPath = (i < 36u) ? pPath1 : pPath2;
 
-                const coreVector2 vFactor = coreVector2((((i - 20u) % 16u) < 8u) ? 1.0f : -1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(POS(((i - 20u) % 16u) < 8u), 1.0f);
                 const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
                 if(pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime))
@@ -2158,7 +2158,7 @@ void cCalorMission::__SetupOwn()
             {
                 STAGE_REPEAT(pPath3->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(((i < 64u) || ((i >= 68u) && (i < 72u))) ? 1.0f : -1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(POS((i < 64u) || ((i >= 68u) && (i < 72u))), 1.0f);
                 const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset * vFactor, fLifeTime);
@@ -2552,7 +2552,7 @@ void cCalorMission::__SetupOwn()
             if(i < 14u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 4u) ? ((((i / 2u) % 2u) ? 0.9f : 0.7f) * ((i % 2u) ? 1.0f : -1.0f)) : ((I_TO_F(i - 4u) - 4.5f) * -0.15f), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 4u) ? ((((i / 2u) % 2u) ? 0.9f : 0.7f) * POS(i % 2u)) : ((I_TO_F(i - 4u) - 4.5f) * -0.15f), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
             }
@@ -2563,21 +2563,21 @@ void cCalorMission::__SetupOwn()
                 const coreVector2 vBase = coreVector2::Direction((I_TO_F(A) / 6.0f) * (2.0f*PI)) * (A ? 0.2f : 0.0f);
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2(((B % 2u) ? 0.5f : -0.5f) * ((i < 28u) ? 1.0f : COS(fLifeTime * 2.0f)), 0.0f) + vBase;
+                const coreVector2 vOffset = coreVector2((POS(B % 2u) * 0.5f) * ((i < 28u) ? 1.0f : COS(fLifeTime * 2.0f)), 0.0f) + vBase;
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
             }
             else if(i < 55u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((I_TO_F(((i - 35u) * 2u) % 5u) - 2.0f) * ((i < 45u) ? -0.4f : 0.4f), 0.0f);
+                const coreVector2 vOffset = coreVector2((I_TO_F(((i - 35u) * 2u) % 5u) - 2.0f) * (NEG(i < 45u) * 0.4f), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
             }
             else if(i < 63u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((I_TO_F((i - 55u) % 4u) - 1.5f) * 0.5f + ((i < 59u) ? -0.125f : 0.125f), 0.0f);
+                const coreVector2 vOffset = coreVector2((I_TO_F((i - 55u) % 4u) - 1.5f) * 0.5f + (NEG(i < 59u) * 0.125f), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2607,7 +2607,7 @@ void cCalorMission::__SetupOwn()
             if(pPath == pPath1) STAGE_REPEAT(pPath->GetTotalDistance())
 
             const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-            const coreVector2 vOffset = coreVector2(((i >= 1u && i < 6u) ? (((i - 1u) % 2u) ? -0.4f : 0.4f) : 0.0f) * ((i < 5u) ? 1.0f : COS(fLifeTime * 2.0f)), 0.0f);
+            const coreVector2 vOffset = coreVector2(((i >= 1u && i < 6u) ? (NEG((i - 1u) % 2u) * 0.4f) : 0.0f) * ((i < 5u) ? 1.0f : COS(fLifeTime * 2.0f)), 0.0f);
 
             pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2636,7 +2636,7 @@ void cCalorMission::__SetupOwn()
             {
                 if(g_pGame->IsEasy() && (((j + s_iTick * 2u) / 3u) % 2u)) continue;
 
-                const coreVector2 vPos = coreVector2((I_TO_F(j) - 14.5f + ((s_iTick % 2u) ? -0.25f : 0.25f)) * 0.08f, (j % 2u) ? 1.2f : 1.22f) * FOREGROUND_AREA;
+                const coreVector2 vPos = coreVector2((I_TO_F(j) - 14.5f + NEG(s_iTick % 2u) * 0.25f) * 0.08f, (j % 2u) ? 1.2f : 1.22f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(0.0f,-1.0f);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, pDummy, vPos, vDir)->ChangeSize(1.5f);

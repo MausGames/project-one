@@ -214,7 +214,7 @@ coreHashString cFigure::DetermineTexture(const coreUint8 iBase)
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT:  return "input_gamepad_switch.png";
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT: return "input_gamepad_switch.png";
     case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR:  return "input_gamepad_switch.png";
-    case CORE_INPUT_TYPE_STEAM:                         return "input_gamepad_steamdeck.png";
+    case CORE_INPUT_TYPE_STEAMDECK:                     return "input_gamepad_steamdeck.png";
     case CORE_INPUT_TYPE_LUNA:                          return "input_gamepad_luna.png";
     case CORE_INPUT_TYPE_STADIA:                        return "input_gamepad_stadia.png";
     default:                                            return "input_gamepad_xboxone.png";

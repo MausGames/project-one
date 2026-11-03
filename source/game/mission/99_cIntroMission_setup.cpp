@@ -253,7 +253,7 @@ void cIntroMission::__SetupOwn()
 
             STAGE_REPEAT(pPath->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2((((i % 12u) < 6u) ? -1.0f : 1.0f) * ((i < 12u) ? 1.1f : 1.0f), (i < 24u) ? 1.0f : -1.0f);
+            const coreVector2 vFactor = coreVector2(NEG((i % 12u) < 6u) * ((i < 12u) ? 1.1f : 1.0f), POS(i < 24u));
             const coreVector2 vOffset = coreVector2((i < 24u) ? 0.0f : -0.2f, 0.0f);
 
             pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime);
@@ -379,12 +379,12 @@ void cIntroMission::__SetupOwn()
             }
             else
             {
-                if(!HAS_BIT(iInputState, 0u) && (pPlayer->GetDirection().y < 1.0f - CORE_MATH_PRECISION))
+                if(!HAS_BIT(iInputState, 0u) && (pPlayer->GetDirection().y < 1.0f - EPSILON))
                 {
                     ADD_BIT(iInputState, 0u)
                     ADD_BIT(iResetArea,  0u)
                 }
-                else if(!HAS_BIT(iInputState, 1u) && (pPlayer->GetDirection().y > -1.0f + CORE_MATH_PRECISION))
+                else if(!HAS_BIT(iInputState, 1u) && (pPlayer->GetDirection().y > -1.0f + EPSILON))
                 {
                     ADD_BIT(iInputState, 1u)
                     ADD_BIT(iResetArea,  1u)
@@ -428,7 +428,7 @@ void cIntroMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2(((i < 24u) ? 0.9f : 0.7f) + ((i % 2u) ? -0.06f : 0.06f) * SIN(((1.0f/1.2f)*PI) * fLifeTime), 0.0f);
+                const coreVector2 vOffset = coreVector2(((i < 24u) ? 0.9f : 0.7f) + (NEG(i % 2u) * 0.06f) * SIN(((1.0f/1.2f)*PI) * fLifeTime), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -462,7 +462,7 @@ void cIntroMission::__SetupOwn()
                 {
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
-                    const coreVector2 vTan = vDir.Rotated90() * ((s_iTick % 2u) ? -1.0f : 1.0f);
+                    const coreVector2 vTan = vDir.Rotated90() * NEG(s_iTick % 2u);
 
                     g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
 
@@ -643,7 +643,7 @@ void cIntroMission::__SetupOwn()
 
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(((i % 8u) < 4u) ? -1.0f : 1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(NEG((i % 8u) < 4u), 1.0f);
                 const coreVector2 vOffset = coreVector2(0.0f,0.1f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -724,7 +724,7 @@ void cIntroMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, 1.2f, 0.25f * I_TO_F(i % 4u))
 
-                const coreVector2 vFactor = coreVector2(((i % 8u) < 4u) ? 1.0f : -1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(POS((i % 8u) < 4u), 1.0f);
                 const coreVector2 vOffset = coreVector2(0.0f,0.1f);
 
                 if(pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime))
@@ -946,7 +946,7 @@ void cIntroMission::__SetupOwn()
 
                 if(STAGE_LIFETIME_BEFORE(pPath->GetTotalDistance()))
                 {
-                    const coreVector2 vFactor = coreVector2((i < 3u) ? 1.0f : -1.0f, 1.0f);
+                    const coreVector2 vFactor = coreVector2(POS(i < 3u), 1.0f);
                     const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
                     pEnemy->DefaultMovePath     (pPath, vFactor, vOffset * vFactor, fLifeTime);
@@ -1201,7 +1201,7 @@ void cIntroMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, fEnemySpeed * 2.0f, g_pGame->IsEasy() ? 12.0f : 15.0f)
 
-                const coreVector2 vFactor = coreVector2(1.0f, (i == 9u) ? 1.0f : -1.0f);
+                const coreVector2 vFactor = coreVector2(1.0f, POS(i == 9u));
                 const coreVector2 vOffset = coreVector2((i == 9u) ? 0.6f : 0.3f, 0.0f);
 
                 if(pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime))

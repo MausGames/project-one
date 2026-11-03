@@ -995,8 +995,7 @@ void cGeluMission::__MoveOwnAfter()
         if(!oGap.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        if(HAS_BIT(m_iGapActive, i)) m_afGapTime[i].UpdateMin( 3.0f, 1.0f);
-                                else m_afGapTime[i].UpdateMax(-3.0f, 0.0f);
+        m_afGapTime[i].UpdateClamp01(POS(HAS_BIT(m_iGapActive, i)) * 3.0f);
 
         // 
         if(!m_afGapTime[i]) this->DisableGap(i, false);
@@ -1021,8 +1020,7 @@ void cGeluMission::__MoveOwnAfter()
         if(!oShine.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        if(HAS_BIT(m_iShineActive, i)) m_afShineTime[i].UpdateMin( 3.0f, 1.0f);
-                                  else m_afShineTime[i].UpdateMax(-3.0f, 0.0f);
+        m_afShineTime[i].UpdateClamp01(POS(HAS_BIT(m_iShineActive, i)) * 3.0f);
 
         // 
         if(!m_afShineTime[i]) this->DisableShine(i, false);
@@ -1122,7 +1120,7 @@ void cGeluMission::__UpdateCollisionFang()
                     }
                     else
                     {
-                        const coreFloat fNewDistance = fHitDistance + coreVector2::Dot(vFangMove + vShift - pPlayer->GetMove(), vRayDir) - CORE_MATH_PRECISION;
+                        const coreFloat fNewDistance = fHitDistance + coreVector2::Dot(vFangMove + vShift - pPlayer->GetMove(), vRayDir) - EPSILON;
                         afDistance[k] = MIN(afDistance[k], fNewDistance);
                     }
                 }
@@ -1271,7 +1269,7 @@ void cGeluMission::__UpdateCollisionWay()
                     }
                     else
                     {
-                        const coreFloat fNewDistance = fHitDistance + coreVector2::Dot(vWayMove + vShift - pPlayer->GetMove(), vRayDir) - CORE_MATH_PRECISION;
+                        const coreFloat fNewDistance = fHitDistance + coreVector2::Dot(vWayMove + vShift - pPlayer->GetMove(), vRayDir) - EPSILON;
                         afDistance[k] = MIN(afDistance[k], fNewDistance);
                     }
                 }

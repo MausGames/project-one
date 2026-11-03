@@ -35,7 +35,7 @@ cCloudBackground::cCloudBackground()noexcept
         for(coreUintW i = 0u; i < CLOUD_CLOUD_NUM; ++i)
         {
             // calculate position and height
-            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.1f, 0.25f) * ((i % 2u) ? 1.0f : -1.0f), i, CLOUD_CLOUD_NUM);
+            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.1f, 0.25f) * POS(i % 2u), i, CLOUD_CLOUD_NUM);
             const coreFloat   fHeight   = Core::Rand->Float(20.0f, 60.0f);
 
             // create object
@@ -202,7 +202,7 @@ void cCloudBackground::__MoveOwn()
     for(coreUintW i = 0u, ie = LOOP_NONZERO(pList->GetSize()); i < ie; ++i)
     {
         coreObject3D* pCloud = (*pList->List())[i];
-        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * ((pCloud->GetDirection().x < 0.0f) ? -1.0f : 1.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
+        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * NEG(pCloud->GetDirection().x < 0.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
     }
     pList->MoveNormal();
 }

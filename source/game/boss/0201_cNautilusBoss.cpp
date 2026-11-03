@@ -214,7 +214,7 @@ void cNautilusBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 0.1f, LERP_LINEAR)
         {
-            const coreFloat fSpinSign = m_aiCounter[SPIN_SIDE] ? -1.0f : 1.0f;
+            const coreFloat fSpinSign = NEG(m_aiCounter[SPIN_SIDE]);
 
             if(PHASE_TIME_BEFORE(0.5f)) this->DefaultMoveLerp(m_vLastPosition,        coreVector2(0.0f,0.0f),  BLENDS((fTime)      * 2.0f));
                                    else this->DefaultMoveLerp(coreVector2(0.0f,0.0f), coreVector2(0.0f,0.75f), BLENDS((fTime-0.5f) * 2.0f));
@@ -282,7 +282,7 @@ void cNautilusBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 3.0f, LERP_BREAK)
         {
-            this->DefaultMoveLerp(m_vLastPosition, m_vLastPosition + coreVector2(0.0f, m_aiCounter[DASH_SIDE] ? -0.1f : 0.1f), fTime);
+            this->DefaultMoveLerp(m_vLastPosition, m_vLastPosition + coreVector2(0.0f, NEG(m_aiCounter[DASH_SIDE]) * 0.1f), fTime);
 
             if(PHASE_FINISHED)
             {
@@ -297,7 +297,7 @@ void cNautilusBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 2.5f, LERP_BREAK_REV)
         {
-            this->DefaultMoveLerp(m_vLastPosition, coreVector2(m_vLastPosition.x, m_aiCounter[DASH_SIDE] ? 1.0f : -1.0f), fTime);
+            this->DefaultMoveLerp(m_vLastPosition, coreVector2(m_vLastPosition.x, POS(m_aiCounter[DASH_SIDE])), fTime);
 
             if(PHASE_FINISHED)
             {
@@ -318,7 +318,7 @@ void cNautilusBoss::__MoveOwn()
         PHASE_CONTROL_TICKER(1u, 55u, 40.0f, LERP_LINEAR)
         {
             const coreVector2 vPos    = m_vLastPosition * FOREGROUND_AREA;
-            const coreVector2 vDir    = coreVector2(0.0f, m_aiCounter[DASH_SIDE] ? -1.0f : 1.0f);
+            const coreVector2 vDir    = coreVector2(0.0f, NEG(m_aiCounter[DASH_SIDE]));
             const coreVector2 vOffset = coreVector2(I_TO_F(iTick + 3u) * 0.06f * FOREGROUND_AREA.x, 0.0f);
 
             g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f, this, vPos + vOffset, vDir)->ChangeSize(1.4f);
@@ -332,7 +332,7 @@ void cNautilusBoss::__MoveOwn()
         {
             PHASE_CONTROL_TIMER(0u, 1.3f, LERP_BREAK_REV)
             {
-                const coreFloat vNewX = m_vLastPosition.x + (HAS_BIT(m_aiCounter[STOMP_COUNT], 8u) ? 0.4f : -0.4f);
+                const coreFloat vNewX = m_vLastPosition.x + POS(HAS_BIT(m_aiCounter[STOMP_COUNT], 8u)) * 0.4f;
 
                 this->SetPosition(coreVector3(coreVector2(LERP(m_vLastPosition.x, vNewX, fTime), m_vLastPosition.y + -0.4f * this->GetDirection().y * SIN(PI * fTime)) * FOREGROUND_AREA, 0.0f));
 
@@ -358,7 +358,7 @@ void cNautilusBoss::__MoveOwn()
                 {
                     const coreFloat fDelayTime = BLENDS((fTime - 0.2f) / 0.8f);
 
-                    this->DefaultMoveLerp    (m_vLastPosition,                         coreVector2(m_vLastPosition.x, m_aiCounter[DASH_SIDE] ? 0.75f : -0.75f), fDelayTime);
+                    this->DefaultMoveLerp    (m_vLastPosition,                         coreVector2(m_vLastPosition.x, POS(m_aiCounter[DASH_SIDE]) * 0.75f), fDelayTime);
                     if(!m_aiCounter[DASH_SIDE]) this->DefaultMultiateLerp(m_aiCounter[DASH_SIDE] ? (2.0f*PI) : (1.0f*PI), m_aiCounter[DASH_SIDE] ? (3.0f*PI) : (2.0f*PI),                fDelayTime);  
                 }
 

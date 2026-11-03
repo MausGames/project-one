@@ -623,7 +623,7 @@ void cGemingaBoss::__MoveOwn()
 
         PHASE_CONTROL_TICKER(1u, 18u, 10.0f, LERP_LINEAR)
         {
-            const coreFloat fSide = (iTick % 2u) ? 1.0f : -1.0f;
+            const coreFloat fSide = POS(iTick % 2u);
 
             const coreVector2 vPos = coreVector2(fSide *  1.2f, Core::Rand->Float(-0.9f, 0.9f)) * FOREGROUND_AREA;
             const coreVector2 vDir = coreVector2(fSide * -1.0f, 0.0f);
@@ -671,7 +671,7 @@ void cGemingaBoss::__MoveOwn()
                 STATIC_ASSERT(GAME_PLAYERS == 2u)
             });
 
-            PHASE_CONTROL_TICKER(1u, 0u, 60.0f * (1.0f - fTime + CORE_MATH_PRECISION), LERP_LINEAR)
+            PHASE_CONTROL_TICKER(1u, 0u, 60.0f * (1.0f - fTime + EPSILON), LERP_LINEAR)
             {
                 g_pSpecialEffects->CreateBlowSmoke(this->GetPosition(), coreVector3(0.0f,1.0f,0.0f), 50.0f, 3u, coreVector3(1.0f,1.0f,1.0f));
             });
@@ -932,7 +932,7 @@ void cGemingaBoss::__MoveOwn()
                     {
                         if(g_pGame->IsEasy() && ((j < 2u) || (j >= 7u))) continue;
 
-                        const coreVector2 vPos2 = s_vPositionPoint + vBase * ((j % 2u) ? 1.0f : -1.0f) + vBase.yx() * ((I_TO_F(j) - 4.0f) * 2.9f);
+                        const coreVector2 vPos2 = s_vPositionPoint + vBase * POS(j % 2u) + vBase.yx() * ((I_TO_F(j) - 4.0f) * 2.9f);
 
                         g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.3f, this, vPos2, vDir)->ChangeSize(1.6f);
 
@@ -1092,7 +1092,7 @@ void cGemingaBoss::__MoveOwn()
                 fTurn = 0.0f;
             }
 
-            fTurn.UpdateMin(3.0f * fMoveSpeed, 1.0f);
+            fTurn.UpdateMin1(3.0f * fMoveSpeed);
 
             this->SetDirection(coreVector3(LERPS(vPrev, vCur, fTurn).Normalized(), 0.0f));
 
@@ -1203,7 +1203,7 @@ void cGemingaBoss::__MoveOwn()
 
         this->__DefaultOrientation();
 
-        m_fMouthAngle = 0.5f + 0.5f * SIN((4.0f*PI) * fTime);
+        m_fMouthAngle = SIN01((4.0f*PI) * fTime);
 
         if(fTime >= pPath->GetTotalDistance())
         {
@@ -1648,7 +1648,7 @@ void cGemingaBoss::__MoveOwn()
 
             const coreBool      bOther  = ((iTick % 80u) < 40u);
             const coreObject3D* pSource = bOther ? &m_Bottom : &m_Top;
-            const coreFloat     fBase   = (pSource->GetOrientation().xy() * (bOther ? 1.0f : -1.0f)).Angle();
+            const coreFloat     fBase   = (pSource->GetOrientation().xy() * POS(bOther)).Angle();
 
             const coreVector2 vPos = pSource->GetPosition().xy();
             const coreVector2 vDir = coreVector2::Direction(fBase + (0.3f*PI) * ((I_TO_F((iTick * 2u) % 5u) - 2.0f) / 2.0f));
@@ -1912,9 +1912,9 @@ void cGemingaBoss::__MoveOwn()
         {
             const coreVector3 vTan = coreVector3::Cross(pEnemy->GetDirection(), pEnemy->GetOrientation()).Normalized();
             const coreVector3 vOri = coreVector3::Cross(pEnemy->GetDirection(), vTan);
-            const coreFloat   fDot = coreVector3::Dot(coreVector3(pBullet->GetFlyDir(), 0.0f), vOri * ((pEnemy == &m_InsideTop) ? -1.0f : 1.0f));
+            const coreFloat   fDot = coreVector3::Dot(coreVector3(pBullet->GetFlyDir(), 0.0f), vOri * NEG(pEnemy == &m_InsideTop));
 
-            if(fDot < CORE_MATH_PRECISION)
+            if(fDot < EPSILON)
             {
                 pBullet->Deactivate(true);
                 pBullet->Ignore();

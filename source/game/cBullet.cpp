@@ -808,7 +808,7 @@ void cFinalBullet::__MoveOwn()
     m_fAnimation = FMOD(Core::System->GetTotalTimeFloat(25.0) * 0.2f, 5.0f);
     this->SetTexOffset(coreVector2(0.35f, -0.2f * m_fAnimation));
 
-    const coreFloat fRange = STEP(-500.0f, 0.0f, this->GetPosition().z) + CORE_MATH_PRECISION;
+    const coreFloat fRange = STEP(-500.0f, 0.0f, this->GetPosition().z) + EPSILON;
     
     // update fade
     m_fFade.Update(1.5f * fRelSpeed);
@@ -1379,7 +1379,7 @@ void cMineBullet::__MoveOwn()
     // update animation
     m_fAnimation.UpdateMod(1.5f * m_fAnimSpeed, 20.0f);
     this->SetDirection(coreVector3(s_RotaCache.Direction(m_fAnimation * (0.3f*PI)), 0.0f));
-    this->SetColor3   (coreVector3(0.5f + 0.5f * SIN(m_fAnimation * (1.0f*PI)), 0.0f, 0.0f));
+    this->SetColor3   (coreVector3(SIN01(m_fAnimation * (1.0f*PI)), 0.0f, 0.0f));
 
     // update fade
     m_fFade.Update(1.0f);

@@ -417,9 +417,7 @@ void cDesertBackground::__MoveOwn()
     
     
     
-    
-    if(m_bTrail) m_fTrailBlend.UpdateMin( 0.1f, 1.0f);
-            else m_fTrailBlend.UpdateMax(-0.1f, 0.0f);
+    m_fTrailBlend.UpdateClamp01(POS(m_bTrail) * 0.1f);
     
     if(m_fTrailBlend)
     {

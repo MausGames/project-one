@@ -128,7 +128,7 @@ void cExhaustManager::Move()
 
                 pObject->SetSize       (coreVector3(fSize, fLen, fSize) * (0.9f * pEnemy->GetSize().x));
                 pObject->SetTexOffset  (coreVector2(0.0f, FRACT(m_fAnimation * 15.0f + fOffset)));
-                pObject->SetPosition   (pEnemy->GetPosition   () - pEnemy->GetDirection() * (pObject->GetSize().y + 1.85f * pEnemy->GetSize().x) + vTan * ((it->iSubType ? -1.4f : 1.4f) * pEnemy->GetSize().x));
+                pObject->SetPosition   (pEnemy->GetPosition   () - pEnemy->GetDirection() * (pObject->GetSize().y + 1.85f * pEnemy->GetSize().x) + vTan * (NEG(it->iSubType) * 1.4f * pEnemy->GetSize().x));
                 pObject->SetDirection  (pEnemy->GetDirection  ());
                 pObject->SetOrientation(pEnemy->GetOrientation());
                 pObject->SetColor3     (COLOR_ENERGY_WHITE * 0.7f);

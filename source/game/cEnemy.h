@@ -799,24 +799,30 @@ template <typename T> void cEnemySquad::AllocateEnemies(const coreUint8 iNumEnem
 // 
 template <typename F> FORCE_INLINE void cEnemySquad::ForEachEnemy(F&& nFunction)const
 {
+    const std::span apEnemySpan = m_apEnemy;
+
     // 
-    for(coreUintW i = 0u, ie = m_apEnemy.size(); i < ie; ++i)
+    for(coreUintW i = 0u, ie = apEnemySpan.size(); i < ie; ++i)
     {
-        cEnemy* pEnemy = m_apEnemy[i];
+        cEnemy* pEnemy = apEnemySpan[i];
         if(pEnemy->HasStatus(ENEMY_STATUS_DEAD) && !pEnemy->ReachedDeath()) continue;    // # for scripting
 
         // 
         nFunction(pEnemy, i);
+        ASSERT(m_apEnemy.is_valid(apEnemySpan))
     }
 }
 
 template <typename F> FORCE_INLINE void cEnemySquad::ForEachEnemyAll(F&& nFunction)const
 {
+    const std::span apEnemySpan = m_apEnemy;
+
     // 
-    for(coreUintW i = 0u, ie = m_apEnemy.size(); i < ie; ++i)
+    for(coreUintW i = 0u, ie = apEnemySpan.size(); i < ie; ++i)
     {
         // 
-        nFunction(m_apEnemy[i], i);
+        nFunction(apEnemySpan[i], i);
+        ASSERT(m_apEnemy.is_valid(apEnemySpan))
     }
 }
 

@@ -441,7 +441,7 @@ void cMuscusMission::StrikeAttack(const coreUintW iIndex, cPlayer* pPlayer, cons
 
     // 
     const coreVector2 vDirIn  = vDiff.Normalized();
-    const coreVector2 vDirOut = (-vDirIn + vDirIn.Rotated90() * (Core::Rand->Float(0.4f, 1.0f) * ((iIndex & 0x01u) ? -1.0f : 1.0f))) * (Core::Rand->Float(2.5f, 3.5f) * fLen);
+    const coreVector2 vDirOut = (-vDirIn + vDirIn.Rotated90() * (Core::Rand->Float(0.4f, 1.0f) * NEG(iIndex & 0x01u))) * (Core::Rand->Float(2.5f, 3.5f) * fLen);
 
     // 
     m_aStrikeSpline[iIndex].EditNodePosition(0u, pPearl ->GetPosition().xy());
@@ -541,22 +541,22 @@ void cMuscusMission::__MoveOwnAfter()
         if(!pGenerate->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        m_afGenerateBang[i].UpdateMax(-1.0f, 0.0f);
+        m_afGenerateBang[i].UpdateMax0(-1.0f);
 
         if(m_afGenerateTime[i] >= 0.0f)
         {
             // 
-            m_afGenerateTime[i].UpdateMax(-1.0f, 0.0f);
+            m_afGenerateTime[i].UpdateMax0(-1.0f);
 
             // 
                  if(m_afGenerateBang[i]) m_afGenerateView[i] = 1.0f;
-            else if(m_afGenerateTime[i]) m_afGenerateView[i].UpdateMin( 3.0f, 1.0f);
-            else                         m_afGenerateView[i].UpdateMax(-3.0f, 0.0f);
+            else if(m_afGenerateTime[i]) m_afGenerateView[i].UpdateMin1( 3.0f);
+            else                         m_afGenerateView[i].UpdateMax0(-3.0f);
         }
         else
         {
             // 
-            m_afGenerateView[i].UpdateMax(-3.0f, 0.0f);
+            m_afGenerateView[i].UpdateMax0(-3.0f);
 
             // 
             if(!m_afGenerateView[i]) this->DisableGenerate(i, false);
@@ -633,7 +633,7 @@ void cMuscusMission::__MoveOwnAfter()
 
             // 
             m_aStrikeSpline[i].EditNodePosition(1u, m_apStrikeTarget[i]->GetPosition().xy());
-            m_afStrikeTime [i].UpdateMin(1.0f, 1.0f);
+            m_afStrikeTime [i].UpdateMin1(1.0f);
 
             // 
             pPearl->SetPosition(coreVector3(m_aStrikeSpline[i].CalcPositionLerp(m_afStrikeTime[i]), 0.0f));

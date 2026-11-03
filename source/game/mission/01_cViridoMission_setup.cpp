@@ -404,7 +404,7 @@ void cViridoMission::__SetupOwn()
             if(i < 2u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i % 2u) ? 0.25f : -0.25f, 0.0f);
+                const coreVector2 vOffset = coreVector2(POS(i % 2u) * 0.25f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
             }
@@ -422,7 +422,7 @@ void cViridoMission::__SetupOwn()
                 STAGE_REPEAT(pPath3->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((I_TO_F(((i - 8u) * 2u + 2u) % 6u) - 2.5f) * 0.34f * ((i < 11u) ? 1.0f : -1.0f), 0.0f);
+                const coreVector2 vOffset = coreVector2((I_TO_F(((i - 8u) * 2u + 2u) % 6u) - 2.5f) * 0.34f * POS(i < 11u), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset * vFactor, fLifeTime);
                 pEnemy->SetDirection(coreVector3(pEnemy->AimAtPlayerSide().Normalized(), 0.0f));
@@ -461,7 +461,7 @@ void cViridoMission::__SetupOwn()
                 STAGE_REPEAT(pPath3->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,-1.0f);
-                const coreVector2 vOffset = coreVector2((((i - 24u) % 2u) ? 0.4f : -0.4f) * SIN(m_fStageSubTime * (0.5f*PI)), 0.0f);
+                const coreVector2 vOffset = coreVector2((POS((i - 24u) % 2u) * 0.4f) * SIN(m_fStageSubTime * (0.5f*PI)), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset * vFactor, fLifeTime);
             }
@@ -470,7 +470,7 @@ void cViridoMission::__SetupOwn()
                 STAGE_REPEAT(pPath3->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((((i - 28u) % 2u) ? -1.0f : 1.0f) * SIN(m_fStageSubTime * (0.5f*PI) + (0.5f*PI)), 0.0f);
+                const coreVector2 vOffset = coreVector2(NEG((i - 28u) % 2u) * SIN(m_fStageSubTime * (0.5f*PI) + (0.5f*PI)), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -478,7 +478,7 @@ void cViridoMission::__SetupOwn()
             }
             else if(i < 40u)
             {
-                const coreFloat   fSide = (i < 36u) ? 1.0f : -1.0f;
+                const coreFloat   fSide = POS(i < 36u);
                 const coreVector2 vDir  = coreVector2::Direction((fLifeTime * (g_pGame->IsEasy() ? 1.5f : 2.0f) - I_TO_F((i - 32u) % 4u) * ((i < 36u) ? (0.25f*PI) : (0.5f*PI))) * fSide);
                 const coreFloat   fLen  = LERPB(1.85f, 0.6f, MIN1(fLifeTime * 0.5f)) * FOREGROUND_AREA.x;
 
@@ -1562,12 +1562,12 @@ void cViridoMission::__SetupOwn()
 
                         if(i < 4u)   // one line
                         {
-                            vNewPos   = coreVector2((1.5f - I_TO_F(i % 4u)) * 0.6f, 0.9f) * FOREGROUND_AREA * ((iCount % 2u) ? 1.0f : -1.0f);
+                            vNewPos   = coreVector2((1.5f - I_TO_F(i % 4u)) * 0.6f, 0.9f) * FOREGROUND_AREA * POS(iCount % 2u);
                             vNewAngle = vOldAngle + 1.0f*PI;
                         }
                         else if(i < 12u)   // two lines
                         {
-                            vNewPos   = coreVector2(0.9f, (1.5f - I_TO_F(i % 4u)) * 0.6f) * FOREGROUND_AREA * ((iCount % 2u) ? 1.0f : -1.0f) * ((i >= 8u) ? -1.0f : 1.0f);
+                            vNewPos   = coreVector2(0.9f, (1.5f - I_TO_F(i % 4u)) * 0.6f) * FOREGROUND_AREA * POS(iCount % 2u) * NEG(i >= 8u);
                             vNewAngle = vOldAngle + 1.0f*PI;
                         }
                         else if(i < 20u)   // target
@@ -1608,21 +1608,21 @@ void cViridoMission::__SetupOwn()
 
                             const coreVector2 vTarget = StepRotated90X(iCount % 4u) * (1.0f/SQRT2);
 
-                            vNewPos   = (coreVector2(x, y) + vTarget * 0.5f) * 1.2f * FOREGROUND_AREA * ((i < 49u) ? 1.0f : -1.0f);
+                            vNewPos   = (coreVector2(x, y) + vTarget * 0.5f) * 1.2f * FOREGROUND_AREA * POS(i < 49u);
                             vNewAngle = vOldAngle + 1.0f*PI;
                         }
                         else if(i < 59u)   // side hop
                         {
-                            const coreFloat fSign = ((iCount % 20u) < 10u) ? 1.0f : -1.0f;
+                            const coreFloat fSign = POS((iCount % 20u) < 10u);
 
-                            vNewPos   = coreVector2((I_TO_F(iCount % 10u) - 4.5f) * 0.22f * (((i - 53u) % 2u) ? -1.0f : 1.0f) * fSign, (I_TO_F(i - 53u) - 2.5f) * 0.35f + ((iCount % 2u) ? -0.1f : 0.1f)) * FOREGROUND_AREA;
+                            vNewPos   = coreVector2((I_TO_F(iCount % 10u) - 4.5f) * 0.22f * NEG((i - 53u) % 2u) * fSign, (I_TO_F(i - 53u) - 2.5f) * 0.35f + NEG(iCount % 2u) * 0.1f) * FOREGROUND_AREA;
                             vNewAngle = vOldAngle;
                         }
                         else if(i < 67u)   // top hop
                         {
-                            const coreFloat fSign = ((iCount % 20u) < 10u) ? 1.0f : -1.0f;
+                            const coreFloat fSign = POS((iCount % 20u) < 10u);
 
-                            vNewPos   = coreVector2((I_TO_F((i - 59u) % 8u) - 3.5f) * 0.25f, LERP(0.95f, -0.95f, (I_TO_F(iCount % 10u) + (((i - 59u) % 2u) ? 0.25f : -0.25f)) / 9.0f) * fSign) * FOREGROUND_AREA;
+                            vNewPos   = coreVector2((I_TO_F((i - 59u) % 8u) - 3.5f) * 0.25f, LERP(0.95f, -0.95f, (I_TO_F(iCount % 10u) + POS((i - 59u) % 2u) * 0.25f) / 9.0f) * fSign) * FOREGROUND_AREA;
                             vNewAngle = vOldAngle;
                         }
                         else if(i < 68u)   // big target
@@ -2230,14 +2230,14 @@ void cViridoMission::__SetupOwn()
                     if(i < 8u)
                     {
                         const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                        const coreVector2 vOffset = coreVector2((I_TO_F(i % 4u) - 1.5f + (((i % 4u) < 2u) ? -1.0f : 1.0f)) * 0.22f, ((i % 8u) < 4u) ? 0.0f : 0.22f);
+                        const coreVector2 vOffset = coreVector2((I_TO_F(i % 4u) - 1.5f + NEG((i % 4u) < 2u)) * 0.22f, ((i % 8u) < 4u) ? 0.0f : 0.22f);
 
                         pEnemy->DefaultMovePath(pPath2, vFactor, vOffset * vFactor, fLifeTime);
                         pEnemy->SetDirection   (coreVector3(pEnemy->AimAtPlayerDual((i / 2u) % 2u).Normalized(), 0.0f));
                     }
                     else if(i < 32u)
                     {
-                        const coreVector2 vFactor = coreVector2(1.0f, ((i % 8u) < 4u) ? 1.0f : -1.0f);
+                        const coreVector2 vFactor = coreVector2(1.0f, POS((i % 8u) < 4u));
                         const coreVector2 vOffset = coreVector2((I_TO_F(i % 2u) - 0.5f) * 0.22f, ((i % 4u) < 2u) ? 0.0f : 0.22f);
 
                         pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);

@@ -417,7 +417,7 @@ void cDharukBoss::__MoveOwn()
             if((iTick % 3u) < 1u) return;
             if(g_pGame->IsEasy() && ((iTick % 6u) < 3u)) return;
 
-            const coreVector2 vPos = this->GetPosition().xy() * (m_aiCounter[CURRENT_ITERATION] ? -1.0f : 1.0f);
+            const coreVector2 vPos = this->GetPosition().xy() * NEG(m_aiCounter[CURRENT_ITERATION]);
             const coreVector2 vDir = StepRotated90(m_aiCounter[TELEPORT_COUNT] % 4).Rotated90();
 
             const coreFloat fSpeed = ((iTick % 3u) == 2u) ? 1.4f : 1.3f;
@@ -458,7 +458,7 @@ void cDharukBoss::__MoveOwn()
         {
             if(iTick < DHARUK_BOOMERANGS)
             {
-                const coreFloat fSideSign = (m_aiCounter[CURRENT_SIDE] ? -1.0f : 1.0f) * ((iTick & 0x01u) ? 1.0f : -1.0f);
+                const coreFloat fSideSign = NEG(m_aiCounter[CURRENT_SIDE]) * POS(iTick & 0x01u);
 
                 this->__EnableBoomerang(iTick, this->GetPosition().xy(), coreVector2(fSideSign, 0.0f));
             }
@@ -505,7 +505,7 @@ void cDharukBoss::__MoveOwn()
             const coreVector2 vBossPos = m_aiCounter[CURRENT_ITERATION] ? this->GetPosition().xy() : this->GetPosition().xy().InvertedY();
             const coreVector2 vDiff    = vBossPos - pBoomerang->GetPosition().xy();
 
-            if(coreMath::IsNear(vDiff.x, 0.0f, 1.0f) && coreMath::IsNear(vDiff.y, 0.0f, CORE_MATH_PRECISION))
+            if(coreMath::IsNear(vDiff.x, 0.0f, 1.0f) && coreMath::IsNear(vDiff.y, 0.0f, EPSILON))
             {
                 this->__DisableBoomerang(i, true);
                 m_Summon.SetSize(m_Summon.GetSize() + coreVector3(1.3f,1.3f,1.3f) * (g_pGame->IsEasy() ? 3.0f : 1.0f));

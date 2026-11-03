@@ -353,7 +353,7 @@ void cSeaBackground::__MoveOwn()
 
         // 
         const coreFloat   fOffset = I_TO_F(POW2(i) % m_iAlgaeNum);
-        const coreFloat   fTime   = m_fAlgaeTime * ((i % 2u) ? 1.0f : -1.0f) + fOffset;
+        const coreFloat   fTime   = m_fAlgaeTime * POS(i % 2u) + fOffset;
         const coreFloat   fPos    = SIN(fTime * 0.1f + fOffset) * (I_TO_F(OUTDOOR_WIDTH) * OUTDOOR_DETAIL * 0.2f);
         const coreVector2 vDir    = coreVector2::Direction(fTime);
 
@@ -459,8 +459,8 @@ void cSeaBackground::__CreateOverdrive(const coreVector3 vIntersect)
     pObject->DefineProgram("effect_decal_single_program");
 
     // set object properties
-    pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-    pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+    pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+    pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
     pObject->SetColor3   (coreVector3(0.0f, 0.0f, 0.0f));
 
     // add object to background

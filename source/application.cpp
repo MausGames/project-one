@@ -34,8 +34,11 @@ const coreUint64      CoreApp::Settings::Platform::DiscordClientID     = 0u;
 
 coreBool CoreApp::Settings::IsDemo()
 {
-    static const coreBool s_bIsDemo = !coreData::FileExists("data/archives/pack2.cfa");
-    return s_bIsDemo;
+ONCE_START
+
+    return !coreData::FileExists("data/archives/pack2.cfa");
+
+ONCE_END
 }
 
 
@@ -670,7 +673,10 @@ void CoreApp::Setup()
         sFilename = coreData::StrFilename(it->c_str());
         if(DEFINED(_CORE_EMSCRIPTEN_)) sFilename.replace(".woff", ".ttf");
 
-        Core::Manager::Resource->Load<coreFont>(sFilename.c_str(), CORE_RESOURCE_UPDATE_AUTO, it->c_str(), TTF_HintingFlags(iHinting), bKerning);
+        if(Core::Manager::Resource->Exists(sFilename.c_str())) continue;
+
+        d_cast<coreFont*>(Core::Manager::Resource->Load<coreFont>(sFilename.c_str(), CORE_RESOURCE_UPDATE_AUTO, it->c_str(), TTF_HintingFlags(iHinting), bKerning)->GetRawResource())
+            ->Finish();
     }
 
     const coreChar* pcInit = Core::Language->HasString("FONT") ? Core::Language->GetString("FONT") : MENU_FONT_STANDARD;

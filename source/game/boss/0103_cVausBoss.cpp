@@ -233,7 +233,7 @@ void cVausBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < ARRAY_SIZE(m_aCompanion); ++i)
             {
-                const coreFloat fSide = i ? 1.0f : -1.0f;
+                const coreFloat fSide = POS(i);
 
                 m_aCompanion[i].Resurrect();
                 m_aCompanion[i].SetPosition (coreVector3( fSide * 1.8f * FOREGROUND_AREA.x, 0.0f, 0.0f));

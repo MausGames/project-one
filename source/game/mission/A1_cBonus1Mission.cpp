@@ -268,8 +268,7 @@ void cBonus1Mission::__MoveOwnAfter()
         
         const coreFloat fOldTime = m_fBeamTime;
 
-        if(m_fBeamTime > 0.0f) m_fBeamTime.UpdateMin( m_fBeamSpeed,  3.0f);
-                          else m_fBeamTime.UpdateMax(-m_fBeamSpeed, -2.0f);
+        m_fBeamTime.UpdateClamp(POS(m_fBeamTime > 0.0f) * m_fBeamSpeed, -2.0f, 3.0f);
                           
         if((fOldTime < m_fBeamTime) && InBetween(2.0f, fOldTime, m_fBeamTime))
         {
@@ -313,7 +312,7 @@ void cBonus1Mission::__MoveOwnAfter()
         
         const coreVector2 vPos = m_vBeamPos + m_vBeamDir * fLen;
         
-        const coreFloat fTexScale = fLen / 65.0f + CORE_MATH_PRECISION;
+        const coreFloat fTexScale = fLen / 65.0f + EPSILON;
 
         // 
         m_Beam.SetPosition (coreVector3(vPos,   0.0f));

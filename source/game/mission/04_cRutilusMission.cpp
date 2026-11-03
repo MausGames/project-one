@@ -775,13 +775,13 @@ void cRutilusMission::__MoveOwnAfter()
         if(!oPlate.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        m_afPlateTime[i].UpdateMin(RUTILUS_PLATE_SPEED, 1.0f);
+        m_afPlateTime[i].UpdateMin1(RUTILUS_PLATE_SPEED);
         const coreFloat fOffset = LERPB(    m_avPlateData[i].x,      m_avPlateData[i].y,  m_afPlateTime[i]);
         const coreFloat fScale  = LERPB(ABS(m_avPlateData[i].z), ABS(m_avPlateData[i].w), m_afPlateTime[i]);
         const coreFloat fSide   = m_afPlateSide[i];
 
         // 
-        m_afPlatePulse[i].UpdateMax(-3.0f, 0.0f);
+        m_afPlatePulse[i].UpdateMax0(-3.0f);
 
         // 
         if(fScale <= 0.0f) this->DisablePlate(i, false);
@@ -954,7 +954,7 @@ void cRutilusMission::__MoveOwnAfter()
         coreObject3D& oWave = m_aWaveRaw[i];
         if(!oWave.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
-        const coreFloat fSign  = this->GetWavePull() ? -1.0f : 1.0f;
+        const coreFloat fSign  = NEG(this->GetWavePull());
         const coreBool  bDelay = this->GetWaveDelayed();
 
         // 
@@ -994,7 +994,7 @@ void cRutilusMission::__MoveOwnAfter()
     if(HAS_BIT(m_iWaveActive, RUTILUS_WAVES))
     {
         const coreVector2 vDir  = m_vWaveDir.Rotated90();
-        const coreFloat   fSign = this->GetWavePull() ? 1.0f : -1.0f;
+        const coreFloat   fSign = POS(this->GetWavePull());
 
         coreFloat fPower = 0.0f;
         coreFloat fLimit = 0.0f;
@@ -1094,8 +1094,7 @@ void cRutilusMission::__MoveOwnAfter()
         });
         // TODO 1: [TESLA]
         
-        if(bActive) m_afSlapValue[i].UpdateMin( 10.0f, 1.05f);
-               else m_afSlapValue[i].UpdateMax(-10.0f, 0.0f);
+        m_afSlapValue[i].UpdateClamp(POS(bActive) * 10.0f, 0.0f, 1.05f);
                
         pSlap->SetAlpha(MIN1(pSlap->GetAlpha() + 5.0f * TIME));
 
@@ -1145,7 +1144,7 @@ void cRutilusMission::__MoveOwnAfter()
             m_aCapsuleWave[i].SetPosition (m_Capsule.GetPosition());
             m_aCapsuleWave[i].SetSize     (m_Capsule.GetSize    () * LERP(2.0f, 1.0f, fTime));
             m_aCapsuleWave[i].SetDirection(coreVector3(vDir, 0.0f));
-            m_aCapsuleWave[i].SetTexOffset(coreVector2(0.0f, m_fAnimation * ((i < 3u) ? 1.0f : -1.0f) + fOffset));
+            m_aCapsuleWave[i].SetTexOffset(coreVector2(0.0f, m_fAnimation * POS(i < 3u) + fOffset));
             m_aCapsuleWave[i].SetAlpha    (LERP(0.0f, 0.8f, fTime));
             m_aCapsuleWave[i].Move();
         }
@@ -1194,7 +1193,7 @@ void cRutilusMission::__MoveOwnAfter()
                 const coreFloat fDotTo   = coreVector2::Dot(vDiffTo,   vDir1);
                 const coreFloat fDotFrom = coreVector2::Dot(vDiffFrom, vDir1);
                 
-                const coreFloat fTotal = ABS(fDotTo) + ABS(fDotFrom) + CORE_MATH_PRECISION;
+                const coreFloat fTotal = ABS(fDotTo) + ABS(fDotFrom) + EPSILON;
                 const coreFloat fOffset2  = LERP(coreVector2::Dot(vDiffFrom, vDir1.Rotated90()), coreVector2::Dot(vDiffTo, vDir1.Rotated90()), (ABS(fDotFrom) / fTotal));
 
                 // 

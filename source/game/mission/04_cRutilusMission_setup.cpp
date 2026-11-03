@@ -329,7 +329,7 @@ void cRutilusMission::__SetupOwn()
         else if(m_iStageSub >= 16u)
         {
             fConveyorSpeed = MIN1(fConveyorSpeed + 0.5f * TIME);
-            fConveyorTime  = FmodRange(fConveyorTime - fConveyorSpeed * TIME * ((m_iStageSub >= 20u) ? -1.0f : 1.0f), 0.0f, 4.0f);
+            fConveyorTime  = FmodRange(fConveyorTime - fConveyorSpeed * TIME * NEG(m_iStageSub >= 20u), 0.0f, 4.0f);
 
             for(coreUintW i = 0u; i < 4u; ++i)
             {
@@ -356,7 +356,7 @@ void cRutilusMission::__SetupOwn()
                 if(i < 32u)
                 {
                     const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                    const coreVector2 vOffset = coreVector2(((I_TO_F(i % 4u) - 1.5f) * 0.275f) + ((i < 20u) ? 0.0f : ((i < 28u) ? 0.55f : -0.55f)), 0.0f);
+                    const coreVector2 vOffset = coreVector2(((I_TO_F(i % 4u) - 1.5f) * 0.275f) + ((i < 20u) ? 0.0f : (POS(i < 28u) * 0.55f)), 0.0f);
 
                     pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -999,12 +999,12 @@ void cRutilusMission::__SetupOwn()
             if(i < 68u)
             {
                 const coreSpline2* pPath = ((i < 8u) || (i >= 20u && i < 36u) || (i >= 52u)) ? pPath1 : pPath2;
-                const coreFloat    fSide = ((i < 8u) || (i >= 16u && i < 36u) || (i >= 52u)) ? ((i % 2u) ? 0.1f : -0.1f) : 0.0f;
+                const coreFloat    fSide = ((i < 8u) || (i >= 16u && i < 36u) || (i >= 52u)) ? (POS(i % 2u) * 0.1f) : 0.0f;
                 const coreVector2  vAxis = (pPath == pPath1) ? coreVector2(0.0f,1.0f) : (coreVector2(-1.0f,1.0f) * (1.0f / SQRT2));
 
                 STAGE_REPEAT(pPath->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(1.0f,1.0f) * ((i >= 8u && i < 20u) ? -1.0f : 1.0f);
+                const coreVector2 vFactor = coreVector2(1.0f,1.0f) * NEG(i >= 8u && i < 20u);
                 const coreVector2 vOffset = MapToAxis(coreVector2(((i < 8u) ? 0.0f : ((i < 12u) ? -0.5f : ((i < 16u) ? 0.5f : ((i < 20u) ? 0.0f : ((i < 36u) ? -0.5f : 0.0f))))) + fSide, 0.0f), vAxis);
 
                 pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime);
@@ -1112,7 +1112,7 @@ void cRutilusMission::__SetupOwn()
             {
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
                 const coreVector2 vDir = pEnemy->AimAtPlayerDual((i >= 100u && i < 116u) ? 1u : (((i / 4u) + ((i >= 20u && i < 68u) ? 1u : 0u)) % 2u)).Normalized();
-                const coreVector2 vTan = vDir.Rotated90() * ((s_iTick % 2u) ? -1.0f : 1.0f);
+                const coreVector2 vTan = vDir.Rotated90() * NEG(s_iTick % 2u);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
 
@@ -1240,7 +1240,7 @@ void cRutilusMission::__SetupOwn()
                 }
                 else if(i < 10u)
                 {
-                    const coreVector2 vDir = coreVector2::Direction(I_TO_F((i - 4u) % 3u) * ((4.0f/6.0f)*PI) - ((1.0f/6.0f)*PI)) * coreVector2((i < 7u) ? -1.0f : 1.0f, 1.0f);
+                    const coreVector2 vDir = coreVector2::Direction(I_TO_F((i - 4u) % 3u) * ((4.0f/6.0f)*PI) - ((1.0f/6.0f)*PI)) * coreVector2(NEG(i < 7u), 1.0f);
                     const coreVector2 vPos = vDir * 1.4f;
 
                     pEnemy->SetPosition (coreVector3( vPos, 0.0f) * FOREGROUND_AREA3);
@@ -2045,7 +2045,7 @@ void cRutilusMission::__SetupOwn()
             if(i < 48u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((I_TO_F(i % 8u) - 3.5f) * 0.28f, (i % 2u) ? -0.05f : 0.05f);
+                const coreVector2 vOffset = coreVector2((I_TO_F(i % 8u) - 3.5f) * 0.28f, NEG(i % 2u) * 0.05f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2415,7 +2415,7 @@ void cRutilusMission::__SetupOwn()
                 for(coreUintW i = 0u; i < 20u; ++i)
                 {
                     const coreVector2 vPos  = coreVector2((I_TO_F((i * 3u) % 10u) - 4.5f) * 0.2f, 1.3f + I_TO_F(i) * 0.2f);
-                    const coreVector2 vMove = coreVector2((i % 2u) ? -1.0f : 1.0f, -2.0f).Normalized();
+                    const coreVector2 vMove = coreVector2(NEG(i % 2u), -2.0f).Normalized();
 
                     nSpawnMeteorFunc(i, vPos, vMove, 1u);
 
@@ -2454,7 +2454,7 @@ void cRutilusMission::__SetupOwn()
             {
                 for(coreUintW i = 0u; i < 10u; ++i)
                 {
-                    const coreFloat fSide = (i % 2u) ? -1.0f : 1.0f;
+                    const coreFloat fSide = NEG(i % 2u);
 
                     const coreVector2 vPos  = coreVector2(fSide * (1.3f + I_TO_F(i) * 0.2f), (I_TO_F(i) - 4.5f) * -0.21f);
                     const coreVector2 vMove = coreVector2(fSide * -1.0f, 0.0f);
@@ -2576,7 +2576,7 @@ void cRutilusMission::__SetupOwn()
 
                     for(coreUintW j = 0u; j < 2u; ++j)
                     {
-                        const coreVector2 vDir = coreVector2(j ? -1.0f : 1.0f, 2.0f).Normalized();
+                        const coreVector2 vDir = coreVector2(NEG(j), 2.0f).Normalized();
 
                         const coreVector2 vPos  = pEnemy->GetPosition().xy() / FOREGROUND_AREA + vDir * 0.1f;
                         const coreVector2 vMove = vDir;
@@ -2644,7 +2644,7 @@ void cRutilusMission::__SetupOwn()
             }
             else
             {
-                pEnemy->DefaultRotate(afMeteorRotation[i] * (bMedium ? -1.0f : 1.0f));
+                pEnemy->DefaultRotate(afMeteorRotation[i] * NEG(bMedium));
                 afMeteorRotation[i] += 1.1f * TIME;
 
                 if(avMeteorMove[i])
@@ -3000,8 +3000,8 @@ void cRutilusMission::__SetupOwn()
                 else if(i < 28u)
                 {
                     pEnemy->SetPosition (coreVector3((I_TO_F(i - 20u) - 3.5f) * 0.2f, -1.3f, 0.0f) * FOREGROUND_AREA3);
-                    pEnemy->SetPosition (coreVector3((i < 24u) ? -0.9f : 0.9f, -1.3f + I_TO_F(i - 20u) * -0.2f, 0.0f) * FOREGROUND_AREA3 * coreVector3(1.0f, (i < 24u) ? -1.0f : 1.0f, 1.0f));
-                    pEnemy->SetDirection(coreVector3(0.0f,1.0f,0.0f)* coreVector3(1.0f, (i < 24u) ? -1.0f : 1.0f, 1.0f));
+                    pEnemy->SetPosition (coreVector3(NEG(i < 24u) * 0.9f, -1.3f + I_TO_F(i - 20u) * -0.2f, 0.0f) * FOREGROUND_AREA3 * coreVector3(1.0f, NEG(i < 24u), 1.0f));
+                    pEnemy->SetDirection(coreVector3(0.0f,1.0f,0.0f)* coreVector3(1.0f, NEG(i < 24u), 1.0f));
                 }
                 else if(i < 34u)
                 {
@@ -3027,8 +3027,8 @@ void cRutilusMission::__SetupOwn()
                 else if(i < 56u)
                 {
                     pEnemy->SetPosition (coreVector3((I_TO_F(i - 56u) - 3.5f) * 0.2f, -1.3f, 0.0f) * FOREGROUND_AREA3);
-                    pEnemy->SetPosition (coreVector3((i < 52u) ? -0.9f : 0.9f, -1.3f + I_TO_F(i - 56u) * -0.2f, 0.0f) * FOREGROUND_AREA3 * coreVector3(1.0f, (i < 52u) ? -1.0f : 1.0f, 1.0f));
-                    pEnemy->SetDirection(coreVector3(0.0f,1.0f,0.0f)* coreVector3(1.0f, (i < 52u) ? -1.0f : 1.0f, 1.0f));
+                    pEnemy->SetPosition (coreVector3(NEG(i < 52u) * 0.9f, -1.3f + I_TO_F(i - 56u) * -0.2f, 0.0f) * FOREGROUND_AREA3 * coreVector3(1.0f, NEG(i < 52u), 1.0f));
+                    pEnemy->SetDirection(coreVector3(0.0f,1.0f,0.0f)* coreVector3(1.0f, NEG(i < 52u), 1.0f));
 
                     pEnemy->Rotate90();
                 }
@@ -3363,8 +3363,8 @@ void cRutilusMission::__SetupOwn()
                 }
                 else if(i < 26u)
                 {
-                    const coreVector2 vFactor = coreVector2(1.0f, (i == 22u || i == 25u) ? -1.0f : 1.0f);
-                    const coreVector2 vOffset = (i < 16u) ? coreVector2(0.0f,0.2f) : ((i < 22u) ? coreVector2((I_TO_F((i - 16u) % 3u) - 1.0f) * 0.2f + 0.3f, ABS(I_TO_F((i - 16u) % 3u) - 1.0f) * 0.05f + 0.2f) : coreVector2((i % 2u) ? -0.3f : 0.3f, 0.2f));
+                    const coreVector2 vFactor = coreVector2(1.0f, NEG(i == 22u || i == 25u));
+                    const coreVector2 vOffset = (i < 16u) ? coreVector2(0.0f,0.2f) : ((i < 22u) ? coreVector2((I_TO_F((i - 16u) % 3u) - 1.0f) * 0.2f + 0.3f, ABS(I_TO_F((i - 16u) % 3u) - 1.0f) * 0.05f + 0.2f) : coreVector2(NEG(i % 2u) * 0.3f, 0.2f));
 
                     pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 

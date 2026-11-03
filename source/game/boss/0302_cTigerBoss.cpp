@@ -729,7 +729,7 @@ void cTigerBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < ARRAY_SIZE(m_aTrack); ++i)
             {
-                m_aTrack[i].SetPosition   (this->GetPosition() + coreVector3(vSide * (fTime * 150.0f * (i ? 1.0f : -1.0f)), 0.0f));
+                m_aTrack[i].SetPosition   (this->GetPosition() + coreVector3(vSide * (fTime * 150.0f * POS(i)), 0.0f));
                 m_aTrack[i].SetDirection  ((m_aTrack[i].GetDirection  () * mRota2).Normalized());
                 m_aTrack[i].SetOrientation((m_aTrack[i].GetOrientation() * mRota2).Normalized());
             }
@@ -851,7 +851,7 @@ void cTigerBoss::__MoveOwn()
                 this->__EnableAim(0u);
             }
 
-            constexpr coreFloat fLock = 0.75f - CORE_MATH_PRECISION;   // at a beep
+            constexpr coreFloat fLock = 0.75f - EPSILON;   // at a beep
 
             cPlayer* pTarget = this->NearestPlayerDual(m_aiCounter[BEAM_SHOT] % 2);
 
@@ -1062,7 +1062,7 @@ void cTigerBoss::__MoveOwn()
 
     if(m_aBeam[0].IsEnabled(CORE_OBJECT_ENABLE_MOVE))
     {
-        if(m_vBeamPos.IsNull()) m_vBeamPos = coreVector2(0.0f, CORE_MATH_PRECISION);
+        if(m_vBeamPos.IsNull()) m_vBeamPos = coreVector2(0.0f, EPSILON);
         
        // const coreFloat   fTempHeight = g_pEnvironment->RetrieveSafeHeight(m_vBeamPos);
         const coreVector2 vRealPos = m_vBeamPos;// * 1.2f;
@@ -1218,7 +1218,7 @@ void cTigerBoss::__MoveOwn()
     coreRand oStingRand(20u);
     for(coreUintW i = 0u; i < TIGER_STINGS; ++i)
     {
-        const coreVector2 vSide  = (i < TIGER_STINGS_SIDE * 2u) ? coreVector2((i < TIGER_STINGS_SIDE * 1u) ? -1.0f : 1.0f, 0.0f) : coreVector2(0.0f, (i < TIGER_STINGS_SIDE * 3u) ? -1.0f : 1.0f);
+        const coreVector2 vSide  = (i < TIGER_STINGS_SIDE * 2u) ? coreVector2(NEG(i < TIGER_STINGS_SIDE * 1u), 0.0f) : coreVector2(0.0f, NEG(i < TIGER_STINGS_SIDE * 3u));
         const coreFloat   fShift = I_TO_F(i % TIGER_STINGS_SIDE) - I_TO_F(TIGER_STINGS_SIDE - 1u) * 0.5f;
 
         const coreUintW iIndex      = i / TIGER_STINGS_SIDE;
@@ -1250,10 +1250,10 @@ void cTigerBoss::__MoveOwn()
         {
             const coreVector2 vPos = pPlayer->GetPosition().xy();
 
-            if(((vPos.x <= -FOREGROUND_AREA.x + CORE_MATH_PRECISION) && (m_afStingTime[0] >= 30.0f)) ||
-               ((vPos.x >=  FOREGROUND_AREA.x - CORE_MATH_PRECISION) && (m_afStingTime[1] >= 30.0f)) ||
-               ((vPos.y <= -FOREGROUND_AREA.y + CORE_MATH_PRECISION) && (m_afStingTime[2] >= 30.0f)) ||
-               ((vPos.y >=  FOREGROUND_AREA.y - CORE_MATH_PRECISION) && (m_afStingTime[3] >= 30.0f)))
+            if(((vPos.x <= -FOREGROUND_AREA.x + EPSILON) && (m_afStingTime[0] >= 30.0f)) ||
+               ((vPos.x >=  FOREGROUND_AREA.x - EPSILON) && (m_afStingTime[1] >= 30.0f)) ||
+               ((vPos.y <= -FOREGROUND_AREA.y + EPSILON) && (m_afStingTime[2] >= 30.0f)) ||
+               ((vPos.y >=  FOREGROUND_AREA.y - EPSILON) && (m_afStingTime[3] >= 30.0f)))
             {
                 pPlayer->TakeDamage(5, ELEMENT_NEUTRAL, vPos);
             }
@@ -1264,8 +1264,7 @@ void cTigerBoss::__MoveOwn()
 
 
     // 
-    if(m_bPushState) m_fPushPower.UpdateMin( 1.0f, 1.0f);
-                else m_fPushPower.UpdateMax(-1.0f, 0.0f);
+    m_fPushPower.UpdateClamp01(POS(m_bPushState) * 1.0f);
 
     // 
     if(m_fPushPower)
@@ -1992,8 +1991,8 @@ void cTigerBoss::__CreateOverdrive(const coreVector3 vIntersect)
                 pObject->DefineProgram("effect_decal_single_program");
 
                 // set object properties
-                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
                 pObject->SetColor3   (coreVector3(0.0f,0.0f,0.0f));
 
                 // add object to background or windscreen

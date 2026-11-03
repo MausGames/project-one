@@ -242,7 +242,7 @@ cNevoMission::cNevoMission()noexcept
         m_aStoryRange[i].DefineModel  (i ? "object_cube_top.md3" : "object_penta_top.md3");
         m_aStoryRange[i].DefineTexture(0u, "effect_energy.png");
         m_aStoryRange[i].DefineProgram("effect_energy_flat_invert_program");
-        m_aStoryRange[i].SetPosition  (coreVector3(0.0f, i ? -0.2f : 0.2f, 0.0f) * FOREGROUND_AREA3);
+        m_aStoryRange[i].SetPosition  (coreVector3(0.0f, NEG(i) * 0.2f, 0.0f) * FOREGROUND_AREA3);
         m_aStoryRange[i].SetColor3    (i ? COLOR_PLAYER_BLUE : COLOR_PLAYER_GREEN);
         m_aStoryRange[i].SetTexSize   (coreVector2(0.1f,0.1f));
         m_aStoryRange[i].SetEnabled   (CORE_OBJECT_ENABLE_NOTHING);

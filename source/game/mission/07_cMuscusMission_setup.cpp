@@ -220,7 +220,7 @@ void cMuscusMission::__SetupOwn()
             else if(STAGE_SUB(22u)) STAGE_RESURRECT(pSquad1, 25u, 25u)
             else if(STAGE_SUB(23u)) STAGE_RESURRECT(pSquad1, 26u, 26u)
             else if(STAGE_SUB(24u)) STAGE_RESURRECT(pSquad1, 27u, 27u)
-            else if(STAGE_SUB(25u)) if(fBlind) fBlind = CORE_MATH_PRECISION;
+            else if(STAGE_SUB(25u)) if(fBlind) fBlind = EPSILON;
 
             if(g_pGame->IsTask())
             {
@@ -312,7 +312,7 @@ void cMuscusMission::__SetupOwn()
 
             if(bCharge)
             {
-                m_fSunValue.UpdateMin(0.4f, 1.0f);
+                m_fSunValue.UpdateMin1(0.4f);
                 if(m_fSunValue >= 1.0f)
                 {
                     STAGE_BADGE(2u, BADGE_HARD, m_Sun.GetPosition())
@@ -362,7 +362,7 @@ void cMuscusMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2(0.0f, i ? 0.9f : -0.9f);
+                const coreVector2 vOffset = coreVector2(0.0f, POS(i) * 0.9f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -372,7 +372,7 @@ void cMuscusMission::__SetupOwn()
             {
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2((i % 2u) ? -1.0f : 1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(NEG(i % 2u), 1.0f);
                 const coreVector2 vOffset = coreVector2(0.0f, I_TO_F(4u - i) * 0.3f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -382,7 +382,7 @@ void cMuscusMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2(0.0f, (i < 8u) ? (((i - 6u) % 2u) ? -0.9f : 0.9f) : ((i < 12u) ? (((i - 8u) % 2u) ? -0.9f : 0.9f) : (((i - 12u) % 2u) ? -0.3f : 0.9f)));
+                const coreVector2 vOffset = coreVector2(0.0f, (i < 8u) ? (NEG((i - 6u) % 2u) * 0.9f) : ((i < 12u) ? (NEG((i - 8u) % 2u) * 0.9f) : (((i - 12u) % 2u) ? -0.3f : 0.9f)));
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -1012,7 +1012,7 @@ void cMuscusMission::__SetupOwn()
                 // ramp
                 if((iSpawnCount % 2u) == 0u)
                 {
-                    const coreFloat fSide = ((iSpawnCount % 4u) < 2u) ? -1.0f : 1.0f;
+                    const coreFloat fSide = NEG((iSpawnCount % 4u) < 2u);
 
                     for(coreUintW i = 0u; i < 7u; ++i)
                     {
@@ -1126,7 +1126,7 @@ void cMuscusMission::__SetupOwn()
                 STAGE_LIFETIME(pEnemy, 0.8f, (i < 44u) ? 1.5f : 3.0f)
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((I_TO_F((i - 20u) % 6u) - 2.5f) * fStep, 0.05f * ((i % 2u) ? -1.0f : 1.0f) * ((i < 44u) ? -1.0f : 1.0f));
+                const coreVector2 vOffset = coreVector2((I_TO_F((i - 20u) % 6u) - 2.5f) * fStep, 0.05f * NEG(i % 2u) * NEG(i < 44u));
 
                 pEnemy->DefaultMovePath(pPath2, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -1145,7 +1145,7 @@ void cMuscusMission::__SetupOwn()
 
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2((((i - 68u) / 4u) % 2u) ? 1.0f : -1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(POS(((i - 68u) / 4u) % 2u), 1.0f);
                 const coreVector2 vOffset = coreVector2(((i < 84u) ? (I_TO_F(((i - 66u) % 4u) + ((((i - 66u) / 2u) % 2u) * 2u)) - 1.5f) : (I_TO_F(((i - 84u) % 4u) * 2u) - 3.5f)) * fStep, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -1214,7 +1214,7 @@ void cMuscusMission::__SetupOwn()
             else if(aiGenerateType[i] == 8u)
             {
                 const coreFloat fTime   = CLAMP01(afGenerateTime[i] * 0.5f - ABS(I_TO_F(iRotaIndex - 5u)) * 0.5f);
-                const coreFloat fOffset = (I_TO_F(iRotaIndex - 5u) * fStep + LERPB(1.5f, 0.0f, fTime) * ((iRotaIndex < 5u) ? -1.0f : 1.0f)) * ((m_iStageSub == 9u) ? BLENDB(CLAMP01(1.5f - m_fStageSubTime)) : ((m_iStageSub > 9u) ? 0.0f : 1.0f));
+                const coreFloat fOffset = (I_TO_F(iRotaIndex - 5u) * fStep + LERPB(1.5f, 0.0f, fTime) * NEG(iRotaIndex < 5u)) * ((m_iStageSub == 9u) ? BLENDB(CLAMP01(1.5f - m_fStageSubTime)) : ((m_iStageSub > 9u) ? 0.0f : 1.0f));
 
                 pGenerate->SetPosition (coreVector3(vRotaDir * fOffset * FOREGROUND_AREA, 0.0f));
                 pGenerate->SetDirection(coreVector3(vRotaDir,                             0.0f));
@@ -1530,7 +1530,7 @@ void cMuscusMission::__SetupOwn()
             else if(m_iStageSub <= 5u)
             {
                 const coreSpline2* pPath   = (m_iStageSub <= 3u) ? pPath3 : pPath2;
-                const coreVector2  vFactor = coreVector2((m_iStageSub == 2u) ? -1.0f : 1.0f, 1.0f);
+                const coreVector2  vFactor = coreVector2(NEG(m_iStageSub == 2u), 1.0f);
                 const coreVector2  vOffset = coreVector2((m_iStageSub <= 3u) ? 0.0f : ((m_iStageSub == 4u) ? -0.5f : (SIN(I_TO_F(i) / 16.0f * (4.0f*PI)) * 0.2f + 0.5f)), 0.0f);
                 const coreFloat    fTime   = fPearlTime * 1.2f - I_TO_F(i) * 0.15f;
 
@@ -1587,7 +1587,7 @@ void cMuscusMission::__SetupOwn()
             }
             else if(m_iStageSub == 7u)
             {
-                const coreVector2 vPos = coreVector2::Direction((fPearlTime + I_TO_F(i) * (0.2f*PI)) * ((i < 10u) ? -1.0f : 1.0f)) * (LERPS(1.4f, 0.5f, MIN(fPearlTime * 0.5f, 1.0f)) + ((i < 10u) ? 0.2f : 0.0f));
+                const coreVector2 vPos = coreVector2::Direction((fPearlTime + I_TO_F(i) * (0.2f*PI)) * NEG(i < 10u)) * (LERPS(1.4f, 0.5f, MIN(fPearlTime * 0.5f, 1.0f)) + ((i < 10u) ? 0.2f : 0.0f));
 
                 pPearl->SetPosition(coreVector3(vPos * FOREGROUND_AREA, 0.0f));
             }
@@ -1617,7 +1617,7 @@ void cMuscusMission::__SetupOwn()
                 {
                     if(fPearlTime <= I_TO_F(i) * 0.1f)
                     {
-                        const coreFloat fSide   = ((i % 8u) < 4u) ? -1.0f : 1.0f;
+                        const coreFloat fSide   = NEG((i % 8u) < 4u);
                         const coreFloat fHeight = I_TO_F(i / 4u) * 0.4f - 0.6f;
 
                         pPearl->SetPosition(coreVector3(-1.2f * fSide, fHeight, 0.0f) * FOREGROUND_AREA3);
@@ -2348,7 +2348,7 @@ void cMuscusMission::__SetupOwn()
             if(i < 12u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 2u) ? ((i % 2u) ? 0.45f : -0.45f) : ((i < 10u) ? ((I_TO_F((i - 2u) % 4u) - 1.5f) * 0.45f) : ((i % 2u) ? 0.225f : -0.225f)), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 2u) ? (POS(i % 2u) * 0.45f) : ((i < 10u) ? ((I_TO_F((i - 2u) % 4u) - 1.5f) * 0.45f) : (POS(i % 2u) * 0.225f)), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2405,7 +2405,7 @@ void cMuscusMission::__SetupOwn()
             {
                 STAGE_REPEAT(pPath2->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(1.0f, ((i - 61u) % 2u) ? -1.0f : 1.0f);
+                const coreVector2 vFactor = coreVector2(1.0f, NEG((i - 61u) % 2u));
                 const coreVector2 vOffset = coreVector2((I_TO_F((((i - 61u) % 16u) * 8u) % 11u) - 5.0f) * 0.15f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath2, vFactor, vOffset * vFactor, fLifeTime);
@@ -2485,7 +2485,7 @@ void cMuscusMission::__SetupOwn()
             if(i < 9u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 1u) ? -0.9f : ((i < 3u) ? ((i % 2u) ? 0.6f : -0.6f) : ((i < 6u) ? ((I_TO_F(i - 3u) - 1.0f) * 0.4f) : ((i < 7u) ? 0.9f : (g_pGame->IsMulti() ? ((i % 2u) ? 0.3f : -0.3f) : 0.0f)))), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 1u) ? -0.9f : ((i < 3u) ? ((i % 2u) ? 0.6f : -0.6f) : ((i < 6u) ? ((I_TO_F(i - 3u) - 1.0f) * 0.4f) : ((i < 7u) ? 0.9f : (g_pGame->IsMulti() ? (POS(i % 2u) * 0.3f) : 0.0f)))), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2906,7 +2906,7 @@ void cMuscusMission::__SetupOwn()
                 //   2
                 // 1   0
                 //   3
-                const coreVector2 vSide   = (i < 20u) ? coreVector2((i < 10u) ? 1.0f : -1.0f, 0.0f) : coreVector2(0.0f, (i < 30u) ? 1.0f : -1.0f);
+                const coreVector2 vSide   = (i < 20u) ? coreVector2(POS(i < 10u), 0.0f) : coreVector2(0.0f, POS(i < 30u));
                 const coreVector2 vTarget = vSide.Rotated90() * ((I_TO_F(i % 10u) - 4.5f) * 0.2f) + vSide;
 
                 if(pEnemy->ReachedDeath())
@@ -2994,7 +2994,7 @@ void cMuscusMission::__SetupOwn()
                     pEnemy->SetPosition (coreVector3(vNewPos, 0.0f));
                     pEnemy->SetDirection(coreVector3(vNewDir, 0.0f));
 
-                    if(nStageMiniTickFunc(1.0f, CORE_MATH_PRECISION - 1.0f) && (!g_pGame->IsEasy() || (s_iTick % 2u)))
+                    if(nStageMiniTickFunc(1.0f, EPSILON - 1.0f) && (!g_pGame->IsEasy() || (s_iTick % 2u)))
                     {
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = (s_iTick % 2u) ? pEnemy->AimAtPlayerDual((s_iTick / 2u) % 2u).Normalized() : (vPos - vLegionTarget).Normalized();
@@ -3040,7 +3040,7 @@ void cMuscusMission::__SetupOwn()
 
                         if(g_pGame->IsEasy() && ((i % 20u) < 10u)) continue;
 
-                        const coreVector2 vSide   = (i < 40u) ? coreVector2((i < 20u) ? 1.0f : -1.0f, 0.0f) : coreVector2(0.0f, (i < 60u) ? -1.0f : 1.0f);
+                        const coreVector2 vSide   = (i < 40u) ? coreVector2(POS(i < 20u), 0.0f) : coreVector2(0.0f, NEG(i < 60u));
                         const coreVector2 vTarget = vSide.Rotated90() * ((I_TO_F(i % 20u) - 9.5f) * 0.1f) + vSide;
 
                         const coreVector2 vPos   = vTarget * FOREGROUND_AREA * 1.2f;
@@ -3210,7 +3210,7 @@ void cMuscusMission::__SetupOwn()
                 if(s_iTick < 160u)
                 {
                     const coreVector2 vSide   = StepRotated90(((s_iTick / 20u) + 1u) % 4u);
-                    const coreVector2 vTarget = vSide.Rotated90() * ((I_TO_F((s_iTick % 10u) + ((s_iTick < 80u) ? 0u : 10u)) - 9.5f) * (((s_iTick % 20u) < 10) ? 0.1f : -0.1f)) + vSide;
+                    const coreVector2 vTarget = vSide.Rotated90() * ((I_TO_F((s_iTick % 10u) + ((s_iTick < 80u) ? 0u : 10u)) - 9.5f) * (POS((s_iTick % 20u) < 10) * 0.1f)) + vSide;
 
                     const coreVector2 vPos   = vTarget * FOREGROUND_AREA * 1.2f;
                     const coreVector2 vDir   = vTarget.Normalized() * -1.0f;
@@ -3464,7 +3464,7 @@ void cMuscusMission::__SetupOwn()
             if(!bFirstHit || (pEnemy->GetID() != cCinderEnemy::ID)) return;
 
             const coreUintW i          = pSquad2->GetIndex(pEnemy);
-            const coreFloat fNewTarget = AlongCrossNormal(pBullet->GetFlyDir()).Angle() + CORE_MATH_PRECISION;
+            const coreFloat fNewTarget = AlongCrossNormal(pBullet->GetFlyDir()).Angle() + EPSILON;
 
             if(i < 6u)
             {
@@ -3478,7 +3478,7 @@ void cMuscusMission::__SetupOwn()
 
                 const coreFloat fAngleFrom = vParentDir.Angle();
                 const coreFloat fAngleTo   = fNewTarget;
-                const coreFloat fShift     = ((i == 7u || i == 9u) ? 0.1f : -0.1f) * ABS(AngleDiff(fAngleTo, fAngleFrom));
+                const coreFloat fShift     = (POS(i == 7u || i == 9u) * 0.1f) * ABS(AngleDiff(fAngleTo, fAngleFrom));
 
                 aiFreeState[i-6u] = 1u;
                 aiFreeMove [i-6u] = (AngleDiff(fAngleTo + fShift, fAngleFrom) < 0.0f) ? vParentDir.Rotated135() : -vParentDir.Rotated45();

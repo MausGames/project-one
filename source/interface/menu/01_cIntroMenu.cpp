@@ -120,7 +120,7 @@ void cIntroMenu::Move()
         if(m_fDelayTimer)
         {
             // 
-            m_fDelayTimer.UpdateMax(-1.0f, 0.0f);
+            m_fDelayTimer.UpdateMax0(-1.0f);
 
             if(!m_fDelayTimer)
             {
@@ -152,7 +152,7 @@ void cIntroMenu::Move()
         if(m_fIntroTimer)
         {
             // 
-            m_fIntroTimer.UpdateMax(-0.5f, 0.0f);
+            m_fIntroTimer.UpdateMax0(-0.5f);
 
             // 
             if(Core::Input->GetAnyButton(CORE_INPUT_PRESS))

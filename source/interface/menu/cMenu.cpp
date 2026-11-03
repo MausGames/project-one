@@ -279,9 +279,7 @@ void cMenu::Move()
         const coreFloat fOldAlpha = m_fInterfaceAlpha;
 
         // 
-        if((this->GetCurSurface() == SURFACE_CONFIG) && (m_ConfigMenu.GetCurSurface() ==  SURFACE_CONFIG_GAME))
-             m_fInterfaceAlpha.UpdateMin( 5.0f, 1.0f);
-        else m_fInterfaceAlpha.UpdateMax(-5.0f, 0.0f);
+        m_fInterfaceAlpha.UpdateClamp01(POS((this->GetCurSurface() == SURFACE_CONFIG) && (m_ConfigMenu.GetCurSurface() ==  SURFACE_CONFIG_GAME)) * 5.0f);
 
         // 
         if(fOldAlpha || m_fInterfaceAlpha)
@@ -927,7 +925,7 @@ void cMenu::Move()
 
     // 
     if(g_pSave->GetActive()) {m_fNoticeSaveTime = m_bNoticeSavePrevent ? 0.0f : 1.0f; g_pSave->ResetActive();}
-    else                     {m_fNoticeSaveTime.UpdateMax(-1.0f, 0.0f);}
+    else                     {m_fNoticeSaveTime.UpdateMax0(-1.0f);}
 
     // 
     m_NoticeSave.SetPosition(coreVector2(-0.033f - 0.02f * BLENDB(1.0f - m_fNoticeSaveTime), 0.023f));
@@ -950,11 +948,11 @@ void cMenu::Move()
     // 
     if((this->GetCurSurface() == SURFACE_SUMMARY) && ((m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_SOLO) || (m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_COOP)) && (!STATIC_ISVALID(g_pGame) || (g_pGame->GetCurMission()->GetID() != cAterMission::ID)))
     {
-        m_fVolume.UpdateMax(-0.5f, 0.0f);
+        m_fVolume.UpdateMax0(-0.5f);
     }
     else
     {
-        m_fVolume.UpdateMin(0.5f, 1.0f);
+        m_fVolume.UpdateMin1(0.5f);
     }
     
     
@@ -1169,56 +1167,54 @@ void cMenu::UpdateLanguageFont()
 // 
 const coreList<sLanguage>& cMenu::GetLanguageList()
 {
-    // static language list
-    static const coreList<sLanguage> s_aLanguage = []()
+ONCE_START
+
+    // 
+    coreMap<coreString, coreString> asAvailable;
+    coreLanguage::GetAvailableLanguages(&asAvailable);
+
+    // 
+    if(asAvailable.empty()) asAvailable.emplace("NO LANGUAGE FOUND", "");
+
+    // 
+    asAvailable.sort_asc();
+
+    // 
+    const coreChar* pcKey = "English";
+    if(asAvailable.count(pcKey))
+    {
+        coreString sPath = std::move(asAvailable.at(pcKey));
+
+        asAvailable.erase(pcKey);
+        asAvailable.emplace_unsafe(asAvailable.begin(), pcKey, std::move(sPath));
+    }
+
+    // 
+    coreList<sLanguage> aOutput;
+    aOutput.reserve(asAvailable.size());
+
+    FOR_EACH(it, asAvailable)
     {
         // 
-        coreMap<coreString, coreString> asAvailable;
-        coreLanguage::GetAvailableLanguages(&asAvailable);
+        coreString sFont;
+        if(!coreLanguage::FindString(it->c_str(), "FONT", &sFont)) sFont = MENU_FONT_STANDARD;
+
+        // # always filter filename
+        sFont = coreData::StrFilename(sFont.c_str());
 
         // 
-        if(asAvailable.empty()) asAvailable.emplace("NO LANGUAGE FOUND", "");
+        sLanguage oLanguage;
+        oLanguage.sName = std::move(*asAvailable.get_key(it));
+        oLanguage.sPath = std::move(*it);
+        oLanguage.sFont = std::move(sFont);
 
         // 
-        asAvailable.sort_asc();
+        aOutput.push_back_unsafe(std::move(oLanguage));
+    }
 
-        // 
-        const coreChar* pcKey = "English";
-        if(asAvailable.count(pcKey))
-        {
-            coreString sPath = std::move(asAvailable.at(pcKey));
+    return aOutput;
 
-            asAvailable.erase(pcKey);
-            asAvailable.emplace_unsafe(asAvailable.begin(), pcKey, std::move(sPath));
-        }
-
-        // 
-        coreList<sLanguage> aOutput;
-        aOutput.reserve(asAvailable.size());
-
-        FOR_EACH(it, asAvailable)
-        {
-            // 
-            coreString sFont;
-            if(!coreLanguage::FindString(it->c_str(), "FONT", &sFont)) sFont = MENU_FONT_STANDARD;
-
-            // # always filter filename
-            sFont = coreData::StrFilename(sFont.c_str());
-
-            // 
-            sLanguage oLanguage;
-            oLanguage.sName = std::move(*asAvailable.get_key(it));
-            oLanguage.sPath = std::move(*it);
-            oLanguage.sFont = std::move(sFont);
-
-            // 
-            aOutput.push_back_unsafe(std::move(oLanguage));
-        }
-
-        return aOutput;
-    }();
-
-    return s_aLanguage;
+ONCE_END
 }
 
 
@@ -1312,8 +1308,7 @@ void cMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const co
     else if(oData.fTime >= 1.0f) oData.bGrow = false;
 
     // 
-    if(oData.bGrow) oData.fTime.UpdateMin( 20.0f, 1.0f);
-               else oData.fTime.UpdateMax(-20.0f, 0.0f);
+    oData.fTime.UpdateClamp01(POS(oData.bGrow) * 20.0f);
 
     // select visible strength
     const coreFloat   fLight = LERPH3(MENU_LIGHT_IDLE,  MENU_LIGHT_ACTIVE, oData.fTime);
@@ -1386,8 +1381,7 @@ void cMenu::UpdateTab(cGuiButton* OUTPUT pTab, const coreBool bLocked, const cor
     else if(oData.fTime >= 1.0f) oData.bGrow = false;
 
     // 
-    if(oData.bGrow) oData.fTime.UpdateMin( 20.0f, 1.0f);
-               else oData.fTime.UpdateMax(-20.0f, 0.0f);
+    oData.fTime.UpdateClamp01(POS(oData.bGrow) * 20.0f);
 
     // select visible strength
     const coreFloat   fLight = LERPH3(MENU_LIGHT_IDLE,  MENU_LIGHT_ACTIVE, oData.fTime);

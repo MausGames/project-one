@@ -261,7 +261,7 @@ cExtraMenu::cExtraMenu()noexcept
     m_NoLeaderboards.Construct      (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
     m_NoLeaderboards.SetPosition    (m_Background.GetPosition() + m_Background.GetSize()*coreVector2(0.0f,-0.5f) + coreVector2(0.0f,0.045f));
     m_NoLeaderboards.SetColor3      (COLOR_MENU_RED);
-    m_NoLeaderboards.SetTextLanguage("CONFIG_GAME_LEADERBOARD", [=](coreString* OUTPUT psString) {psString->append(PRINT(": %s", Core::Language->GetString("VALUE_OFF")));});
+    m_NoLeaderboards.SetTextLanguage("CONFIG_GAME_LEADERBOARD", [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(": %s", oLanguage.GetString("VALUE_OFF")));});
 
     m_PasswordHeader.Construct      (MENU_FONT_DYNAMIC_4, MENU_OUTLINE_SMALL);
     m_PasswordHeader.SetPosition    (coreVector2(0.0f,0.35f));

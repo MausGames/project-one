@@ -221,7 +221,7 @@ cCalorMission::cCalorMission()noexcept
         m_aStoryRange[i].DefineModel  (i ? "object_cube_top.md3" : "object_penta_top.md3");
         m_aStoryRange[i].DefineTexture(0u, "effect_energy.png");
         m_aStoryRange[i].DefineProgram("effect_energy_flat_invert_program");
-        m_aStoryRange[i].SetPosition  (coreVector3(0.0f, i ? -0.2f : 0.2f, 0.0f) * FOREGROUND_AREA3);
+        m_aStoryRange[i].SetPosition  (coreVector3(0.0f, NEG(i) * 0.2f, 0.0f) * FOREGROUND_AREA3);
         m_aStoryRange[i].SetColor3    (i ? COLOR_PLAYER_BLUE : COLOR_PLAYER_GREEN);
         m_aStoryRange[i].SetTexSize   (coreVector2(0.1f,0.1f));
         m_aStoryRange[i].SetEnabled   (CORE_OBJECT_ENABLE_NOTHING);
@@ -695,7 +695,7 @@ void cCalorMission::StartSwing(const coreFloat fSpeed)
         if(m_apStarOwner[i])
         {
             const coreObject3D* pStar = (*m_Star.List())[i];
-            m_afSwingValue[i] = ((pStar->GetPosition().xy() - m_apStarOwner[i]->GetPosition().xy()) * coreVector2(i ? -1.0f : 1.0f, 1.0f)).Angle();
+            m_afSwingValue[i] = ((pStar->GetPosition().xy() - m_apStarOwner[i]->GetPosition().xy()) * coreVector2(NEG(i), 1.0f)).Angle();
             
             
             cPlayer* pPlayer = g_pGame->GetPlayer(i);
@@ -975,8 +975,8 @@ void cCalorMission::__MoveOwnBefore()
 void cCalorMission::__MoveOwnMiddle()
 {
     // 
-    m_fSwingStart   .UpdateMin( 0.2f, 1.0f);
-    m_fCatchTransfer.UpdateMax(-1.0f, 0.0f);
+    m_fSwingStart   .UpdateMin1( 0.2f);
+    m_fCatchTransfer.UpdateMax0(-1.0f);
 
     // 
     for(coreUintW i = 0u; i < CALOR_STARS; ++i)
@@ -998,7 +998,7 @@ void cCalorMission::__MoveOwnMiddle()
             {
                 if(HAS_BIT(m_iStarSwing, i))
                 {
-                    const coreVector2 vDir = coreVector2::Direction(m_afSwingValue[i]) * coreVector2(i ? -1.0f : 1.0f, 1.0f);
+                    const coreVector2 vDir = coreVector2::Direction(m_afSwingValue[i]) * coreVector2(NEG(i), 1.0f);
 
                     // 
                     pStar->SetPosition (coreVector3(pPlayer->GetPosition().xy() + vDir * m_afStarLength[i], pPlayer->GetPosition().z));   // # for intro animation
@@ -1187,7 +1187,7 @@ void cCalorMission::__MoveOwnMiddle()
                 if(!pChain->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
                 // 
-                const coreVector2 vDir = coreVector2::Direction(I_TO_F(j) * -0.3f + (1.0f*PI)) * coreVector2(i ? -1.0f : 1.0f, 1.0f);
+                const coreVector2 vDir = coreVector2::Direction(I_TO_F(j) * -0.3f + (1.0f*PI)) * coreVector2(NEG(i), 1.0f);
                 const coreVector2 vPos = pChain->GetPosition().xy() + MapToAxis(vDir, vDir1) * fSpeed;
 
                 // 
@@ -1310,7 +1310,7 @@ void cCalorMission::__MoveOwnAfter()
     // 
     m_afLoadPower[0].UpdateMax(-0.6f, FLOOR(m_afLoadPower[0]));
     m_afLoadPower[1] = m_afLoadPower[0];
-    m_afLoadPower[2].UpdateMax(-1.0f, 0.0f);
+    m_afLoadPower[2].UpdateMax0(-1.0f);
 
 #endif
 
@@ -1392,7 +1392,7 @@ void cCalorMission::__MoveOwnAfter()
         if(m_pAimOwner)
         {
             // 
-            m_fAimTime.UpdateMin(1.0f, 1.0f);
+            m_fAimTime.UpdateMin1(1.0f);
 
             // 
             const coreVector2 vTarget = m_pAimOwner->GetPosition().xy();
@@ -1409,8 +1409,7 @@ void cCalorMission::__MoveOwnAfter()
         }
 
         // 
-        if(m_pAimOwner) m_fAimAlpha.UpdateMin( 5.0f, 1.0f);
-                   else m_fAimAlpha.UpdateMax(-5.0f, 0.0f);
+        m_fAimAlpha.UpdateClamp01(POS(m_pAimOwner) * 5.0f);
 
         // 
         if(!m_fAimAlpha) this->DisableAim(false);

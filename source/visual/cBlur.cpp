@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cBlur::cBlur(const coreTextureSpec& oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept
+cBlur::cBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept
 : m_fScale       (fScale)
 , m_fAttenuation (fAttenuation)
 {

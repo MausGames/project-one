@@ -26,7 +26,7 @@ cScrollBox::cScrollBox()noexcept
         m_aArrow[i].Construct    (MENU_BUTTON, MENU_FONT_ICON_1, MENU_OUTLINE_SMALL);
         m_aArrow[i].DefineProgram("menu_border_program");
         m_aArrow[i].SetSize      (coreVector2(1.0f,1.0f) * SCROLL_WIDTH);
-        m_aArrow[i].SetDirection (coreVector2(i ? -1.0f : 1.0f, 0.0f));
+        m_aArrow[i].SetDirection (coreVector2(NEG(i), 0.0f));
         m_aArrow[i].GetCaption()->SetText("<");
     }
 
@@ -83,8 +83,8 @@ void cScrollBox::Move()
 
         for(coreUintW i = 0u; i < ARRAY_SIZE(m_aArrow); ++i)
         {
-            const coreFloat fSide = i         ? -0.5f : 0.5f;
-            const coreFloat fFlip = m_bInside ? -0.5f : 0.5f;
+            const coreFloat fSide = NEG(i)         * 0.5f;
+            const coreFloat fFlip = NEG(m_bInside) * 0.5f;
 
             // 
             m_aArrow[i].SetPosition(this->GetPosition() + this->GetSize() * coreVector2(0.5f, fSide) + SCROLL_WIDTH * coreVector2(fFlip, -fSide));
@@ -120,7 +120,7 @@ void cScrollBox::Move()
             if(m_Automatic.Update(1.0f) || !m_Automatic.GetStatus())
             {
                 // 
-                fWheel += bLeft ? 1.0f : -1.0f;
+                fWheel += POS(bLeft);
 
                 // 
                 m_Automatic.Play(CORE_TIMER_PLAY_CURRENT);
@@ -172,7 +172,7 @@ void cScrollBox::Move()
 
         // gradually increase speed (until the end)
         if(fAbsDiff < 0.001f) m_fSpeed = 0.0f;
-        m_fSpeed.UpdateMin(10.0f, 1.0f);   // always update
+        m_fSpeed.UpdateMin1(10.0f);   // always update
 
         // jump directly to offset (on big difference)
         if(fAbsDiff > 0.7f) this->SetOffset(coreVector2(0.0f, m_fCurOffset));

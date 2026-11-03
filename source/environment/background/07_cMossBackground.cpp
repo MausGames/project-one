@@ -135,7 +135,7 @@ cMossBackground::cMossBackground()noexcept
                     pObject->SetPosition   (coreVector3(vPosition, 0.0f));
                     pObject->SetSize       (coreVector3(1.0f,1.0f,2.0f) * (Core::Rand->Bool() ? 3.0f : 5.0f) * 1.2f * 1.3f);
                     pObject->SetDirection  (coreVector3(AlongCrossNormal(coreVector2::Rand()), 0.0f));
-                    pObject->SetOrientation(coreVector3(0.0f, 0.0f, Core::Rand->Bool() ? 1.0f : -1.0f));
+                    pObject->SetOrientation(coreVector3(0.0f, 0.0f, POS(Core::Rand->Bool())));
                     pObject->SetColor3     (coreVector3(1.0f,1.0f,1.0f) * Core::Rand->Float(0.85f, 1.0f));
 
                     // add object to the list
@@ -171,7 +171,7 @@ cMossBackground::cMossBackground()noexcept
         for(coreUintW i = 0u; i < MOSS_CLOUD_NUM; ++i)
         {
             // calculate position and height
-            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.05f, 0.25f) * ((i % 2u) ? 1.0f : -1.0f), i, MOSS_CLOUD_NUM);
+            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.05f, 0.25f) * POS(i % 2u), i, MOSS_CLOUD_NUM);
             const coreFloat   fHeight   = Core::Rand->Float(20.0f, 60.0f);
 
             // create object
@@ -343,7 +343,7 @@ void cMossBackground::__MoveOwn()
     m_fThunderDelay  .Update(1.0f);
 
     // 
-    m_fLightningFlash.UpdateMax(-1.0f, 0.0f);
+    m_fLightningFlash.UpdateMax0(-1.0f);
 
     // 
     this->__UpdateLightning();
@@ -382,7 +382,7 @@ void cMossBackground::__MoveOwn()
     for(coreUintW i = 0u, ie = LOOP_NONZERO(pList->GetSize()); i < ie; ++i)
     {
         coreObject3D* pCloud = (*pList->List())[i];
-        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * ((pCloud->GetDirection().x < 0.0f) ? -1.0f : 1.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
+        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * NEG(pCloud->GetDirection().x < 0.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
     }
     pList->MoveNormal();
 

@@ -515,7 +515,7 @@ void cInterface::Move()
 
     // 
     m_fAnimation.UpdateMod(6.0f*PI, 2.0f*PI);
-    const coreFloat fDanger = g_CurConfig.Graphics.iFlash ? (0.5f + 0.5f * SIN(m_fAnimation)) : 0.0f;
+    const coreFloat fDanger = g_CurConfig.Graphics.iFlash ? SIN01(m_fAnimation.Get()) : 0.0f;
 
     // 
     m_fRotation.UpdateMod(1.0f, 2.0f*PI);
@@ -575,11 +575,11 @@ void cInterface::Move()
             if(oView.iShieldOld != iCurShield) oView.fShieldBump = 1.0f;
             oView.iShieldOld = iCurShield;
 
-            oView.fShieldBump.UpdateMax(-3.0f, 0.0f);
+            oView.fShieldBump.UpdateMax0(-3.0f);
             const coreFloat fBump = BLENDBR(oView.fShieldBump);
 
             // 
-            if(m_fAlphaAll) oView.fSpin2.UpdateMin(1.0f, 1.0f);
+            if(m_fAlphaAll) oView.fSpin2.UpdateMin1(1.0f);
                        else oView.fSpin2 = 0.0f;
 
             // set shield bar size
@@ -617,7 +617,7 @@ void cInterface::Move()
         for(coreUintW j = 0u; j < INTERFACE_LIVES; ++j)
         {
             // 
-            //const coreVector2 vSide = coreVector2(i ? -1.0f : 1.0f, 1.0f);
+            //const coreVector2 vSide = coreVector2(NEG(i), 1.0f);
             const coreVector2 vPos  = coreVector2((g_bSteamDeck ? 0.002f : 0.007f) + I_TO_F(j) * 0.055f, 0.005f);
             const coreVector2 vSize = coreVector2(1.0f,1.0f) * 0.058f;
 
@@ -662,7 +662,7 @@ void cInterface::Move()
         oView.oChainValue.SetEnabled(oView.oChainValue.GetText()[0] ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
 
         // 
-        oView.fImmuneTime.UpdateMax(-1.0f, 0.0f);
+        oView.fImmuneTime.UpdateMax0(-1.0f);
         const coreFloat fImmuneValue = BLENDB(1.0f - oView.fImmuneTime);
 
         // 
@@ -672,13 +672,12 @@ void cInterface::Move()
         // 
         const coreUint8 iMode      = bInGame ? REPLAY_WRAP_CONFIG_CONTROL_MODE[g_pGame->GetPlayerIndex(pPlayer)] : 0u;
         const coreBool  bFireSpeed = bInGame && pPlayer->HasStatus(PLAYER_STATUS_RAPID_FIRE) && ((iMode == 1u) || (iMode == 2u));
-        if(bFireSpeed) oView.fSpeedTime.UpdateMin( 7.0f, 1.0f);
-                  else oView.fSpeedTime.UpdateMax(-7.0f, 0.0f);
+        oView.fSpeedTime.UpdateClamp01(POS(bFireSpeed) * 7.0f);
         const coreFloat fSpeedValue = BLENDH3(1.0f - oView.fSpeedTime);
 
         // 
-        oView.oSpeed.SetPosition(nFlipFunc(coreVector2(-0.0145f,0.08f + (bHasShield ? 0.03f : 0.0f)), &oView.oSpeed) + coreVector2(fSpeedValue * 0.01f * (bFireSpeed ? -1.0f : 1.0f), 0.0f));
-        //oView.oSpeed.SetPosition(g_pForeground->Project2D(pPlayer->GetPosition()) + coreVector2(fSpeedValue * 0.01f * (bFireSpeed ? -1.0f : 1.0f), 0.0f));
+        oView.oSpeed.SetPosition(nFlipFunc(coreVector2(-0.0145f,0.08f + (bHasShield ? 0.03f : 0.0f)), &oView.oSpeed) + coreVector2(fSpeedValue * 0.01f * NEG(bFireSpeed), 0.0f));
+        //oView.oSpeed.SetPosition(g_pForeground->Project2D(pPlayer->GetPosition()) + coreVector2(fSpeedValue * 0.01f * NEG(bFireSpeed), 0.0f));
         oView.oSpeed.SetColor3  (COLOR_MENU_INSIDE * LERP(0.6f, 0.9f, fDanger));
         oView.oSpeed.SetEnabled (oView.fSpeedTime ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
 
@@ -712,7 +711,7 @@ void cInterface::Move()
     if(pBoss)
     {
         // 
-        if(m_fAlphaBoss) m_fBossSpin.UpdateMin(1.0f / (INTERFACE_BANNER_DURATION_BOSS - INTERFACE_BOSS_DELAY), 1.0f);
+        if(m_fAlphaBoss) m_fBossSpin.UpdateMin1(1.0f / (INTERFACE_BANNER_DURATION_BOSS - INTERFACE_BOSS_DELAY));
                     else m_fBossSpin = 0.0f;
 
         // set health bar size
@@ -774,7 +773,7 @@ void cInterface::Move()
     if(fTime)
     {
         m_aBossTime[0].SetText(PRINT("%.0f.", FLOOR(      fTime)));
-        m_aBossTime[1].SetText(PRINT("%.0f",  FLOOR(FRACT(fTime)*10.0f + CORE_MATH_PRECISION)));
+        m_aBossTime[1].SetText(PRINT("%.0f",  FLOOR(FRACT(fTime)*10.0f + EPSILON)));
         m_aWaveTime[0].SetText(m_aBossTime[0].GetText());
         m_aWaveTime[1].SetText(m_aBossTime[1].GetText());
 
@@ -821,29 +820,29 @@ void cInterface::Move()
             m_SegmentBest.SetText(fBestTime ? PRINT("%.1f %+d", fBestTime, iBestShift) : "");
             m_SegmentBest.SetEnabled(g_pGame->IsMulti() ? CORE_OBJECT_ENABLE_NOTHING : (m_SegmentBest.GetText()[0] ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING));
             
-            m_fAlphaSegment.UpdateMin(2.0f, 1.0f);
+            m_fAlphaSegment.UpdateMin1(2.0f);
         }
     }
     else
     {
-        m_fAlphaSegment.UpdateMax(-2.0f, 0.0f);
+        m_fAlphaSegment.UpdateMax0(-2.0f);
     }
 
     // adjust time position (# only required if alignment is centered)    
-    m_aBossTime[0].RetrieveDesiredSize([this](const coreVector2 vSize)
+    m_aBossTime[0].RetrieveTextSize([this](const coreVector2 vSize)
     {
         coreFloat fWidth = 0.0f;
-        m_aBossTime[2].RetrieveDesiredSize([&](const coreVector2 vSize) {fWidth = vSize.x;});
+        m_aBossTime[2].RetrieveTextSize([&](const coreVector2 vSize) {fWidth = vSize.x;});
 
         const coreFloat fPos = (vSize.x - 0.015f - fWidth) * 0.5f;
         m_aBossTime[0].SetPosition(coreVector2(fPos,          m_aBossTime[0].GetPosition().y));
         m_aBossTime[1].SetPosition(coreVector2(fPos - 0.004f, m_aBossTime[1].GetPosition().y));
         m_aBossTime[2].SetPosition(coreVector2(fPos + 0.015f, m_aBossTime[2].GetPosition().y));
     });
-    m_aWaveTime[0].RetrieveDesiredSize([this](const coreVector2 vSize)
+    m_aWaveTime[0].RetrieveTextSize([this](const coreVector2 vSize)
     {
         coreFloat fWidth = 0.0f;
-        m_aWaveTime[2].RetrieveDesiredSize([&](const coreVector2 vSize) {fWidth = vSize.x;});
+        m_aWaveTime[2].RetrieveTextSize([&](const coreVector2 vSize) {fWidth = vSize.x;});
 
         const coreFloat fPos = (vSize.x - 0.015f - fWidth) * 0.5f;
         m_aWaveTime[0].SetPosition(coreVector2(fPos,          m_aWaveTime[0].GetPosition().y));
@@ -975,12 +974,12 @@ void cInterface::Move()
     else
     {
         m_iGoalOld = MEDAL_NONE;
-        m_fAlphaGoal.UpdateMax(-2.0f, 0.0f);
+        m_fAlphaGoal.UpdateMax0(-2.0f);
     }
 
     if(fTime    && (!bInGame || (iSegmentIndex != MISSION_NO_SEGMENT)))
     {
-        m_fGoalBump.UpdateMax(-4.0f, 0.0f);
+        m_fGoalBump.UpdateMax0(-4.0f);
         m_GoalMedal.SetSize(coreVector2(1.0f,1.0f) * LERPBR(0.04f, 0.06f, m_fGoalBump));
 
         const coreObject2D* pBase = pBoss ? &m_aBossTime[0] : &m_aWaveTime[0];
@@ -1004,7 +1003,7 @@ void cInterface::Move()
     const coreFloat fBanner2 = bInGame ? (g_pGame->GetTimeTable()->GetTimeEvent() - m_fBannerStart) : -1.0f;
     if((m_iBannerType == INTERFACE_BANNER_TYPE_SCORE) && ((m_fBannerDuration - fBanner2) * m_fBannerSpeed >= 1.0f))
     {
-        m_MissTime.RetrieveDesiredSize([this](const coreVector2 vSize)
+        m_MissTime.RetrieveTextSize([this](const coreVector2 vSize)
         {
             const coreVector2 vShift = (vSize - m_MissMedal.GetSize()) * -0.5f;
             const coreVector2 vPos   = coreVector2(vShift.x - 0.002f, m_MissTime.GetPosition().y);
@@ -1013,11 +1012,11 @@ void cInterface::Move()
             m_MissMedal.SetPosition(vPos + coreVector2(0.0f, -m_MissMedal.GetAlignment().y * vShift.y));
         });
 
-        m_fAlphaMiss.UpdateMin(2.0f, 1.0f);
+        m_fAlphaMiss.UpdateMin1(2.0f);
     }
     else
     {
-        m_fAlphaMiss.UpdateMax(-2.0f, 0.0f);
+        m_fAlphaMiss.UpdateMax0(-2.0f);
     }
 
     // 
@@ -1058,7 +1057,7 @@ void cInterface::Move()
         if(iSegmentIndex != MISSION_NO_SEGMENT) SET_BIT(m_iHelperState, i, bState)
         const coreBool bRealState = HAS_BIT(m_iHelperState, i);
         
-        m_afHelperBump[i].UpdateMax(-1.5f, 0.0f);
+        m_afHelperBump[i].UpdateMax0(-1.5f);
         
         const coreFloat fBump = BLENDBR(m_afHelperBump[i]);
         
@@ -1096,12 +1095,12 @@ void cInterface::Move()
     {
         if(iSegmentIndex != MISSION_NO_SEGMENT)
         {
-            m_fAlphaBadge.UpdateMin(2.0f, 1.0f);
+            m_fAlphaBadge.UpdateMin1(2.0f);
         }
     }
     else
     {
-        m_fAlphaBadge.UpdateMax(-2.0f, 0.0f);
+        m_fAlphaBadge.UpdateMax0(-2.0f);
     }
     const coreFloat fAlphaBadgeFull = fAlphaPlayerFull * BLENDH3(m_fAlphaBadge);
     
@@ -1123,7 +1122,7 @@ void cInterface::Move()
         if((iSegmentIndex != MISSION_NO_SEGMENT) && !MISSION_SEGMENT_IS_BOSS(iSegmentIndex)) SET_BIT(m_iBadgeState, i, bState)
         const coreBool bRealState = HAS_BIT(m_iBadgeState, i);
         
-        m_afBadgeBump[i].UpdateMax(-1.0f, 0.0f);
+        m_afBadgeBump[i].UpdateMax0(-1.0f);
         
         const coreFloat fBump = BLENDBR(m_afBadgeBump[i]);
         
@@ -1199,7 +1198,7 @@ void cInterface::Move()
         m_TrophyWave.SetEnabled(bShowTrophy ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
     }
     
-    m_fTrophyBump.UpdateMin(6.0, 1.0f);
+    m_fTrophyBump.UpdateMin1(6.0);
     const coreFloat fTrophyLerp = BLENDB(m_fTrophyBump);
     
     const coreBool  bHasShield       = (bInGame && g_pGame->GetPlayer(1u)->HasStatus(PLAYER_STATUS_SHIELDED));
@@ -1258,12 +1257,12 @@ void cInterface::Move()
         // 
         if((m_iBannerType == INTERFACE_BANNER_TYPE_MISSION) || (m_iBannerType == INTERFACE_BANNER_TYPE_BOSS))
         {
-            SetTexOffsetSwipe(&m_aBannerText[2], bLeftRight ? -1.0f : 1.0f);
-            SetTexOffsetSwipe(&m_aBannerText[3], bLeftRight ? -1.0f : 1.0f);
-            SetTexOffsetSwipe(&m_BannerExtra,    bLeftRight ? -1.0f : 1.0f);
+            SetTexOffsetSwipe(&m_aBannerText[2], NEG(bLeftRight));
+            SetTexOffsetSwipe(&m_aBannerText[3], NEG(bLeftRight));
+            SetTexOffsetSwipe(&m_BannerExtra,    NEG(bLeftRight));
 
-            m_aBannerLogo[0].SetTexOffset(coreVector2(bLeftRight ? -1.0f : 1.0f, 0.0f));
-            m_aBannerLogo[1].SetTexOffset(coreVector2(bLeftRight ? -1.0f : 1.0f, 0.0f));
+            m_aBannerLogo[0].SetTexOffset(coreVector2(NEG(bLeftRight), 0.0f));
+            m_aBannerLogo[1].SetTexOffset(coreVector2(NEG(bLeftRight), 0.0f));
         }
         else
         {
@@ -1421,24 +1420,16 @@ void cInterface::Move()
     }
 
     // smoothly toggle interface visibility (after forwarding, to allow overriding)
-    if(m_bVisible)
-         m_fAlphaAll.UpdateMin( m_fVisibleSpeed, 1.0f);
-    else m_fAlphaAll.UpdateMax(-m_fVisibleSpeed, 0.0f);
+    m_fAlphaAll.UpdateClamp01(POS(m_bVisible) * m_fVisibleSpeed);
 
     // smoothly toggle boss data visibility
-    if(pBoss && (m_iBannerType == INTERFACE_BANNER_TYPE_BOSS) && (fBanner >= INTERFACE_BOSS_DELAY))
-         m_fAlphaBoss.UpdateMin( 2.0f, 1.0f);
-    else m_fAlphaBoss.UpdateMax(-2.0f, 0.0f);
+    m_fAlphaBoss.UpdateClamp01(POS(pBoss && (m_iBannerType == INTERFACE_BANNER_TYPE_BOSS) && (fBanner >= INTERFACE_BOSS_DELAY)) * 2.0f);
 
     // 
-    if(!pBoss || (m_iFakeEnd == 1u))
-         m_fAlphaWave.UpdateMin( 2.0f, 1.0f);
-    else m_fAlphaWave.UpdateMax(-2.0f, 0.0f);
+    m_fAlphaWave.UpdateClamp01(POS(!pBoss || (m_iFakeEnd == 1u)) * 2.0f);
 
     // 
-    if(bTurf)
-         m_fAlphaTurf.UpdateMin( 2.0f, 1.0f);
-    else m_fAlphaTurf.UpdateMax(-2.0f, 0.0f);
+    m_fAlphaTurf.UpdateClamp01(POS(bTurf) * 2.0f);
 }
 
 
@@ -1895,7 +1886,7 @@ void cInterface::UpdateLayout(const coreBool bForce)
         const coreVector2 vSide = coreVector2(i ? vCenter.x : -vCenter.x, 0.0f);
         
         
-        const coreVector2 vSide2 = coreVector2(i ? -1.0f : 1.0f, 1.0f);
+        const coreVector2 vSide2 = coreVector2(NEG(i), 1.0f);
         
         oView.aShieldBar[0].SetPosition(coreVector2(g_bSteamDeck? 0.02f : 0.025f, 0.06f) * vSide2);
         oView.aShieldBar[1].SetPosition(oView.aShieldBar[0].GetPosition() + coreVector2(0.01f,0.01f) * 0.5f * vSide2);
@@ -2130,9 +2121,7 @@ coreFloat cInterface::CalcGameCover(const coreObject2D** ppObject, const coreVec
     }
 
     coreFlow& fCover = m_afCoverMap[ppObject[0]];
-
-    if(bHidden) fCover.UpdateMin( 5.0f, 1.0f);
-           else fCover.UpdateMax(-5.0f, 0.0f);
+    fCover.UpdateClamp01(POS(bHidden) * 5.0f);
 
     return LERPH3(1.0f, 0.2f, fCover);
 }

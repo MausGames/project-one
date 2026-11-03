@@ -61,7 +61,7 @@ void cNewIndicator::Move()
     }
     else if(!this->GetAlpha() || (m_fFade < 1.0f))
     {
-        m_fFade.UpdateMax(-2.0f, 0.0f, 0u);   // # faster in transition
+        m_fFade.UpdateMax0(-2.0f, 0u);   // # faster in transition
     }
 
     // 

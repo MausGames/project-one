@@ -208,9 +208,9 @@ static void CheckConfig(sConfig* OUTPUT pConfig)
 #endif
 
     // 
-    pConfig->Audio.fEffectVolume  = MAX(pConfig->Audio.fEffectVolume,  0.0f);
-    pConfig->Audio.fAmbientVolume = MAX(pConfig->Audio.fAmbientVolume, 0.0f);
-    pConfig->Audio.fMenuVolume    = MAX(pConfig->Audio.fMenuVolume,    0.0f);
+    pConfig->Audio.fEffectVolume  = MAX0(pConfig->Audio.fEffectVolume);
+    pConfig->Audio.fAmbientVolume = MAX0(pConfig->Audio.fAmbientVolume);
+    pConfig->Audio.fMenuVolume    = MAX0(pConfig->Audio.fMenuVolume);
 
     // 
     s_iJoystickNum = Core::Input->GetJoystickNum();
@@ -573,7 +573,7 @@ void UpdateInput()
 
     // 
     const coreVector2 vFinal  = CalcFinalDirection();
-    const coreVector2 vFinal2 = MapToAxisInv(vFinal, g_pPostProcessing->GetDirectionGame() * coreVector2((g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f, 1.0f));
+    const coreVector2 vFinal2 = MapToAxisInv(vFinal, g_pPostProcessing->GetDirectionGame() * coreVector2(NEG(g_CurConfig.Game.iMirrorMode == 1u), 1.0f));
     const coreUint8   iShift  = PackDirection(vFinal2.InvertedX()) / 2u;
 
     // 

@@ -110,9 +110,9 @@ void cIntroMission::__MoveOwnAfter()
         const coreUintW iSwapY = ( IsHorizontal(vFinal) && (g_CurConfig.Game.iMirrorMode == 1u)) ? 2u : 0u;
 
         
-        const coreVector2 vFlip  = vHud  .Processed(ABS) + vHud  .yx().Processed(ABS) * ((g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f);
-        const coreVector2 vFlip2 = vFinal.Processed(ABS) + vFinal.yx().Processed(ABS) * ((g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f);
-        const coreVector2 vFlip3 = coreVector2((g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f, 1.0f);
+        const coreVector2 vFlip  = vHud  .Processed(ABS) + vHud  .yx().Processed(ABS) * NEG(g_CurConfig.Game.iMirrorMode == 1u);
+        const coreVector2 vFlip2 = vFinal.Processed(ABS) + vFinal.yx().Processed(ABS) * NEG(g_CurConfig.Game.iMirrorMode == 1u);
+        const coreVector2 vFlip3 = coreVector2(NEG(g_CurConfig.Game.iMirrorMode == 1u), 1.0f);
 
         // 
         constexpr coreVector2 avOffset[] =
@@ -185,7 +185,7 @@ void cIntroMission::__MoveOwnAfter()
             if(fTime)
             {
                 // 
-                fTime.UpdateMax(-1.0f, 0.0f);
+                fTime.UpdateMax0(-1.0f);
 
                 // 
                 m_aaManual[i][j].SetPosition (MapToAxisInv(avOffset[j] * 0.1f, vGame) * vFlip);

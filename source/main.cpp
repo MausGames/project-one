@@ -356,10 +356,10 @@ void CoreApp::Move()
     ForceFramerate(true, false);
 
     
-    static coreFlow fBorder = 0.0f;
-    if(STATIC_ISVALID(g_pGame)) fBorder.UpdateMin( 0.3f, 1.0f);
-                           else fBorder.UpdateMax(-0.3f, 0.0f);
-    g_pPostProcessing->SetBorderAll(LERPH3(POST_DEFAULT_BORDER_MIN, POST_DEFAULT_BORDER_MAX, fBorder));
+    static coreFlow s_fBorder = 0.0f;
+    s_fBorder.UpdateClamp01(POS(STATIC_ISVALID(g_pGame)) * 0.3f);
+
+    g_pPostProcessing->SetBorderAll(LERPH3(POST_DEFAULT_BORDER_MIN, POST_DEFAULT_BORDER_MAX, s_fBorder));
     
 
     Core::Debug->MeasureStart("Move");
@@ -757,7 +757,7 @@ static void ForceFramerate(const coreBool bFull, const coreBool bUpdate)
 static void UpdateListener()
 {
     // 
-    const coreFloat   fSide  = (g_CurConfig.Game.iMirrorMode == 1u) ? 1.0f : -1.0f;
+    const coreFloat   fSide  = POS(g_CurConfig.Game.iMirrorMode == 1u);
     const coreVector2 vFinal = CalcFinalDirection();
 
     // 

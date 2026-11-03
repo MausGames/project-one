@@ -41,7 +41,7 @@ void cLayer::Start()
     glBlendFuncSeparate(FOREGROUND_BLEND_DEFAULT, FOREGROUND_BLEND_ALPHA);
 
     // 
-    const coreVector3 vCamOri = MapToAxisInv(CAMERA_ORIENTATION, g_pPostProcessing->GetDirection() * coreVector2(g_CurConfig.Game.iMirrorMode ? -1.0f : 1.0f, 1.0f));
+    const coreVector3 vCamOri = MapToAxisInv(CAMERA_ORIENTATION, g_pPostProcessing->GetDirection() * coreVector2(NEG(g_CurConfig.Game.iMirrorMode), 1.0f));
     Core::Graphics->SetCamera(CAMERA_POSITION, CAMERA_DIRECTION, vCamOri);   // do not reset at the end
 
     if(g_CurConfig.Game.iMirrorMode)

@@ -431,7 +431,7 @@ void cPlayer::Move()
             m_iLastHold = 8u;
         }
         
-        const coreFloat fTimeCorrection = RCP(MAX(TIME * FRAMERATE_MIN, CORE_MATH_PRECISION));
+        const coreFloat fTimeCorrection = RCP(MAX(TIME * FRAMERATE_MIN, EPSILON));
         
         if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_NO_INPUT_RAPID))
         {
@@ -531,7 +531,7 @@ void cPlayer::Move()
             // 
                  if(HAS_BIT(m_pInput->iActionPress,   0u)) m_fBoost = 1.0f;
             else if(HAS_BIT(m_pInput->iActionRelease, 0u)) m_fBoost = 0.0f;
-            else m_fBoost.UpdateMax(-10.0f, 0.0f);
+            else m_fBoost.UpdateMax0(-10.0f);
             
             // move the ship
             vNewPos += (m_pInput->vMove * this->CalcMoveSpeed() + m_vForce) * TIME;
@@ -688,11 +688,11 @@ void cPlayer::Move()
         if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_NO_INPUT_ALL) || HAS_FLAG(m_iStatus, PLAYER_STATUS_KEEP_RANGE))
         {
             if(!m_fRangeValue) this->EnableRange();
-            m_fRangeValue.UpdateMin(3.0f, 1.0f);
+            m_fRangeValue.UpdateMin1(3.0f);
         }
         else
         {
-            m_fRangeValue.UpdateMax(-3.0f, 0.0f);
+            m_fRangeValue.UpdateMax0(-3.0f);
             if(!m_fRangeValue) this->DisableRange();
         }
 
@@ -770,8 +770,7 @@ void cPlayer::Move()
             m_fFeelTime.Update(-1.0f * m_fAnimSpeed);
 
             // 
-            if(m_fFeelTime > 0.0f) m_fBubbleValue.UpdateMin( 4.0f * m_fAnimSpeed, 1.0f);
-                              else m_fBubbleValue.UpdateMax(-4.0f * m_fAnimSpeed, 0.0f);
+            m_fBubbleValue.UpdateClamp01(POS(m_fFeelTime > 0.0f) * 4.0f * m_fAnimSpeed);
 
             // 
             if(m_fBubbleValue <= 0.0f) this->EndFeeling();
@@ -866,7 +865,7 @@ void cPlayer::Move()
         }
 
         // 
-        m_fInterrupt.UpdateMax(-1.0f, 0.0f);
+        m_fInterrupt.UpdateMax0(-1.0f);
         if(m_fInterrupt)
         {
             // 
@@ -885,7 +884,7 @@ void cPlayer::Move()
         }
 
         // 
-        m_fDesaturate.UpdateMax(-1.0f, 0.0f);
+        m_fDesaturate.UpdateMax0(-1.0f);
 
         // 
         REMOVE_FLAG(m_iStatus, PLAYER_STATUS_REPAIRED)

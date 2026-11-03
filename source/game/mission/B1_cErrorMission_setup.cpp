@@ -529,8 +529,8 @@ void cErrorMission::__SetupOwn()
 
                 STAGE_REPEAT(pPath2->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(1.0f, ((i-20u) < 12u) ? -1.0f : 1.0f);
-                const coreVector2 vOffset = coreVector2((((i-20u) < 12u) ? -1.0f : 1.0f) * (0.1f + LERPB(1.0f, 0.0f, MIN1(pEnemy->GetLifeTime() * 0.5f))), 0.0f);
+                const coreVector2 vFactor = coreVector2(1.0f, NEG((i-20u) < 12u));
+                const coreVector2 vOffset = coreVector2(NEG((i-20u) < 12u) * (0.1f + LERPB(1.0f, 0.0f, MIN1(pEnemy->GetLifeTime() * 0.5f))), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath2, vFactor, vOffset * vFactor, fLifeTime);
             }
@@ -755,8 +755,8 @@ void cErrorMission::__SetupOwn()
 
             STAGE_REPEAT(pPath->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2(((i % 12u) < 6u) ? 1.0f : -1.0f, (i < 6u || i >= 12u) ? ((i < 24u) ? 1.0f : 0.0f) : -1.0f);
-            const coreVector2 vOffset = coreVector2(0.0f, (i < 24u) ? 0.0f : ((i < 30u) ? -0.1f : 0.1f));
+            const coreVector2 vFactor = coreVector2(POS((i % 12u) < 6u), (i < 6u || i >= 12u) ? ((i < 24u) ? 1.0f : 0.0f) : -1.0f);
+            const coreVector2 vOffset = coreVector2(0.0f, (i < 24u) ? 0.0f : (NEG(i < 30u) * 0.1f));
 
             pEnemy->DefaultMovePath(pPath, vFactor, vOffset, fLifeTime);   // TODO 1: vOffset * vFactor (or # no factor multiplication)
 
@@ -930,10 +930,10 @@ void cErrorMission::__SetupOwn()
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
             const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-            const coreVector2 vOffset = coreVector2(((i < 12u) ? -1.0f : 1.0f) * 0.3f + 0.4f * SIN(2.0f*PI * I_TO_F(i % 12u) / 12.0f), 0.0f);
+            const coreVector2 vOffset = coreVector2(NEG(i < 12u) * 0.3f + 0.4f * SIN(2.0f*PI * I_TO_F(i % 12u) / 12.0f), 0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
-            pEnemy->SetDirection(coreVector3((i < 12u) ? -1.0f : 1.0f, 0.0f, 0.0f));
+            pEnemy->SetDirection(coreVector3(NEG(i < 12u), 0.0f, 0.0f));
 
             if(STAGE_TICK_TIME(10.0f, 0.0f))
             {
@@ -984,7 +984,7 @@ void cErrorMission::__SetupOwn()
 
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2((i < 8u) ? -1.0f : 1.0f, (i < 8u) ? -1.0f : 1.0f);
+            const coreVector2 vFactor = coreVector2(NEG(i < 8u), NEG(i < 8u));
             const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -1324,7 +1324,7 @@ void cErrorMission::__SetupOwn()
 
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2((i < 8u) ? -1.0f : 1.0f, (i < 8u) ? -1.0f : 1.0f);
+            const coreVector2 vFactor = coreVector2(NEG(i < 8u), NEG(i < 8u));
             const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -1376,8 +1376,8 @@ void cErrorMission::__SetupOwn()
 
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2(1.0f, ((i < 2u) ? 1.0f : -1.0f));
-            const coreVector2 vOffset = coreVector2(i ? ((i < 2u) ? 0.4f : -0.4f) : 0.0f, 0.0f);
+            const coreVector2 vFactor = coreVector2(1.0f, POS(i < 2u));
+            const coreVector2 vOffset = coreVector2(i ? (POS(i < 2u) * 0.4f) : 0.0f, 0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -1503,7 +1503,7 @@ void cErrorMission::__SetupOwn()
                 }
             }
             
-            const coreVector2 vGravity = (i < 2u) ? coreVector2(0.0f,-1.0f) : ((i < 6u) ? coreVector2((i < 4u) ? 1.0f : -1.0f,0.0f) : coreVector2(0.0f,1.0f));
+            const coreVector2 vGravity = (i < 2u) ? coreVector2(0.0f,-1.0f) : ((i < 6u) ? coreVector2(POS(i < 4u), 0.0f) : coreVector2(0.0f,1.0f));
             
                 const auto nSumFunc = [](const coreVector2 v) {return v.x + v.y;};
             if(STAGE_BRANCH(1.0f, 2.0f))
@@ -1779,7 +1779,7 @@ void UnusedWaves()
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
             const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-            const coreVector2 vOffset = coreVector2((i < 8u) ? -0.5f : 0.5f, 0.0f);
+            const coreVector2 vOffset = coreVector2(NEG(i < 8u) * 0.5f, 0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -1852,7 +1852,7 @@ void UnusedWaves()
 
             if(STAGE_LIFETIME_AFTER(0.0f))
             {
-                const coreVector2 vPos = coreVector2((i % 2u) ? -1.0f : 1.0f, (i / 2u) ? -1.0f : 1.0f) * 0.1f + coreVector2(0.8f,0.8f);
+                const coreVector2 vPos = coreVector2(NEG(i % 2u), NEG(i / 2u)) * 0.1f + coreVector2(0.8f,0.8f);
 
                 pEnemy->DefaultMoveSmooth(vPos, 10.0f, 1.0f);
             }
@@ -2162,7 +2162,7 @@ void UnusedWaves()
             {
                 if((s_iTick % 2u) == (i / 10u)) continue;
 
-                const coreFloat fSide = (i < 10u) ? 1.0f : -1.0f;
+                const coreFloat fSide = POS(i < 10u);
 
                 const coreVector2 vPos = coreVector2(fSide * -1.0f, (I_TO_F(i % 10u) - 4.5f) * ((fStageMiniTime < 5.0f) ? 0.05f : 0.1f) + FmodRange(fStageMiniTime * 0.7f, -1.0f, 1.1f)) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(fSide, 0.0f);
@@ -2336,7 +2336,7 @@ void UnusedWaves()
 
             STAGE_REPEAT(pPath->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2(((i % 12u) < 6u) ? 1.0f : -1.0f, (i >= 6u && i < 12u) ? -1.0f : ((i < 24u) ? 1.0f : 0.0f));
+            const coreVector2 vFactor = coreVector2(POS((i % 12u) < 6u), (i >= 6u && i < 12u) ? -1.0f : POS(i < 24u));
             const coreVector2 vOffset = coreVector2(0.0f, (i >= 6u && i < 12u) ? -0.1f : ((i < 24u) ? 0.0f : ((i < 30u) ? 0.8f : 0.9f)));
 
             pEnemy->DefaultMovePath(pPath, vFactor, vOffset, fLifeTime);   // TODO 1: vOffset * vFactor (or # no factor multiplication)
@@ -2430,7 +2430,7 @@ void UnusedWaves()
         {
             STAGE_LIFETIME(pEnemy, 1.9f, 0.0f)
 
-            const coreVector2 vFactor = coreVector2(1.0f,1.0f) * ((i % 2u) ? -1.0f : 1.0f);
+            const coreVector2 vFactor = coreVector2(1.0f,1.0f) * NEG(i % 2u);
             const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -2639,7 +2639,7 @@ void UnusedWaves()
                     const coreVector2 vDir = UnpackDirection((((i - 16u) / 2u) * 3u) % 8u);
                     const coreVector2 vTan = vDir.Rotated90();
                     
-                    pEnemy->SetPosition(coreVector3(((vDir * 2.0f).Processed(CLAMP, -1.0f, 1.0f) * 1.2f + vTan * ((i % 2u) ? -0.1f : 0.1f)) * FOREGROUND_AREA, 0.0f));
+                    pEnemy->SetPosition(coreVector3(((vDir * 2.0f).Processed(CLAMP, -1.0f, 1.0f) * 1.2f + vTan * (NEG(i % 2u) * 0.1f)) * FOREGROUND_AREA, 0.0f));
                     
                     pEnemy->SetDirection(coreVector3(-vDir, 0.0f));
                 }
@@ -2700,7 +2700,7 @@ void UnusedWaves()
 
         STAGE_FOREACH_PLAYER_ALL(pPlayer, i)
         {
-            const coreFloat   fSign      = (m_iStageSub >= 14u) ? -1.0f : 1.0f;
+            const coreFloat   fSign      = NEG(m_iStageSub >= 14u);
             const coreVector2 vEffectPos = pPlayer->GetPosition().xy() - pPlayer->GetDirection().xy() * (2.0f * fSign);
 
             //coreVector2 vNewPos = pPlayer->GetPosition().xy() + pPlayer->GetDirection().xy() * (50.0f * TIME * 0.7f * fSign);
@@ -2744,7 +2744,7 @@ void UnusedWaves()
                 const coreVector2 vDir = -pEnemy->GetDirection().xy();  
                 //const coreVector2 vDir = (avTarget[i] - vPos).Normalized();
                 //const coreVector2 vDir = StepRotated90(i % 4u);
-                const coreVector2 vTan = vDir.Rotated90() * ((i % 2u) ? -1.0f : 1.0f);
+                const coreVector2 vTan = vDir.Rotated90() * NEG(i % 2u);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f, pEnemy, vPos, vTan)->ChangeSize(1.4f);   // fast enough to not run into it from behind
             }

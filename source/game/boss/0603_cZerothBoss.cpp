@@ -756,7 +756,7 @@ void cZerothBoss::__MoveOwn()
 
         const coreBool bAdvance = (iFinished < 3u);
 
-        m_avVector[INFINITY_ROTA].x += 1.0f * TIME * (bAdvance ? 1.0f : -1.0f);
+        m_avVector[INFINITY_ROTA].x += 1.0f * TIME * POS(bAdvance);
         this->DefaultRotate(m_avVector[INFINITY_ROTA].x);
 
         PHASE_CONTROL_TICKER(0u, 0u, 11.0f, LERP_LINEAR)
@@ -867,7 +867,7 @@ void cZerothBoss::__MoveOwn()
 
         PHASE_CONTROL_TICKER(0u, 0u, 0.15f, LERP_LINEAR)
         {
-            this->__CreateCube(coreVector2((iTick % 2u) ? -0.9f : 0.9f, -1.3f) * FOREGROUND_AREA, coreVector2(0.0f,1.0f), false);
+            this->__CreateCube(coreVector2(NEG(iTick % 2u) * 0.9f, -1.3f) * FOREGROUND_AREA, coreVector2(0.0f,1.0f), false);
         });
 
         if(PHASE_BEGINNING2)   // after control-macro
@@ -985,7 +985,7 @@ void cZerothBoss::__MoveOwn()
 
             this->DefaultRotateLerp(fFrom, fFrom + AngleDiff(fTo, fFrom) + (4.0f*PI), BLENDB(MIN1(fTime)));
 
-            const coreFloat fSpeed = LERPH3(ZEROTH_SPEED_FAST, ZEROTH_SPEED_SLOW, fTime) * (m_aiCounter[DRAG_SIDE] ? -1.0f : 1.0f);
+            const coreFloat fSpeed = LERPH3(ZEROTH_SPEED_FAST, ZEROTH_SPEED_SLOW, fTime) * NEG(m_aiCounter[DRAG_SIDE]);
 
             g_pEnvironment->SetTargetSpeedNow(fSpeed);
 
@@ -1046,7 +1046,7 @@ void cZerothBoss::__MoveOwn()
             g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.25f * fEasy, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
         });
 
-        const coreFloat fSpeed = LERP(1.6f, CORE_MATH_PRECISION, STEP(0.0f, 1000.0f, I_TO_F(iCurHealth))) * fEasy;
+        const coreFloat fSpeed = LERP(1.6f, EPSILON, STEP(0.0f, 1000.0f, I_TO_F(iCurHealth))) * fEasy;
 
         PHASE_CONTROL_TICKER(1u, 0u, fSpeed, LERP_LINEAR)
         {
@@ -1193,7 +1193,7 @@ void cZerothBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 0.5f, LERP_SMOOTH)
         {
-            const coreFloat fSide = m_aiCounter[DRAG_SIDE] ? -1.0f : 1.0f;
+            const coreFloat fSide = NEG(m_aiCounter[DRAG_SIDE]);
 
             const coreVector2 vDir = (GetCurBackRotation() ? coreVector2::Direction((I_TO_F(m_aiCounter[DRAG_COUNT]) + fTime) * (0.5f*PI)) : ENVIRONMENT_DEFAULT_DIRECTION) * fSide;
 
@@ -1219,7 +1219,7 @@ void cZerothBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 0.15f, LERP_LINEAR)
         {
-            const coreFloat fSide = m_aiCounter[DRAG_SIDE] ? -1.0f : 1.0f;
+            const coreFloat fSide = NEG(m_aiCounter[DRAG_SIDE]);
 
             const coreVector2 vEnvDir = g_pEnvironment->GetDirection() * SIGN(g_pEnvironment->GetSpeed());
 
@@ -1275,7 +1275,7 @@ void cZerothBoss::__MoveOwn()
                 g_pSpecialEffects->PlaySound(this->GetPosition(), 2.0f, 1.0f, SOUND_EFFECT_FLY);
             }
 
-            const coreFloat fSide = (m_aiCounter[DRAG_SIDE] ? -1.0f : 1.0f);
+            const coreFloat fSide = NEG(m_aiCounter[DRAG_SIDE]);
             const coreFloat fLerp = LERP(1.0f, -1.0f, fTime);
 
             const coreVector2 vDir  = g_pEnvironment->GetDirection() * fSide;
@@ -1375,7 +1375,7 @@ void cZerothBoss::__MoveOwn()
         const coreUintW iIndex = m_aiCounter[STAR_HOLD] - 1;
         ASSERT(m_aiCounter[STAR_HOLD])
 
-        const coreFloat fSide = iIndex ? -1.0f : 1.0f;
+        const coreFloat fSide = NEG(iIndex);
 
         coreVector2 vNewPos = this->GetPosition().xy() + coreVector2(-1.0f * fSide, 10.0f).Normalized() * (130.0f * TIME);
 
@@ -1487,7 +1487,7 @@ void cZerothBoss::__MoveOwn()
                 
                 for(coreUintW j = 1u; j--; )
                 {
-                    const coreVector2 vPos = this->GetPosition().xy() + vMap * (ZEROTH_RADIUS * (((iTick / 10u) % 2u) ? -1.2f : 1.2f));
+                    const coreVector2 vPos = this->GetPosition().xy() + vMap * (ZEROTH_RADIUS * (NEG((iTick / 10u) % 2u) * 1.2f));
                     const coreVector2 vDir = ((((iTick / 10u) % 2u) ? m_avVector[SHOT_TARGET].xy() : m_avVector[SHOT_TARGET].zw()) - vPos).Normalized();
     
                     g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.3f, this, vPos, vDir)->ChangeSize(1.8f);
@@ -1733,7 +1733,7 @@ void cZerothBoss::__MoveOwn()
             {
                 if((j % 8u) < (g_pGame->IsEasy() ? 5u : 4u)) continue;
 
-                const coreVector2 vDir = coreVector2::Direction((I_TO_F(j) + I_TO_F(iTick % 3u) * (8.0f/3.0f)) * (2.0f*PI) / 120.0f * ((iTick % 2u) ? -1.0f : 1.0f));
+                const coreVector2 vDir = coreVector2::Direction((I_TO_F(j) + I_TO_F(iTick % 3u) * (8.0f/3.0f)) * (2.0f*PI) / 120.0f * NEG(iTick % 2u));
                 const coreVector2 vPos = this->GetPosition().xy() + vDir * ZEROTH_RADIUS;
 
                 const coreFloat fSpeed = 0.9f + 0.08f * I_TO_F(1u - (j % 2u));

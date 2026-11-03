@@ -387,7 +387,7 @@ cGameMenu::cGameMenu()noexcept
         for(coreUintW j = 0u; j < ARRAY_SIZE(m_aArmoryBadgeDesc2[0]); ++j)
         {
             m_aArmoryBadgeDesc2[i][j].Construct   (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
-            m_aArmoryBadgeDesc2[i][j].SetPosition (m_aArmoryBadgeBack[i].GetPosition() + coreVector2(0.05f, j ? -0.015f : 0.015f));
+            m_aArmoryBadgeDesc2[i][j].SetPosition (m_aArmoryBadgeBack[i].GetPosition() + coreVector2(0.05f, NEG(j) * 0.015f));
             m_aArmoryBadgeDesc2[i][j].SetAlignment(m_aArmoryBadgeBack[i].GetAlignment());
             m_aArmoryBadgeDesc2[i][j].SetColor3   (COLOR_MENU_WHITE);
         }
@@ -568,7 +568,7 @@ cGameMenu::cGameMenu()noexcept
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aArmoryRaise); ++i)
     {
         m_aArmoryRaise[i].Construct   (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
-        m_aArmoryRaise[i].SetAlignment(coreVector2((i == 2u) ? 1.0f : -1.0f, 0.0f));
+        m_aArmoryRaise[i].SetAlignment(coreVector2(POS(i == 2u), 0.0f));
         m_aArmoryRaise[i].SetColor3   (COLOR_MENU_WHITE * MENU_LIGHT_IDLE);
     }
     m_aArmoryRaise[0].SetPosition(m_ArmorySpeed      .GetPosition() + coreVector2(-0.48f, 0.0f));
@@ -654,7 +654,7 @@ cGameMenu::cGameMenu()noexcept
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aFirstRaise); ++i)
     {
         m_aFirstRaise[i].Construct   (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
-        m_aFirstRaise[i].SetAlignment(coreVector2((i == 2u) ? 1.0f : -1.0f, 0.0f));
+        m_aFirstRaise[i].SetAlignment(coreVector2(POS(i == 2u), 0.0f));
         m_aFirstRaise[i].SetColor3   (COLOR_MENU_WHITE * MENU_LIGHT_IDLE);
     }
     m_aFirstRaise[0].SetPosition(m_FirstSpeed      .GetPosition() + coreVector2(-0.48f, 0.0f));
@@ -754,7 +754,7 @@ cGameMenu::cGameMenu()noexcept
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aDemoRaise); ++i)
     {
         m_aDemoRaise[i].Construct   (MENU_FONT_DYNAMIC_1, MENU_OUTLINE_SMALL);
-        m_aDemoRaise[i].SetAlignment(coreVector2((i == 2u) ? 1.0f : -1.0f, 0.0f));
+        m_aDemoRaise[i].SetAlignment(coreVector2(POS(i == 2u), 0.0f));
         m_aDemoRaise[i].SetColor3   (COLOR_MENU_WHITE * MENU_LIGHT_IDLE);
     }
     m_aDemoRaise[0].SetPosition(m_DemoSpeed      .GetPosition() + coreVector2(-0.48f, 0.0f));
@@ -2304,7 +2304,7 @@ void cGameMenu::__RefreshCursor(const coreUintW iMissionIndex, const coreUintW i
         {
             const coreBool bState = HAS_BIT(oProgress.aaiBadge[iMissionIndex][iSegmentIndex], i);
 
-            m_aSegmentBadge[i].SetPosition (oTile.GetPosition() + coreVector2(bIntro ? 0.0f : ((i ? 1.0f : -1.0f) * 0.021f * 1.54f), -0.065f*1.54f));
+            m_aSegmentBadge[i].SetPosition (oTile.GetPosition() + coreVector2(bIntro ? 0.0f : (POS(i) * 0.021f * 1.54f), -0.065f*1.54f));
             m_aSegmentBadge[i].SetColor3   (coreVector3(1.0f,1.0f,1.0f) * (bState ? 1.0f : 0.5f));
             m_aSegmentBadge[i].SetTexOffset(coreVector2(bState ? 0.0f : 0.5f, 0.0f));
 
@@ -2991,7 +2991,7 @@ void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW 
     //m_aArmoryBadgeDesc[0].SetPosition(m_aArmoryBadgeBack[0].GetPosition() + coreVector2(0.05f,0.0f));
     //for(coreUintW j = 0u; j < ARRAY_SIZE(m_aArmoryBadgeDesc2[0]); ++j)
     //{
-    //    m_aArmoryBadgeDesc2[0][j].SetPosition(m_aArmoryBadgeBack[0].GetPosition() + coreVector2(0.05f, j ? -0.015f : 0.015f));
+    //    m_aArmoryBadgeDesc2[0][j].SetPosition(m_aArmoryBadgeBack[0].GetPosition() + coreVector2(0.05f, NEG(j) * 0.015f));
     //}
     //
     //m_aArmoryBadgeBack[0].Move();

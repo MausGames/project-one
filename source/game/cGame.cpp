@@ -183,7 +183,7 @@ void cGame::Render()
             vCamPos += this->CalculateCamShift() * 0.5f + vShake;
         }
 
-        const coreVector3 vCamOri = MapToAxisInv(CAMERA_ORIENTATION, g_pPostProcessing->GetDirection() * coreVector2(g_CurConfig.Game.iMirrorMode ? -1.0f : 1.0f, 1.0f));
+        const coreVector3 vCamOri = MapToAxisInv(CAMERA_ORIENTATION, g_pPostProcessing->GetDirection() * coreVector2(NEG(g_CurConfig.Game.iMirrorMode), 1.0f));
         Core::Graphics->SetCamera(vCamPos, CAMERA_DIRECTION, vCamOri);   // do not reset at the end
             
         Core::Graphics->SetView(Core::System->GetResolution(), DEG_TO_RAD(45.0f), 51.0f, 500.0f, 0.0f);    // invoke transform-update
@@ -586,8 +586,8 @@ void cGame::Move()
     // 
     this->__HandleDefeat();
     
-    m_fHitDelay   .UpdateMax(-20.0f, 0.0f);
-    m_fVanishDelay.UpdateMax(-20.0f, 0.0f);
+    m_fHitDelay   .UpdateMax0(-20.0f);
+    m_fVanishDelay.UpdateMax0(-20.0f);
 }
 
 
@@ -618,7 +618,7 @@ void cGame::MoveAlways()
     // 
     if(m_fMusicFade)
     {
-        m_fMusicFade.UpdateMax(-m_fMusicSpeed, 0.0f);
+        m_fMusicFade.UpdateMax0(-m_fMusicSpeed);
         if(!m_fMusicFade) g_MusicPlayer.Stop();
     }
 
@@ -1158,7 +1158,7 @@ coreUint8 cGame::CalcMedal(const coreFloat fTime, const coreFloat* pfMedalGoal)
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
     // 
-    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - CORE_MATH_PRECISION;
+    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - EPSILON;
 
     // 
          if(fFloor <= pfMedalGoal[0]) return MEDAL_DARK;
@@ -1176,7 +1176,7 @@ coreFloat cGame::CalcMedalTime(const coreFloat fTime, const coreFloat* pfMedalGo
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
     // 
-    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - CORE_MATH_PRECISION;
+    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - EPSILON;
 
     // 
          if(fFloor <= pfMedalGoal[0]) return MAX(pfMedalGoal[0] - fFloor - GAME_GOAL_MARGIN, GAME_GOAL_MARGIN);
@@ -1194,7 +1194,7 @@ coreFloat cGame::CalcMedalMiss(const coreFloat fTime, const coreFloat* pfMedalGo
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
     // 
-    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - CORE_MATH_PRECISION;
+    const coreFloat fFloor = FloorFactor(fTime, GAME_GOAL_FACTOR) - EPSILON;
 
     // 
          if(fFloor <= pfMedalGoal[0]) return 0.0f;

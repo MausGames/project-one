@@ -115,7 +115,7 @@ void cTitleMenu::Move()
 
             // 
             m_PromptText.SetScale (coreVector2(1.0f,1.0f) * LERPB(1.0f, 1.1f, MAX0(m_fPromptExpand)));
-            m_PromptText.SetColor3(COLOR_MENU_INSIDE * LERP(MENU_LIGHT_IDLE, MENU_LIGHT_ACTIVE, 0.5f + 0.5f * SIN(10.0f * m_fPromptAnimation)));
+            m_PromptText.SetColor3(COLOR_MENU_INSIDE * LERP(MENU_LIGHT_IDLE, MENU_LIGHT_ACTIVE, SIN01(10.0f * m_fPromptAnimation)));
             m_PromptText.SetAlpha (m_PromptText.GetAlpha() * MIN1(m_fPromptAnimation + 1.0f) * LERPB(1.0f, 0.0f, MAX0(m_fPromptExpand)));
         }
         break;

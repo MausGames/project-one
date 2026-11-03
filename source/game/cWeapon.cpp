@@ -210,7 +210,7 @@ cRayWeapon::~cRayWeapon()
 // 
 void cRayWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
 {
-    //if(iShootStatus) m_fVolume.UpdateMin(0.2f, 1.0f);
+    //if(iShootStatus) m_fVolume.UpdateMin1(0.2f);
     //            else m_fVolume = 0.0f;
   
     //if(HAS_BIT(m_pOwner->GetInput()->iStatus, 1u) && (m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) >= 0.0f))
@@ -358,9 +358,9 @@ void cRayWeapon::__MoveOwn()
     
     
     if(!m_fMuzzleTime) m_fMuzzleScale = 0.0f;
-    else m_fMuzzleScale.UpdateMin(20.0f * fShootSpeed, 1.0f);
+    else m_fMuzzleScale.UpdateMin1(20.0f * fShootSpeed);
     
-    m_fMuzzleTime.UpdateMax(-9.0f * fShootSpeed, 0.0f);
+    m_fMuzzleTime.UpdateMax0(-9.0f * fShootSpeed);
     
     const coreVector3 vPos = m_pOwner->GetPosition ();
     const coreVector3 vDir = m_pOwner->GetDirection();
@@ -371,11 +371,11 @@ void cRayWeapon::__MoveOwn()
     
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aMuzzle); ++i)
     {
-        m_aMuzzle[i].SetPosition(vPos + vDir * 3.0f * m_fMuzzleScale + vTan * (i ? -1.5f : 1.5f));
+        m_aMuzzle[i].SetPosition(vPos + vDir * 3.0f * m_fMuzzleScale + vTan * (NEG(i) * 1.5f));
         m_aMuzzle[i].SetSize(coreVector3(0.5f, 1.2f * m_fMuzzleScale, 0.5f) * 2.3f * 1.7f);// * (0.9f + 0.1f * SIN(fTest * 6.0f*PI)));// * LERP(0.8f, 1.2f, m_fMuzzleTime));
         m_aMuzzle[i].SetDirection(-vDir);
-        m_aMuzzle[i].SetAlpha(STEP(0.0f, 1.0f, m_fMuzzleTime) * STEP(0.7f, 1.0f, ABS(vOri.z)));
-        m_aMuzzle[i].SetTexOffset(coreVector2(0.02f * (i ? 1.0f : -1.0f), 0.1f) * m_fMuzzleAnim);
+        m_aMuzzle[i].SetAlpha(m_fMuzzleTime * STEP(0.7f, 1.0f, ABS(vOri.z)));
+        m_aMuzzle[i].SetTexOffset(coreVector2(0.02f * POS(i), 0.1f) * m_fMuzzleAnim);
         m_aMuzzle[i].SetEnabled(m_fMuzzleTime ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
         
         m_aMuzzle[i].Move();
@@ -454,7 +454,7 @@ void cPulseWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fSh
     const coreFloat fFactor = m_CooldownTimer.GetSpeed() / WEAPON_PULSE_CHARGE / 3.0f;
     
     const coreFloat fOld = m_fCharge;
-    m_fCharge.UpdateMin(fFactor * m_pOwner->GetShootSpeed(), 1.0f);
+    m_fCharge.UpdateMin1(fFactor * m_pOwner->GetShootSpeed());
     
     if(m_pOwner->HasStatus(PLAYER_STATUS_NO_INPUT_SHOOT)) m_fCharge = 0.0f;
 
@@ -575,8 +575,8 @@ void cPulseWeapon::__MoveOwn()
     const coreFloat fAnimSpeed  = m_pOwner->GetAnimSpeed();
     
     // 
-    m_fWave     .UpdateMax(-3.0f * fAnimSpeed,  0.0f);
-    m_fAnimation.UpdateMod( 1.0f * fAnimSpeed, 20.0f);
+    m_fWave     .UpdateMax0(-3.0f * fAnimSpeed);
+    m_fAnimation.UpdateMod ( 1.0f * fAnimSpeed, 20.0f);
     
 
     const coreVector3 vPos = m_pOwner->GetPosition ();
@@ -609,9 +609,9 @@ void cPulseWeapon::__MoveOwn()
     m_fMuzzleAnim.Update(4.0f * fShootSpeed);
 
     if(!m_fMuzzleTime) m_fMuzzleScale = 0.0f;
-    else m_fMuzzleScale.UpdateMin(20.0f * fShootSpeed, 1.0f);
+    else m_fMuzzleScale.UpdateMin1(20.0f * fShootSpeed);
 
-    m_fMuzzleTime.UpdateMax(-5.0f * fShootSpeed, 0.0f);
+    m_fMuzzleTime.UpdateMax0(-5.0f * fShootSpeed);
 
     const coreVector3 vOri = m_pOwner->GetOrientation();
 
@@ -619,7 +619,7 @@ void cPulseWeapon::__MoveOwn()
     m_Muzzle.SetPosition (vPos + vDir * 3.5f * m_fMuzzleScale);
     m_Muzzle.SetSize     (coreVector3(0.5f, 1.2f * m_fMuzzleScale, 0.5f) * 2.3f * 2.0f);
     m_Muzzle.SetDirection(-vDir);
-    m_Muzzle.SetAlpha    (STEP(0.0f, 1.0f, m_fMuzzleTime) * STEP(0.7f, 1.0f, ABS(vOri.z)));
+    m_Muzzle.SetAlpha    (m_fMuzzleTime * STEP(0.7f, 1.0f, ABS(vOri.z)));
     m_Muzzle.SetTexOffset(coreVector2(0.02f,0.1f) * m_fMuzzleAnim);
     m_Muzzle.SetEnabled  (m_fMuzzleTime ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
     m_Muzzle.Move();
@@ -794,8 +794,8 @@ void cTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
 
         // 
         if(++m_iStrikeType >= 4u) m_iStrikeType = 0u;
-        const coreVector2 vTexSizeFactor = coreVector2((m_iStrikeType & 0x02u) ? -1.0f : 1.0f,
-                                                       (m_iStrikeType & 0x01u) ? -1.0f : 1.0f);
+        const coreVector2 vTexSizeFactor = coreVector2(NEG(m_iStrikeType & 0x02u),
+                                                       NEG(m_iStrikeType & 0x01u));
 
         // 
         if(pLastEmitter != m_pOwner)

@@ -28,7 +28,7 @@ private:
 
 
 public:
-    cBlur(const coreTextureSpec& oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept;
+    cBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept;
 
     DISABLE_COPY(cBlur)
 

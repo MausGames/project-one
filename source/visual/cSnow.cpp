@@ -342,7 +342,7 @@ void cSnow::__Reset(const coreResourceReset eInit)
 coreFloat cSnow::__GetMapIndexFloat(const coreFloat fValue)
 {
     STATIC_ASSERT(FOREGROUND_AREA.x == FOREGROUND_AREA.y)
-    return CLAMP((fValue + (FOREGROUND_AREA.x * 1.1f)) / (FOREGROUND_AREA.x * 2.2f), 0.0f, 1.0f - CORE_MATH_PRECISION) * I_TO_F(SNOW_SIZE);
+    return CLAMP((fValue + (FOREGROUND_AREA.x * 1.1f)) / (FOREGROUND_AREA.x * 2.2f), 0.0f, 1.0f - EPSILON) * I_TO_F(SNOW_SIZE);
 }
 
 coreUintW cSnow::__GetMapIndex(const coreFloat fValue)

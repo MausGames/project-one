@@ -180,7 +180,7 @@ void cBoss::_UpdateBoss()
     m_fPhaseTime.Update(1.0f);
 
     // 
-    if(m_fStartup > 0.0f) m_fStartup.UpdateMax(-1.0f, 0.0f);
+    if(m_fStartup > 0.0f) m_fStartup.UpdateMax0(-1.0f);
 
     if(m_bActive && !m_bForeshadow)
     {

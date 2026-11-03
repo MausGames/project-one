@@ -1561,7 +1561,7 @@ template <typename F, typename G> void cBoss::_PhaseTicker(const coreUintW iTime
         {
             // 
             const coreUint16 iTicksBefore = F_TO_UI(nLerpFunc(0.0f, 1.0f, CLAMP01(oTimer.GetValue(CORE_TIMER_GET_NORMAL))) * I_TO_F(iTicks));
-            oTimer.Update((RoundFreq(fRate) + CORE_MATH_PRECISION) * RCP(I_TO_F(iTicks)));
+            oTimer.Update((RoundFreq(fRate) + EPSILON) * RCP(I_TO_F(iTicks)));
             const coreUint16 iTicksAfter  = F_TO_UI(nLerpFunc(0.0f, 1.0f, CLAMP01(oTimer.GetValue(CORE_TIMER_GET_NORMAL))) * I_TO_F(iTicks));
 
             // 
@@ -1580,7 +1580,7 @@ template <typename F, typename G> void cBoss::_PhaseTicker(const coreUintW iTime
             ASSERT(fRate <= FRAMERATE_MIN)
 
             // 
-            if(oTimer.Update(RoundFreq(fRate) + CORE_MATH_PRECISION)) nUpdateFunc(oTimer.GetCurLoops() - 1u, false);
+            if(oTimer.Update(RoundFreq(fRate) + EPSILON)) nUpdateFunc(oTimer.GetCurLoops() - 1u, false);
         }
     }
     while(m_bControlAgain);

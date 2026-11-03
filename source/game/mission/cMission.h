@@ -467,10 +467,10 @@ protected:
     template <typename T, typename F> RETURN_RESTRICT cEnemySquad* _AddSquad(const coreUint16 iCodeLine, const coreUint8 iNum, F&& nInitFunc);   // [](cEnemySquad* OUTPUT pSquad) -> void
 
     // 
-    inline coreBool _UpdateWait() {m_fStageWait.UpdateMax(-1.0f, 0.0f); return !m_fStageWait;}
+    inline coreBool _UpdateWait() {m_fStageWait.UpdateMax0(-1.0f); return !m_fStageWait;}
 
     // 
-    static inline coreBool _Tick(const coreFloat fTime, const coreFloat fTimeOld, const coreFloat fFactor, const coreFloat fOffset) {return (s_iTick = F_TO_UI(fTime * (fFactor + CORE_MATH_PRECISION) - fOffset) - 1u) != coreUint16(F_TO_UI(fTimeOld * (fFactor + CORE_MATH_PRECISION) - fOffset) - 1u);}
+    static inline coreBool _Tick(const coreFloat fTime, const coreFloat fTimeOld, const coreFloat fFactor, const coreFloat fOffset) {return (s_iTick = F_TO_UI(fTime * (fFactor + EPSILON) - fOffset) - 1u) != coreUint16(F_TO_UI(fTimeOld * (fFactor + EPSILON) - fOffset) - 1u);}
 
     // 
     static constexpr coreBool _TakeRange(const coreUint8 iFrom, const coreUint8 iTo, const coreUint8* piIndexList, const coreUintW iSize);

@@ -164,7 +164,7 @@ template <typename F> void cMsgBox::__ShowMessage(const coreChar* pcText, F&& nC
     if(pcText[0])
     {
         m_vBoxSize = coreVector2(0.0f,0.0f);
-        m_Msg.RetrieveDesiredSize([this](const coreVector2 vSize)
+        m_Msg.RetrieveTextSize([this](const coreVector2 vSize)
         {
             m_vBoxSize = coreVector2(MAX(vSize.x + 0.1f, 0.55f), 0.25f);
         });

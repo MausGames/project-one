@@ -43,7 +43,7 @@ cFinishMenu::cFinishMenu()noexcept
 
     for(coreUintW i = 0u; i < MENU_FINISH_PARTS; ++i)
     {
-        const coreFloat fSide = i ? 1.0f : -1.0f;
+        const coreFloat fSide = POS(i);
 
         m_aTotalPart[i].Construct  (MENU_FONT_STANDARD_3, MENU_OUTLINE_SMALL);
         m_aTotalPart[i].SetPosition(m_TotalValue.GetPosition() + coreVector2(fSide * 0.36f, 0.0f));

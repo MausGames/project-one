@@ -1055,9 +1055,9 @@ void cReplayMenu::LoadDetails(const coreUintW iIndex)
     m_aDetailScore[1].SetText(PRINT("%'u",      iTotalScore));
     m_aDetailTime [1].SetText(PRINT("%.1f %+d", fTime, iShift));
 
-    m_DetailTitle.RetrieveDesiredSize([this](const coreVector2 vSize)
+    m_DetailTitle.RetrieveTextSize([this](const coreVector2 vSize)
     {
-        m_DetailTitleSmall.RetrieveDesiredSize([=, this](const coreVector2 vSize2)
+        m_DetailTitleSmall.RetrieveTextSize([=, this](const coreVector2 vSize2)
         {
             const coreBool bBig  = (vSize .x > m_DetailSelection.GetSize().x - m_DetailSelection.GetSize().y * 2.0f);
             const coreBool bBig2 = (vSize2.x > m_DetailSelection.GetSize().x - m_DetailSelection.GetSize().y * 2.0f);
@@ -1358,7 +1358,7 @@ void cReplayMenu::__UpdateList(const coreBool bReset)
     }
 
     // 
-    m_ReplayBox.SetMaxOffset(0.05f * I_TO_F(iRealNum) - m_ReplayBox.GetSize().y - CORE_MATH_PRECISION);
+    m_ReplayBox.SetMaxOffset(0.05f * I_TO_F(iRealNum) - m_ReplayBox.GetSize().y - EPSILON);
     m_ReplayBox.Move();
 
     // 

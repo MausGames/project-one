@@ -624,7 +624,7 @@ void cHarenaMission::__SetupOwn()
                 }
                 else if(i < 126u)
                 {
-                    const coreVector2 vPos = coreVector2(((i - 124u) % 2u) ? -0.6f : 0.6f, 0.6f);
+                    const coreVector2 vPos = coreVector2(NEG((i - 124u) % 2u) * 0.6f, 0.6f);
 
                     pEnemy->SetPosition(coreVector3(vPos * FOREGROUND_AREA, 0.0f));
                 }
@@ -1109,7 +1109,7 @@ void cHarenaMission::__SetupOwn()
                             case 4u: iStep = 5u; break;
                             case 5u: iStep = 3u; break;
                             }
-                            if(i < 6u) avPosTo[i] = coreVector2::Direction(DEG_TO_RAD(I_TO_F(iStep) * 60.0f + 90.0f + CORE_MATH_PRECISION)) * 0.95f;
+                            if(i < 6u) avPosTo[i] = coreVector2::Direction(DEG_TO_RAD(I_TO_F(iStep) * 60.0f + 90.0f + EPSILON)) * 0.95f;
 
                             if((iPoints == 1u) && (i == 1u)) vSpawnPos = avPosFrom[i];
                             m_Tiger.KillHelper(ELEMENT_BLUE, false);
@@ -1119,7 +1119,7 @@ void cHarenaMission::__SetupOwn()
                     {
                         if(iPoints < 1u)
                         {
-                            if(i < 1u) avPosTo[i] = coreVector2(0.0f, (iIteration % 2u) ? 0.5f : -0.5f);
+                            if(i < 1u) avPosTo[i] = coreVector2(0.0f, POS(iIteration % 2u) * 0.5f);
                         }
                         else if(iPoints < 5u)
                         {
@@ -1132,7 +1132,7 @@ void cHarenaMission::__SetupOwn()
                             case 2u: iStep = 3u; break;
                             case 3u: iStep = 1u; break;
                             }
-                            if(i < 4u) avPosTo[i] = coreVector2(1.0f, (iIteration % 2u) ? -1.0f : 1.0f) * (I_TO_F(iStep) - 1.5f) * 0.5f;
+                            if(i < 4u) avPosTo[i] = coreVector2(1.0f, NEG(iIteration % 2u)) * (I_TO_F(iStep) - 1.5f) * 0.5f;
                         }
                         else if(iPoints < 9u)
                         {
@@ -1147,7 +1147,7 @@ void cHarenaMission::__SetupOwn()
                             case 4u: iStep = 2u; break;
                             case 5u: iStep = 1u; break;
                             }
-                            if(i < 6u) avPosTo[i] = coreVector2((iStep % 2u) ? 1.0f : -1.0f, I_TO_F(iStep / 2u) - 1.0f) * 0.7f;
+                            if(i < 6u) avPosTo[i] = coreVector2(POS(iStep % 2u), I_TO_F(iStep / 2u) - 1.0f) * 0.7f;
                         }
                         else if(iPoints < 23u)
                         {
@@ -1164,7 +1164,7 @@ void cHarenaMission::__SetupOwn()
                             case 6u: iStep = 1u; break;
                             case 7u: iStep = 5u; break;
                             }
-                            avPosTo[i] = coreVector2::Direction(DEG_TO_RAD(I_TO_F(iStep) * 45.0f + 22.5f + CORE_MATH_PRECISION)) * 0.95f;
+                            avPosTo[i] = coreVector2::Direction(DEG_TO_RAD(I_TO_F(iStep) * 45.0f + 22.5f + EPSILON)) * 0.95f;
                         }
                         else
                         {
@@ -1707,10 +1707,10 @@ void cHarenaMission::__SetupOwn()
                         case 3u: fOffset = -1.0f; break;
                         }
 
-                        const coreFloat fSide = (((i - 8u) / 2u) % 2u) ? -1.0f : 1.0f;
+                        const coreFloat fSide = NEG(((i - 8u) / 2u) % 2u);
 
                         vPos = coreVector2( fSide,      fOffset) * fDistance * 2.0f;
-                        vDir = coreVector2(-fSide, SIGN(fOffset)).Normalized() * ((i % 2u) ? 1.0f : -1.0f);
+                        vDir = coreVector2(-fSide, SIGN(fOffset)).Normalized() * POS(i % 2u);
                     }
                 }
                 else
@@ -1748,7 +1748,7 @@ void cHarenaMission::__SetupOwn()
                     else if(i < 46u)
                     {
                         vPos = coreVector2(FmodRange(fLifeTime - I_TO_F(i - 40u) * (2.6f/6.0f), -1.3f, 1.3f), ((i - 40u) % 2u) ? fDistance2 : -fDistance2);
-                        vDir = coreVector2(-1.0f, ((i - 40u) % 2u) ? -1.0f : 1.0f).Normalized();
+                        vDir = coreVector2(-1.0f, NEG((i - 40u) % 2u)).Normalized();
                     }
                     else if(i < 52u)
                     {
@@ -2203,10 +2203,10 @@ void cHarenaMission::__SetupOwn()
                 cEnemy*         pChild = nTakeChildFunc(0u, 1u);
                 const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
-                const coreFloat   fOff = (s_iTick < 15u) ? 1.0f : -1.0f;
+                const coreFloat   fOff = POS(s_iTick < 15u);
                 const coreVector2 vPos = coreVector2(fOff, 1.2f) * FOREGROUND_AREA;
                 const coreVector2 vAim = (g_pGame->FindPlayerDual((s_iTick < 15u) ? 0u : 1u)->GetPosition().xy() - vPos).Normalized();
-                const coreVector2 vDir = (vAim + vAim.Rotated90() * (0.05f * ((s_iTick % 2u) ? -1.0f : 1.0f))).Normalized();
+                const coreVector2 vDir = (vAim + vAim.Rotated90() * (0.05f * NEG(s_iTick % 2u))).Normalized();
 
                 pChild->SetPosition(coreVector3(vPos, 0.0f));
 
@@ -2289,7 +2289,7 @@ void cHarenaMission::__SetupOwn()
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = (I_TO_F(j % 16u) - 7.5f) * 0.1375f;
-                    const coreVector2 vPos = coreVector2(fOff, (j < 16u) ? 1.2f : -1.2f) * FOREGROUND_AREA;
+                    const coreVector2 vPos = coreVector2(fOff, POS(j < 16u) * 1.2f) * FOREGROUND_AREA;
                     const coreVector2 vAim = (g_pGame->FindPlayerDual((j < 16u) ? 0u : 1u)->GetPosition().xy() - vPos).Normalized();
 
                     pChild->SetPosition(coreVector3(vPos, 0.0f));
@@ -2377,8 +2377,8 @@ void cHarenaMission::__SetupOwn()
             }
             else if(i < 15u)
             {
-                const coreVector2 vFactor = coreVector2(1.0f, (i == 4u || i == 6u || i == 7u) ? -1.0f : 1.0f);
-                const coreVector2 vOffset = coreVector2((i == 1u || i == 2u || i == 4u || i == 6u || i == 7u) ? ((i % 2u) ? 0.75f : -0.75f) : 0.0f, 0.0f);
+                const coreVector2 vFactor = coreVector2(1.0f, NEG(i == 4u || i == 6u || i == 7u));
+                const coreVector2 vOffset = coreVector2((i == 1u || i == 2u || i == 4u || i == 6u || i == 7u) ? (POS(i % 2u) * 0.75f) : 0.0f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2409,7 +2409,7 @@ void cHarenaMission::__SetupOwn()
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreVector2 vAim = pEnemy->GetDirection().xy();
-                    const coreVector2 vDir = (vAim + vAim.Rotated90() * (0.05f * ((s_iTick % 2u) ? -1.0f : 1.0f))).Normalized();
+                    const coreVector2 vDir = (vAim + vAim.Rotated90() * (0.05f * NEG(s_iTick % 2u))).Normalized();
 
                     pChild->SetPosition(pEnemy->GetPosition());
 
@@ -2429,7 +2429,7 @@ void cHarenaMission::__SetupOwn()
 
                         pChild->SetPosition(pEnemy->GetPosition());
 
-                        aiVector[iIndex] = coreVector2(((I_TO_F(j) / 20.0f) + CORE_MATH_PRECISION) * (2.0f*PI) * ((s_iTick % 3u) ? 1.0f : -1.0f), 0.0f).PackFloat2x16();
+                        aiVector[iIndex] = coreVector2(((I_TO_F(j) / 20.0f) + EPSILON) * (2.0f*PI) * POS(s_iTick % 3u), 0.0f).PackFloat2x16();
                     }
 
                     g_pSpecialEffects->PlaySound(pEnemy->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2447,7 +2447,7 @@ void cHarenaMission::__SetupOwn()
 
                         pChild->SetPosition(pEnemy->GetPosition());
 
-                        aiVector[iIndex] = coreVector2(((I_TO_F(j) / 10.0f) + CORE_MATH_PRECISION) * (2.0f*PI) * -1.0f, 12.0f).PackFloat2x16();
+                        aiVector[iIndex] = coreVector2(((I_TO_F(j) / 10.0f) + EPSILON) * (2.0f*PI) * -1.0f, 12.0f).PackFloat2x16();
                     }
                 }
                 else if(i == 8u)
@@ -2463,7 +2463,7 @@ void cHarenaMission::__SetupOwn()
 
                             pChild->SetPosition(pEnemy->GetPosition());
 
-                            aiVector[iIndex] = coreVector2(((I_TO_F(j) / I_TO_F(je)) + CORE_MATH_PRECISION) * (2.0f*PI) * ((k % 2u) ? 1.0f : -1.0f), (12.0f + 6.0f * I_TO_F(k)) * 1.6f).PackFloat2x16();
+                            aiVector[iIndex] = coreVector2(((I_TO_F(j) / I_TO_F(je)) + EPSILON) * (2.0f*PI) * POS(k % 2u), (12.0f + 6.0f * I_TO_F(k)) * 1.6f).PackFloat2x16();
                         }
                     }
                 }
@@ -2478,7 +2478,7 @@ void cHarenaMission::__SetupOwn()
 
                             pChild->SetPosition(pEnemy->GetPosition());
 
-                            aiVector[iIndex] = coreVector2(((I_TO_F(j) / I_TO_F(je)) + CORE_MATH_PRECISION) * (2.0f*PI) * ((k == 0u) ? 1.0f : -1.0f), 12.0f + 6.0f * I_TO_F(k)).PackFloat2x16();
+                            aiVector[iIndex] = coreVector2(((I_TO_F(j) / I_TO_F(je)) + EPSILON) * (2.0f*PI) * POS(k == 0u), 12.0f + 6.0f * I_TO_F(k)).PackFloat2x16();
                         }
                     }
                 }
@@ -3254,7 +3254,7 @@ void cHarenaMission::__SetupOwn()
             /*
             STAGE_LIFETIME(pEnemy, 1.0f, 0.2f * I_TO_F(i % 4u))
 
-            const coreVector2 vFactor = coreVector2((i < 4u) ? -1.0f : 1.0f, 1.0f);
+            const coreVector2 vFactor = coreVector2(NEG(i < 4u), 1.0f);
             const coreVector2 vOffset = coreVector2(0.0f, (i == 8u) ? 0.0f : (0.4f - 0.4f * I_TO_F(i % 4u)));
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);

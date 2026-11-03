@@ -434,7 +434,7 @@ void cCholBoss::__MoveOwn()
             {
                 if((j % 4u) < (g_pGame->IsEasy() ? 2u : 1u)) continue;
 
-                const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j + (bFlip ? 2u : 0u)) * 4.5f + 90.0f) * (bFlip ? -1.0f : 1.0f));
+                const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j + (bFlip ? 2u : 0u)) * 4.5f + 90.0f) * NEG(bFlip));
                 const coreFloat   fSpeed = 1.0f + 0.06f * (I_TO_F(j % 4u) - 1.0f);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.8f);
@@ -452,7 +452,7 @@ void cCholBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, g_pGame->IsEasy() ? 0.35f : 0.6f, LERP_LINEAR)
         {
-            const coreFloat fSide = (m_aiCounter[INCURSION_COUNT] & 0x04) ? -1.0f : 1.0f;
+            const coreFloat fSide = NEG(m_aiCounter[INCURSION_COUNT] & 0x04);
 
             coreVector2 vTarget;
             switch(m_aiCounter[INCURSION_COUNT] % 4)
@@ -1468,7 +1468,7 @@ void cCholBoss::__MoveOwn()
                 {
                     const coreVector2 vPos = pPlayer->GetPosition().xy();
 
-                    if(vPos.y <= vPlayerAreaFrom.y + CORE_MATH_PRECISION)
+                    if(vPos.y <= vPlayerAreaFrom.y + EPSILON)
                     {
                         pPlayer->TakeDamage(5, ELEMENT_NEUTRAL, vPos);
                         fWallTarget = -1.0f;
@@ -1522,7 +1522,7 @@ void cCholBoss::__MoveOwn()
     {
         cLodObject& oWing = m_aWing[i];
 
-        const coreFloat fSide = (i < 2u) ? 1.0f : -1.0f;
+        const coreFloat fSide = POS(i < 2u);
 
         const coreVector2 vBodyDirNorm = vBodyDir.xy().Normalized();
 
@@ -1580,7 +1580,7 @@ void cCholBoss::__MoveOwn()
             case 11u:
             case 21u:
                 {
-                    const coreVector2 vTarget = bThrow2 ? (coreVector2(((i % 2u) ? 0.75f : 0.25f) * ((i < 2u) ? 1.0f : -1.0f), -1.3f) * FOREGROUND_AREA) : this->NearestPlayerDual((i < 2u) ? 0u : 1u)->GetPosition().xy();
+                    const coreVector2 vTarget = bThrow2 ? (coreVector2(((i % 2u) ? 0.75f : 0.25f) * POS(i < 2u), -1.3f) * FOREGROUND_AREA) : this->NearestPlayerDual((i < 2u) ? 0u : 1u)->GetPosition().xy();
                     const coreVector2 vAim    = (vTarget - oWing.GetPosition().xy()).Normalized();
 
                     const coreVector2 vNewDir = SmoothAim(oWing.GetDirection().xy(), vAim, bThrow2 ? 1.0f : 5.0f);   // # no rota
@@ -1797,7 +1797,7 @@ void cCholBoss::__MoveOwn()
                 {
                     const coreFloat fTime  = CLAMP01(m_afWingTime[i] - I_TO_F(i) * 0.3f);
 
-                    const coreVector2 vNewPos = coreVector2(((i % 2u) ? 1.0f : -1.0f) * ((i < 2u) ? 2.0f : 1.0f) * 0.4f, LERPBR(-1.5f, 1.7f, fTime)) * FOREGROUND_AREA;
+                    const coreVector2 vNewPos = coreVector2(POS(i % 2u) * ((i < 2u) ? 2.0f : 1.0f) * 0.4f, LERPBR(-1.5f, 1.7f, fTime)) * FOREGROUND_AREA;
                     const coreVector2 vNewDir = coreVector2(0.0f,1.0f);
                     const coreVector2 vNewOri = coreVector2::Direction((2.0f*PI) * m_afWingTime[i]);
 
@@ -1811,7 +1811,7 @@ void cCholBoss::__MoveOwn()
             case 91u:
                 {
                     const coreFloat fTime  = CLAMP01(m_afWingTime[i] - I_TO_F(i) * 0.3f);
-                    const coreFloat fSide2 = (i % 2u) ? 1.0f : -1.0f;
+                    const coreFloat fSide2 = POS(i % 2u);
 
                     const coreVector2 vNewPos = coreVector2(LERPBR(-1.5f, 1.7f, fTime) * fSide2, (1.5f - I_TO_F(i)) * 0.4f) * FOREGROUND_AREA;
                     const coreVector2 vNewDir = coreVector2(fSide2, 0.0f);
@@ -1842,8 +1842,8 @@ void cCholBoss::__MoveOwn()
             {
                 const coreFloat fLocal = m_fPush - 0.0f;
 
-                coreVector2       vPos = coreVector2((I_TO_F(i) - 1.5f) * 0.55f, 1.07f * (TriangleWave(fLocal * 2.125f + 0.125f) * 2.0f - 1.0f) * ((i % 2u) ? 1.0f : -1.0f));
-                const coreVector2 vDir = coreVector2((i < 2u) ? 1.0f : -1.0f, 0.0f);
+                coreVector2       vPos = coreVector2((I_TO_F(i) - 1.5f) * 0.55f, 1.07f * (TriangleWave(fLocal * 2.125f + 0.125f) * 2.0f - 1.0f) * POS(i % 2u));
+                const coreVector2 vDir = coreVector2(POS(i < 2u), 0.0f);
 
                 vPos += coreVector2(LERPB(SIGN(vPos.x), 0.0f, MIN1(m_fPhaseTime)), 0.0f);
 
@@ -1858,7 +1858,7 @@ void cCholBoss::__MoveOwn()
                 const coreVector2 vRota  = coreVector2::Direction(fAngle);
 
                 const coreVector2 vPos = vRota * ((I_TO_F(i) - 1.5f) * 0.55f);
-                const coreVector2 vDir = vRota * ((i < 2u) ? -1.0f : 1.0f);
+                const coreVector2 vDir = vRota * NEG(i < 2u);
 
                 oWing.SetPosition (coreVector3(vPos * FOREGROUND_AREA, 0.0f));
                 oWing.SetDirection(coreVector3(vDir.InvertedX(),       0.0f));
@@ -1867,7 +1867,7 @@ void cCholBoss::__MoveOwn()
             {
                 const coreFloat fLocal = MIN1(m_fPush - 2.0f);
 
-                const coreFloat   fFrom  = ((i == 1u || i == 3u) ? (-7.5f*PI) : (8.5f*PI)) * ((i < 2u) ? -1.0f : 1.0f);
+                const coreFloat   fFrom  = ((i == 1u || i == 3u) ? (-7.5f*PI) : (8.5f*PI)) * NEG(i < 2u);
                 const coreFloat   fTo    = vDir3.xy().Angle();
                 const coreFloat   fAngle = LERP(fFrom, fTo, fLocal);
                 const coreVector2 vRota  = coreVector2::Direction(fAngle);
@@ -1912,8 +1912,7 @@ void cCholBoss::__MoveOwn()
     // 
     if(m_Fire.IsEnabled(CORE_OBJECT_ENABLE_MOVE))
     {
-        if(m_bFireActive) m_fFireFade.UpdateMin( 3.0f, 1.0f);
-                     else m_fFireFade.UpdateMax(-4.0f, 0.0f);
+        m_fFireFade.UpdateClamp01(m_bFireActive ? 3.0f : -4.0f);
 
         if(m_iFireType == 0u)
         {
@@ -1941,7 +1940,7 @@ void cCholBoss::__MoveOwn()
         coreObject3D* pWay = pMission->GetWay(i);
         if(!pWay->IsEnabled(CORE_OBJECT_ENABLE_MOVE) || !pMission->IsWayActive(i)) continue;
 
-        const coreVector2 vMove   = coreVector2(1.0f,0.0f) * (25.0f * TIME) * (((i % 12u) < 6u) ? 1.0f : -1.0f);
+        const coreVector2 vMove   = coreVector2(1.0f,0.0f) * (25.0f * TIME) * POS((i % 12u) < 6u);
         const coreVector2 vOldPos = pWay->GetPosition().xy();
         const coreVector2 vNewPos = vOldPos + ((i < 12u) ? vMove : vMove.yx());
 
@@ -1999,10 +1998,10 @@ void cCholBoss::__MoveOwn()
     {
         const coreFloat fOld = m_fCountdown;
 
-        m_fCountdown.UpdateMax(-1.0f / INTERFACE_BANNER_DURATION_SCORE_2, 0.0f);
+        m_fCountdown.UpdateMax0(-1.0f / INTERFACE_BANNER_DURATION_SCORE_2);
 
         const coreFloat fLerp  = STEP(0.0f, 0.5f, m_fCountdown);
-        const coreUint8 iMedal = F_TO_UI(LERP(I_TO_F(MEDAL_BRONZE), I_TO_F(MEDAL_MAX) - CORE_MATH_PRECISION, fLerp));
+        const coreUint8 iMedal = F_TO_UI(LERP(I_TO_F(MEDAL_BRONZE), I_TO_F(MEDAL_MAX) - EPSILON, fLerp));
         const coreChar* pcMain = fLerp ? PRINT("%.0f", LERPB(0.1f, I_TO_F(CHOL_FAKE_SCORE), fLerp)) : "FEHLER";
 
         if(g_pGame->GetInterface()->GetFakeEnd() == 1u)
@@ -2011,7 +2010,7 @@ void cCholBoss::__MoveOwn()
         }
 
         const coreFloat fLerpOld  = STEP(0.0f, 0.5f, fOld);
-        const coreUint8 iMedalOld = F_TO_UI(LERP(I_TO_F(MEDAL_BRONZE), I_TO_F(MEDAL_MAX) - CORE_MATH_PRECISION, fLerpOld));
+        const coreUint8 iMedalOld = F_TO_UI(LERP(I_TO_F(MEDAL_BRONZE), I_TO_F(MEDAL_MAX) - EPSILON, fLerpOld));
 
         const coreFloat fTickStep = 4.0f * (TIME ? RCP(ROUND(RCP(20.0f * TIME)) * TIME) : 20.0f);
         if(F_TO_UI(fLerpOld * fTickStep) > F_TO_UI(fLerp * fTickStep)) g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_EFFECT_ERROR);
@@ -2248,8 +2247,8 @@ void cCholBoss::__Impact(coreObject3D* OUTPUT pObject, const coreVector2 vPos, c
         pObject2->DefineProgram("effect_decal_single_program");
 
         // set object properties
-        pObject2->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-        pObject2->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+        pObject2->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+        pObject2->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
         pObject2->SetColor3   (coreVector3(0.0f,0.0f,0.0f));
 
         // add object to background or windscreen

@@ -76,7 +76,7 @@ cCombatText::cCombatText()noexcept
     
     // 
     //m_vOldDirection = g_pPostProcessing->GetDirection();
-    m_fOldSide      = (g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f;
+    m_fOldSide      = NEG(g_CurConfig.Game.iMirrorMode == 1u);
     
     
     const coreVector2 vGame  = g_pPostProcessing->GetDirection();
@@ -141,7 +141,7 @@ void cCombatText::Move()
         const coreUint8 iType = m_aiType[i];
 
         // update animation timer
-        fTime.UpdateMax(-1.0f, 0.0f);
+        fTime.UpdateMax0(-1.0f);
         if(!fTime) this->__RemoveOrder(&oLabel);
         
         coreVector2 vPosition;
@@ -207,7 +207,7 @@ void cCombatText::Move()
         }
 
         // 
-        oLabel.RetrieveDesiredSize([=, this](const coreVector2 vSize)
+        oLabel.RetrieveTextSize([=, this](const coreVector2 vSize)
         {
             m_aLabel[i].SetCenter(cCombatText::__RestrictCenter(vPosition, vSize, m_aLabel[i].GetCenter()));
         });
@@ -227,7 +227,7 @@ void cCombatText::Move()
         if(!HAS_BIT(m_iMarkerState, i))
         {
             // 
-            m_afMarkerAlpha[i].UpdateMax(-5.0f, 0.0f);
+            m_afMarkerAlpha[i].UpdateMax0(-5.0f);
             if(!m_afMarkerAlpha[i])
             {
                 // 
@@ -256,7 +256,7 @@ void cCombatText::Move()
     if(m_fBadgeTime)
     {
         // 
-        m_fBadgeTime.UpdateMax(-0.8f, 0.0f);
+        m_fBadgeTime.UpdateMax0(-0.8f);
 
         // 
         const coreVector2 vPosition  = coreVector2(m_BadgeIcon.GetPosition().x, LERPB(0.0f, 0.05f, 1.0f - m_fBadgeTime));
@@ -290,7 +290,7 @@ void cCombatText::Move()
     if(m_fTrophyTime)
     {
         // 
-        m_fTrophyTime.UpdateMax(-0.8f, 0.0f);
+        m_fTrophyTime.UpdateMax0(-0.8f);
 
         // 
         const coreVector2 vPosition  = coreVector2(m_TrophyIcon.GetPosition().x, LERPB(0.0f, 0.05f, 1.0f - m_fTrophyTime));
@@ -315,9 +315,7 @@ void cCombatText::Move()
     }
 
     // smoothly toggle combat text visibility (after forwarding, to allow overriding)
-    if(m_bVisible)
-         m_fAlpha.UpdateMin( 2.0f, 1.0f);
-    else m_fAlpha.UpdateMax(-2.0f, 0.0f);
+    m_fAlpha.UpdateClamp01(POS(m_bVisible) * 2.0f);
 }
 
 
@@ -475,7 +473,7 @@ void cCombatText::AttachMarker(const coreUintW iIndex, const coreChar* pcText, c
 void cCombatText::UpdateLayout()
 {
     // 
-    const coreFloat   fSide  = (g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f;
+    const coreFloat   fSide  = NEG(g_CurConfig.Game.iMirrorMode == 1u);
     const coreVector2 vFinal = CalcFinalDirection();
     
     
@@ -629,7 +627,7 @@ void cCombatText::__RemoveOrder(cGuiLabel* pLabel)
 coreVector2 cCombatText::__TransformPosition(const coreVector3 vPosition)
 {
     // 
-    const coreFloat   fSide  = (g_CurConfig.Game.iMirrorMode == 1u) ? -1.0f : 1.0f;
+    const coreFloat   fSide  = NEG(g_CurConfig.Game.iMirrorMode == 1u);
     const coreVector2 vFinal = CalcFinalDirection();
 
     // 

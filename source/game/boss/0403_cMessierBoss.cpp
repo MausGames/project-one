@@ -674,7 +674,7 @@ void cMessierBoss::__MoveOwn()
             if(this->__PhaseTicker(0u, 1.5f))
             {
                 const coreVector2 vPos  = this->GetPosition().xy();
-                const coreUintW   iStep = F_TO_UI(LERP(5.0f - CORE_MATH_PRECISION, 2.0f + CORE_MATH_PRECISION, STEP(2900.0f, 3500.0f - 100.0f, I_TO_F(iCurHealth))));
+                const coreUintW   iStep = F_TO_UI(LERP(5.0f - EPSILON, 2.0f + EPSILON, STEP(2900.0f, 3500.0f - 100.0f, I_TO_F(iCurHealth))));
 
                 for(coreUintW j = 80u; j--; )
                 {
@@ -727,7 +727,7 @@ void cMessierBoss::__MoveOwn()
                 {
                     if((j % 12u) < (g_pGame->IsEasy() ? 8u : 6u)) continue;
 
-                    const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 2.5f * ((m_iTick % 2u) ? -1.0f : 1.0f) + fBase));
+                    const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 2.5f * NEG(m_iTick % 2u) + fBase));
 
                     this->__AddBullet(0u, 1.0f + I_TO_F(j % 6u) * 0.07f, vPos,  vDir);
                     this->__AddBullet(0u, 1.0f + I_TO_F(j % 6u) * 0.07f, vPos, -vDir);
@@ -932,7 +932,7 @@ void cMessierBoss::__MoveOwn()
 
             if(!g_pGame->IsEasy())
             {
-                const coreFloat fSpeed = LERP(10.0f, CORE_MATH_PRECISION, I_TO_F(iCurHealth) / 1400.0f);
+                const coreFloat fSpeed = LERP(10.0f, EPSILON, I_TO_F(iCurHealth) / 1400.0f);
 
                 PHASE_CONTROL_TICKER(2u, 0u, fSpeed, LERP_LINEAR)
                 {
@@ -1329,8 +1329,7 @@ void cMessierBoss::__MoveOwn()
         m_fBubbleTime.Update(-0.2f * m_fTimeFactor);
 
         // 
-        if(m_bBubbleState) m_fBubbleAlpha.UpdateMin( 0.5f, 1.0f);
-                      else m_fBubbleAlpha.UpdateMax(-0.5f, 0.0f);
+        m_fBubbleAlpha.UpdateClamp01(POS(m_bBubbleState) * 0.5f);
 
         // 
         if(!m_fBubbleAlpha) this->__DisableBubble(false);
@@ -1475,7 +1474,7 @@ void cMessierBoss::__MoveOwn()
             //const coreVector2 vDir = coreVector2::Direction(I_TO_F(i) * (2.0f/4.0f)*PI + fLifeTime * ((i % 2u) ? 0.5f : 1.25f));
             //const coreFloat   fLen = LERPB(70.0f, 0.0f, CLAMP01((fLifeTime - 5.0f) * 0.1f)) + ((i % 2u) ? 42.0f : 22.0f);
             const coreVector2 vDir = coreVector2::Direction(I_TO_F(i) * (2.0f/4.0f)*PI + fLifeTime * ((i % 2u) ? 0.5f : 1.25f));
-            const coreFloat   fLen = LERPB(70.0f, 0.0f, CLAMP01((fLifeTime - 5.0f) * 0.1f)) + ((i % 2u) ? 142.0f : LERP(42.0f, 22.0f, 0.5f + 0.5f * SIN(fLifeTime)));
+            const coreFloat   fLen = LERPB(70.0f, 0.0f, CLAMP01((fLifeTime - 5.0f) * 0.1f)) + ((i % 2u) ? 142.0f : LERP(42.0f, 22.0f, SIN01(fLifeTime)));
 
             pEnemy->SetPosition(this->GetPosition() + coreVector3(vDir * fLen, 0.0f));
         }

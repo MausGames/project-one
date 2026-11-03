@@ -237,7 +237,7 @@ cSummaryMenu::cSummaryMenu()noexcept
 
         for(coreUintW j = 0u; j < MENU_SUMMARY_PARTS; ++j)
         {
-            const coreFloat fSide = j ? 1.0f : -1.0f;
+            const coreFloat fSide = POS(j);
 
             m_aaPart[i][j].Construct  (MENU_FONT_STANDARD_2, MENU_OUTLINE_SMALL);
             m_aaPart[i][j].SetPosition(m_aValue[i].GetPosition() + coreVector2(fSide * 0.36f, 0.0f));
@@ -258,7 +258,7 @@ cSummaryMenu::cSummaryMenu()noexcept
 
     for(coreUintW j = 0u; j < MENU_SUMMARY_PARTS; ++j)
     {
-        const coreFloat fSide = j ? 1.0f : -1.0f;
+        const coreFloat fSide = POS(j);
 
         m_aTotalPart[j].Construct  (MENU_FONT_STANDARD_3, MENU_OUTLINE_SMALL);
         m_aTotalPart[j].SetPosition(m_TotalValue.GetPosition() + coreVector2(fSide * 0.36f, 0.0f));
@@ -293,7 +293,7 @@ cSummaryMenu::cSummaryMenu()noexcept
 
         for(coreUintW j = 0u; j < MENU_SUMMARY_PARTS; ++j)
         {
-            const coreFloat fSide = j ? 1.0f : -1.0f;
+            const coreFloat fSide = POS(j);
 
             m_aaSegmentPart[i][j].Construct  (MENU_FONT_STANDARD_3, MENU_OUTLINE_SMALL);
             m_aaSegmentPart[i][j].SetPosition(m_aaSegmentValue[i][0].GetPosition() + coreVector2(fSide * 0.36f, 0.0f));
@@ -895,7 +895,7 @@ void cSummaryMenu::Move()
                 {
                     if(m_aPerfect[i].IsEnabled(CORE_OBJECT_ENABLE_ALL))
                     {
-                        m_afSignalTime[i].UpdateMin(0.7f, 1.0f);
+                        m_afSignalTime[i].UpdateMin1(0.7f);
                         const coreFloat fTime = BLENDB(m_afSignalTime[i]);
 
                         m_aPerfect[i].SetPosition(m_aValue[i].GetPosition() + coreVector2(0.0f, fTime * 0.05f));
@@ -1161,9 +1161,9 @@ void cSummaryMenu::Move()
                 }
             }
 
-            m_aTitle[0].RetrieveDesiredSize([this](const coreVector2 vSize1)
+            m_aTitle[0].RetrieveTextSize([this](const coreVector2 vSize1)
             {
-                m_aTitle[1].RetrieveDesiredSize([&](const coreVector2 vSize2)
+                m_aTitle[1].RetrieveTextSize([&](const coreVector2 vSize2)
                 {
                     const coreFloat fDiff = vSize1.x - vSize2.x;
 

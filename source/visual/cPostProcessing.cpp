@@ -156,8 +156,7 @@ void cPostProcessing::Render()
         m_Black.Render();
 
         // 
-        if(g_bOverdrawMode) m_fOverdrawAlpha.UpdateMax(-1.0f, 0.0f);
-                       else m_fOverdrawAlpha.UpdateMin( 1.0f, 1.0f);
+        m_fOverdrawAlpha.UpdateClamp01(NEG(g_bOverdrawMode) * 1.0f);
 
         if(g_bOverdrawMode)
         {
@@ -208,7 +207,7 @@ void cPostProcessing::Move()
 {
     if(m_fReset)
     {
-        m_fReset.UpdateMax(-0.6f, 0.0f);
+        m_fReset.UpdateMax0(-0.6f);
 
         const coreFloat fLerp = m_fReset ? (1.0f - BLENDS(m_fReset)) : 1.0f;
 
@@ -217,8 +216,7 @@ void cPostProcessing::Move()
     }
     
     // 
-    if(m_bSplitScreen) m_fSplitScreenValue.UpdateMin( 3.0f, 1.0f);
-                  else m_fSplitScreenValue.UpdateMax(-3.0f, 0.0f);
+    m_fSplitScreenValue.UpdateClamp01(POS(m_bSplitScreen) * 3.0f);
 
     // 
     if(!g_pMenu->IsPaused()) m_fAnimation.UpdateMod(1.0f, 10.0f);
@@ -375,7 +373,7 @@ void cPostProcessing::Reset()
 void cPostProcessing::UpdateLayout()
 {
     // 
-    this->SetSize(coreVector2(g_CurConfig.Game.iMirrorMode ? -1.0f : 1.0f, 1.0f));
+    this->SetSize(coreVector2(NEG(g_CurConfig.Game.iMirrorMode), 1.0f));
 
     // 
     switch(g_CurConfig.Game.iGameDirection)
@@ -450,7 +448,7 @@ void cPostProcessing::__UpdateInterior()
         // 
         for(coreUintW i = 0u; i < POST_INTERIORS; ++i)
         {
-            const coreVector2 vOffset = this->GetDirection().Rotated90().InvertedY() * (this->GetSize().x * (i ? 0.25f : -0.25f));
+            const coreVector2 vOffset = this->GetDirection().Rotated90().InvertedY() * (this->GetSize().x * POS(i) * 0.25f);
 
             m_aInterior[i].SetPosition (this->GetPosition () + vShakeInterior + vOffset);
             m_aInterior[i].SetSize     (this->GetSize     () * coreVector2(0.5f,1.0f));
@@ -514,7 +512,7 @@ void cPostProcessing::__UpdateWall()
     // 
     for(coreUintW i = 0u; i < POST_WALLS; ++i)
     {
-        const coreVector2 vTurn = ((i < 2u) ? vFlip.yx() : vFlip) * ((i % 2u) ? 1.0f : -1.0f) * vSwap;
+        const coreVector2 vTurn = ((i < 2u) ? vFlip.yx() : vFlip) * POS(i % 2u) * vSwap;
         const coreFloat   fMove = ((i < 2u) ? vSize.y    :  1.1f) - m_afOffset[(i + iAdd + iAdd2) % POST_WALLS];
 
         m_aWall[i].SetPosition (vTurn *  fMove - vShakeWall);
@@ -534,7 +532,7 @@ void cPostProcessing::__UpdateSeparator()
     if(m_fSplitScreenValue)
     {
         // 
-        const coreFloat fValue = (m_fSplitScreenValue == 1.0f) ? 1.0f : BLENDB(m_fSplitScreenValue);
+        const coreFloat fValue = (m_fSplitScreenValue == 1.0f) ? 1.0f : BLENDB(m_fSplitScreenValue.Get());
 
         // 
         m_Separator.SetSize     (coreVector2(LERP(0.1f, 0.01f, fValue), 1.0f));

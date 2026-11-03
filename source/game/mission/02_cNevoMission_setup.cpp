@@ -693,7 +693,7 @@ void cNevoMission::__SetupOwn()
             {
                 for(coreUintW i = 0u; i < 12u; ++i)
                 {
-                    const coreFloat fMove = (((i % 3u) == 1u) ? -1.0f : 1.0f) * 12.0f * TIME;
+                    const coreFloat fMove = NEG((i % 3u) == 1u) * 12.0f * TIME;
 
                     coreVector2 vNewPos = m_aTileRaw[i].GetPosition().xy() + coreVector2(0.0f, fMove);
 
@@ -967,7 +967,7 @@ void cNevoMission::__SetupOwn()
 
             STAGE_REPEAT(pPath1->GetTotalDistance())
 
-            const coreVector2 vFactor = coreVector2(((i % 10u) < 5u) ? 1.0f : -1.0f, ((i % 30u) < 20u) ? 1.0f : -1.0f);
+            const coreVector2 vFactor = coreVector2(POS((i % 10u) < 5u), POS((i % 30u) < 20u));
             const coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
             pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -1230,7 +1230,7 @@ void cNevoMission::__SetupOwn()
                         oBomb.SetPosition(coreVector3(oBomb.GetPosition().xy() + avMove[i] * TIME, 0.0f));
                         avMove[i] *= FrictionFactor(1.5f);
 
-                        if(iType == 2u) oBomb.SetDirection(coreVector3(coreVector2::Direction(fTime * ((i % 2u) ? 1.0f : -1.0f)), 0.0f));
+                        if(iType == 2u) oBomb.SetDirection(coreVector3(coreVector2::Direction(fTime * POS(i % 2u)), 0.0f));
                     }
                     else if(iType == 3u)   // linear movement
                     {
@@ -1334,7 +1334,7 @@ void cNevoMission::__SetupOwn()
                         m_aBombRaw[iIndex].SetPosition (coreVector3(vTarget,  0.0f));
                         m_aBombRaw[iIndex].SetDirection(coreVector3(0.0f,1.0f,0.0f));
 
-                        avMove[iIndex] = coreVector2(-1.2f * FOREGROUND_AREA.y, 0.9f * FOREGROUND_AREA.y) * (((iWallCount % 4u) < 2u) ? 1.0f : -1.0f);
+                        avMove[iIndex] = coreVector2(-1.2f * FOREGROUND_AREA.y, 0.9f * FOREGROUND_AREA.y) * POS((iWallCount % 4u) < 2u);
                         aiType[iIndex] = (iWallCount % 2u) ? 6u : 7u;
                     }
                 }
@@ -1352,7 +1352,7 @@ void cNevoMission::__SetupOwn()
                         m_aBombRaw[iIndex].SetPosition (coreVector3(HIDDEN_POS.x, vTarget.y, 0.0f));
                         m_aBombRaw[iIndex].SetDirection(coreVector3(0.0f,1.0f,0.0f));
 
-                        avMove[iIndex] = coreVector2(((iWallCount % 2u) ? -1.2f : 1.2f) * FOREGROUND_AREA.x, vTarget.x);
+                        avMove[iIndex] = coreVector2(NEG(iWallCount % 2u) * 1.2f * FOREGROUND_AREA.x, vTarget.x);
                         aiType[iIndex] = 6u;
                     };
 
@@ -1908,7 +1908,7 @@ void cNevoMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 8u) ? 0.5f : ((i < 12u) ? 0.0f : ((i < 24u) ? ((I_TO_F((((i - 12u) / 3u) * 2u + 1u) % 5u) - 1.5f) * 0.5f) : ((I_TO_F(((i - 24u) / 4u) % 2u) - 0.5f) * ((i < 32u) ? 0.8f : -0.8f) + (I_TO_F((i - 24u) % 4u) - 1.5f) * 0.2f * fDistance))), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 8u) ? 0.5f : ((i < 12u) ? 0.0f : ((i < 24u) ? ((I_TO_F((((i - 12u) / 3u) * 2u + 1u) % 5u) - 1.5f) * 0.5f) : ((I_TO_F(((i - 24u) / 4u) % 2u) - 0.5f) * (POS(i < 32u) * 0.8f) + (I_TO_F((i - 24u) % 4u) - 1.5f) * 0.2f * fDistance))), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -1928,7 +1928,7 @@ void cNevoMission::__SetupOwn()
 
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2((i < 48u) ? ((((i - 40u) / 2u) % 2u) ? -1.0f : 1.0f) : 1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2((i < 48u) ? NEG(((i - 40u) / 2u) % 2u) : 1.0f, 1.0f);
                 const coreVector2 vOffset = coreVector2((i < 48u) ? (((i - 40u) % 2u) ? 0.25f : -0.75f) * (2.0f/3.0f) : ((I_TO_F((i - 48u) % 2u) + ((((i - 48u) / 4u) % 2u) ? 1.5f : -2.5f)) * 0.2f * fDistance), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
@@ -1943,9 +1943,9 @@ void cNevoMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, 2.1f, 0.0f)
 
-                const coreFloat fBreath = 0.2f * fDistance + 0.03f * (0.5f + 0.5f * SIN(m_fStageSubTime * 2.0f + I_TO_F(i)));
+                const coreFloat fBreath = 0.2f * fDistance + 0.03f * SIN01(m_fStageSubTime * 2.0f + I_TO_F(i));
 
-                const coreVector2 vFactor = coreVector2((((i - 64u) % 4u) < 2u) ? -1.0f : 1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(NEG(((i - 64u) % 4u) < 2u), 1.0f);
                 const coreVector2 vOffset = coreVector2(I_TO_F((i - 64u) % 4u) - 1.5f, I_TO_F((i - 64u) / 4u) - 1.5f) * fBreath;
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset, fLifeTime);   // # no factor multiplication
@@ -1954,9 +1954,9 @@ void cNevoMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, 2.1f, 0.0f)
 
-                const coreFloat fBreath = 0.2f * fDistance + 0.03f * (0.5f + 0.5f * SIN(m_fStageSubTime * 2.0f + I_TO_F(i)));
+                const coreFloat fBreath = 0.2f * fDistance + 0.03f * SIN01(m_fStageSubTime * 2.0f + I_TO_F(i));
 
-                const coreVector2 vFactor = coreVector2((((i - 80u) % 6u) < 3u) ? -1.0f : 1.0f, 1.0f);
+                const coreVector2 vFactor = coreVector2(NEG(((i - 80u) % 6u) < 3u), 1.0f);
                 const coreVector2 vOffset = coreVector2(I_TO_F((i - 80u) % 6u) - 2.5f, I_TO_F((i - 80u) / 6u) - 2.5f) * fBreath;
 
                 pEnemy->DefaultMovePath(pPath3, vFactor, vOffset, fLifeTime);   // # no factor multiplication
@@ -2335,7 +2335,7 @@ void cNevoMission::__SetupOwn()
                 if(STAGE_TICK_LIFETIME(6.0f * fAttackSpeed, 0.0f) && (((s_iTick + 7u) % 8u) < ((i == 0u) ? 1u : 2u)))
                 {
                     const coreVector2 vPos  = pEnemy->GetPosition ().xy();
-                    const coreFloat   fBase = pEnemy->GetDirection().xy().Angle() + ((i == 0u) ? 0.0f : DEG_TO_RAD((s_iTick % 2u) ? 7.0f : -7.0f));
+                    const coreFloat   fBase = pEnemy->GetDirection().xy().Angle() + ((i == 0u) ? 0.0f : DEG_TO_RAD(POS(s_iTick % 2u) * 7.0f));
 
                     for(coreUintW j = 5u; j--; )
                     {
@@ -2352,7 +2352,7 @@ void cNevoMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 4u) ? 0.5f : -0.5f, 0.0f);
+                const coreVector2 vOffset = coreVector2(POS(i < 4u) * 0.5f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2362,7 +2362,7 @@ void cNevoMission::__SetupOwn()
                 if(STAGE_TICK_LIFETIME(8.0f * fAttackSpeed, 0.0f))
                 {
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
-                    const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90() * ((s_iTick % 2u) ? -1.0f : 1.0f);
+                    const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90() * NEG(s_iTick % 2u);
 
                     nCreateBubbleFunc(0.4f, pEnemy, vPos, vDir, (i < 4u) ? 1u : 2u, (i < 4u) ? 17u : 19u, (i < 4u) ? 9u : 7u)->ChangeSize(0.0f);
 
@@ -2388,7 +2388,7 @@ void cNevoMission::__SetupOwn()
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 13u) ? -0.5f : 0.5f, 0.0f);
+                const coreVector2 vOffset = coreVector2(NEG(i < 13u) * 0.5f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2418,7 +2418,7 @@ void cNevoMission::__SetupOwn()
                 if(STAGE_TICK_LIFETIME(12.0f * fAttackSpeed, 0.0f))
                 {
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
-                    const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90() * ((s_iTick % 2u) ? -1.0f : 1.0f);
+                    const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90() * NEG(s_iTick % 2u);
 
                     nCreateBubbleFunc(0.4f, pEnemy, vPos, vDir, 3u, 10u, 4u)->ChangeSize(0.0f);
 
@@ -2800,7 +2800,7 @@ void cNevoMission::__SetupOwn()
             m_afBlockRota[i] += (0.2f*PI) * TIME;
             
             
-                if(i != iBig) m_afBlockScale[i] = 1.0f + 5.0f * (0.5f + 0.5f * SIN(m_fStageTime * 3.0f));
+                if(i != iBig) m_afBlockScale[i] = 1.0f + 5.0f * SIN01(m_fStageTime * 3.0f);
 
             if(!bDead || (afMergeTime[i] <= 0.0f))
             {
@@ -2820,7 +2820,7 @@ void cNevoMission::__SetupOwn()
             {
                 STAGE_LIFETIME(pEnemy, 0.8f, 0.0f)
 
-                const coreFloat   fSide = ((i / 4u) % 2u) ? 1.0f : -1.0f;
+                const coreFloat   fSide = POS((i / 4u) % 2u);
                 const coreFloat   fVal  = fLifeTime * 1.8f;
                 const coreVector2 vDir  = coreVector2::Direction((fVal - I_TO_F(i % 4u) * ((i < 12u) ? (0.5f*PI) : (0.5f*PI))) * fSide);
                 const coreFloat   fLen  = LERPB(1.3f, 0.1f, MIN1(fLifeTime * 0.2f)) * FOREGROUND_AREA.x;
@@ -2834,7 +2834,7 @@ void cNevoMission::__SetupOwn()
 
                 STAGE_REPEAT(pPath1->GetTotalDistance())
 
-                const coreVector2 vFactor = coreVector2(1.0f, (i < 8u) ? 1.0f : -1.0f);
+                const coreVector2 vFactor = coreVector2(1.0f, POS(i < 8u));
                 const coreVector2 vOffset = coreVector2((I_TO_F(i % 4u) - 1.5f) * -0.3f, 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);

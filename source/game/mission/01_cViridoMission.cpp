@@ -1480,7 +1480,7 @@ void cViridoMission::__MoveOwnAfter()
             // 
             m_aTargetWave[i].SetPosition (m_Target.GetPosition());
             m_aTargetWave[i].SetSize     (m_Target.GetSize    () * LERP(2.0f, 1.0f, fTime));
-            m_aTargetWave[i].SetTexOffset(coreVector2(0.0f, m_fAnimation * ((i % 2u) ? 1.0f : -1.0f)));
+            m_aTargetWave[i].SetTexOffset(coreVector2(0.0f, m_fAnimation * POS(i % 2u)));
             m_aTargetWave[i].SetAlpha    (LERP(0.0f, 0.8f, fTime));
             m_aTargetWave[i].Move();
         }

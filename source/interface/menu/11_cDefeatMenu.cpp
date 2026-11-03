@@ -92,7 +92,7 @@ void cDefeatMenu::Move()
                 if(g_MenuInput.bCancel)
                 {
                     // 
-                    m_fCountdown -= FRACT(m_fCountdown) - CORE_MATH_PRECISION;
+                    m_fCountdown -= FRACT(m_fCountdown) - EPSILON;
                 }
                 else if(g_MenuInput.bAny)
                 {

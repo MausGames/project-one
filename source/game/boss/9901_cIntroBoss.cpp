@@ -485,7 +485,7 @@ void cIntroBoss::__MoveOwn()
 
         const coreVector2 vOldPos = this->GetPosition().xy();
 
-        const coreFloat   fLen = LERP(0.0f, 0.8f, 0.5f + 0.5f * SIN(vCircleData.y * (0.125f*PI) - (0.5f*PI))) + LERPBR(0.0f, 1.4f * SQRT2, CLAMP01(vCircleData.z - 1.0f));
+        const coreFloat   fLen = LERP(0.0f, 0.8f, SIN01(vCircleData.y * (0.125f*PI) - (0.5f*PI))) + LERPBR(0.0f, 1.4f * SQRT2, CLAMP01(vCircleData.z - 1.0f));
         const coreVector2 vDir = coreVector2::Direction(vCircleData.y * (1.0f*PI));
         const coreVector2 vPos = vDir * fLen * FOREGROUND_AREA;
 
@@ -621,7 +621,7 @@ void cIntroBoss::__MoveOwn()
 
             vLastTarget.w = SmoothAimAngle(vLastTarget.w, vDiff.Angle(), fTime * 5.0f);
 
-            const coreVector2 vDir = coreVector2::Direction(vLastTarget.w + LERP(0.0f*PI, (4.0f*PI) * (bSide ? -1.0f : 1.0f), fTime));
+            const coreVector2 vDir = coreVector2::Direction(vLastTarget.w + LERP(0.0f*PI, (4.0f*PI) * NEG(bSide), fTime));
 
             this->SetDirection(coreVector3(vDir, 0.0f));
 

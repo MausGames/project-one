@@ -190,7 +190,7 @@ void cDarkBackground::__MoveOwn()
         
         if(m_fAppear)
         {
-            m_fAppear.UpdateMax(-0.3f, 0.0f);
+            m_fAppear.UpdateMax0(-0.3f);
             const coreFloat fAppear2 = BLENDBR(m_fAppear / (1.3f + 1.2f)) * (1.3f + 1.2f);
             
             for(coreUintW i = 0u; i < DARK_BLOCKS; ++i)
@@ -270,7 +270,7 @@ void cDarkBackground::__MoveOwn()
     });
 
     // 
-    m_fLightningFlash.UpdateMax(-1.0f, 0.0f);
+    m_fLightningFlash.UpdateMax0(-1.0f);
 
     // 
     this->__UpdateLightning();

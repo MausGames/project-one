@@ -1436,7 +1436,7 @@ void cProjectOneBoss::__MoveOwn()
 
     if(m_fWaveValue < 1.0f)
     {
-        m_fWaveValue.UpdateMin(0.65f, 1.0f);
+        m_fWaveValue.UpdateMin1(0.65f);
 
         for(coreUintW i = 0u; i < DARK_BLOCKS; ++i)
         {
@@ -1458,8 +1458,7 @@ void cProjectOneBoss::__MoveOwn()
     {
         m_fPatternValue.Update(g_pEnvironment->GetSpeed());
 
-        if((m_iPhase >= 30u) && (m_iPhase <= 49u)) m_fPatternStrength.UpdateMax(-0.5f, 0.0f);
-                                              else m_fPatternStrength.UpdateMin(0.25f, 1.0f);
+        m_fPatternStrength.UpdateClamp01(((m_iPhase >= 30u) && (m_iPhase <= 49u)) ? -0.5f : 0.25f);
 
         const coreFloat fStrength = BLENDS(m_fPatternStrength);
 
@@ -1474,7 +1473,7 @@ void cProjectOneBoss::__MoveOwn()
             case 1u: /* yellow  */ fValue = COS((1.5f*PI) * vPos.x - m_fPatternValue * 0.3f) * SIN((1.5f*PI) * vPos.y - m_fPatternValue * 0.5f);                 break;   // checkerboard (from bottom left)
             case 2u: /* orange  */ fValue = SIN(vPos.Angle() * 2.0f + m_fPatternValue * 1.1f);                                                                   break;   // rotation
             case 3u: /* red     */ fValue = COS((4.0f*PI) * vPos.x - m_fPatternValue * 0.7f) * SIN((3.5f*PI) * vPos.y - m_fPatternValue * 0.5f);                 break;   // random
-            case 4u: /* magenta */ fValue = SIN((0.5f*PI) * vPos.y + m_fPatternValue * 1.0f) * (((i / 2u) % 2u) ? -1.0f : 1.0f);                                 break;   // alternating wave (from top)
+            case 4u: /* magenta */ fValue = SIN((0.5f*PI) * vPos.y + m_fPatternValue * 1.0f) * NEG((i / 2u) % 2u);                                               break;   // alternating wave (from top)
             case 5u: /* purple  */ fValue = SIN((2.0f*PI) * vPos.Length() / SQRT2 - m_fPatternValue * 1.0f);                                                     break;   // center wave
             case 6u: /* blue    */ fValue = SIN((1.0f*PI) * (vPos.y * 1.5f + SIN((1.0f*PI) * vPos.x + m_fPatternValue * 1.0f) * 0.3f) - m_fPatternValue * 0.8f); break;   // wavy wave (from bottom right)
             case 7u: /* cyan    */ fValue = SIN((2.0f*PI) * (vPos.x + vPos.y) + m_fPatternValue * 1.5f);                                                         break;   // diagonal wave (from top right)
@@ -1493,7 +1492,7 @@ void cProjectOneBoss::__MoveOwn()
     {
         if(m_bDead) m_fWaveValue.UpdateMin(0.65f, 3.0f);
 
-        m_fPatternStrength.UpdateMin(0.25f, 1.0f);
+        m_fPatternStrength.UpdateMin1(0.25f);
 
         const coreFloat fStrength = BLENDS(m_fPatternStrength);
         const coreFloat fLight    = LERP(0.1f, 1.0f, 0.5f + 0.5f * fStrength);
@@ -1517,7 +1516,7 @@ void cProjectOneBoss::__MoveOwn()
     }
 
     // 
-    m_fChromaValue.UpdateMax(-m_fChromaSpeed, 0.0f);
+    m_fChromaValue.UpdateMax0(-m_fChromaSpeed);
     g_pPostProcessing->SetChroma(BLENDBR(m_fChromaValue) * 1.5f);
 
     // 
@@ -2046,7 +2045,7 @@ void cProjectOneBoss::__MoveOrange()
                 case 4u: iCompare = 2u; break;
                 }
 
-                const coreFloat   fBlend  = ((X >= iCompare) ? 3.0f : -3.0f) * (1.0f - fTime) + (((Y == 2u) && (X >= iCompare)) ? 1.0f : 0.0f);
+                const coreFloat   fBlend  = (POS(X >= iCompare) * 3.0f) * (1.0f - fTime) + (((Y == 2u) && (X >= iCompare)) ? 1.0f : 0.0f);
                 const coreVector2 vOffset = coreVector2(I_TO_F(X) - 2.0f + fBlend, I_TO_F(Y) - 2.0f) * GELU_FANG_STEP;
 
                 pFang->SetPosition(coreVector3(vOffset * FOREGROUND_AREA, 0.0f));
@@ -2164,7 +2163,7 @@ void cProjectOneBoss::__MoveOrange()
                 case 4u: iCompare = 2u; break;
                 }
 
-                const coreFloat   fBlend  = ((Y >= iCompare) ? 3.0f : -3.0f) * fTime + (((X == 2u) && (Y >= iCompare)) ? 1.0f : 0.0f);
+                const coreFloat   fBlend  = (POS(Y >= iCompare) * 3.0f) * fTime + (((X == 2u) && (Y >= iCompare)) ? 1.0f : 0.0f);
                 const coreVector2 vOffset = coreVector2(I_TO_F(X) - 2.0f, I_TO_F(Y) - 2.0f + fBlend) * GELU_FANG_STEP;
 
                 pFang->SetPosition(coreVector3(vOffset * FOREGROUND_AREA, 0.0f));
@@ -2374,10 +2373,10 @@ void cProjectOneBoss::__MoveOrange()
                 const coreVector2 vPos  = pPlayer->GetPosition().xy();
                 const coreVector4 vArea = pPlayer->GetArea();
 
-                if((vPos.x <= vArea.x + CORE_MATH_PRECISION) ||
-                   (vPos.x >= vArea.z - CORE_MATH_PRECISION) ||
-                   (vPos.y <= vArea.y + CORE_MATH_PRECISION) ||
-                   (vPos.y >= vArea.w - CORE_MATH_PRECISION))
+                if((vPos.x <= vArea.x + EPSILON) ||
+                   (vPos.x >= vArea.z - EPSILON) ||
+                   (vPos.y <= vArea.y + EPSILON) ||
+                   (vPos.y >= vArea.w - EPSILON))
                 {
                     pPlayer->TakeDamage(5, ELEMENT_NEUTRAL, vPos);
                 }
@@ -2969,7 +2968,7 @@ void cProjectOneBoss::__MoveMagenta()
             {
                 if(g_pGame->IsEasy() && (i % 2u)) continue;
 
-                const coreVector2 vPos = coreVector2(FmodRange(I_TO_F(i) * 0.7f, -1.0f, 1.0f) + 2.3f * (HAS_BIT(m_iMeteorDir, i) ? 1.0f : -1.0f), (I_TO_F(i) - 3.5f) * 0.25f * 1.05f);
+                const coreVector2 vPos = coreVector2(FmodRange(I_TO_F(i) * 0.7f, -1.0f, 1.0f) + 2.3f * POS(HAS_BIT(m_iMeteorDir, i)), (I_TO_F(i) - 3.5f) * 0.25f * 1.05f);
 
                 pSquad1->GetEnemy(i)->Resurrect();
                 pSquad1->GetEnemy(i)->SetPosition(coreVector3(vPos * FOREGROUND_AREA, 0.0f));
@@ -3107,7 +3106,7 @@ void cProjectOneBoss::__MoveMagenta()
 
     STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
     {
-        const coreVector2 vMove = coreVector2(HAS_BIT(m_iMeteorDir, i) ? -1.0f : 1.0f, 0.0f) * 0.2f;
+        const coreVector2 vMove = coreVector2(NEG(HAS_BIT(m_iMeteorDir, i)), 0.0f) * 0.2f;
 
         coreVector2 vCurPos = pEnemy->GetPosition().xy() + vMove * (50.0f * TIME);
 
@@ -3165,7 +3164,7 @@ void cProjectOneBoss::__MovePurple()
 
             const coreSpline2* pPath = ((i % 4u) < 2u) ? &m_aPurplePath[0] : &m_aPurplePath[1];
 
-            const coreVector2 vFactor = coreVector2(((i % 2u) < 1u) ? -1.0f : 1.0f, (i < 4u) ? 1.0f : -1.0f);
+            const coreVector2 vFactor = coreVector2(NEG((i % 2u) < 1u), POS(i < 4u));
             const coreVector2 vOffset = coreVector2((i < 4u) ? 0.0f : -0.2f, 0.0f);
 
             this->DefaultMovePath  (pPath, vFactor, vOffset * vFactor, fTime * pPath->GetTotalDistance());
@@ -3785,7 +3784,7 @@ void cProjectOneBoss::__MoveBlue()
 
             for(coreUintW j = 30u; j--; )
             {
-                const coreVector2 vPos = coreVector2((j % 2u) ? 1.75f : 1.77f, (I_TO_F(j) - 14.5f + ((iTick % 2u) ? -0.25f : 0.25f)) * 0.08f) * FOREGROUND_AREA;
+                const coreVector2 vPos = coreVector2((j % 2u) ? 1.75f : 1.77f, (I_TO_F(j) - 14.5f + NEG(iTick % 2u) * 0.25f) * 0.08f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(-1.0f,0.0f);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
@@ -3991,7 +3990,7 @@ void cProjectOneBoss::__MoveCyan()
                 constexpr coreUintW aiLane[] = {1u, 3u, 0u, 2u};
 
                 const coreFloat   fOffset = (I_TO_F(aiLane[m_aiCounter[RUSH_COUNT] % 4]) - 1.5f) * 0.55f;
-                const coreFloat   fSide   = ((m_aiCounter[RUSH_COUNT] / 2) % 2) ? -1.0f : 1.0f;
+                const coreFloat   fSide   = NEG((m_aiCounter[RUSH_COUNT] / 2) % 2);
                 const coreVector2 vFrom   = coreVector2(fOffset, fSide *  1.3f);
                 const coreVector2 vTo     = coreVector2(fOffset, fSide * -1.3f);
 
@@ -4029,7 +4028,7 @@ void cProjectOneBoss::__MoveCyan()
                 {
                     const coreInt16 iNext    = m_aiCounter[RUSH_COUNT] + 1;
                     const coreFloat fOffset2 = I_TO_F(aiLane[iNext % 4]) - 1.5f;
-                    const coreFloat fSide2   = ((iNext / 2) % 2) ? -1.0f : 1.0f;
+                    const coreFloat fSide2   = NEG((iNext / 2) % 2);
 
                     this->__EnableRoadsign(coreVector2(fOffset2, fSide2 * 1.5f) * FOREGROUND_AREA * 0.55f, coreVector2(0.0f, fSide2 * -1.0f));
                 }
@@ -4522,7 +4521,7 @@ void cProjectOneBoss::__MoveGreen()
                 coreVector2 vPos = coreVector2(I_TO_F(i % 2u) - 0.5f, I_TO_F((i / 2u) % 3u) - 1.0f) * 0.75f;
                 if(i >= 6u) vPos = vPos.Rotated90();
 
-                coreVector2 vDir = coreVector2(((i % 2u) == ((i / 2u) % 2u)) ? -1.0f : 1.0f, 0.0f);
+                coreVector2 vDir = coreVector2(NEG((i % 2u) == ((i / 2u) % 2u)), 0.0f);
                 if(i >= 6u) vDir = vDir.Rotated90();
 
                 const coreFloat fLerp = 1.0f - STEPB(0.0f, 0.6f, fTime - I_TO_F(i) / 11.0f * 0.4f);
@@ -4813,7 +4812,7 @@ void cProjectOneBoss::__MoveWhite()
                 {
                     if((j % 2u) == (iLine % 2u)) continue;
 
-                    const coreVector2 vDir = coreVector2::Direction(I_TO_F(iLine) * ((iLine % 2u) ? 1.0f : -1.0f) + I_TO_F(j) / 12.0f * (2.0f*PI));
+                    const coreVector2 vDir = coreVector2::Direction(I_TO_F(iLine) * POS(iLine % 2u) + I_TO_F(j) / 12.0f * (2.0f*PI));
 
                     this->__AddRainbowBullet((j + iTick) % 8u, (iLine % 2u) ? 4 : 3, 1.5f * fAttackSpeed, vPos, vDir)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
@@ -4976,7 +4975,7 @@ void cProjectOneBoss::__MoveIntro()
         PHASE_CONTROL_TIMER(0u, 0.5f, LERP_LINEAR)
         {
             const coreVector2 vBase = StepRotated90(m_aiCounter[SIDE_COUNT] % 4);
-            const coreVector2 vDir  = vBase.Rotated90() * (((m_aiCounter[SIDE_COUNT] / 3) % 2) ? 1.0f : -1.0f);
+            const coreVector2 vDir  = vBase.Rotated90() * POS((m_aiCounter[SIDE_COUNT] / 3) % 2);
 
             this->DefaultMoveLerp(vBase * 1.0f, vBase * -1.0f, fTime);
             this->SetDirection   (coreVector3(MapToAxis(vDir, coreVector2::Direction(fTime * (1.0f*PI))), 0.0f));
@@ -5002,8 +5001,8 @@ void cProjectOneBoss::__MoveIntro()
 
             const coreVector2 vBase1 = StepRotated90(iCountPrev              % 4);
             const coreVector2 vBase2 = StepRotated90(m_aiCounter[SIDE_COUNT] % 4);
-            const coreVector2 vDir1  = vBase1.Rotated90() * (((iCountPrev              / 3) % 2) ? 1.0f : -1.0f);
-            const coreVector2 vDir2  = vBase2.Rotated90() * (((m_aiCounter[SIDE_COUNT] / 3) % 2) ? 1.0f : -1.0f);
+            const coreVector2 vDir1  = vBase1.Rotated90() * POS((iCountPrev              / 3) % 2);
+            const coreVector2 vDir2  = vBase2.Rotated90() * POS((m_aiCounter[SIDE_COUNT] / 3) % 2);
 
             this->DefaultMoveLerp(vBase1 * -1.0f, vBase2 * 1.0f, fTime);
             this->SetDirection   (coreVector3((fTime < 0.5f) ? -vDir1 : vDir2, 0.0f));

@@ -503,7 +503,7 @@ void cScoreMenu::Move()
         m_PlayerMedal.SetAlpha(m_PlayerIcon .GetAlpha() * 0.5f);
     }
 
-    m_fLimitCooldown.UpdateMax(-1.0f, 0.0f);
+    m_fLimitCooldown.UpdateMax0(-1.0f);
     if(m_bLimitRequest)
     {
         this->__UpdateScores(true);
@@ -693,7 +693,7 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
         m_PageText.SetText(iNum ? PRINT("%u-%u / %u", iStart + MIN(iRealNum, 1u), iStart + iRealNum, iTotal) : "-");
 
         m_ScoreBox.SetCurOffset(0.0f);
-        m_ScoreBox.SetMaxOffset(0.05f * I_TO_F(iRealNum) - m_ScoreBox.GetSize().y - CORE_MATH_PRECISION);
+        m_ScoreBox.SetMaxOffset(0.05f * I_TO_F(iRealNum) - m_ScoreBox.GetSize().y - EPSILON);
 
         if(m_Navigator.GetCurScroll() == &m_ScoreBox)
         {

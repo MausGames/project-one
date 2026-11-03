@@ -1763,7 +1763,7 @@ void cConfigMenu::__LoadMonitors()
     {
         for(coreUintW i = 1u, ie = Core::System->GetDisplayCount(); i < ie; ++i)
         {
-            m_Monitor.AddEntryLanguage("MONITOR_SECONDARY", i, [=](coreString* OUTPUT psString) {psString->append(PRINT(" %zu", i));});
+            m_Monitor.AddEntryLanguage("MONITOR_SECONDARY", i, [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(" %zu", i));});
         }
     }
 
@@ -1823,7 +1823,7 @@ void cConfigMenu::__LoadFrequencies(const coreUintW iMonitorIndex)
     const coreUint32 iRefreshRate = (iModeRate >= F_TO_UI(FRAMERATE_MIN)) ? iModeRate : SCORE_PURE_UPDATEFREQ;
 
     // 
-    m_UpdateFreq.AddEntryLanguage("VALUE_AUTO", 0u, [=](coreString* OUTPUT psString) {psString->append(PRINT(" (%u Hz)", iRefreshRate));});
+    m_UpdateFreq.AddEntryLanguage("VALUE_AUTO", 0u, [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(" (%u Hz)", iRefreshRate));});
     for(coreUintW i = 0u; i < ARRAY_SIZE(aiDefault); ++i) m_UpdateFreq.AddEntry(PRINT("%u Hz", aiDefault[i]), aiDefault[i]);
 
     // 
@@ -1844,9 +1844,9 @@ void cConfigMenu::__LoadInputs()
         oInput.oType.ClearEntries();
 
         // 
-        oInput.oHeader.SetTextLanguage("PLAYER", [=](coreString* OUTPUT psString) {psString->append(PRINT(" %zu", i + 1u));});
-        for(coreUintW j = 0u; j < INPUT_SETS_KEYBOARD; ++j) oInput.oType.AddEntryLanguage("INPUT_KEYBOARD", j + 0u,                  [=](coreString* OUTPUT psString) {psString->append(PRINT(" %zu", j + 1u));});
-        for(coreUintW j = 0u; j < INPUT_SETS_JOYSTICK; ++j) oInput.oType.AddEntryLanguage("INPUT_JOYSTICK", j + INPUT_SETS_KEYBOARD, [=](coreString* OUTPUT psString) {psString->append(PRINT(" %zu", j + 1u));});
+        oInput.oHeader.SetTextLanguage("PLAYER", [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(" %zu", i + 1u));});
+        for(coreUintW j = 0u; j < INPUT_SETS_KEYBOARD; ++j) oInput.oType.AddEntryLanguage("INPUT_KEYBOARD", j + 0u,                  [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(" %zu", j + 1u));});
+        for(coreUintW j = 0u; j < INPUT_SETS_JOYSTICK; ++j) oInput.oType.AddEntryLanguage("INPUT_JOYSTICK", j + INPUT_SETS_KEYBOARD, [=](coreString* OUTPUT psString, const coreLanguage& oLanguage) {psString->append(PRINT(" %zu", j + 1u));});
 
         // 
         if(!oInput.oType.SelectValue(iOldEntry)) oInput.oType.SelectFirst();

@@ -337,7 +337,7 @@ void cPauseMenu::LoadDescriptions()
         m_aBadgeBack[i].SetPosition(coreVector2(0.0f, m_aBadge[i].GetPosition().y));
         for(coreUintW j = 0u; j < ARRAY_SIZE(m_aaBadgeDesc[0]); ++j)
         {
-            m_aaBadgeDesc[i][j].SetPosition(m_aBadge[i].GetPosition() + coreVector2(0.05f, m_aaBadgeDesc[i][1].GetText()[0] ? (j ? -0.015f : 0.015f) : 0.0f));
+            m_aaBadgeDesc[i][j].SetPosition(m_aBadge[i].GetPosition() + coreVector2(0.05f, m_aaBadgeDesc[i][1].GetText()[0] ? (NEG(j) * 0.015f) : 0.0f));
             m_aaBadgeDesc[i][j].SetPosition(coreVector2(0.0f, m_aaBadgeDesc[i][j].GetPosition().y));
         }
     }
@@ -347,7 +347,7 @@ void cPauseMenu::LoadDescriptions()
     m_TrophyMark.SetPosition(m_Trophy.GetPosition());
     for(coreUintW j = 0u; j < ARRAY_SIZE(m_aTrophyDesc); ++j)
     {
-        m_aTrophyDesc[j].SetPosition(m_Trophy.GetPosition() + coreVector2(0.05f, m_aTrophyDesc[1].GetText()[0] ? (j ? -0.015f : 0.015f) : 0.0f));
+        m_aTrophyDesc[j].SetPosition(m_Trophy.GetPosition() + coreVector2(0.05f, m_aTrophyDesc[1].GetText()[0] ? (NEG(j) * 0.015f) : 0.0f));
         m_aTrophyDesc[j].SetPosition(coreVector2(0.0f, m_aTrophyDesc[j].GetPosition().y));
     }
 }

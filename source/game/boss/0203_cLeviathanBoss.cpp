@@ -357,7 +357,7 @@ void cLeviathanBoss::__MoveOwn()
             const coreFloat fAngle = m_fMovement - cLeviathanBoss::__GetPartDistance(i) * (0.4f*PI);
 
             coreVector3 vPos, vDir;
-            cLeviathanBoss::__CalcCurvePosDir(coreVector3(-1.0f, (m_aiCounter[JUMP_SIDE] & 0x01u) ? -0.5f : 0.5f, 0.0f).Normalized(), fAngle, coreVector3(50.0f,50.0f,35.0f), &vPos, &vDir);
+            cLeviathanBoss::__CalcCurvePosDir(coreVector3(-1.0f, NEG(m_aiCounter[JUMP_SIDE] & 0x01u) * 0.5f, 0.0f).Normalized(), fAngle, coreVector3(50.0f,50.0f,35.0f), &vPos, &vDir);
 
             vPos += coreVector3(0.0f, m_avVector[FALL_BEHIND].x - 20.0f, -20.0f);
 
@@ -1054,7 +1054,7 @@ void cLeviathanBoss::__MoveOwn()
 
             if(PHASE_BEGINNING2)
             {
-                const coreFloat fSide = (i % 2u) ? -1.0f : 1.0f;
+                const coreFloat fSide = NEG(i % 2u);
 
                 pPart->SetPosition (coreVector3(fSide *  1.0f, 1.2f + I_TO_F(i) * 0.8f, 0.0f) * FOREGROUND_AREA3);
                 pPart->SetDirection(coreVector3(fSide * -1.0f, 0.0f,                    0.0f));
@@ -1098,7 +1098,7 @@ void cLeviathanBoss::__MoveOwn()
         {
             PHASE_CONTROL_TICKER(0u, 0u, 1.0f, LERP_LINEAR)
             {
-                const coreVector2 vPos = coreVector2((I_TO_F(((iTick % 4u) * 3u) % 5u) - 2.0f) * 0.3f + ((iTick % 2u) ? 1.0f : -1.0f) * 0.03f, -1.2f) * FOREGROUND_AREA;
+                const coreVector2 vPos = coreVector2((I_TO_F(((iTick % 4u) * 3u) % 5u) - 2.0f) * 0.3f + POS(iTick % 2u) * 0.03f, -1.2f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(0.0f,1.0f);
 
                 g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(2, 0.5f, this, vPos, vDir)->ChangeSize(1.0f)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * (1.0f / 0.95f));   // start with 1.0f
@@ -1295,7 +1295,7 @@ void cLeviathanBoss::__MoveOwn()
             {
                 if(m_aiSwimCount[i])
                 {
-                    pPart->SetDirection(coreVector3(m_avSwimDir[i].Rotated90() * (((m_aiSwimCount[i] / 3u) % 2u) ? 1.0f : -1.0f), 0.0f));
+                    pPart->SetDirection(coreVector3(m_avSwimDir[i].Rotated90() * POS((m_aiSwimCount[i] / 3u) % 2u), 0.0f));
                 }
                 else
                 {
@@ -1930,8 +1930,8 @@ void cLeviathanBoss::__MoveOwn()
                 pObject->DefineProgram("effect_decal_single_program");
 
                 // set object properties
-                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
                 pObject->SetColor3   (coreVector3(0.0f,0.0f,0.0f));
 
                 // add object to background or windscreen
@@ -1940,7 +1940,7 @@ void cLeviathanBoss::__MoveOwn()
         }
 
         // 
-        if(!bNewHidden) pPart->DefaultAxiate(m_fMovement * ((i & 0x01u) ? 1.0f : -1.0f), coreVector3(0.0f, vNewOri));
+        if(!bNewHidden) pPart->DefaultAxiate(m_fMovement * POS(i & 0x01u), coreVector3(0.0f, vNewOri));
     }
 
     // 
@@ -2295,8 +2295,8 @@ void cLeviathanBoss::__CreateOverdrive(const coreUintW iIndex, const coreVector3
                 pObject->DefineProgram("effect_decal_single_program");
 
                 // set object properties
-                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                            1.0f));
-                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * (bFlipped ? -1.0f : 1.0f), 0.0f));
+                pObject->SetSize     (coreVector3((bRotated ? vDecalSize.yx()       : vDecalSize),                1.0f));
+                pObject->SetDirection(coreVector3((bRotated ? vDecalDir.Rotated90() : vDecalDir) * NEG(bFlipped), 0.0f));
                 pObject->SetColor3   (coreVector3(0.0f,0.0f,0.0f));
 
                 // add object to background or windscreen

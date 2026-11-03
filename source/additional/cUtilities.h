@@ -92,18 +92,17 @@ constexpr coreUint8 GetSystemOsIndex()
 // 
 inline coreUint8 GetSystemCpuIndex()
 {
-    static const coreUint8 s_iCpuIndex = []()
-    {
-        const coreChar* pcBrand = coreData::StrToLower(coreData::SystemCpuBrand());
+ONCE_START
 
-        if(std::strstr(pcBrand, "amd"))   return 1u;
-        if(std::strstr(pcBrand, "intel")) return 2u;
-        if(std::strstr(pcBrand, "apple")) return 3u;
+    const coreChar* pcBrand = coreData::StrToLower(coreData::SystemCpuBrand());
 
-        return 0xFFu;
-    }();
+    if(std::strstr(pcBrand, "amd"))   return 1u;
+    if(std::strstr(pcBrand, "intel")) return 2u;
+    if(std::strstr(pcBrand, "apple")) return 3u;
 
-    return s_iCpuIndex;
+    return 0xFFu;
+
+ONCE_END
 }
 
 
@@ -111,20 +110,19 @@ inline coreUint8 GetSystemCpuIndex()
 // 
 inline coreUint8 GetSystemGpuIndex()
 {
-    static const coreUint8 s_iGpuIndex = []()
-    {
-        const coreChar* pcVendor = coreData::StrToLower(PRINT("%s", glGetString(GL_VENDOR)));   // to handle NULL
+ONCE_START
 
-        if(std::strstr(pcVendor, "amd"))    return 1u;
-        if(std::strstr(pcVendor, "ati"))    return 1u;
-        if(std::strstr(pcVendor, "nvidia")) return 2u;
-        if(std::strstr(pcVendor, "intel"))  return 3u;
-        if(std::strstr(pcVendor, "apple"))  return 4u;
+    const coreChar* pcVendor = coreData::StrToLower(PRINT("%s", glGetString(GL_VENDOR)));   // to handle NULL
 
-        return 0xFFu;
-    }();
+    if(std::strstr(pcVendor, "amd"))    return 1u;
+    if(std::strstr(pcVendor, "ati"))    return 1u;
+    if(std::strstr(pcVendor, "nvidia")) return 2u;
+    if(std::strstr(pcVendor, "intel"))  return 3u;
+    if(std::strstr(pcVendor, "apple"))  return 4u;
 
-    return s_iGpuIndex;
+    return 0xFFu;
+
+ONCE_END
 }
 
 

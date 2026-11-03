@@ -462,7 +462,7 @@ void cGeluMission::__SetupOwn()
             }
             else if(i < 96u)
             {
-                const coreFloat   fOffset = (fLifeTime < pPath1->GetTotalDistance()) ? (pPath1->CalcPosition(fLifeTime).x * ((i < 92u) ? 1.0f : -1.0f)) : 0.0f;
+                const coreFloat   fOffset = (fLifeTime < pPath1->GetTotalDistance()) ? (pPath1->CalcPosition(fLifeTime).x * POS(i < 92u)) : 0.0f;
                 const coreVector2 vNewPos = vMillDir * ((I_TO_F((i - 88u) % 8u) - 3.5f) * 0.26f + fOffset) * FOREGROUND_AREA;
 
                 pEnemy->SetPosition(coreVector3(vNewPos, 0.0f));
@@ -1129,10 +1129,10 @@ void cGeluMission::__SetupOwn()
                     {
                         const coreVector2 vPos = pPlayer->GetPosition().xy();
 
-                        if(((vPos.x <= vPlayerAreaFromPre.x + CORE_MATH_PRECISION) && HAS_BIT(iActive, 0u)) ||
-                           ((vPos.x >= vPlayerAreaToPre  .x - CORE_MATH_PRECISION) && HAS_BIT(iActive, 1u)) ||
-                           ((vPos.y <= vPlayerAreaFromPre.y + CORE_MATH_PRECISION) && HAS_BIT(iActive, 2u)) ||
-                           ((vPos.y >= vPlayerAreaToPre  .y - CORE_MATH_PRECISION) && HAS_BIT(iActive, 3u)))
+                        if(((vPos.x <= vPlayerAreaFromPre.x + EPSILON) && HAS_BIT(iActive, 0u)) ||
+                           ((vPos.x >= vPlayerAreaToPre  .x - EPSILON) && HAS_BIT(iActive, 1u)) ||
+                           ((vPos.y <= vPlayerAreaFromPre.y + EPSILON) && HAS_BIT(iActive, 2u)) ||
+                           ((vPos.y >= vPlayerAreaToPre  .y - EPSILON) && HAS_BIT(iActive, 3u)))
                         {
                             pPlayer->TakeDamage(5, ELEMENT_NEUTRAL, vPos);
                             if(m_iStageSub >= 11u) for(coreUintW j = 0u; j < POST_WALLS; ++j) afOffTarget[j] = -1.0f;
@@ -1737,7 +1737,7 @@ void cGeluMission::__SetupOwn()
 
                     STAGE_FOREACH_ENEMY(pSquad1, pEnemy, i)
                     {
-                        const coreFloat fShift  = ((((i - 80u) % GELU_FANGS_DIMENSION) % 2u) ? -1.0f : 1.0f) * ((i < 85u) ? 3.0f : 2.0f) * -3.0f;
+                        const coreFloat fShift  = NEG(((i - 80u) % GELU_FANGS_DIMENSION) % 2u) * ((i < 85u) ? 3.0f : 2.0f) * -3.0f;
                         const coreFloat fHeight = I_TO_F((i - 80u) % GELU_FANGS_DIMENSION) - 2.0f;
 
                         pEnemy->SetPosition(coreVector3(fShift, fHeight, 0.0f) * FOREGROUND_AREA3 * fStep);
@@ -1747,7 +1747,7 @@ void cGeluMission::__SetupOwn()
                     {
                         this->EnableGap(i);
 
-                        const coreFloat fShift  = ((i % 2u) ? -1.0f : 1.0f) * -3.0f;
+                        const coreFloat fShift  = POS(i % 2u) * 3.0f;
                         const coreFloat fHeight = I_TO_F(i) - 2.0f;
 
                         this->GetGap(i)->SetPosition(coreVector3(fShift, fHeight, 0.0f) * FOREGROUND_AREA3 * fStep);
@@ -1876,7 +1876,7 @@ void cGeluMission::__SetupOwn()
                     if(iStompCount == 8u) iElevatorState = iStompTarget;
                 }
 
-                const coreVector2 vFrom = coreVector2(0.0f, 3.0f * fStep * (bUpsideDown ? -1.0f : 1.0f));
+                const coreVector2 vFrom = coreVector2(0.0f, 3.0f * fStep * NEG(bUpsideDown));
                 const coreVector2 vTo   = coreVector2(0.0f, 0.0f);
                 const coreVector2 vPos  = LERP(vTo, vFrom, ABS(COS(DelayTime(fStompTime, 0.5f, 0.2f) * (1.0f*PI))));
 
@@ -1986,7 +1986,7 @@ void cGeluMission::__SetupOwn()
             {
                 if((fWaveTime >= 2.0f) && STAGE_TICK_EXTERN(fWaveTime, fWaveTimePrev, 2.2f * (g_pGame->IsEasy() ? 0.5f : 1.0f), 0.0f))
                 {
-                    const coreFloat fShift = (I_TO_F((s_iTick % 4u) % 3u) - 1.0f) * (((s_iTick / 4u) % 2u) ? -1.0f : 1.0f) * 1.5f;
+                    const coreFloat fShift = (I_TO_F((s_iTick % 4u) % 3u) - 1.0f) * NEG((s_iTick / 4u) % 2u) * 1.5f;
 
                     const coreVector2 vDir = coreVector2(0.0f,-1.0f);
                     const coreVector2 vPos = vDir * FOREGROUND_AREA * -1.2f;
@@ -2012,7 +2012,7 @@ void cGeluMission::__SetupOwn()
             if(i < 50u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 30u) ? 0.0f : (((i / 5u) % 2u) ? 0.5f : -0.5f), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 30u) ? 0.0f : (POS((i / 5u) % 2u) * 0.5f), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -2697,7 +2697,7 @@ void cGeluMission::__SetupOwn()
                 {
                     if(iBulletTick % 2u)
                     {
-                        const coreVector2 vDir = coreVector2(((iBulletTick / 2u) % 2u) ? -1.0f : 1.0f, 0.0f);
+                        const coreVector2 vDir = coreVector2(NEG((iBulletTick / 2u) % 2u), 0.0f);
                         const coreVector2 vPos = coreVector2(vDir.x * (-1.2f * FOREGROUND_AREA.x), nPosToFunc((3u - (iBulletTick / 2u) % 4u) * 4u).y);
 
                         nShootFunc(vPos, vDir);
@@ -2716,7 +2716,7 @@ void cGeluMission::__SetupOwn()
                 else if(m_iStageSub < 40u)
                 {
                     const coreVector2 vDir = coreVector2(0.0f,-1.0f);
-                    const coreVector2 vPos = coreVector2(fOrbLen * ((iBulletTick % 2u) ? 2.0f : -2.0f), 1.2f) * FOREGROUND_AREA;
+                    const coreVector2 vPos = coreVector2(fOrbLen * (POS(iBulletTick % 2u) * 2.0f), 1.2f) * FOREGROUND_AREA;
 
                     nShootFunc(vPos, vDir);
                 }
@@ -3216,7 +3216,7 @@ void cGeluMission::__SetupOwn()
             if(i < 19u)
             {
                 const coreVector2 vFactor = coreVector2(1.0f,1.0f);
-                const coreVector2 vOffset = coreVector2((i < 1u) ? 0.0f : ((i < 2u) ? -0.3f : (((i < 3u) ? 0.3f : ((i < 9u) ? ((((((i - 3u) / 2u) % 2u)) ? 0.65f : -0.65f) + ((i % 2u) ? -0.15f : 0.15f)) : ((I_TO_F((i - 9u) % 5u) - 2.0f) * 0.3f))))), 0.0f);
+                const coreVector2 vOffset = coreVector2((i < 1u) ? 0.0f : ((i < 2u) ? -0.3f : (((i < 3u) ? 0.3f : ((i < 9u) ? ((POS((((i - 3u) / 2u) % 2u)) * 0.65f) + NEG(i % 2u) * 0.15f) : ((I_TO_F((i - 9u) % 5u) - 2.0f) * 0.3f))))), 0.0f);
 
                 pEnemy->DefaultMovePath(pPath1, vFactor, vOffset * vFactor, fLifeTime);
 
@@ -3392,7 +3392,7 @@ void cGeluMission::__SetupOwn()
             STAGE_LIFETIME(pEnemy, 1.0f, 0.0f)
 
             const coreVector2 vAlong = (i >= 12u && i < 36u) ? coreVector2(-1.0f,0.0f) : coreVector2(0.0f,1.0f);
-            const coreVector2 vSide  = coreVector2(1.0f, ((i < 36u) && (((i + 4u) % 12u) < 8u)) ? -1.0f : 1.0f);
+            const coreVector2 vSide  = coreVector2(1.0f, NEG((i < 36u) && (((i + 4u) % 12u) < 8u)));
 
             const coreMatrix2 mTransform    = coreMatrix3::Scaling(vSide).m12() * coreMatrix3::Rotation(vAlong).m12();
             const coreMatrix2 mTransformRev = mTransform.Inverted();

@@ -255,7 +255,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         for(coreUintW i = 0u; i < VOLCANO_CLOUD_NUM; ++i)
         {
             // calculate position and height
-            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.05f, 0.25f) * ((i % 2u) ? 1.0f : -1.0f), i, VOLCANO_CLOUD_NUM);
+            const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(0.05f, 0.25f) * POS(i % 2u), i, VOLCANO_CLOUD_NUM);
             const coreFloat   fHeight   = Core::Rand->Float(20.0f, 60.0f);
 
             // create object
@@ -409,7 +409,7 @@ void cVolcanoBackground::__MoveOwn()
 
         // 
         const coreFloat   fOffset = I_TO_F(POW2(i) % m_iSparkNum);
-        const coreFloat   fTime   = m_fSparkTime * ((i % 2u) ? 1.0f : -1.0f) + fOffset;
+        const coreFloat   fTime   = m_fSparkTime * POS(i % 2u) + fOffset;
         const coreFloat   fPos    = SIN(fTime * 0.1f + fOffset) * (I_TO_F(OUTDOOR_WIDTH) * OUTDOOR_DETAIL * 0.2f);
         const coreVector2 vDir    = coreVector2::Direction(fTime);
 
@@ -436,7 +436,7 @@ void cVolcanoBackground::__MoveOwn()
     for(coreUintW i = 0u, ie = LOOP_NONZERO(pList->GetSize()); i < ie; ++i)
     {
         coreObject3D* pCloud = (*pList->List())[i];
-        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * ((pCloud->GetDirection().x < 0.0f) ? -1.0f : 1.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
+        pCloud->SetTexOffset((pCloud->GetTexOffset() + MapToAxis(coreVector2(fCloudMove * NEG(pCloud->GetDirection().x < 0.0f), 0.0f), pCloud->GetDirection().xy())).Processed(FRACT));
     }
     pList->MoveNormal();
 }

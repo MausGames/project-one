@@ -246,7 +246,7 @@ void cArcadeInput::Move()
     m_State.Move();
 
     // 
-    m_fFlashTime.UpdateMax(-1.0f, 0.0f);
+    m_fFlashTime.UpdateMax0(-1.0f);
 
     // 
     m_Background.SetColor3   (coreVector3(1.0f,1.0f,1.0f) * LERPH3(1.0f, 10.0f, m_fFlashTime));

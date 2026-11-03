@@ -112,8 +112,7 @@ void cMenuNavigator::Render()
 // 
 void cMenuNavigator::Move()
 {
-    if(m_bGrabbed) m_fGrabTime.UpdateMax(-20.0f, 0.0f);
-              else m_fGrabTime.UpdateMin( 20.0f, 1.0f);
+    m_fGrabTime.UpdateClamp01(NEG(m_bGrabbed) * 20.0f);
 
     if(m_pCurObject)
     {
@@ -140,7 +139,7 @@ void cMenuNavigator::Move()
         else
         {
             const coreVector2 vDiff = vNewPos - m_vCurPos;
-            if(vDiff.LengthSq() < POW2(CORE_MATH_PRECISION))
+            if(vDiff.LengthSq() < POW2(EPSILON))
             {
                 m_vCurPos  = vNewPos;
                 m_vCurSize = vNewSize;
@@ -161,7 +160,7 @@ void cMenuNavigator::Move()
         this->SetDirection(coreVector2::Direction(Core::System->GetTotalTimeFloat(20.0*PI_D) * -1.2f + BLENDBR(MAX0(coreFloat(m_dPressTime - Core::System->GetTotalTime()))) * (2.0f*PI) * 0.0f));
 
         // 
-        const coreFloat fMove = LERP(0.002f, 0.005f, (0.5f + 0.5f * SIN(Core::System->GetTotalTimeFloat(1.0) * (2.0f*PI)))) * m_fGrabTime;
+        const coreFloat fMove = LERP(0.002f, 0.005f, SIN01(Core::System->GetTotalTimeFloat(1.0) * (2.0f*PI))) * m_fGrabTime;
         for(coreUintW i = 0u; i < ARRAY_SIZE(m_aCursor); ++i)
         {
             const coreVector2 vStep = coreVector2::StepRotatedSign90X(i);
