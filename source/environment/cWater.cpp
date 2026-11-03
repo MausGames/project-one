@@ -20,12 +20,14 @@ cWater::cWater(const coreHashString& sSkyTexture)noexcept
     if(sSkyTexture)
     {
         // create reflection frame buffer
+        m_Reflection.SetName("water_reflection");
         m_Reflection.AttachTargetTexture(CORE_FRAMEBUFFER_TARGET_COLOR, 0u, CORE_TEXTURE_SPEC_RGB8, CORE_TEXTURE_MODE_DEFAULT);
         m_Reflection.AttachTargetBuffer (CORE_FRAMEBUFFER_TARGET_DEPTH, 0u, CORE_TEXTURE_SPEC_DEPTH16);
         m_Reflection.Create(vWaterResolution, CORE_FRAMEBUFFER_CREATE_NORMAL);
     }
 
     // create refraction frame buffer
+    m_Refraction.SetName("water_refraction");
     m_Refraction.AttachTargetTexture(CORE_FRAMEBUFFER_TARGET_COLOR, 0u, CORE_TEXTURE_SPEC_RGB8, CORE_TEXTURE_MODE_DEFAULT);
     m_Refraction.Create(g_vGameResolution * ENVIRONMENT_SCALE_FACTOR, CORE_FRAMEBUFFER_CREATE_NORMAL);
 
@@ -34,6 +36,7 @@ cWater::cWater(const coreHashString& sSkyTexture)noexcept
         if(CORE_GL_SUPPORT(ARB_depth_texture))
         {
             // create depth frame buffer
+            m_Depth.SetName("water_depth");
             m_Depth.AttachTargetTexture(CORE_FRAMEBUFFER_TARGET_DEPTH, 0u, CORE_TEXTURE_SPEC_DEPTH16, CORE_TEXTURE_MODE_DEFAULT);
             m_Depth.Create(vWaterResolution, CORE_FRAMEBUFFER_CREATE_NORMAL);
         }
@@ -318,6 +321,7 @@ cRainWater::cRainWater(const coreHashString& sSkyTexture)noexcept
 , m_fFallDelay (0.0f)
 {
     // 
+    m_WaveMap.SetName("water_wave");
     m_WaveMap.AttachTargetTexture(CORE_FRAMEBUFFER_TARGET_COLOR, 0u, CORE_GL_SUPPORT(EXT_texture_norm16) ? CORE_TEXTURE_SPEC_RGBA16 : CORE_TEXTURE_SPEC_RGBA8, CORE_TEXTURE_MODE_REPEAT);
     m_WaveMap.Create(g_vGameResolution * RAIN_SCALE_FACTOR, CORE_FRAMEBUFFER_CREATE_NORMAL);
 

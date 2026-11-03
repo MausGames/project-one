@@ -14,11 +14,13 @@
 cLayer::cLayer()noexcept
 {
     // create layer frame buffer (with alpha)
+    m_FrameBuffer.SetName("layer");
     m_FrameBuffer.AttachTargetBuffer(CORE_FRAMEBUFFER_TARGET_COLOR, 0u, CORE_TEXTURE_SPEC_RGBA8);
     m_FrameBuffer.AttachTargetBuffer(CORE_FRAMEBUFFER_TARGET_DEPTH, 0u, CORE_TEXTURE_SPEC_DEPTH16);
     m_FrameBuffer.Create(Core::System->GetResolution(), CORE_FRAMEBUFFER_CREATE_MULTISAMPLED);
 
     // create resolved texture (with alpha)
+    m_ResolvedTexture.SetName("layer_reoslved");
     m_ResolvedTexture.AttachTargetTexture(CORE_FRAMEBUFFER_TARGET_COLOR, 0u, CORE_TEXTURE_SPEC_RGBA8, CORE_TEXTURE_MODE_DEFAULT);
     m_ResolvedTexture.Create(Core::System->GetResolution(), CORE_FRAMEBUFFER_CREATE_NORMAL);
 
