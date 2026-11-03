@@ -406,20 +406,14 @@ void cMuscusMission::EndDiamond(const coreBool bAnimated)
 // 
 coreFloat cMuscusMission::RetrievePearlPitch()
 {
-    // 
-    const coreUint8 iValue = m_iPearlPitch;
-    if(++m_iPearlPitch >= 5u) m_iPearlPitch = 0u;
+    constexpr coreFloat afTable[] = {0.9f, 0.95f, 1.0f, 1.05f, 1.1f};
 
     // 
-    switch(iValue)
-    {
-    default: UNREACHABLE
-    case 0u: return 0.9f;
-    case 1u: return 0.95f;
-    case 2u: return 1.0f;
-    case 3u: return 1.05f;
-    case 4u: return 1.1f;
-    }
+    const coreUint8 iValue = m_iPearlPitch;
+    if(++m_iPearlPitch >= ARRAY_SIZE(afTable)) m_iPearlPitch = 0u;
+
+    // 
+    return afTable[iValue];
 }
 
 

@@ -14,6 +14,7 @@
 // TODO 3: do not create explosions if ship is far outside of view-port (just ships or in general special-effects ?) (but needs to be far, because explosions with sound on borders are still important)
 // TODO 4: check and cleanup transformation functions
 // TODO 3: merge WasDamaged in cShip and cEnemy
+// TODO 4: ToAxis is not called MapToAxis due to name clashes (especially inside boss functions)
 
 
 // ****************************************************************
@@ -71,18 +72,12 @@ public:
     void     DefaultMultiateLerp (const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime);
 
     // 
-    inline cShip* InvertX  () {this->SetPosition(this->GetPosition().InvertedX ());                                 this->SetDirection(this->GetDirection().InvertedX ());                                 this->SetOrientation(this->GetOrientation().InvertedX ());                                 return this;}
-    inline cShip* InvertY  () {this->SetPosition(this->GetPosition().InvertedY ());                                 this->SetDirection(this->GetDirection().InvertedY ());                                 this->SetOrientation(this->GetOrientation().InvertedY ());                                 return this;}
-    inline cShip* Rotate90 () {this->SetPosition(this->GetPosition().RotatedZ90());                                 this->SetDirection(this->GetDirection().RotatedZ90());                                 this->SetOrientation(this->GetOrientation().RotatedZ90());                                 return this;}
-    inline cShip* Rotate180() {this->SetPosition(this->GetPosition()              * coreVector3(-1.0f,-1.0f,1.0f)); this->SetDirection(this->GetDirection()              * coreVector3(-1.0f,-1.0f,1.0f)); this->SetOrientation(this->GetOrientation()              * coreVector3(-1.0f,-1.0f,1.0f)); return this;}
-    inline cShip* Rotate270() {this->SetPosition(this->GetPosition().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); this->SetDirection(this->GetDirection().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); this->SetOrientation(this->GetOrientation().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); return this;}
-    inline cShip* ToAxis(const coreVector2 vAxis)
-    {
-        this->SetPosition   (MapToAxis(this->GetPosition   (), vAxis));
-        this->SetDirection  (MapToAxis(this->GetDirection  (), vAxis));
-        this->SetOrientation(MapToAxis(this->GetOrientation(), vAxis));
-        return this;
-    }
+    inline cShip* InvertX  ()                        {this->SetPosition(this->GetPosition().InvertedX ());                                 this->SetDirection(this->GetDirection().InvertedX ());                                 this->SetOrientation(this->GetOrientation().InvertedX ());                                 return this;}
+    inline cShip* InvertY  ()                        {this->SetPosition(this->GetPosition().InvertedY ());                                 this->SetDirection(this->GetDirection().InvertedY ());                                 this->SetOrientation(this->GetOrientation().InvertedY ());                                 return this;}
+    inline cShip* Rotate90 ()                        {this->SetPosition(this->GetPosition().RotatedZ90());                                 this->SetDirection(this->GetDirection().RotatedZ90());                                 this->SetOrientation(this->GetOrientation().RotatedZ90());                                 return this;}
+    inline cShip* Rotate180()                        {this->SetPosition(this->GetPosition()              * coreVector3(-1.0f,-1.0f,1.0f)); this->SetDirection(this->GetDirection()              * coreVector3(-1.0f,-1.0f,1.0f)); this->SetOrientation(this->GetOrientation()              * coreVector3(-1.0f,-1.0f,1.0f)); return this;}
+    inline cShip* Rotate270()                        {this->SetPosition(this->GetPosition().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); this->SetDirection(this->GetDirection().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); this->SetOrientation(this->GetOrientation().RotatedZ90() * coreVector3(-1.0f,-1.0f,1.0f)); return this;}
+    inline cShip* ToAxis   (const coreVector2 vAxis) {this->SetPosition(MapToAxis(this->GetPosition(), vAxis));                            this->SetDirection(MapToAxis(this->GetDirection(), vAxis));                            this->SetOrientation(MapToAxis(this->GetOrientation(), vAxis));                            return this;}
 
     // 
     inline void RefreshColor(const coreFloat fFactor) {const coreFloat fRealFactor = cShip::TransformColorFactor(fFactor); this->SetColor3(LERP(HAS_BIT(m_iBaseColor, SHIP_WHITE_BIT) ? COLOR_SHIP_WHITE : COLOR_SHIP_GREY, this->GetBaseColor(), HAS_BIT(m_iBaseColor, SHIP_IGNORED_BIT) ? 1.0f : (HAS_BIT(m_iBaseColor, SHIP_INVERTED_BIT) ? (1.0f - fRealFactor) : fRealFactor)));}

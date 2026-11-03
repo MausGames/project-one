@@ -798,6 +798,9 @@ coreBool cReplay::LoadFile(const coreChar* pcPath, const coreBool bOnlyHeader)
     }
 
     // 
+    pHeaderFile->LoadData(true);
+
+    // 
     coreUint32 iHeaderSize = sizeof(sHeader);
     if(coreData::Decompress(pHeaderFile->GetData(), pHeaderFile->GetSize(), r_cast<coreByte*>(&m_Header), &iHeaderSize) != CORE_OK)
     {

@@ -480,7 +480,7 @@ static coreBool IsPure(const sScoreData& oData)
 // 
 void UploadLeaderboardsArcade(const coreUint32 iScore, const coreUint32 iTimeShifted, coreByte** OUTPUT ppReplayData, const coreUint32 iReplaySize)
 {
-    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK)) return;
+    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK) || g_bCheatOverdraw) return;
 
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -535,7 +535,7 @@ void UploadLeaderboardsMission(const coreUintW iMissionIndex, const coreUint32 i
 {
     if(DEFINED(_CORE_DEBUG_)) return;
 
-    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK)) return;
+    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK) || g_bCheatOverdraw) return;
 
     ASSERT(STATIC_ISVALID(g_pGame))
     ASSERT(iMissionIndex < SCORE_MISSIONS)
@@ -591,7 +591,7 @@ void UploadLeaderboardsSegment(const coreUintW iMissionIndex, const coreUintW iS
 {
     if(DEFINED(_CORE_DEBUG_)) return;
 
-    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK)) return;
+    if(g_bDemoVersion || !g_bLeaderboards || !g_CurConfig.Game.iLeaderboard || (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK) || g_bCheatOverdraw) return;
 
     ASSERT(STATIC_ISVALID(g_pGame))
     ASSERT(iMissionIndex < SCORE_MISSIONS)

@@ -313,7 +313,7 @@ public:
 
     // 
     inline const coreTexturePtr& GetIconTexture(const coreUintW iIndex) {ASSERT(iIndex < SPECIAL_ICONS) return m_aIcon[iIndex].GetFrameBuffer()->GetColorTarget(0u).pTexture;}
-    inline void                  MarkIconsDirty()                       {for(coreUintW i = 0u; i < SPECIAL_ICONS; ++i) m_aIcon[i].SetDirety(true);}
+    inline void                  MarkIconsDirty()                       {for(coreUintW i = 0u; i < SPECIAL_ICONS; ++i) m_aIcon[i].SetDirty(true);}
 
     // 
     void ClearAll();

@@ -117,11 +117,11 @@ public:
     inline       coreVector2  GetFlyMove()const {return m_vFlyDir * (m_fSpeed * TIME);}
 
     // bullet configuration values
-    static inline const coreChar* ConfigProgramInstancedName() {UNREACHABLE return "";}
-    static inline coreUintW       ConfigOutlineStyle        () {UNREACHABLE return OUTLINE_STYLE_FULL;}
-    static inline coreBool        ConfigShadow              () {UNREACHABLE return false;}
-    static inline coreBool        ConfigGlow                () {UNREACHABLE return false;}
-    static inline coreUintW       ConfigReserve             () {UNREACHABLE return 0u;}
+    static constexpr const coreChar* ConfigProgramInstancedName() = delete;
+    static constexpr coreUintW       ConfigOutlineStyle        () = delete;
+    static constexpr coreBool        ConfigShadow              () = delete;
+    static constexpr coreBool        ConfigGlow                () = delete;
+    static constexpr coreUintW       ConfigReserve             () = delete;
 
     // 
     static void GlobalInit() {}

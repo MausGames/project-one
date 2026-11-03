@@ -1801,8 +1801,8 @@ void cGemingaBoss::__MoveOwn()
         const coreMatrix3 mRota = coreMatrix4::RotationAxis(0.2f*PI * fFinalAngle, coreVector3::Cross(this->GetDirection(), this->GetOrientation()).Normalized()).m123();
         const coreVector3 vDir1 = (this->GetDirection() * mRota)             .Normalized();
         const coreVector3 vDir2 = (this->GetDirection() * mRota.Transposed()).Normalized();
-        const coreVector3 vPos1 = this->GetPosition () + (vDir1 - this->GetDirection()) * (m_Top   .GetSize().x * 3.5f);
-        const coreVector3 vPos2 = this->GetPosition () + (vDir2 - this->GetDirection()) * (m_Bottom.GetSize().x * 3.5f);
+        const coreVector3 vPos1 = (this->GetPosition ()) + (vDir1 - this->GetDirection()) * (m_Top   .GetSize().x * 3.5f);
+        const coreVector3 vPos2 = (this->GetPosition ()) + (vDir2 - this->GetDirection()) * (m_Bottom.GetSize().x * 3.5f);
 
         // 
         m_Top.SetPosition   (vPos1);

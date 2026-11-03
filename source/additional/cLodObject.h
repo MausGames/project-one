@@ -34,13 +34,13 @@ public:
     inline void DefineModelHigh(std::nullptr_t)               {m_pModelHigh = NULL;}
     inline void DefineModelHigh(const coreModelPtr&   pModel) {m_pModelHigh = pModel;}
     inline void DefineModelHigh(const coreHashString& sName)  {m_pModelHigh = Core::Manager::Resource->Get(sName);}
-    inline void DefineModelLow (std::nullptr_t)               {m_pModelLow  = NULL;                                this->coreObject3D::DefineModel(m_pModelLow);}
-    inline void DefineModelLow (const coreModelPtr&   pModel) {m_pModelLow  = pModel;                              this->coreObject3D::DefineModel(m_pModelLow);}
-    inline void DefineModelLow (const coreHashString& sName)  {m_pModelLow  = Core::Manager::Resource->Get(sName); this->coreObject3D::DefineModel(m_pModelLow);}
+    inline void DefineModelLow (std::nullptr_t)               {m_pModelLow  = NULL;                                this->DefineModel(m_pModelLow);}
+    inline void DefineModelLow (const coreModelPtr&   pModel) {m_pModelLow  = pModel;                              this->DefineModel(m_pModelLow);}
+    inline void DefineModelLow (const coreHashString& sName)  {m_pModelLow  = Core::Manager::Resource->Get(sName); this->DefineModel(m_pModelLow);}
 
     // 
-    inline void ActivateModelHigh() {if(s_bAllowHigh) this->coreObject3D::DefineModel(m_pModelHigh);}
-    inline void ActivateModelLow () {this->coreObject3D::DefineModel(m_pModelLow);}
+    inline void ActivateModelHigh() {if(s_bAllowHigh) this->DefineModel(m_pModelHigh);}
+    inline void ActivateModelLow () {this->DefineModel(m_pModelLow);}
 
     // get object properties
     inline const coreModelPtr& GetModelHigh()const {return m_pModelHigh;}
@@ -55,10 +55,8 @@ public:
 
 
 private:
-    // 
-    inline void DefineModel(std::nullptr_t)               {UNREACHABLE}
-    inline void DefineModel(const coreModelPtr&   pModel) {UNREACHABLE}
-    inline void DefineModel(const coreHashString& sName)  {UNREACHABLE}
+    // hide default functions
+    using coreObject3D::DefineModel;
 };
 
 

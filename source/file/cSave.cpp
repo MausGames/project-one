@@ -401,6 +401,9 @@ coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTP
     }
 
     // 
+    pHeaderFile->LoadData(true);
+
+    // 
     coreUint32 iHeaderSize = sizeof(sHeader);
     if(coreData::Decompress(pHeaderFile->GetData(), pHeaderFile->GetSize(), r_cast<coreByte*>(pHeader), &iHeaderSize) != CORE_OK)
     {

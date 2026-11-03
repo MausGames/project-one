@@ -181,7 +181,7 @@ void cShip::DefaultRotateLerp(const coreFloat fFromAngle, const coreFloat fToAng
 // 
 void cShip::DefaultOrientate(const coreFloat fAngle)
 {
-    // rotate around direction axis
+    // rotate around flat direction axis
     const coreVector2 vDir = this->GetDirection().xy();
     const coreVector2 vOri = s_RotaCache.Direction(fAngle);
     this->SetOrientation(OriRoundDir(vOri, vDir));
@@ -192,7 +192,7 @@ void cShip::DefaultOrientate(const coreFloat fAngle)
 // 
 void cShip::DefaultOrientateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
-    // rotate around direction axis
+    // rotate around flat direction axis
     this->DefaultOrientate(LERP(fFromAngle, fToAngle, fTime));
 }
 
@@ -201,7 +201,7 @@ void cShip::DefaultOrientateLerp(const coreFloat fFromAngle, const coreFloat fTo
 // 
 void cShip::DefaultAxiate(const coreFloat fAngle, const coreVector3 vBaseOri)
 {
-    // 
+    // rotate around any direction axis
     const coreVector3 vDir  = this->GetDirection();
     const coreVector3 vOri  = coreVector3::Cross(vDir, coreVector3::Cross(vDir, vBaseOri).Normalized());
     const coreMatrix3 mRota = coreMatrix4::RotationAxis(fAngle, vDir).m123();
@@ -213,7 +213,7 @@ void cShip::DefaultAxiate(const coreFloat fAngle, const coreVector3 vBaseOri)
 // 
 void cShip::DefaultAxiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
-    // 
+    // rotate around any direction axis
     this->DefaultAxiate(LERP(fFromAngle, fToAngle, fTime));
 }
 
@@ -222,7 +222,7 @@ void cShip::DefaultAxiateLerp(const coreFloat fFromAngle, const coreFloat fToAng
 // 
 void cShip::DefaultMultiate(const coreFloat fAngle)
 {
-    // rotate around the rotating direction axis
+    // rotate around a rotating direction axis
     const coreVector2 vDir = s_RotaCache.Direction(fAngle);
     this->SetDirection  (coreVector3(vDir, 0.0f));
     this->SetOrientation(OriRoundDir(vDir, vDir));
@@ -233,7 +233,7 @@ void cShip::DefaultMultiate(const coreFloat fAngle)
 // 
 void cShip::DefaultMultiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
-    // 
+    // rotate around a rotating direction axis
     this->DefaultMultiate(LERP(fFromAngle, fToAngle, fTime));
 }
 

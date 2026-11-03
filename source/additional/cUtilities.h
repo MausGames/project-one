@@ -293,19 +293,10 @@ constexpr coreUint8 StepInvertedX(const coreUint8 iPack)
     // 7 0 1
     // 6 8 2
     // 5 4 3
-    switch(iPack)
-    {
-    default: UNREACHABLE
-    case 0u: return 0u;
-    case 1u: return 7u;
-    case 2u: return 6u;
-    case 3u: return 5u;
-    case 4u: return 4u;
-    case 5u: return 3u;
-    case 6u: return 2u;
-    case 7u: return 1u;
-    case 8u: return 8u;
-    }
+    constexpr coreUint8 aiInverted[] = {0u, 7u, 6u, 5u, 4u, 3u, 2u, 1u, 8u};
+
+    ASSERT(iPack < ARRAY_SIZE(aiInverted))
+    return aiInverted[iPack];
 }
 
 

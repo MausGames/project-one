@@ -27,7 +27,7 @@
 #define CONFIG_FORCE   // # force specific settings (for fairness)
 
 #define CONFIG_DEFAULT_VOLUME (0.7f)
-#define CONFIG_RESAMPLER_HIGH (5u)
+#define CONFIG_RESAMPLER_HIGH (5)
 
 #define CONFIG_GRAPHICS_BRIGHTNESS   "Graphics", "Brightness",                                         (100)
 #define CONFIG_GRAPHICS_RENDER       "Graphics", "Render",                                             (1)

@@ -2464,9 +2464,11 @@ cEnemy* cLeviathanBoss::__GetPart(const coreUintW iIndex)
     ASSERT(iIndex < LEVIATHAN_PARTS)
 
     // 
-    if(iIndex == 0u) return &m_Head;
-    if(iIndex == 4u) return &m_Tail;
-                     return &m_aBody[iIndex - 1u];
+    if(iIndex == 0u)                   return &m_Head;
+    if(iIndex == LEVIATHAN_PARTS - 1u) return &m_Tail;
+
+    // 
+    return &m_aBody[iIndex - 1u];
 }
 
 

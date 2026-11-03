@@ -333,13 +333,11 @@ public:
     template <typename F> static FORCE_INLINE void TestCollision(const ePlayerTest eTest, const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, F&& nCallback);   // [](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount,     const coreBool bFirstHit) -> void
     
 
-    void SetPosition (const coreVector3 vPosition);
-    void SetDirection(const coreVector3 vDirection);
+    void SetPosition (const coreVector3 vPosition);    // # non-virtual override
+    void SetDirection(const coreVector3 vDirection);   // # non-virtual override
     // coreObject3D::Move in teleport
-    
-    inline coreBool ReachedHealth   (const coreInt32 iHealth)const    {UNREACHABLE return false;}
-    inline coreBool ReachedHealthPct(const coreFloat fHealthPct)const {UNREACHABLE return false;}
-    inline const coreBool& WasDamaged()const {return m_bWasDamaged;}
+
+    inline const coreBool& WasDamaged()const {return m_bWasDamaged;}   // # non-virtual override
 
 
 private:
@@ -350,6 +348,10 @@ private:
 
     // 
     coreBool __CheckPlayerTest(const ePlayerTest eTest)const;
+
+    // hide default functions
+    using cShip::ReachedHealth;
+    using cShip::ReachedHealthPct;
 };
 
 

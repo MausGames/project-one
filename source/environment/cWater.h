@@ -81,7 +81,7 @@ private:
     virtual void __MoveOwn  () {}
     virtual void __UpdateOwn() {}
 
-    // hide default render functions
+    // hide default functions (virtual)
     inline void Render(const coreProgramPtr& pProgram)final {UNREACHABLE}
     inline void Render()final                               {UNREACHABLE}
 };

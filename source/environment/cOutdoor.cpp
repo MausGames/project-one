@@ -307,7 +307,7 @@ void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, 
         pBuffer->DefineAttribute(OUTDOOR_SHADER_ATTRIBUTE_POSITION_NUM, CORE_VERTEX_SPEC_FLOAT_2X32, 0u, 0u);
     }
 
-    Core::Log->Info("Outdoor-Geometry (algorithm %u, grad %.1f) loaded", iAlgorithm, fGrade);
+    Core::Log->Info("Outdoor-Geometry (algorithm %u, grade %.1f) loaded", iAlgorithm, fGrade);
 }
 
 

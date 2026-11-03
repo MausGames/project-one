@@ -194,7 +194,7 @@ void cMission::MoveBefore()
 
             // 
             m_fStageSubTimeBefore = m_fStageSubTime;
-            m_fStageSubTime.Update(1.0f);   // will start with 0.0f, due to first STAGE_SUB
+            m_fStageSubTime.Update(1.0f);   // will start with 0.0f, due to STAGE_SUB
 
             // 
             m_anStage.back()();
