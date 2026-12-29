@@ -111,12 +111,12 @@ Are you really doing the right thing?
 **Windows, Linux and macOS Version:**  
 <https://store.steampowered.com/app/1624320/Eigengrau>  
 <https://mausgames.itch.io/eigengrau> (also with browser demo)  
-<https://store.epicgames.com/p/eigengrau-62aef0>  
+<https://www.fanatical.com/game/eigengrau>  
 
 **Nintendo Switch™ Version:**  
 <https://www.nintendo.com/us/store/products/eigengrau-switch> (Americas)  
-<https://www.nintendo.co.uk/Games/Eigengrau-2463187.html> (Europe)  
-<https://store-jp.nintendo.com/list/software/70010000071402.html> (Japan)
+<https://store.nintendo.com/en-gb/eigengrau-Dee4q9j7dv9qwktmj> (Europe)  
+<https://store-jp.nintendo.com/item/software/D70010000071402> (Japan)
 
 <br>
 
