@@ -23,7 +23,7 @@
 #define ENEMY_SET_COUNT   (16u)     // 
 #define ENEMY_SIZE_FACTOR (1.05f)   // 
 
-enum eEnemyStatus : coreUint32
+enum EEnemyStatus : coreUint32
 {
     ENEMY_STATUS_DEAD         = 0x0001u,   // completely removed from the game
     ENEMY_STATUS_ASSIGNED     = 0x0002u,   // enemy is currently assigned to something
@@ -63,7 +63,7 @@ enum eEnemyStatus : coreUint32
 
 // ****************************************************************
 // enemy entity interface
-class INTERFACE cEnemy : public cShip
+class INTERFACE IEnemy : public IShip
 {
 protected:
     coreFlow  m_fLifeTime;         // 
@@ -74,15 +74,15 @@ protected:
     coreInt16  m_iExtraDamage;
     coreInt32 m_iDamageForwarded;   // 
 
-    coreSet<cEnemy*> m_apMember;   // 
+    coreSet<IEnemy*> m_apMember;   // 
 
 
 public:
-    cEnemy()noexcept;
-    virtual ~cEnemy()override = default;
+    IEnemy()noexcept;
+    virtual ~IEnemy()override = default;
 
-    FRIEND_CLASS(cEnemyManager)
-    ENABLE_COPY (cEnemy)
+    FRIEND_CLASS(CEnemyManager)
+    ENABLE_COPY (IEnemy)
     ENABLE_ID
 
     // configure the enemy
@@ -93,7 +93,7 @@ public:
     void Move  ()final;
 
     // reduce current health
-    coreInt32 TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact, cPlayer* OUTPUT pAttacker, const coreBool bNeutral);
+    coreInt32 TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact, CPlayer* OUTPUT pAttacker, const coreBool bNeutral);
 
     // control life and death
     void Resurrect();
@@ -103,7 +103,7 @@ public:
     void ResetProperties();
 
     // 
-    void ApplyScore(cPlayer* OUTPUT pPlayer);
+    void ApplyScore(CPlayer* OUTPUT pPlayer);
     void ApplyScore();
 
     // 
@@ -116,7 +116,7 @@ public:
     
     inline void SetBaseColor(const coreVector3 vColor, const coreBool bInverted = false, const coreBool bIgnored = false, const coreBool bWhite = false)
     {
-        this->cShip::SetBaseColor(vColor * Core::Rand->Float(0.8f, 1.0f), bInverted, bIgnored, bWhite);    // TODO 1: what if function is called repeatedly, maybe base on address, or just check all occasions
+        this->IShip::SetBaseColor(vColor * Core::Rand->Float(0.8f, 1.0f), bInverted, bIgnored, bWhite);    // TODO 1: what if function is called repeatedly, maybe base on address, or just check all occasions
     }
 
     // 
@@ -128,7 +128,7 @@ public:
     // 
     inline coreBool IsParent ()const {return !m_apMember.empty() && !HAS_FLAG(m_iStatus, ENEMY_STATUS_CHILD);}
     inline coreBool IsChild  ()const {return !m_apMember.empty() &&  HAS_FLAG(m_iStatus, ENEMY_STATUS_CHILD);}
-    inline cEnemy*  GetParent()const {ASSERT(this->IsChild()) return m_apMember.front();}
+    inline IEnemy*  GetParent()const {ASSERT(this->IsChild()) return m_apMember.front();}
 
     //
     void ChangeToBottom();
@@ -138,11 +138,11 @@ public:
     inline coreUintW GetOutlineStyle()const {return HAS_FLAG(m_iStatus, ENEMY_STATUS_LIGHT) ? OUTLINE_STYLE_LIGHT : (HAS_FLAG(m_iStatus, ENEMY_STATUS_FLAT) ? OUTLINE_STYLE_FLAT_FULL : OUTLINE_STYLE_FULL);}
 
     // 
-    cPlayer*    LastAttacker        ()const;
+    CPlayer*    LastAttacker        ()const;
     coreUintW   LastAttackerIndex   ()const;
-    cPlayer*    NearestPlayerSide   ()const;
-    cPlayer*    NearestPlayerSideRev()const;
-    cPlayer*    NearestPlayerDual   (const coreUintW iIndex)const;
+    CPlayer*    NearestPlayerSide   ()const;
+    CPlayer*    NearestPlayerSideRev()const;
+    CPlayer*    NearestPlayerDual   (const coreUintW iIndex)const;
     coreVector2 AimAtPlayerSide     ()const;
     coreVector2 AimAtPlayerSideRev  ()const;
     coreVector2 AimAtPlayerDual     (const coreUintW iIndex)const;
@@ -150,7 +150,7 @@ public:
     // get object properties
     inline  const coreFloat& GetLifeTime      ()const {return m_fLifeTime;}
     inline  const coreFloat& GetLifeTimeBefore()const {return m_fLifeTimeBefore;}
-    virtual eSoundEffect     GetExplosionSound()const {return SOUND_ENEMY_EXPLOSION_09;}
+    virtual ESoundEffect     GetExplosionSound()const {return SOUND_ENEMY_EXPLOSION_09;}
     virtual coreFloat        GetExplosionPitch()const {return 1.0f;}
 
     // enemy configuration values
@@ -160,7 +160,7 @@ public:
 
 protected:
     // 
-    void _SetParent(cEnemy* pParent);
+    void _SetParent(IEnemy* pParent);
 
 
 private:
@@ -177,38 +177,38 @@ private:
 
 // ****************************************************************
 // enemy manager class
-class cEnemyManager final
+class CEnemyManager final
 {
 private:
     // enemy set structure
-    struct INTERFACE sEnemySetGen
+    struct INTERFACE SEnemySetGen
     {
         coreBatchList oEnemyActive;   // list with active enemies
         coreUintW     iTopEnemy;      // 
 
-        sEnemySetGen()noexcept;
-        virtual ~sEnemySetGen() = default;
+        SEnemySetGen()noexcept;
+        virtual ~SEnemySetGen() = default;
     };
-    template <typename T> struct sEnemySet final : public sEnemySetGen
+    template <typename T> struct SEnemySet final : public SEnemySetGen
     {
         coreMemoryPool oMemoryPool;   // 
         coreList<T*>   apEnemyPool;   // semi-dynamic container with all enemies
 
-        sEnemySet()noexcept;
-        ~sEnemySet()final;
+        SEnemySet()noexcept;
+        ~SEnemySet()final;
     };
 
 
 private:
-    sEnemySetGen*    m_apEnemySet[ENEMY_SET_COUNT];   // enemy sets (each for a different inherited enemy class)
-    coreSet<cEnemy*> m_apAdditional;                  // pointers to additional enemies
+    SEnemySetGen*    m_apEnemySet[ENEMY_SET_COUNT];   // enemy sets (each for a different inherited enemy class)
+    coreSet<IEnemy*> m_apAdditional;                  // pointers to additional enemies
 
 
 public:
-    cEnemyManager()noexcept;
-    ~cEnemyManager();
+    CEnemyManager()noexcept;
+    ~CEnemyManager();
 
-    DISABLE_COPY(cEnemyManager)
+    DISABLE_COPY(CEnemyManager)
 
     // render and move the enemy manager
     void Render      ();
@@ -222,21 +222,21 @@ public:
 
     // add and remove enemies
     template <typename T> RETURN_RESTRICT T* AllocateEnemy();
-    void FreeEnemy   (cEnemy** OUTPUT ppEnemy);
+    void FreeEnemy   (IEnemy** OUTPUT ppEnemy);
     void ClearEnemies(const coreBool bAnimated);
 
     // 
-    cEnemy* FindEnemy   (const coreVector2 vPosition)const;
-    cEnemy* FindEnemyRev(const coreVector2 vPosition)const;
-    template <typename F> FORCE_INLINE void ForEachEnemy(F&& nFunction)const;   // [](cEnemy* OUTPUT pEnemy) -> void
+    IEnemy* FindEnemy   (const coreVector2 vPosition)const;
+    IEnemy* FindEnemyRev(const coreVector2 vPosition)const;
+    template <typename F> FORCE_INLINE void ForEachEnemy(F&& nFunction)const;   // [](IEnemy* OUTPUT pEnemy) -> void
 
     // 
     template <typename T> void PrefetchEnemy();
     template <typename T> void ReserveEnemy(const coreUintW iNumEnemies);
 
     // 
-    inline void BindEnemy  (cEnemy* pEnemy) {ASSERT(!m_apAdditional.count(pEnemy)) m_apAdditional.insert(pEnemy);}
-    inline void UnbindEnemy(cEnemy* pEnemy) {ASSERT( m_apAdditional.count(pEnemy)) m_apAdditional.erase (pEnemy);}
+    inline void BindEnemy  (IEnemy* pEnemy) {ASSERT(!m_apAdditional.count(pEnemy)) m_apAdditional.insert(pEnemy);}
+    inline void UnbindEnemy(IEnemy* pEnemy) {ASSERT( m_apAdditional.count(pEnemy)) m_apAdditional.erase (pEnemy);}
 
     // 
     inline coreUintW GetNumEnemiesAlive()const {coreUintW iNum = 0u; this->ForEachEnemy([&](void*) {++iNum;}); return iNum;}
@@ -245,18 +245,18 @@ public:
 
 // ****************************************************************
 // enemy squad class
-class cEnemySquad final
+class CEnemySquad final
 {
 private:
-    coreList<cEnemy*> m_apEnemy;   // 
+    coreList<IEnemy*> m_apEnemy;   // 
 
 
 public:
-    cEnemySquad() = default;
-    ~cEnemySquad();
+    CEnemySquad() = default;
+    ~CEnemySquad();
 
-    FRIEND_CLASS(cEnemyManager)
-    ENABLE_COPY (cEnemySquad)
+    FRIEND_CLASS(CEnemyManager)
+    ENABLE_COPY (CEnemySquad)
 
     // 
     template <typename T> void AllocateEnemies(const coreUint8 iNumEnemies);
@@ -264,52 +264,52 @@ public:
     void ClearEnemies(const coreBool bAnimated)const;
 
     // 
-    cEnemy* FindEnemy   (const coreVector2 vPosition)const;
-    cEnemy* FindEnemyRev(const coreVector2 vPosition)const;
-    template <typename F> FORCE_INLINE void ForEachEnemy   (F&& nFunction)const;   // [](cEnemy* OUTPUT pEnemy, const coreUintW i) -> void
-    template <typename F> FORCE_INLINE void ForEachEnemyAll(F&& nFunction)const;   // [](cEnemy* OUTPUT pEnemy, const coreUintW i) -> void
+    IEnemy* FindEnemy   (const coreVector2 vPosition)const;
+    IEnemy* FindEnemyRev(const coreVector2 vPosition)const;
+    template <typename F> FORCE_INLINE void ForEachEnemy   (F&& nFunction)const;   // [](IEnemy* OUTPUT pEnemy, const coreUintW i) -> void
+    template <typename F> FORCE_INLINE void ForEachEnemyAll(F&& nFunction)const;   // [](IEnemy* OUTPUT pEnemy, const coreUintW i) -> void
 
     // 
-    inline cEnemy*   GetEnemy(const coreUintW iIndex)const {ASSERT(iIndex < m_apEnemy.size()) return m_apEnemy[iIndex];}
-    inline coreUintW GetIndex(const cEnemy*   pEnemy)const {const coreUintW iIndex = m_apEnemy.index_first(c_cast<cEnemy*>(pEnemy)); ASSERT(iIndex < m_apEnemy.size()) return iIndex;}
+    inline IEnemy*   GetEnemy(const coreUintW iIndex)const {ASSERT(iIndex < m_apEnemy.size()) return m_apEnemy[iIndex];}
+    inline coreUintW GetIndex(const IEnemy*   pEnemy)const {const coreUintW iIndex = m_apEnemy.index_first(c_cast<IEnemy*>(pEnemy)); ASSERT(iIndex < m_apEnemy.size()) return iIndex;}
 
     // 
     inline coreUintW GetNumEnemies        ()const {return m_apEnemy.size();}
-    inline coreUintW GetNumEnemiesAlive   ()const {return std::count_if(m_apEnemy.begin(), m_apEnemy.end(), [](const cEnemy* pEnemy) {return !pEnemy->HasStatus(ENEMY_STATUS_DEAD);});}
+    inline coreUintW GetNumEnemiesAlive   ()const {return std::count_if(m_apEnemy.begin(), m_apEnemy.end(), [](const IEnemy* pEnemy) {return !pEnemy->HasStatus(ENEMY_STATUS_DEAD);});}
     inline coreFloat GetNumEnemiesAlivePct()const {return I_TO_F(this->GetNumEnemiesAlive()) / I_TO_F(this->GetNumEnemies());}
-    inline coreBool  IsFinished           ()const {return std::none_of (m_apEnemy.begin(), m_apEnemy.end(), [](const cEnemy* pEnemy) {return !pEnemy->HasStatus(ENEMY_STATUS_DEAD);});}
+    inline coreBool  IsFinished           ()const {return std::none_of (m_apEnemy.begin(), m_apEnemy.end(), [](const IEnemy* pEnemy) {return !pEnemy->HasStatus(ENEMY_STATUS_DEAD);});}
 
 
 private:
     // 
-    static cEnemyManager* __GetDefaultEnemyManager();
+    static CEnemyManager* __GetDefaultEnemyManager();
 };
 
 
 // ****************************************************************
 // dummy enemy class
-class cDummyEnemy final : public cEnemy
+class CDummyEnemy final : public IEnemy
 {
 public:
-    cDummyEnemy()noexcept;
+    CDummyEnemy()noexcept;
 
-    ENABLE_COPY(cDummyEnemy)
+    ENABLE_COPY(CDummyEnemy)
     ASSIGN_ID(0, "Dummy")
 };
 
 
 // ****************************************************************
 // scout enemy class
-class cScoutEnemy final : public cEnemy
+class CScoutEnemy final : public IEnemy
 {
 public:
-    cScoutEnemy()noexcept;
+    CScoutEnemy()noexcept;
 
-    ENABLE_COPY(cScoutEnemy)
+    ENABLE_COPY(CScoutEnemy)
     ASSIGN_ID(1, "Scout")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_09;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_09;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 32u;}
@@ -324,16 +324,16 @@ private:
 
 // ****************************************************************
 // warrior enemy class
-class cWarriorEnemy final : public cEnemy
+class CWarriorEnemy final : public IEnemy
 {
 public:
-    cWarriorEnemy()noexcept;
+    CWarriorEnemy()noexcept;
 
-    ENABLE_COPY(cWarriorEnemy)
+    ENABLE_COPY(CWarriorEnemy)
     ASSIGN_ID(2, "Warrior")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_02;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_02;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 16u;}
@@ -348,27 +348,27 @@ private:
 
 // ****************************************************************
 // star enemy class
-class cStarEnemy final : public cEnemy
+class CStarEnemy final : public IEnemy
 {
 private:
     coreFlow m_fAngle;   // rotation angle
 
 
 public:
-    cStarEnemy()noexcept;
+    CStarEnemy()noexcept;
 
-    ENABLE_COPY(cStarEnemy)
+    ENABLE_COPY(CStarEnemy)
     ASSIGN_ID(3, "Star")
 
     // 
-    void ResetProperties() {cEnemy::ResetProperties(); m_fAngle = 0.0f;}
+    void ResetProperties() {IEnemy::ResetProperties(); m_fAngle = 0.0f;}
 
     // 
     inline void SetAngle(const coreFloat fAngle) {m_fAngle = fAngle;}
 
     // get object properties
     inline const coreFloat& GetAngle         ()const       {return m_fAngle;}
-    inline eSoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_10;}
+    inline ESoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_10;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 32u;}
@@ -384,27 +384,27 @@ private:
 
 // ****************************************************************
 // arrow enemy class
-class cArrowEnemy final : public cEnemy
+class CArrowEnemy final : public IEnemy
 {
 private:
     coreFlow m_fAngle;   // rotation angle
 
 
 public:
-    cArrowEnemy()noexcept;
+    CArrowEnemy()noexcept;
 
-    ENABLE_COPY(cArrowEnemy)
+    ENABLE_COPY(CArrowEnemy)
     ASSIGN_ID(4, "Arrow")
 
     // 
-    void ResetProperties() {cEnemy::ResetProperties(); m_fAngle = 0.0f;}
+    void ResetProperties() {IEnemy::ResetProperties(); m_fAngle = 0.0f;}
 
     // 
     inline void SetAngle(const coreFloat fAngle) {m_fAngle = fAngle;}
 
     // get object properties
     inline const coreFloat& GetAngle         ()const       {return m_fAngle;}
-    inline eSoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_04;}
+    inline ESoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_04;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 32u;}
@@ -420,16 +420,16 @@ private:
 
 // ****************************************************************
 // miner enemy class
-class cMinerEnemy final : public cEnemy
+class CMinerEnemy final : public IEnemy
 {
 public:
-    cMinerEnemy()noexcept;
+    CMinerEnemy()noexcept;
 
-    ENABLE_COPY(cMinerEnemy)
+    ENABLE_COPY(CMinerEnemy)
     ASSIGN_ID(5, "Miner")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_04;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_04;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 16u;}
@@ -444,27 +444,27 @@ private:
 
 // ****************************************************************
 // freezer enemy class
-class cFreezerEnemy final : public cEnemy
+class CFreezerEnemy final : public IEnemy
 {
 private:
     coreFlow m_fAngle;   // rotation angle
 
 
 public:
-    cFreezerEnemy()noexcept;
+    CFreezerEnemy()noexcept;
 
-    ENABLE_COPY(cFreezerEnemy)
+    ENABLE_COPY(CFreezerEnemy)
     ASSIGN_ID(6, "Freezer")
 
     // 
-    void ResetProperties() {cEnemy::ResetProperties(); m_fAngle = 0.0f;}
+    void ResetProperties() {IEnemy::ResetProperties(); m_fAngle = 0.0f;}
 
     // 
     inline void SetAngle(const coreFloat fAngle) {m_fAngle = fAngle;}
 
     // get object properties
     inline const coreFloat& GetAngle         ()const       {return m_fAngle;}
-    inline eSoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_02;}
+    inline ESoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_02;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 16u;}
@@ -480,27 +480,27 @@ private:
 
 // ****************************************************************
 // cinder enemy class
-class cCinderEnemy final : public cEnemy
+class CCinderEnemy final : public IEnemy
 {
 private:
     coreFlow m_fAngle;   // rotation angle
 
 
 public:
-    cCinderEnemy()noexcept;
+    CCinderEnemy()noexcept;
 
-    ENABLE_COPY(cCinderEnemy)
+    ENABLE_COPY(CCinderEnemy)
     ASSIGN_ID(7, "Cinder")
 
     // 
-    void ResetProperties() {cEnemy::ResetProperties(); m_fAngle = 0.0f;}
+    void ResetProperties() {IEnemy::ResetProperties(); m_fAngle = 0.0f;}
 
     // 
     inline void SetAngle(const coreFloat fAngle) {m_fAngle = fAngle;}
 
     // get object properties
     inline const coreFloat& GetAngle         ()const       {return m_fAngle;}
-    inline eSoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_07;}
+    inline ESoundEffect     GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_07;}
 
     // enemy configuration values
     static constexpr coreUintW ConfigReserve() {return 32u;}
@@ -516,16 +516,16 @@ private:
 
 // ****************************************************************
 // meteor enemy class
-class cMeteorEnemy final : public cEnemy
+class CMeteorEnemy final : public IEnemy
 {
 public:
-    cMeteorEnemy()noexcept;
+    CMeteorEnemy()noexcept;
 
-    ENABLE_COPY(cMeteorEnemy)
+    ENABLE_COPY(CMeteorEnemy)
     ASSIGN_ID(8, "Meteor")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_07;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_07;}
     inline coreFloat    GetExplosionPitch()const final {return 0.5f + 0.5f * (4.5f / this->GetSize().x);}
 
     // enemy configuration values
@@ -542,16 +542,16 @@ private:
 
 // ****************************************************************
 // UFO enemy class
-class cUfoEnemy final : public cEnemy
+class CUfoEnemy final : public IEnemy
 {
 public:
-    cUfoEnemy()noexcept;
+    CUfoEnemy()noexcept;
 
-    ENABLE_COPY(cUfoEnemy)
+    ENABLE_COPY(CUfoEnemy)
     ASSIGN_ID(9, "UFO")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_06;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_06;}
 
 
 private:
@@ -563,61 +563,61 @@ private:
 
 // ****************************************************************
 // core enemy class
-class cCoreEnemy final : public cEnemy
+class CCoreEnemy final : public IEnemy
 {
 public:
-    cCoreEnemy()noexcept;
+    CCoreEnemy()noexcept;
 
-    ENABLE_COPY(cCoreEnemy)
+    ENABLE_COPY(CCoreEnemy)
     ASSIGN_ID(10, "Core")
 
     // get object properties
-    inline eSoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_06;}
+    inline ESoundEffect GetExplosionSound()const final {return SOUND_ENEMY_EXPLOSION_06;}
 };
 
 
 // ****************************************************************
 // custom enemy class
-class cCustomEnemy final : public cEnemy
+class CCustomEnemy final : public IEnemy
 {
 public:
-    cCustomEnemy()noexcept;
-    ~cCustomEnemy()final;
+    CCustomEnemy()noexcept;
+    ~CCustomEnemy()final;
 
-    ENABLE_COPY(cCustomEnemy)
+    ENABLE_COPY(CCustomEnemy)
     ASSIGN_ID(666, "Custom")
 
     // 
-    inline void SetParent(cEnemy* pParent) {this->_SetParent(pParent);}
+    inline void SetParent(IEnemy* pParent) {this->_SetParent(pParent);}
 };
 
 
 // ****************************************************************
 // repair enemy class
-class cRepairEnemy final : public cEnemy
+class CRepairEnemy final : public IEnemy
 {
 private:
-    cPlayer* m_pPlayer;         // 
+    CPlayer* m_pPlayer;         // 
 
     coreVector2 m_vDirection;   // 
     coreFlow    m_fAnimation;   // 
 
     coreObject3D m_Bubble;      // 
-    cLodObject   m_Ship;        // 
+    CLodObject   m_Ship;        // 
 
 
 public:
-    cRepairEnemy()noexcept;
-    ~cRepairEnemy()final;
+    CRepairEnemy()noexcept;
+    ~CRepairEnemy()final;
 
-    ENABLE_COPY(cRepairEnemy)
+    ENABLE_COPY(CRepairEnemy)
     ASSIGN_ID(1337, "Repair")
 
     // 
-    void AssignPlayer(cPlayer* pPlayer);
+    void AssignPlayer(CPlayer* pPlayer);
 
     // 
-    inline cPlayer* GetPlayer()const {return m_pPlayer;}
+    inline CPlayer* GetPlayer()const {return m_pPlayer;}
 
 
 private:
@@ -631,9 +631,9 @@ private:
 
 // ****************************************************************
 // constructor
-template <typename T> cEnemyManager::sEnemySet<T>::sEnemySet()noexcept
+template <typename T> CEnemyManager::SEnemySet<T>::SEnemySet()noexcept
 {
-    STATIC_ASSERT(T::ID != cCustomEnemy::ID)
+    STATIC_ASSERT(T::ID != CCustomEnemy::ID)
 
     // set shader-program
     oEnemyActive.DefineProgram(T::ConfigProgramInstancedName());
@@ -645,15 +645,15 @@ template <typename T> cEnemyManager::sEnemySet<T>::sEnemySet()noexcept
     },
     [](coreByte* OUTPUT pData, const coreObject3D* pEnemy)
     {
-        (*r_cast<coreFloat*>(pData)) = d_cast<const cEnemy*>(pEnemy)->GetBlink();
+        (*r_cast<coreFloat*>(pData)) = d_cast<const IEnemy*>(pEnemy)->GetBlink();
     },
     [](const coreProgramPtr& pProgram, const coreObject3D* pEnemy)
     {
-        d_cast<const cEnemy*>(pEnemy)->_EnableBlink(pProgram);
+        d_cast<const IEnemy*>(pEnemy)->_EnableBlink(pProgram);
     });
 
     // add enemy set to global shadow and outline
-    cShadow::GetGlobalContainer()->BindList(&oEnemyActive);
+    CShadow::GetGlobalContainer()->BindList(&oEnemyActive);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->BindList(&oEnemyActive);
 
     // 
@@ -668,14 +668,14 @@ template <typename T> cEnemyManager::sEnemySet<T>::sEnemySet()noexcept
 
 // ****************************************************************
 // destructor
-template <typename T> cEnemyManager::sEnemySet<T>::sEnemySet::~sEnemySet()
+template <typename T> CEnemyManager::SEnemySet<T>::SEnemySet::~SEnemySet()
 {
     // 
     oMemoryPool.Shutdown();
     FOR_EACH(it, apEnemyPool) POOLED_DELETE(oMemoryPool, *it)
 
     // remove enemy set from global shadow and outline
-    cShadow::GetGlobalContainer()->UnbindList(&oEnemyActive);
+    CShadow::GetGlobalContainer()->UnbindList(&oEnemyActive);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->UnbindList(&oEnemyActive);
 
     // clear memory
@@ -685,11 +685,11 @@ template <typename T> cEnemyManager::sEnemySet<T>::sEnemySet::~sEnemySet()
 
 // ****************************************************************
 // add enemy to the game
-template <typename T> RETURN_RESTRICT T* cEnemyManager::AllocateEnemy()
+template <typename T> RETURN_RESTRICT T* CEnemyManager::AllocateEnemy()
 {
     // get requested enemy set
     this->PrefetchEnemy<T>();
-    sEnemySet<T>* pSet = d_cast<sEnemySet<T>*>(m_apEnemySet[T::ID]);
+    SEnemySet<T>* pSet = d_cast<SEnemySet<T>*>(m_apEnemySet[T::ID]);
 
     // save current pool size
     const coreUintW iSize = pSet->apEnemyPool.size();
@@ -723,13 +723,13 @@ template <typename T> RETURN_RESTRICT T* cEnemyManager::AllocateEnemy()
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cEnemyManager::ForEachEnemy(F&& nFunction)const
+template <typename F> FORCE_INLINE void CEnemyManager::ForEachEnemy(F&& nFunction)const
 {
     // 
     const coreList<coreObject3D*>& apEnemyList = Core::Manager::Object->GetObjectList(TYPE_ENEMY);
     FOR_EACH(it, apEnemyList)
     {
-        cEnemy* pEnemy = d_cast<cEnemy*>(*it);
+        IEnemy* pEnemy = d_cast<IEnemy*>(*it);
         if(!pEnemy || pEnemy->IsChild()) continue;
 
         // 
@@ -740,14 +740,14 @@ template <typename F> FORCE_INLINE void cEnemyManager::ForEachEnemy(F&& nFunctio
 
 // ****************************************************************
 // 
-template <typename T> void cEnemyManager::PrefetchEnemy()
+template <typename T> void CEnemyManager::PrefetchEnemy()
 {
     STATIC_ASSERT(T::ID < ENEMY_SET_COUNT)
 
     if(!m_apEnemySet[T::ID])
     {
         // create new enemy set
-        m_apEnemySet[T::ID] = new sEnemySet<T>();
+        m_apEnemySet[T::ID] = new SEnemySet<T>();
 
         Core::Log->Info("Enemy Set (%s) created", T::Name);
     }
@@ -756,11 +756,11 @@ template <typename T> void cEnemyManager::PrefetchEnemy()
 
 // ****************************************************************
 // 
-template <typename T> void cEnemyManager::ReserveEnemy(const coreUintW iNumEnemies)
+template <typename T> void CEnemyManager::ReserveEnemy(const coreUintW iNumEnemies)
 {
     // get requested enemy set
     this->PrefetchEnemy<T>();
-    sEnemySet<T>* pSet = d_cast<sEnemySet<T>*>(m_apEnemySet[T::ID]);
+    SEnemySet<T>* pSet = d_cast<SEnemySet<T>*>(m_apEnemySet[T::ID]);
 
     if(pSet->apEnemyPool.size() < pSet->iTopEnemy + iNumEnemies)
     {
@@ -775,7 +775,7 @@ template <typename T> void cEnemyManager::ReserveEnemy(const coreUintW iNumEnemi
 
 // ****************************************************************
 // 
-template <typename T> void cEnemySquad::AllocateEnemies(const coreUint8 iNumEnemies)
+template <typename T> void CEnemySquad::AllocateEnemies(const coreUint8 iNumEnemies)
 {
     ASSERT(iNumEnemies)
 
@@ -784,12 +784,12 @@ template <typename T> void cEnemySquad::AllocateEnemies(const coreUint8 iNumEnem
     m_apEnemy.reserve(iNumEnemies);
 
     // 
-    cEnemySquad::__GetDefaultEnemyManager()->ReserveEnemy<T>(iNumEnemies);
+    CEnemySquad::__GetDefaultEnemyManager()->ReserveEnemy<T>(iNumEnemies);
 
     // 
     for(coreUintW i = iNumEnemies; i--; )
     {
-        T* pEnemy = cEnemySquad::__GetDefaultEnemyManager()->AllocateEnemy<T>();
+        T* pEnemy = CEnemySquad::__GetDefaultEnemyManager()->AllocateEnemy<T>();
         m_apEnemy.push_back_unsafe(pEnemy);
     }
 }
@@ -797,14 +797,14 @@ template <typename T> void cEnemySquad::AllocateEnemies(const coreUint8 iNumEnem
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cEnemySquad::ForEachEnemy(F&& nFunction)const
+template <typename F> FORCE_INLINE void CEnemySquad::ForEachEnemy(F&& nFunction)const
 {
     const std::span apEnemySpan = m_apEnemy;
 
     // 
     for(coreUintW i = 0u, ie = apEnemySpan.size(); i < ie; ++i)
     {
-        cEnemy* pEnemy = apEnemySpan[i];
+        IEnemy* pEnemy = apEnemySpan[i];
         if(pEnemy->HasStatus(ENEMY_STATUS_DEAD) && !pEnemy->ReachedDeath()) continue;    // # for scripting
 
         // 
@@ -813,7 +813,7 @@ template <typename F> FORCE_INLINE void cEnemySquad::ForEachEnemy(F&& nFunction)
     }
 }
 
-template <typename F> FORCE_INLINE void cEnemySquad::ForEachEnemyAll(F&& nFunction)const
+template <typename F> FORCE_INLINE void CEnemySquad::ForEachEnemyAll(F&& nFunction)const
 {
     const std::span apEnemySpan = m_apEnemy;
 

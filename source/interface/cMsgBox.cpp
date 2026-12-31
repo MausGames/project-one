@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cMsgBox::cMsgBox()noexcept
+CMsgBox::CMsgBox()noexcept
 : m_iDownloadHandle (0u)
 , m_fDownloadValue  (0.0f)
 , m_vCurMouse       (coreVector2(0.0f,0.0f))
@@ -86,7 +86,7 @@ cMsgBox::cMsgBox()noexcept
 
 // ****************************************************************
 // render the message box
-void cMsgBox::Render()
+void CMsgBox::Render()
 {
     if(!m_fFade) return;
 
@@ -121,7 +121,7 @@ void cMsgBox::Render()
 
 // ****************************************************************
 // move the message box
-void cMsgBox::Move()
+void CMsgBox::Move()
 {
     if(!m_fFade && !this->IsVisible()) return;
 
@@ -169,7 +169,7 @@ void cMsgBox::Move()
         m_Delete.Interact();
 
         // 
-        cMenu::UpdateButton(&m_Delete, this, m_Delete.IsFocused(), COLOR_MENU_YELLOW);
+        CMenu::UpdateButton(&m_Delete, this, m_Delete.IsFocused(), COLOR_MENU_YELLOW);
 
         // 
         if(m_Delete.IsClicked())
@@ -187,7 +187,7 @@ void cMsgBox::Move()
         m_Yes.Interact();
 
         // 
-        cMenu::UpdateButton(&m_Yes, this, m_Yes.IsFocused(), COLOR_MENU_BLUE);
+        CMenu::UpdateButton(&m_Yes, this, m_Yes.IsFocused(), COLOR_MENU_BLUE);
 
         // 
         if(m_Yes.IsClicked())
@@ -205,7 +205,7 @@ void cMsgBox::Move()
         m_No.Interact();
 
         // 
-        cMenu::UpdateButton(&m_No, this, m_No.IsFocused(), COLOR_MENU_RED);
+        CMenu::UpdateButton(&m_No, this, m_No.IsFocused(), COLOR_MENU_RED);
 
         // 
         if(m_No.IsClicked() || ((m_eMsgType == MSGBOX_TYPE_MAPPING) && Core::Input->GetKeyboardButton(CORE_INPUT_KEY(ESCAPE), CORE_INPUT_PRESS)))
@@ -289,10 +289,10 @@ void cMsgBox::Move()
     }
 
     // 
-    if(!cMenuNavigator::IsUsingAny() || this->IsVisible() || (m_eMsgType == MSGBOX_TYPE_MAPPING))
+    if(!CMenuNavigator::IsUsingAny() || this->IsVisible() || (m_eMsgType == MSGBOX_TYPE_MAPPING))
     {
         // 
-        cMsgBox::__ClearInput();
+        CMsgBox::__ClearInput();
     }
 
     // 
@@ -302,7 +302,7 @@ void cMsgBox::Move()
 
 // ****************************************************************
 // 
-void cMsgBox::StartDownload(const corePlatformFileHandle iHandle)
+void CMsgBox::StartDownload(const corePlatformFileHandle iHandle)
 {
     // 
     m_Delete.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
@@ -315,13 +315,13 @@ void cMsgBox::StartDownload(const corePlatformFileHandle iHandle)
 
     // 
     m_eMsgType = MSGBOX_TYPE_DOWNLOAD;
-    this->__ShowMessage("", [](const eMsgAnswer a, const coreInt16 b) {});
+    this->__ShowMessage("", [](const EMsgAnswer a, const coreInt16 b) {});
 }
 
 
 // ****************************************************************
 // 
-void cMsgBox::EndDownload()
+void CMsgBox::EndDownload()
 {
     ASSERT(m_eMsgType == MSGBOX_TYPE_DOWNLOAD)
 
@@ -336,7 +336,7 @@ void cMsgBox::EndDownload()
 
 // ****************************************************************
 // 
-void cMsgBox::__ExecuteCallback(const eMsgAnswer a, const coreInt16 b)
+void CMsgBox::__ExecuteCallback(const EMsgAnswer a, const coreInt16 b)
 {
     if(!m_nCallback) return;
 
@@ -348,7 +348,7 @@ void cMsgBox::__ExecuteCallback(const eMsgAnswer a, const coreInt16 b)
     nLocal(a, b);
 
     // 
-    cMsgBox::__ClearInput();
+    CMsgBox::__ClearInput();
 
     // 
     g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, (a == MSGBOX_ANSWER_NO) ? SOUND_MENU_MSGBOX_NO : SOUND_MENU_MSGBOX_YES);
@@ -357,7 +357,7 @@ void cMsgBox::__ExecuteCallback(const eMsgAnswer a, const coreInt16 b)
 
 // ****************************************************************
 // 
-void cMsgBox::__ClearInput()
+void CMsgBox::__ClearInput()
 {
     // 
     Core::Input->SetMousePosition(MSGBOX_IGNORE_MOUSE);

@@ -25,7 +25,7 @@
 
 // ****************************************************************
 // 
-class cFigure final : public cGuiObject
+class CFigure final : public UGuiObject
 {
 private:
     coreUint8 m_iBase;                              // 
@@ -33,16 +33,16 @@ private:
     coreInt16 m_iKey;                               // 
     coreInt16 m_iKeyRef;                            // 
 
-    cGuiLabel m_Fallback;                           // 
+    UGuiLabel m_Fallback;                           // 
 
     static coreList<coreTexturePtr> s_apTexCache;   // 
     static coreList<coreUint8>      s_apTexBase;    // 
 
 
 public:
-    cFigure()noexcept;
+    CFigure()noexcept;
 
-    DISABLE_COPY(cFigure)
+    DISABLE_COPY(CFigure)
 
     // 
     void Render()final;

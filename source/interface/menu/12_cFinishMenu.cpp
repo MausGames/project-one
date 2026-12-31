@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cFinishMenu::cFinishMenu()noexcept
+CFinishMenu::CFinishMenu()noexcept
 : coreMenu      (SURFACE_FINISH_MAX, SURFACE_FINISH_DEFAULT)
 , m_fIntroTimer (0.0f)
 , m_fOutroTimer (0.0f)
@@ -55,7 +55,7 @@ cFinishMenu::cFinishMenu()noexcept
     m_StoreButton.DefineProgram("menu_border_program");
     m_StoreButton.SetPosition  (coreVector2(0.0f,-0.15f));
     m_StoreButton.SetSize      (coreVector2(0.4f,0.07f));
-    m_StoreButton.GetCaption()->SetTextLanguage(cMenu::GetStoreText());
+    m_StoreButton.GetCaption()->SetTextLanguage(CMenu::GetStoreText());
 
     m_ExitButton.Construct    (MENU_BUTTON, MENU_FONT_DYNAMIC_2, MENU_OUTLINE_SMALL);
     m_ExitButton.DefineProgram("menu_border_program");
@@ -88,10 +88,10 @@ cFinishMenu::cFinishMenu()noexcept
 
 // ****************************************************************
 // render the finish menu
-void cFinishMenu::Render()
+void CFinishMenu::Render()
 {
     // 
-    cMenu::UpdateAnimateProgram(&m_Background);
+    CMenu::UpdateAnimateProgram(&m_Background);
 
     // 
     this->coreMenu::Render();
@@ -100,7 +100,7 @@ void cFinishMenu::Render()
 
 // ****************************************************************
 // move the finish menu
-void cFinishMenu::Move()
+void CFinishMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -124,7 +124,7 @@ void cFinishMenu::Move()
                 if(m_StoreButton.IsClicked())
                 {
                     // 
-                    cMenu::OpenStoreLink();
+                    CMenu::OpenStoreLink();
                 }
                 else if(m_ExitButton.IsClicked())
                 {
@@ -185,8 +185,8 @@ void cFinishMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_StoreButton, &m_Navigator, m_StoreButton.IsFocused());
-            cMenu::UpdateButton(&m_ExitButton,  &m_Navigator, m_ExitButton .IsFocused());
+            CMenu::UpdateButton(&m_StoreButton, &m_Navigator, m_StoreButton.IsFocused());
+            CMenu::UpdateButton(&m_ExitButton,  &m_Navigator, m_ExitButton .IsFocused());
         }
         break;
 
@@ -199,7 +199,7 @@ void cFinishMenu::Move()
 
 // ****************************************************************
 // 
-void cFinishMenu::ShowThankYou()
+void CFinishMenu::ShowThankYou()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -210,7 +210,7 @@ void cFinishMenu::ShowThankYou()
     // 
     coreUint32 aiScoreFull [TABLE_RUNS + 1u]                    = {};
     coreUint32 aaiScorePart[TABLE_RUNS + 1u][MENU_FINISH_PARTS] = {};
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         for(coreUintW j = 0u; j < TABLE_RUNS + 1u; ++j)
         {
@@ -234,7 +234,7 @@ void cFinishMenu::ShowThankYou()
     }
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->GetDataTable()->GiveMedalArade(MEDAL_BRONZE);
     });
@@ -258,7 +258,7 @@ void cFinishMenu::ShowThankYou()
 
 // ****************************************************************
 // 
-void cFinishMenu::SetHighlightColor(const coreVector3 vColor)
+void CFinishMenu::SetHighlightColor(const coreVector3 vColor)
 {
     // 
     m_TotalName.SetColor3(vColor);
@@ -267,7 +267,7 @@ void cFinishMenu::SetHighlightColor(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-void cFinishMenu::__ResetState()
+void CFinishMenu::__ResetState()
 {
     // 
     m_fIntroTimer = 0.0f;

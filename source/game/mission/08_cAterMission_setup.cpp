@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Ater mission
-void cAterMission::__SetupOwn()
+void CAterMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cAterMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -46,7 +46,7 @@ void cAterMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        cDarkBackground* pBackground = d_cast<cDarkBackground*>(g_pEnvironment->GetBackground());
+        CDarkBackground* pBackground = d_cast<CDarkBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->Appear();
 
@@ -85,7 +85,7 @@ void cAterMission::__SetupOwn()
     {
         constexpr coreFloat fBaseScale = 1.5f;
 
-        UNUSED STAGE_ADD_SQUAD(pSquad1, cMeteorEnemy, PROJECTONE_ENEMIES_METEOR)
+        UNUSED STAGE_ADD_SQUAD(pSquad1, CMeteorEnemy, PROJECTONE_ENEMIES_METEOR)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -95,7 +95,7 @@ void cAterMission::__SetupOwn()
             });
         });
 
-        UNUSED STAGE_ADD_SQUAD(pSquad2, cScoutEnemy, PROJECTONE_ENEMIES_LEGION)
+        UNUSED STAGE_ADD_SQUAD(pSquad2, CScoutEnemy, PROJECTONE_ENEMIES_LEGION)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -110,9 +110,9 @@ void cAterMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
         g_pGame->PrefetchBoss();
     });
 
@@ -187,7 +187,7 @@ void cAterMission::__SetupOwn()
     {
         this->TransformPlayers();
 
-        cDarkBackground* pBackground = d_cast<cDarkBackground*>(g_pEnvironment->GetBackground());
+        CDarkBackground* pBackground = d_cast<CDarkBackground*>(g_pEnvironment->GetBackground());
 
         for(coreUintW i = 0u; i < DARK_BLOCKS; ++i)
         {
@@ -213,7 +213,7 @@ void cAterMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTiltBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTiltBullet>();
     });
 
     // ################################################################

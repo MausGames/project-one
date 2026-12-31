@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cOutdoor::cOutdoor()noexcept
+COutdoor::COutdoor()noexcept
 : m_aiHeight      {}
 , m_fMaxHeight    (0.0f)
 , m_iVertexOffset (0u)
@@ -31,13 +31,13 @@ cOutdoor::cOutdoor()noexcept
 {
 }
 
-cOutdoor::cOutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight)noexcept
-: cOutdoor (pcTextureTop, pcTextureBottom, iAlgorithm, fGrade, bLight, (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK) ? g_pReplay->GetHeader().aiEnvSeed[g_pGame->GetCurMissionIndex()] : CORE_RAND_SEED)   // only works for initial backgrounds
+COutdoor::COutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight)noexcept
+: COutdoor (pcTextureTop, pcTextureBottom, iAlgorithm, fGrade, bLight, (g_pReplay->GetMode() == REPLAY_MODE_PLAYBACK) ? g_pReplay->GetHeader().aiEnvSeed[g_pGame->GetCurMissionIndex()] : CORE_RAND_SEED)   // only works for initial backgrounds
 {
 }
 
-cOutdoor::cOutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight, const coreUint64 iSeed)noexcept
-: cOutdoor ()
+COutdoor::COutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight, const coreUint64 iSeed)noexcept
+: COutdoor ()
 {
     // set object properties
     this->SetPosition(coreVector3(0.0f,0.0f,0.0f));
@@ -68,7 +68,7 @@ cOutdoor::cOutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom
 
 // ****************************************************************
 // destructor
-cOutdoor::~cOutdoor()
+COutdoor::~COutdoor()
 {
     // 
     Core::Manager::Resource->DetachFunction(m_iToken);
@@ -82,13 +82,13 @@ cOutdoor::~cOutdoor()
 
 // ****************************************************************
 // render the outdoor-surface
-void cOutdoor::Render()
+void COutdoor::Render()
 {
     // 
     this->__Render(m_pDefaultProgram, [this]()
     {
         // 
-        cShadow::EnableShadowRead(m_iHandleIndex);
+        CShadow::EnableShadowRead(m_iHandleIndex);
 
         // enable all active textures
         coreTexture::EnableAll(m_apTexture);
@@ -98,17 +98,17 @@ void cOutdoor::Render()
     if(m_LightMap.GetIdentifier()) m_LightMap.GetColorTarget(0u).pTexture->Enable(3u);
 }
 
-void cOutdoor::RenderLight()
+void COutdoor::RenderLight()
 {
     // 
     this->__Render(m_pLightProgram, [this]()
     {
         // 
-        cShadow::EnableShadowRead(m_iHandleIndex + SHADOW_HANDLE_OUTDOOR_LIGHT);
+        CShadow::EnableShadowRead(m_iHandleIndex + SHADOW_HANDLE_OUTDOOR_LIGHT);
     });
 }
 
-void cOutdoor::RenderDepth()
+void COutdoor::RenderDepth()
 {
     // 
     this->__Render(m_pLightProgram, [](){});
@@ -117,9 +117,9 @@ void cOutdoor::RenderDepth()
 
 // ****************************************************************
 // load outdoor geometry
-void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, const coreUint64 iSeed)
+void COutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, const coreUint64 iSeed)
 {
-    static sVertex     s_aVertexData[OUTDOOR_TOTAL_VERTICES];
+    static SVertex     s_aVertexData[OUTDOOR_TOTAL_VERTICES];
     static coreUint16  s_aiIndexData[OUTDOOR_TOTAL_INDICES];
     static coreVector3 s_avOrtho1   [OUTDOOR_TOTAL_VERTICES]; std::memset(s_avOrtho1, 0, sizeof(s_avOrtho1));
     static coreVector3 s_avOrtho2   [OUTDOOR_TOTAL_VERTICES]; std::memset(s_avOrtho2, 0, sizeof(s_avOrtho2));
@@ -276,10 +276,10 @@ void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, 
     }
 
     // reduce total vertex size
-    static sVertexPacked s_aPackedData[OUTDOOR_TOTAL_VERTICES];
+    static SVertexPacked s_aPackedData[OUTDOOR_TOTAL_VERTICES];
     for(coreUintW i = 0u; i < OUTDOOR_TOTAL_VERTICES; ++i)
     {
-        const sVertex& oVertex = s_aVertexData[i];
+        const SVertex& oVertex = s_aVertexData[i];
 
         // convert vertex attributes
         s_aPackedData[i].fHeight  = oVertex.vPosition.z;
@@ -288,7 +288,7 @@ void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, 
     }
 
     // create vertex buffer
-    coreVertexBuffer* pBuffer = m_pModel->CreateVertexBuffer(OUTDOOR_TOTAL_VERTICES, sizeof(sVertexPacked), s_aPackedData, CORE_DATABUFFER_STORAGE_STATIC);
+    coreVertexBuffer* pBuffer = m_pModel->CreateVertexBuffer(OUTDOOR_TOTAL_VERTICES, sizeof(SVertexPacked), s_aPackedData, CORE_DATABUFFER_STORAGE_STATIC);
     pBuffer->DefineAttribute(OUTDOOR_SHADER_ATTRIBUTE_HEIGHT_NUM, CORE_VERTEX_SPEC_FLOAT_1X32, 0u, 0u);
     pBuffer->DefineAttribute(CORE_SHADER_ATTRIBUTE_NORMAL_NUM,    oSpec,                       0u, 1u*sizeof(coreFloat));
     pBuffer->DefineAttribute(CORE_SHADER_ATTRIBUTE_TANGENT_NUM,   oSpec,                       0u, 1u*sizeof(coreFloat) + 1u*sizeof(coreUint32));
@@ -313,7 +313,7 @@ void cOutdoor::LoadGeometry(const coreUint8 iAlgorithm, const coreFloat fGrade, 
 
 // ****************************************************************
 // load outdoor textures
-void cOutdoor::LoadTextures(const coreChar* pcTextureTop, const coreChar* pcTextureBottom)
+void COutdoor::LoadTextures(const coreChar* pcTextureTop, const coreChar* pcTextureBottom)
 {
     // save properties
     m_pcTop    = pcTextureTop;
@@ -403,7 +403,7 @@ void cOutdoor::LoadTextures(const coreChar* pcTextureTop, const coreChar* pcText
 
 // ****************************************************************
 // load outdoor shader-program
-void cOutdoor::LoadProgram(const coreBool bGlow)
+void COutdoor::LoadProgram(const coreBool bGlow)
 {
     // 
     m_iHandleIndex = bGlow ? SHADOW_HANDLE_OUTDOOR_GLOW : SHADOW_HANDLE_OUTDOOR;
@@ -416,14 +416,14 @@ void cOutdoor::LoadProgram(const coreBool bGlow)
 
 // ****************************************************************
 // retrieve height value
-coreFloat cOutdoor::RetrieveHeight(const coreVector2 vPosition)const
+coreFloat COutdoor::RetrieveHeight(const coreVector2 vPosition)const
 {
     // 
     const coreMatrix2 mRota = coreMatrix3::Rotation(this->GetDirection().xy()).m12();
     return this->RetrieveBackHeight(vPosition * mRota - this->GetPosition().xy());
 }
 
-coreFloat cOutdoor::RetrieveBackHeight(const coreVector2 vPosition)const
+coreFloat COutdoor::RetrieveBackHeight(const coreVector2 vPosition)const
 {
     // convert real position to block position
     const coreFloat fX = vPosition.x / OUTDOOR_DETAIL + I_TO_F(OUTDOOR_WIDTH / 2u);
@@ -456,14 +456,14 @@ coreFloat cOutdoor::RetrieveBackHeight(const coreVector2 vPosition)const
 
 // ****************************************************************
 // 
-coreVector3 cOutdoor::RetrieveNormal(const coreVector2 vPosition)const
+coreVector3 COutdoor::RetrieveNormal(const coreVector2 vPosition)const
 {
     // 
     const coreMatrix2 mRota = coreMatrix3::Rotation(this->GetDirection().xy()).m12();
     return this->RetrieveBackNormal(vPosition * mRota - this->GetPosition().xy());
 }
 
-coreVector3 cOutdoor::RetrieveBackNormal(const coreVector2 vPosition)const
+coreVector3 COutdoor::RetrieveBackNormal(const coreVector2 vPosition)const
 {
     constexpr coreFloat fWidth = OUTDOOR_DETAIL * 0.35f;
 
@@ -481,7 +481,7 @@ coreVector3 cOutdoor::RetrieveBackNormal(const coreVector2 vPosition)const
 
 // ****************************************************************
 // retrieve ray intersection point
-coreVector3 cOutdoor::RetrieveIntersect(const coreVector3 vRayPosition, const coreVector3 vRayDirection)const
+coreVector3 COutdoor::RetrieveIntersect(const coreVector3 vRayPosition, const coreVector3 vRayDirection)const
 {
     ASSERT(vRayDirection.z < 0.0f)
 
@@ -518,7 +518,7 @@ coreVector3 cOutdoor::RetrieveIntersect(const coreVector3 vRayPosition, const co
 
 // ****************************************************************
 // 
-void cOutdoor::LerpHeight(const coreFloat fMul, const coreFloat fAdd, const coreUint16 iRange)
+void COutdoor::LerpHeight(const coreFloat fMul, const coreFloat fAdd, const coreUint16 iRange)
 {
     ASSERT(!this->IsLerping())
 
@@ -536,7 +536,7 @@ void cOutdoor::LerpHeight(const coreFloat fMul, const coreFloat fAdd, const core
 
 // ****************************************************************
 // 
-void cOutdoor::LerpHeightNow(const coreFloat fMul, const coreFloat fAdd)
+void COutdoor::LerpHeightNow(const coreFloat fMul, const coreFloat fAdd)
 {
     //ASSERT(!this->IsLerping())
 
@@ -554,7 +554,7 @@ void cOutdoor::LerpHeightNow(const coreFloat fMul, const coreFloat fAdd)
 
 // ****************************************************************
 // 
-coreVector2 cOutdoor::CalcLerpVector(const coreFloat fPositionY)const
+coreVector2 COutdoor::CalcLerpVector(const coreFloat fPositionY)const
 {
     if(this->IsLerping())
     {
@@ -579,7 +579,7 @@ coreVector2 cOutdoor::CalcLerpVector(const coreFloat fPositionY)const
 
 // ****************************************************************
 // 
-void cOutdoor::UpdateLightMap()
+void COutdoor::UpdateLightMap()
 {
     if(!m_LightMap.GetIdentifier()) return;
 
@@ -591,7 +591,7 @@ void cOutdoor::UpdateLightMap()
 
 // ****************************************************************
 // 
-void cOutdoor::InvalidateLightMap()
+void COutdoor::InvalidateLightMap()
 {
     if(!m_LightMap.GetIdentifier()) return;
 
@@ -602,7 +602,7 @@ void cOutdoor::InvalidateLightMap()
 
 // ****************************************************************
 // set current fly offset
-void cOutdoor::SetFlyOffset(const coreFloat fFlyOffset)
+void COutdoor::SetFlyOffset(const coreFloat fFlyOffset)
 {
     if(this->IsLerping() && (F_TO_UI(m_fFlyOffset) != F_TO_UI(fFlyOffset)))
     {
@@ -654,7 +654,7 @@ void cOutdoor::SetFlyOffset(const coreFloat fFlyOffset)
 
 // ****************************************************************
 // 
-void cOutdoor::SetTransform(const coreFloat fFlyOffset, const coreFloat fSideOffset, const coreVector2 vDirection)
+void COutdoor::SetTransform(const coreFloat fFlyOffset, const coreFloat fSideOffset, const coreVector2 vDirection)
 {
     // (only used for height-calculations, not for shading) 
     this->SetPosition (coreVector3(-fSideOffset, fFlyOffset * -OUTDOOR_DETAIL, 0.0f));
@@ -664,7 +664,7 @@ void cOutdoor::SetTransform(const coreFloat fFlyOffset, const coreFloat fSideOff
 
 // ****************************************************************
 // reset with the resource manager
-void cOutdoor::__Reset(const coreResourceReset eInit)
+void COutdoor::__Reset(const coreResourceReset eInit)
 {
     if(eInit)
     {
@@ -689,7 +689,7 @@ void cOutdoor::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // reshape with the resource manager
-void cOutdoor::__Reshape()
+void COutdoor::__Reshape()
 {
     if(m_LightMap.GetColorTarget(0u).IsValid())
     {

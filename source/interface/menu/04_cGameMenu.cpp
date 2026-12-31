@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cGameMenu::cGameMenu()noexcept
+CGameMenu::CGameMenu()noexcept
 : coreMenu             (SURFACE_GAME_MAX, SURFACE_GAME_FIRST)
 , m_aiSegmentSelection {}
 , m_iSegmentLast       (0u)
@@ -1013,7 +1013,7 @@ cGameMenu::cGameMenu()noexcept
 
 // ****************************************************************
 // move the game menu
-void cGameMenu::Move()
+void CGameMenu::Move()
 {
     // 
     switch(this->GetCurSurface())
@@ -1264,7 +1264,7 @@ void cGameMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_ArcadeComplete, &m_NavigatorMain, m_ArcadeComplete.IsFocused());
+            CMenu::UpdateButton(&m_ArcadeComplete, &m_NavigatorMain, m_ArcadeComplete.IsFocused());
         }
         break;
 
@@ -1276,7 +1276,7 @@ void cGameMenu::Move()
                 this->__SetupInput(false);
 
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                     {
@@ -1359,17 +1359,17 @@ void cGameMenu::Move()
             case 1u: vMenuColor = g_aMissionData[m_aiCurIndex[1]].vColor2; break;
             case 2u: vMenuColor = g_aMissionData[MISSION_ATER]   .vColor2; break;
             }
-            for(coreUintW i = 0u; i < MENU_GAME_ARMORIES; ++i) cMenu::UpdateLine(&m_aArmoryLine[i], true, vMenuColor);
+            for(coreUintW i = 0u; i < MENU_GAME_ARMORIES; ++i) CMenu::UpdateLine(&m_aArmoryLine[i], true, vMenuColor);
             
             
 
             // 
-            cMenu::UpdateButton(&m_StartButtonArmory, &m_NavigatorArmory, m_StartButtonArmory.IsFocused(), vMenuColor);
-            cMenu::UpdateButton(&m_InputButtonArmory, &m_NavigatorArmory, m_InputButtonArmory.IsFocused(), vMenuColor);
-            cMenu::UpdateButton(&m_BackButtonArmory,  &m_NavigatorArmory, m_BackButtonArmory .IsFocused(), vMenuColor);
+            CMenu::UpdateButton(&m_StartButtonArmory, &m_NavigatorArmory, m_StartButtonArmory.IsFocused(), vMenuColor);
+            CMenu::UpdateButton(&m_InputButtonArmory, &m_NavigatorArmory, m_InputButtonArmory.IsFocused(), vMenuColor);
+            CMenu::UpdateButton(&m_BackButtonArmory,  &m_NavigatorArmory, m_BackButtonArmory .IsFocused(), vMenuColor);
             
-            cMenu::UpdateButton(m_ArmorySelection.GetArrow(0u), &m_NavigatorArmory, m_ArmorySelection.GetArrow(0u)->IsFocused(), vMenuColor, MENU_UPDATE_NO_SOUND);
-            cMenu::UpdateButton(m_ArmorySelection.GetArrow(1u), &m_NavigatorArmory, m_ArmorySelection.GetArrow(1u)->IsFocused(), vMenuColor, MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_ArmorySelection.GetArrow(0u), &m_NavigatorArmory, m_ArmorySelection.GetArrow(0u)->IsFocused(), vMenuColor, MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_ArmorySelection.GetArrow(1u), &m_NavigatorArmory, m_ArmorySelection.GetArrow(1u)->IsFocused(), vMenuColor, MENU_UPDATE_NO_SOUND);
 
             m_NavigatorArmory.SetGrabColor(vMenuColor);
             
@@ -1400,12 +1400,12 @@ void cGameMenu::Move()
 
             // 
             //cMenu::UpdateSwitchBox(&m_ArmorySelection);
-            cMenu::UpdateSwitchBox(&m_ArmoryType);
-            cMenu::UpdateSwitchBox(&m_ArmoryMode);
-            cMenu::UpdateSwitchBox(&m_ArmoryDifficulty);
-            cMenu::UpdateSwitchBox(&m_ArmorySpeed);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aArmoryShield[i]);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aArmoryWeapon[i]);
+            CMenu::UpdateSwitchBox(&m_ArmoryType);
+            CMenu::UpdateSwitchBox(&m_ArmoryMode);
+            CMenu::UpdateSwitchBox(&m_ArmoryDifficulty);
+            CMenu::UpdateSwitchBox(&m_ArmorySpeed);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aArmoryShield[i]);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aArmoryWeapon[i]);
             
                         
             for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i)
@@ -1432,9 +1432,9 @@ void cGameMenu::Move()
                 m_aArmoryWeaponIcon[i].SetTexOffset(vTexOffset);
             }
             
-            //const coreUint8 iRaiseSpeed   = cGame::CalcRaiseSpeed (m_ArmorySpeed     .GetCurValue());
-            //const coreUint8 iRaiseShield1 = cGame::CalcRaiseShield(m_aArmoryShield[0].GetCurValue());
-            //const coreUint8 iRaiseShield2 = cGame::CalcRaiseShield(m_aArmoryShield[1].GetCurValue());
+            //const coreUint8 iRaiseSpeed   = CGame::CalcRaiseSpeed (m_ArmorySpeed     .GetCurValue());
+            //const coreUint8 iRaiseShield1 = CGame::CalcRaiseShield(m_aArmoryShield[0].GetCurValue());
+            //const coreUint8 iRaiseShield2 = CGame::CalcRaiseShield(m_aArmoryShield[1].GetCurValue());
             //const coreUint8 iRaiseShield  = bMulti ? ((iRaiseShield1 + iRaiseShield2) / 2u) : iRaiseShield1;
             //const coreUint8 iRaiseFull    = iRaiseSpeed + iRaiseShield;
 //
@@ -1567,7 +1567,7 @@ void cGameMenu::Move()
                 this->__SetupInput(false);
 
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                         m_iStatus = 101;
@@ -1598,18 +1598,18 @@ void cGameMenu::Move()
             for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) if(m_aFirstShield[i].GetUserSwitch()) m_aArmoryShield[i].SelectValue(m_aFirstShield[i].GetCurValue());
 
             // 
-            cMenu::UpdateSwitchBox(&m_FirstType);
-            cMenu::UpdateSwitchBox(&m_FirstDifficulty);
-            cMenu::UpdateSwitchBox(&m_FirstSpeed);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aFirstShield[i]);
+            CMenu::UpdateSwitchBox(&m_FirstType);
+            CMenu::UpdateSwitchBox(&m_FirstDifficulty);
+            CMenu::UpdateSwitchBox(&m_FirstSpeed);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aFirstShield[i]);
 
             // 
-            cMenu::UpdateButton(&m_StartButtonFirst, &m_NavigatorFirst, m_StartButtonFirst.IsFocused());
-            cMenu::UpdateButton(&m_InputButtonFirst, &m_NavigatorFirst, m_InputButtonFirst.IsFocused());
-            cMenu::UpdateButton(&m_BackButtonFirst,  &m_NavigatorFirst, m_BackButtonFirst .IsFocused());
+            CMenu::UpdateButton(&m_StartButtonFirst, &m_NavigatorFirst, m_StartButtonFirst.IsFocused());
+            CMenu::UpdateButton(&m_InputButtonFirst, &m_NavigatorFirst, m_InputButtonFirst.IsFocused());
+            CMenu::UpdateButton(&m_BackButtonFirst,  &m_NavigatorFirst, m_BackButtonFirst .IsFocused());
 
             // 
-            for(coreUintW i = 0u; i < MENU_GAME_FIRSTS; ++i) cMenu::UpdateLine(&m_aFirstLine[i], true);
+            for(coreUintW i = 0u; i < MENU_GAME_FIRSTS; ++i) CMenu::UpdateLine(&m_aFirstLine[i], true);
 
             // 
             m_aFirstShield[0].GetCaption()->SetColor3(m_aFirstShield[0].GetCurValue() ? COLOR_MENU_BLUE   : COLOR_MENU_RED);
@@ -1628,9 +1628,9 @@ void cGameMenu::Move()
             m_aFirstCueLock[0].SetEnabled(g_CurConfig.Game.iPureMode ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
             m_aFirstCueLock[1].SetEnabled(g_CurConfig.Game.iPureMode ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
             
-            //const coreUint8 iRaiseSpeed   = cGame::CalcRaiseSpeed (m_FirstSpeed     .GetCurValue());
-            //const coreUint8 iRaiseShield1 = cGame::CalcRaiseShield(m_aFirstShield[0].GetCurValue());
-            //const coreUint8 iRaiseShield2 = cGame::CalcRaiseShield(m_aFirstShield[1].GetCurValue());
+            //const coreUint8 iRaiseSpeed   = CGame::CalcRaiseSpeed (m_FirstSpeed     .GetCurValue());
+            //const coreUint8 iRaiseShield1 = CGame::CalcRaiseShield(m_aFirstShield[0].GetCurValue());
+            //const coreUint8 iRaiseShield2 = CGame::CalcRaiseShield(m_aFirstShield[1].GetCurValue());
             //const coreUint8 iRaiseShield  = bMulti ? ((iRaiseShield1 + iRaiseShield2) / 2u) : iRaiseShield1;
             //const coreUint8 iRaiseFull    = iRaiseSpeed + iRaiseShield;
 //
@@ -1653,7 +1653,7 @@ void cGameMenu::Move()
                 this->__SetupInput(false);
 
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_READY"), [this](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                         m_iStatus = 101;
@@ -1684,19 +1684,19 @@ void cGameMenu::Move()
             for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) if(m_aDemoShield[i].GetUserSwitch()) m_aArmoryShield[i].SelectValue(m_aDemoShield[i].GetCurValue());
 
             // 
-            cMenu::UpdateSwitchBox(&m_DemoType);
-            cMenu::UpdateSwitchBox(&m_DemoDifficulty);
-            cMenu::UpdateSwitchBox(&m_DemoSpeed);
-            cMenu::UpdateSwitchBox(&m_DemoStage);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aDemoShield[i]);
+            CMenu::UpdateSwitchBox(&m_DemoType);
+            CMenu::UpdateSwitchBox(&m_DemoDifficulty);
+            CMenu::UpdateSwitchBox(&m_DemoSpeed);
+            CMenu::UpdateSwitchBox(&m_DemoStage);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aDemoShield[i]);
 
             // 
-            cMenu::UpdateButton(&m_StartButtonDemo, &m_NavigatorDemo, m_StartButtonDemo.IsFocused());
-            cMenu::UpdateButton(&m_InputButtonDemo, &m_NavigatorDemo, m_InputButtonDemo.IsFocused());
-            cMenu::UpdateButton(&m_BackButtonDemo,  &m_NavigatorDemo, m_BackButtonDemo .IsFocused());
+            CMenu::UpdateButton(&m_StartButtonDemo, &m_NavigatorDemo, m_StartButtonDemo.IsFocused());
+            CMenu::UpdateButton(&m_InputButtonDemo, &m_NavigatorDemo, m_InputButtonDemo.IsFocused());
+            CMenu::UpdateButton(&m_BackButtonDemo,  &m_NavigatorDemo, m_BackButtonDemo .IsFocused());
 
             // 
-            for(coreUintW i = 0u; i < MENU_GAME_DEMOS; ++i) cMenu::UpdateLine(&m_aDemoLine[i], true);
+            for(coreUintW i = 0u; i < MENU_GAME_DEMOS; ++i) CMenu::UpdateLine(&m_aDemoLine[i], true);
 
             // 
             m_aDemoShield[0].GetCaption()->SetColor3(m_aDemoShield[0].GetCurValue() ? COLOR_MENU_BLUE   : COLOR_MENU_RED);
@@ -1733,9 +1733,9 @@ void cGameMenu::Move()
             // 
             m_DemoStageIcon.SetAlpha(m_DemoStageIcon.GetAlpha() * 0.6f);
             
-            //const coreUint8 iRaiseSpeed   = cGame::CalcRaiseSpeed (m_DemoSpeed     .GetCurValue());
-            //const coreUint8 iRaiseShield1 = cGame::CalcRaiseShield(m_aDemoShield[0].GetCurValue());
-            //const coreUint8 iRaiseShield2 = cGame::CalcRaiseShield(m_aDemoShield[1].GetCurValue());
+            //const coreUint8 iRaiseSpeed   = CGame::CalcRaiseSpeed (m_DemoSpeed     .GetCurValue());
+            //const coreUint8 iRaiseShield1 = CGame::CalcRaiseShield(m_aDemoShield[0].GetCurValue());
+            //const coreUint8 iRaiseShield2 = CGame::CalcRaiseShield(m_aDemoShield[1].GetCurValue());
             //const coreUint8 iRaiseShield  = bMulti ? ((iRaiseShield1 + iRaiseShield2) / 2u) : iRaiseShield1;
             //const coreUint8 iRaiseFull    = iRaiseSpeed + iRaiseShield;
 //
@@ -1753,7 +1753,7 @@ void cGameMenu::Move()
     }
 
     // 
-    cMenu::UpdateButton(&m_BackButtonMain, &m_NavigatorMain, m_BackButtonMain.IsFocused());
+    CMenu::UpdateButton(&m_BackButtonMain, &m_NavigatorMain, m_BackButtonMain.IsFocused());
     
     m_BackgroundMain.SetTexOffset(coreVector2(0.0f, m_SegmentBox.GetOffset().y));                                   
 }
@@ -1761,7 +1761,7 @@ void cGameMenu::Move()
 
 // ****************************************************************
 // 
-void cGameMenu::ActivateFirstPlay()
+void CGameMenu::ActivateFirstPlay()
 {
     m_bFirstPlay = true;
 }
@@ -1769,7 +1769,7 @@ void cGameMenu::ActivateFirstPlay()
 
 // ****************************************************************
 // 
-void cGameMenu::DeactivateFirstPlay()
+void CGameMenu::DeactivateFirstPlay()
 {
     m_bFirstPlay = false;
 }
@@ -1777,7 +1777,7 @@ void cGameMenu::DeactivateFirstPlay()
 
 // ****************************************************************
 // 
-void cGameMenu::LoadValues()
+void CGameMenu::LoadValues()
 {
     // 
     LoadConfig();
@@ -1852,7 +1852,7 @@ void cGameMenu::LoadValues()
 
 // ****************************************************************
 // 
-void cGameMenu::SaveValues()
+void CGameMenu::SaveValues()
 {
     // 
     g_pSave->EditOptions()->iType       = m_ArmoryType      .GetCurValue();
@@ -1884,12 +1884,12 @@ void cGameMenu::SaveValues()
 
 // ****************************************************************
 // 
-void cGameMenu::RetrieveStartData(coreInt32* OUTPUT piMissionID, coreUint8* OUTPUT piTakeFrom, coreUint8* OUTPUT piTakeTo, coreUint8* OUTPUT piKind)const
+void CGameMenu::RetrieveStartData(coreInt32* OUTPUT piMissionID, coreUint8* OUTPUT piTakeFrom, coreUint8* OUTPUT piTakeTo, coreUint8* OUTPUT piKind)const
 {
     if(g_pSave->GetHeader().oProgress.bFirstPlay)
     {
         // 
-        (*piMissionID) = cIntroMission::ID;
+        (*piMissionID) = CIntroMission::ID;
         (*piTakeFrom)  = 0u;
         (*piTakeTo)    = TAKE_MISSION;
         (*piKind)      = GAME_KIND_ALL;
@@ -1924,7 +1924,7 @@ void cGameMenu::RetrieveStartData(coreInt32* OUTPUT piMissionID, coreUint8* OUTP
 
 // ****************************************************************
 // 
-void cGameMenu::RetrievePageData(coreUintW* OUTPUT piMissionIndex, coreUintW* OUTPUT piSegmentIndex)const
+void CGameMenu::RetrievePageData(coreUintW* OUTPUT piMissionIndex, coreUintW* OUTPUT piSegmentIndex)const
 {
     ASSERT(piMissionIndex && piSegmentIndex)
 
@@ -1937,7 +1937,7 @@ void cGameMenu::RetrievePageData(coreUintW* OUTPUT piMissionIndex, coreUintW* OU
 
 // ****************************************************************
 // 
-void cGameMenu::SelectPrevious()
+void CGameMenu::SelectPrevious()
 {
     const auto& oProgress = g_pSave->GetHeader().oProgress;
 
@@ -2001,7 +2001,7 @@ void cGameMenu::SelectPrevious()
 
 // ****************************************************************
 // 
-void cGameMenu::SelectNext()
+void CGameMenu::SelectNext()
 {
     const auto& oProgress = g_pSave->GetHeader().oProgress;
 
@@ -2065,7 +2065,7 @@ void cGameMenu::SelectNext()
 
 // ****************************************************************
 // 
-void cGameMenu::SelectTrophy(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CGameMenu::SelectTrophy(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     m_iCurPage = 1u;
@@ -2085,7 +2085,7 @@ void cGameMenu::SelectTrophy(const coreUintW iMissionIndex, const coreUintW iSeg
 
 // ****************************************************************
 // 
-void cGameMenu::__LoadUnlocks()
+void CGameMenu::__LoadUnlocks()
 {
     const coreBool bDuelType       = false;
     const coreBool bHardDifficulty = DEFINED(_CORE_DEBUG_);
@@ -2159,7 +2159,7 @@ void cGameMenu::__LoadUnlocks()
 
 // ****************************************************************
 // 
-void cGameMenu::__RefreshBase()
+void CGameMenu::__RefreshBase()
 {
     // 
     m_iBaseType       = m_ArmoryType      .GetCurValue();
@@ -2225,7 +2225,7 @@ void cGameMenu::__RefreshBase()
         m_aSegmentIconBack[i].SetFocusable(DEFINED(_CORE_DEBUG_) ? iAdvance : false);
         m_aSegmentLine    [i].SetEnabled  (eEnabled);
 
-        m_aSegmentNumber[i].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), cMenu::GetMissionLetters(i)));
+        m_aSegmentNumber[i].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), CMenu::GetMissionLetters(i)));
 
         if(iAdvance) iMaxMission = i;
     }
@@ -2233,7 +2233,7 @@ void cGameMenu::__RefreshBase()
     if(iHiddenTile)
     {
         const coreBool bBoss = MISSION_SEGMENT_IS_BOSS(iHiddenTile % MENU_GAME_SEGMENTS);
-        cGuiObject& oHidden = m_aaSegmentTile[iHiddenTile / MENU_GAME_SEGMENTS][iHiddenTile % MENU_GAME_SEGMENTS];
+        UGuiObject& oHidden = m_aaSegmentTile[iHiddenTile / MENU_GAME_SEGMENTS][iHiddenTile % MENU_GAME_SEGMENTS];
 
         const coreVector2 vStep      = coreVector2((1.0f/41.0f), (1.0f/41.0f));
         const coreVector2 vTexSize   = coreVector2(bBoss ? 8.0f : 4.0f,4.0f);
@@ -2251,10 +2251,10 @@ void cGameMenu::__RefreshBase()
 
 // ****************************************************************
 // 
-void cGameMenu::__RefreshCursor(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CGameMenu::__RefreshCursor(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
-    const cGuiObject& oTile = m_aaSegmentTile[iMissionIndex][iSegmentIndex];
+    const UGuiObject& oTile = m_aaSegmentTile[iMissionIndex][iSegmentIndex];
 
     m_aSegmentCursor[1].DefineTexture(0u, oTile.GetTexture(0u));
     m_aSegmentCursor[1].SetPosition  (oTile.GetPosition ());
@@ -2277,7 +2277,7 @@ void cGameMenu::__RefreshCursor(const coreUintW iMissionIndex, const coreUintW i
     coreUint8 iMaxMedal = MEDAL_NONE;
     ALL_MEDAL_SEGMENT(aaiMedal) {iMaxMedal = MAX(iMaxMedal, aaiMedal[iMissionIndex][iSegmentIndex]); return false;});
 
-    cMenu::ApplyMedalTexture(&m_SegmentMedal, iMaxMedal, MISSION_SEGMENT_IS_BOSS(iSegmentIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+    CMenu::ApplyMedalTexture(&m_SegmentMedal, iMaxMedal, MISSION_SEGMENT_IS_BOSS(iSegmentIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
     
     m_SegmentMedal.SetPosition(oTile.GetPosition() + coreVector2(0.0f, 0.065f*1.54f + 0.01f));
     m_SegmentMedal.Move();
@@ -2323,7 +2323,7 @@ void cGameMenu::__RefreshCursor(const coreUintW iMissionIndex, const coreUintW i
 
 // ****************************************************************
 // 
-void cGameMenu::__SelectMission(const coreUintW iMissionIndex)
+void CGameMenu::__SelectMission(const coreUintW iMissionIndex)
 {
     ASSERT(iMissionIndex < MISSIONS)
 
@@ -2336,7 +2336,7 @@ void cGameMenu::__SelectMission(const coreUintW iMissionIndex)
 
 // ****************************************************************
 // 
-void cGameMenu::__SelectSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CGameMenu::__SelectSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT((iMissionIndex < MISSIONS) && (iSegmentIndex < SEGMENTS))
 
@@ -2347,7 +2347,7 @@ void cGameMenu::__SelectSegment(const coreUintW iMissionIndex, const coreUintW i
     m_aiCurIndex[3] = 0u;
 /*
     // 
-    const sMissionData& oData = g_aMissionData[iMissionIndex];
+    const SMissionData& oData = g_aMissionData[iMissionIndex];
     const coreBool      bBoss = MISSION_SEGMENT_IS_BOSS(iSegmentIndex);
 
     // 
@@ -2365,12 +2365,12 @@ void cGameMenu::__SelectSegment(const coreUintW iMissionIndex, const coreUintW i
 
     // 
     m_aSegmentTitle[0].SetText(bBoss ? oData.pcBoss : oData.pcName);
-    m_aSegmentTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
+    m_aSegmentTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
     m_aSegmentScore[1].SetText(oStats.iScoreBest ? coreData::ToChars(oStats.iScoreBest)     : "-");
     m_aSegmentTime [1].SetText(fBestTime         ? PRINT("%.1f %+d", fBestTime, iBestShift) : "-");
 
     // 
-    cMenu::ApplyMedalTexture(&m_SegmentMedal, oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][iSegmentIndex], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+    CMenu::ApplyMedalTexture(&m_SegmentMedal, oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][iSegmentIndex], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
 
     if(bBoss)
     {
@@ -2414,10 +2414,10 @@ void cGameMenu::__SelectSegment(const coreUintW iMissionIndex, const coreUintW i
 
 // ****************************************************************
 // 
-void cGameMenu::__PrepareArcade()
+void CGameMenu::__PrepareArcade()
 {
     // 
-    const sMissionData& oData = g_aMissionData[MISSION_ATER];
+    const SMissionData& oData = g_aMissionData[MISSION_ATER];
 
     // 
     const auto& oProgress = g_pSave->GetHeader().oProgress;
@@ -2441,21 +2441,21 @@ void cGameMenu::__PrepareArcade()
     }
 
     // 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaiMedalArcade[m_iBaseType][m_iBaseMode][m_iBaseDifficulty], MEDAL_TYPE_ARCADE, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaiMedalArcade[m_iBaseType][m_iBaseMode][m_iBaseDifficulty], MEDAL_TYPE_ARCADE, false);
     
     coreUint8 iMaxMedal = MEDAL_NONE;
     ALL_MEDAL_ARCADE(iMedal) {iMaxMedal = MAX(iMaxMedal, iMedal); return false;});
 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, MEDAL_TYPE_ARCADE, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, MEDAL_TYPE_ARCADE, false);
 
     for(coreUintW i = 1u; i < MENU_GAME_ARMORY_MEDALS; ++i)
     {
-        cMenu::ApplyMedalTexture(&m_aArmoryMedal[i], oProgress.aaaaiMedalMission[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][i - 1u], MEDAL_TYPE_MISSION, false);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedal[i], oProgress.aaaaiMedalMission[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][i - 1u], MEDAL_TYPE_MISSION, false);
 
         iMaxMedal = MEDAL_NONE;
         ALL_MEDAL_MISSION(aiMedal) {iMaxMedal = MAX(iMaxMedal, aiMedal[i - 1u]); return false;});
 
-        cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[i], iMaxMedal, MEDAL_TYPE_MISSION, false);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[i], iMaxMedal, MEDAL_TYPE_MISSION, false);
 
         const coreBool bProgress = iMaxMedal; // (oProgress.aiAdvance[i - 1u] >= 7u);
         
@@ -2574,12 +2574,12 @@ void cGameMenu::__PrepareArcade()
 
 // ****************************************************************
 // 
-void cGameMenu::__PrepareMission(const coreUintW iMissionIndex)
+void CGameMenu::__PrepareMission(const coreUintW iMissionIndex)
 {
     ASSERT(iMissionIndex < MISSIONS)
 
     // 
-    const sMissionData& oData = g_aMissionData[iMissionIndex];
+    const SMissionData& oData = g_aMissionData[iMissionIndex];
 
     // 
     const auto& oProgress = g_pSave->GetHeader().oProgress;
@@ -2596,29 +2596,29 @@ void cGameMenu::__PrepareMission(const coreUintW iMissionIndex)
 
     // 
     m_aArmoryTitle[0].SetText(oData.pcName);
-    m_aArmoryTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), cMenu::GetMissionLetters(iMissionIndex)));
+    m_aArmoryTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), CMenu::GetMissionLetters(iMissionIndex)));
     m_aArmoryScore[1].SetText(oStats.iScoreBest ? PRINT("%'u",      oStats.iScoreBest)     : "-");
     m_aArmoryTime [1].SetText(fBestTime         ? PRINT("%.1f %+d", fBestTime, iBestShift) : "-");
 
     // 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaaiMedalMission[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex], MEDAL_TYPE_MISSION, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaaiMedalMission[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex], MEDAL_TYPE_MISSION, false);
     
     coreUint8 iMaxMedal = MEDAL_NONE;
     ALL_MEDAL_MISSION(aiMedal) {iMaxMedal = MAX(iMaxMedal, aiMedal[iMissionIndex]); return false;});
 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, MEDAL_TYPE_MISSION, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, MEDAL_TYPE_MISSION, false);
 
     // 
     for(coreUintW i = 1u; i < 7u; ++i)
     {
         const coreBool bBoss = MISSION_SEGMENT_IS_BOSS(i - 1u);
 
-        cMenu::ApplyMedalTexture(&m_aArmoryMedal[i], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][i - 1u], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedal[i], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][i - 1u], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
 
         iMaxMedal = MEDAL_NONE;
         ALL_MEDAL_SEGMENT(aaiMedal) {iMaxMedal = MAX(iMaxMedal, aaiMedal[iMissionIndex][i - 1u]); return false;});
 
-        cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[i], iMaxMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[i], iMaxMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
     }
 
     // 
@@ -2706,12 +2706,12 @@ void cGameMenu::__PrepareMission(const coreUintW iMissionIndex)
     }
     else if(iMissionIndex == MISSION_ATER)
     {
-        cMenu::ApplyMedalTexture(&m_aArmoryMedal[5], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][6], MEDAL_TYPE_BOSS, true);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedal[5], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][6], MEDAL_TYPE_BOSS, true);
 
         iMaxMedal = MEDAL_NONE;
         ALL_MEDAL_SEGMENT(aaiMedal) {iMaxMedal = MAX(iMaxMedal, aaiMedal[iMissionIndex][6]); return false;});
 
-        cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[5], iMaxMedal, MEDAL_TYPE_BOSS, true);
+        CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[5], iMaxMedal, MEDAL_TYPE_BOSS, true);
 
         const coreBool bEigengrau = m_aArmoryMedal[5].IsEnabled(CORE_OBJECT_ENABLE_ALL);
 
@@ -2780,7 +2780,7 @@ void cGameMenu::__PrepareMission(const coreUintW iMissionIndex)
 
 // ****************************************************************
 // 
-void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT((iMissionIndex < MISSIONS) && (iSegmentIndex < SEGMENTS))
     
@@ -2848,7 +2848,7 @@ void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW 
     
 
     // 
-    const sMissionData& oData = g_aMissionData[iMissionIndex];
+    const SMissionData& oData = g_aMissionData[iMissionIndex];
     const coreBool      bBoss = MISSION_SEGMENT_IS_BOSS(iSegmentIndex);
 
     // 
@@ -2866,17 +2866,17 @@ void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW 
 
     // 
     m_aArmoryTitle[0].SetText(bBoss ? oData.pcBoss : oData.pcName);
-    m_aArmoryTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
+    m_aArmoryTitle[1].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
     m_aArmoryScore[1].SetText(oStats.iScoreBest ? PRINT("%'u",      oStats.iScoreBest)     : "-");
     m_aArmoryTime [1].SetText(fBestTime         ? PRINT("%.1f %+d", fBestTime, iBestShift) : "-");
 
     // 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][iSegmentIndex], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedal[0], oProgress.aaaaaiMedalSegment[m_iBaseType][m_iBaseMode][m_iBaseDifficulty][iMissionIndex][iSegmentIndex], bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
 
     coreUint8 iMaxMedal = MEDAL_NONE;
     ALL_MEDAL_SEGMENT(aaiMedal) {iMaxMedal = MAX(iMaxMedal, aaiMedal[iMissionIndex][iSegmentIndex]); return false;});
 
-    cMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
+    CMenu::ApplyMedalTexture(&m_aArmoryMedalBest[0], iMaxMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, false);
     
 
     if(bBoss && (g_pSave->GetHeader().oProgress.aiAdvance[iMissionIndex] <= iSegmentIndex + 1u))
@@ -3097,7 +3097,7 @@ void cGameMenu::__PrepareSegment(const coreUintW iMissionIndex, const coreUintW 
 
 // ****************************************************************
 // 
-coreBool cGameMenu::__SetupInput(const coreBool bAlways)
+coreBool CGameMenu::__SetupInput(const coreBool bAlways)
 {
     return false;
 }

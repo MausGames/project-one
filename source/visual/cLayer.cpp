@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cLayer::cLayer()noexcept
+CLayer::CLayer()noexcept
 {
     // create layer frame buffer (with alpha)
     m_FrameBuffer.SetName("layer");
@@ -33,7 +33,7 @@ cLayer::cLayer()noexcept
 
 // ****************************************************************
 // 
-void cLayer::Start()
+void CLayer::Start()
 {
     // fill layer frame buffer
     m_FrameBuffer.StartDraw();
@@ -60,7 +60,7 @@ void cLayer::Start()
 
 // ****************************************************************
 // 
-void cLayer::End()
+void CLayer::End()
 {
     // 
     if(g_CurConfig.Game.iMirrorMode) glCullFace(GL_BACK);
@@ -93,7 +93,7 @@ void cLayer::End()
 
 // ****************************************************************
 // reset with the resource manager
-void cLayer::__Reset(const coreResourceReset eInit)
+void CLayer::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_FrameBuffer.Create(Core::System->GetResolution(), CORE_FRAMEBUFFER_CREATE_MULTISAMPLED); m_ResolvedTexture.Create(Core::System->GetResolution(), CORE_FRAMEBUFFER_CREATE_NORMAL);}
          else {m_FrameBuffer.Delete();                                                                    m_ResolvedTexture.Delete();}

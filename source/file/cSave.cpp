@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cSave::cSave()noexcept
+CSave::CSave()noexcept
 : m_Header    {}
 , m_sPath     (coreData::UserFolderPrivate(SAVE_FILE_FOLDER "save."      SAVE_FILE_EXTENSION))
 , m_sPathDemo (coreData::UserFolderPrivate(SAVE_FILE_FOLDER "save_demo." SAVE_FILE_EXTENSION))
@@ -30,7 +30,7 @@ cSave::cSave()noexcept
 
 // ****************************************************************
 // destructor
-cSave::~cSave()
+CSave::~CSave()
 {
     // 
     this->SaveFile();
@@ -51,7 +51,7 @@ cSave::~cSave()
 
 // ****************************************************************
 // 
-cSave::sGlobalStats* cSave::EditGlobalStats()
+CSave::SGlobalStats* CSave::EditGlobalStats()
 {
     if(!m_bIgnore)
     {
@@ -60,11 +60,11 @@ cSave::sGlobalStats* cSave::EditGlobalStats()
     }
 
     // 
-    static sGlobalStats s_GlobalStatsDummy;
+    static SGlobalStats s_GlobalStatsDummy;
     return &s_GlobalStatsDummy;
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsArcade(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty)
+CSave::SLocalStats* CSave::EditLocalStatsArcade(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty)
 {
     if(!m_bIgnore)
     {
@@ -77,18 +77,18 @@ cSave::sLocalStats* cSave::EditLocalStatsArcade(const coreUint8 iType, const cor
     }
 
     // 
-    static sLocalStats s_LocalStatsDummy;
+    static SLocalStats s_LocalStatsDummy;
     return &s_LocalStatsDummy;
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsArcade()
+CSave::SLocalStats* CSave::EditLocalStatsArcade()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditLocalStatsArcade(g_pGame->GetType(), g_pGame->GetMode(), g_pGame->GetDifficulty());
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsMission(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex)
+CSave::SLocalStats* CSave::EditLocalStatsMission(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex)
 {
     if(!m_bIgnore)
     {
@@ -102,25 +102,25 @@ cSave::sLocalStats* cSave::EditLocalStatsMission(const coreUint8 iType, const co
     }
 
     // 
-    static sLocalStats s_LocalStatsDummy;
+    static SLocalStats s_LocalStatsDummy;
     return &s_LocalStatsDummy;
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsMission(const coreUintW iMissionIndex)
+CSave::SLocalStats* CSave::EditLocalStatsMission(const coreUintW iMissionIndex)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditLocalStatsMission(g_pGame->GetType(), g_pGame->GetMode(), g_pGame->GetDifficulty(), iMissionIndex);
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsMission()
+CSave::SLocalStats* CSave::EditLocalStatsMission()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditLocalStatsMission(g_pGame->GetType(), g_pGame->GetMode(), g_pGame->GetDifficulty(), g_pGame->GetCurMissionIndex());
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsSegment(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+CSave::SLocalStats* CSave::EditLocalStatsSegment(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     if(!m_bIgnore)
     {
@@ -136,25 +136,25 @@ cSave::sLocalStats* cSave::EditLocalStatsSegment(const coreUint8 iType, const co
     }
 
     // 
-    static sLocalStats s_LocalStatsDummy;
+    static SLocalStats s_LocalStatsDummy;
     return &s_LocalStatsDummy;
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+CSave::SLocalStats* CSave::EditLocalStatsSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditLocalStatsSegment(g_pGame->GetType(), g_pGame->GetMode(), g_pGame->GetDifficulty(), iMissionIndex, iSegmentIndex);
 }
 
-cSave::sLocalStats* cSave::EditLocalStatsSegment()
+CSave::SLocalStats* CSave::EditLocalStatsSegment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditLocalStatsSegment(g_pGame->GetType(), g_pGame->GetMode(), g_pGame->GetDifficulty(), g_pGame->GetCurMissionIndex(), g_pGame->GetCurMission()->GetCurSegmentIndex());
 }
 
-cSave::sOptions* cSave::EditOptions()
+CSave::SOptions* CSave::EditOptions()
 {
     if(!m_bIgnore)
     {
@@ -163,11 +163,11 @@ cSave::sOptions* cSave::EditOptions()
     }
 
     // 
-    static sOptions s_OptionsDummy;
+    static SOptions s_OptionsDummy;
     return &s_OptionsDummy;
 }
 
-cSave::sProgress* cSave::EditProgress()
+CSave::SProgress* CSave::EditProgress()
 {
     if(!m_bIgnore)
     {
@@ -176,23 +176,23 @@ cSave::sProgress* cSave::EditProgress()
     }
 
     // 
-    static sProgress s_ProgressDummy;
+    static SProgress s_ProgressDummy;
     return &s_ProgressDummy;
 }
 
 
 // ****************************************************************
 // 
-coreBool cSave::LoadFile(const coreChar* pcPath)
+coreBool CSave::LoadFile(const coreChar* pcPath)
 {
     // 
-    if(!cSave::__LoadHeader(&m_Header, &m_apScoreQueue, &m_apReplayQueue, pcPath))
+    if(!CSave::__LoadHeader(&m_Header, &m_apScoreQueue, &m_apReplayQueue, pcPath))
     {
         // 
         coreData::FileMove(pcPath, PRINT("%s.invalid_%s", pcPath, coreData::DateTimePrint("%Y%m%d_%H%M%S")));
 
         // 
-        if(!cSave::__LoadHeader(&m_Header, &m_apScoreQueue, &m_apReplayQueue, PRINT("%s.backup", pcPath)))
+        if(!CSave::__LoadHeader(&m_Header, &m_apScoreQueue, &m_apReplayQueue, PRINT("%s.backup", pcPath)))
         {
             // 
             this->Clear();
@@ -201,12 +201,12 @@ coreBool cSave::LoadFile(const coreChar* pcPath)
     }
 
     // 
-    cSave::__UpgradeHeader(&m_Header);
-    cSave::__CheckHeader  (&m_Header);
+    CSave::__UpgradeHeader(&m_Header);
+    CSave::__CheckHeader  (&m_Header);
     return true;
 }
 
-coreBool cSave::LoadFile()
+coreBool CSave::LoadFile()
 {
     // 
     return this->LoadFile(m_sPath.c_str());
@@ -215,7 +215,7 @@ coreBool cSave::LoadFile()
 
 // ****************************************************************
 // 
-void cSave::SaveFile()
+void CSave::SaveFile()
 {
     // 
     this->ResetStatus();
@@ -229,18 +229,18 @@ void cSave::SaveFile()
     Core::Manager::Resource->DetachFunction(m_iToken);
 
     // 
-    static coreByte s_aHeaderData[sizeof(sHeader)];
-    std::memcpy(s_aHeaderData, &m_Header, sizeof(sHeader));
+    static coreByte s_aHeaderData[sizeof(SHeader)];
+    std::memcpy(s_aHeaderData, &m_Header, sizeof(SHeader));
 
     // 
     static coreByte*  s_pScoreQueueData = NULL;
     static coreUint32 s_iScoreQueueSize = 0u;
-    cSave::__CreateScoreQueueData(m_apScoreQueue, &s_pScoreQueueData, &s_iScoreQueueSize);
+    CSave::__CreateScoreQueueData(m_apScoreQueue, &s_pScoreQueueData, &s_iScoreQueueSize);
 
     // 
     static coreByte*  s_pReplayQueueData = NULL;
     static coreUint32 s_iReplayQueueSize = 0u;
-    cSave::__CreateReplayQueueData(m_apReplayQueue, &s_pReplayQueueData, &s_iReplayQueueSize);
+    CSave::__CreateReplayQueueData(m_apReplayQueue, &s_pReplayQueueData, &s_iReplayQueueSize);
 
     m_iToken = Core::Manager::Resource->AttachFunction([this]()
     {
@@ -252,12 +252,12 @@ void cSave::SaveFile()
     #endif
 
         // 
-        sHeader* pHeader   = r_cast<sHeader*>(s_aHeaderData);
-        pHeader->iChecksum = cSave::__GenerateChecksum(*pHeader);
+        SHeader* pHeader   = r_cast<SHeader*>(s_aHeaderData);
+        pHeader->iChecksum = CSave::__GenerateChecksum(*pHeader);
 
         // 
         coreArchive oArchive;
-        oArchive.CreateFile("header", s_aHeaderData, sizeof(sHeader), true)->Compress();
+        oArchive.CreateFile("header", s_aHeaderData, sizeof(SHeader), true)->Compress();
 
         // 
         if(s_pScoreQueueData)
@@ -304,7 +304,7 @@ void cSave::SaveFile()
 
 // ****************************************************************
 // 
-void cSave::Clear()
+void CSave::Clear()
 {
     // 
     std::memset(&m_Header, 0, sizeof(m_Header));
@@ -327,7 +327,7 @@ void cSave::Clear()
 
 // ****************************************************************
 // 
-void cSave::ImportDemo()
+void CSave::ImportDemo()
 {
     ASSERT(!g_bDemoVersion)
 
@@ -350,7 +350,7 @@ void cSave::ImportDemo()
 
 // ****************************************************************
 // 
-coreBool cSave::CanImportDemo()const
+coreBool CSave::CanImportDemo()const
 {
     // 
     if(g_bDemoVersion || coreData::FileExists(m_sPath.c_str()) || coreData::FileExists(PRINT("%s.backup", m_sPath.c_str())))
@@ -364,7 +364,7 @@ coreBool cSave::CanImportDemo()const
 
 // ****************************************************************
 // 
-coreUint16 cSave::NextReplayFileNum()
+coreUint16 CSave::NextReplayFileNum()
 {
     if(!m_Header.iReplayFileNum) m_Header.iReplayFileNum++;
     return m_Header.iReplayFileNum++;
@@ -373,7 +373,7 @@ coreUint16 cSave::NextReplayFileNum()
 
 // ****************************************************************
 // 
-coreUint16 cSave::NextReplayDataNum()
+coreUint16 CSave::NextReplayDataNum()
 {
     if(!m_Header.iReplayDataNum) m_Header.iReplayDataNum++;
     return m_Header.iReplayDataNum++;
@@ -382,7 +382,7 @@ coreUint16 cSave::NextReplayDataNum()
 
 // ****************************************************************
 // 
-coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTPUT pScoreQueue, coreSet<sReplayPack*>* OUTPUT pReplayQueue, const coreChar* pcPath)
+coreBool CSave::__LoadHeader(SHeader* OUTPUT pHeader, coreSet<SScorePack*>* OUTPUT pScoreQueue, coreSet<SReplayPack*>* OUTPUT pReplayQueue, const coreChar* pcPath)
 {
     // 
     if(!coreData::FileExists(pcPath))
@@ -404,16 +404,16 @@ coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTP
     pHeaderFile->LoadData(true);
 
     // 
-    coreUint32 iHeaderSize = sizeof(sHeader);
+    coreUint32 iHeaderSize = sizeof(SHeader);
     if(coreData::Decompress(pHeaderFile->GetData(), pHeaderFile->GetSize(), r_cast<coreByte*>(pHeader), &iHeaderSize) != CORE_OK)
     {
-        std::memcpy(pHeader, pHeaderFile->GetData(), MIN(pHeaderFile->GetSize(), sizeof(sHeader)));
+        std::memcpy(pHeader, pHeaderFile->GetData(), MIN(pHeaderFile->GetSize(), sizeof(SHeader)));
     }
 
     // 
     WARN_IF((pHeader->iMagic    != SAVE_FILE_MAGIC)   ||
             (pHeader->iVersion  >  SAVE_FILE_VERSION) ||
-            (pHeader->iChecksum != cSave::__GenerateChecksum(*pHeader)))
+            (pHeader->iChecksum != CSave::__GenerateChecksum(*pHeader)))
     {
         Core::Log->Warning("Save (%s) is not a valid save-file!", pcPath);
         return false;
@@ -428,7 +428,7 @@ coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTP
         pScoreFile->Decompress(10u * 1024u * 1024u);
 
         // 
-        WARN_IF(!cSave::__RestoreScoreQueueData(pScoreQueue, pScoreFile->GetData(), pScoreFile->GetSize()))
+        WARN_IF(!CSave::__RestoreScoreQueueData(pScoreQueue, pScoreFile->GetData(), pScoreFile->GetSize()))
         {
             Core::Log->Warning("Save (%s) contains a broken score-queue!", pcPath);
         }
@@ -439,7 +439,7 @@ coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTP
     if(pReplayFile)
     {
         // 
-        WARN_IF(!cSave::__RestoreReplayQueueData(pReplayQueue, pReplayFile->GetData(), pReplayFile->GetSize()))
+        WARN_IF(!CSave::__RestoreReplayQueueData(pReplayQueue, pReplayFile->GetData(), pReplayFile->GetSize()))
         {
             Core::Log->Warning("Save (%s) contains a broken replay-queue!", pcPath);
         }
@@ -452,7 +452,7 @@ coreBool cSave::__LoadHeader(sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTP
 
 // ****************************************************************
 // 
-void cSave::__UpgradeHeader(sHeader* OUTPUT pHeader)
+void CSave::__UpgradeHeader(SHeader* OUTPUT pHeader)
 {
     // 
     if(pHeader->iVersion <= 2u)
@@ -491,7 +491,7 @@ void cSave::__UpgradeHeader(sHeader* OUTPUT pHeader)
 
 // ****************************************************************
 // 
-void cSave::__CheckHeader(sHeader* OUTPUT pHeader)
+void CSave::__CheckHeader(SHeader* OUTPUT pHeader)
 {
     // 
     pHeader->oOptions.acName[SAVE_NAME_LENGTH - 1u] = '\0';
@@ -571,7 +571,7 @@ void cSave::__CheckHeader(sHeader* OUTPUT pHeader)
 
 // ****************************************************************
 // 
-void cSave::__CreateScoreQueueData(const coreSet<sScorePack*>& apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
+void CSave::__CreateScoreQueueData(const coreSet<SScorePack*>& apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 {
     ASSERT(ppData && piSize)
 
@@ -580,7 +580,7 @@ void cSave::__CreateScoreQueueData(const coreSet<sScorePack*>& apQueue, coreByte
 
     // 
     const coreUint32 iQueueNum  = apQueue.size();
-    const coreUint32 iQueueSize = sizeof(coreUint32) + sizeof(sScorePack) * iQueueNum;
+    const coreUint32 iQueueSize = sizeof(coreUint32) + sizeof(SScorePack) * iQueueNum;
 
     if(iQueueNum)
     {
@@ -591,7 +591,7 @@ void cSave::__CreateScoreQueueData(const coreSet<sScorePack*>& apQueue, coreByte
 
         for(coreUintW i = 0u, ie = iQueueNum; i < ie; ++i)
         {
-            std::memcpy(pCursor, apQueue[i], sizeof(sScorePack)); pCursor += sizeof(sScorePack);
+            std::memcpy(pCursor, apQueue[i], sizeof(SScorePack)); pCursor += sizeof(SScorePack);
         }
 
         ASSERT(iQueueSize == coreUint32(pCursor - pQueueData))
@@ -609,7 +609,7 @@ void cSave::__CreateScoreQueueData(const coreSet<sScorePack*>& apQueue, coreByte
 
 // ****************************************************************
 // 
-coreBool cSave::__RestoreScoreQueueData(coreSet<sScorePack*>* OUTPUT pQueue, const coreByte* pData, const coreUint32 iSize)
+coreBool CSave::__RestoreScoreQueueData(coreSet<SScorePack*>* OUTPUT pQueue, const coreByte* pData, const coreUint32 iSize)
 {
     if(iSize < sizeof(coreUint32)) return false;
 
@@ -618,15 +618,15 @@ coreBool cSave::__RestoreScoreQueueData(coreSet<sScorePack*>* OUTPUT pQueue, con
     coreUint32 iQueueNum;
     std::memcpy(&iQueueNum, pCursor, sizeof(coreUint32)); pCursor += sizeof(coreUint32);
 
-    if(iSize != sizeof(coreUint32) + sizeof(sScorePack) * iQueueNum) return false;
+    if(iSize != sizeof(coreUint32) + sizeof(SScorePack) * iQueueNum) return false;
 
     ASSERT(pQueue->empty())
     pQueue->reserve(iQueueNum);
 
     for(coreUintW i = 0u, ie = iQueueNum; i < ie; ++i)
     {
-        sScorePack* pPack = MANAGED_NEW(sScorePack);
-        std::memcpy(pPack, pCursor, sizeof(sScorePack)); pCursor += sizeof(sScorePack);
+        SScorePack* pPack = MANAGED_NEW(SScorePack);
+        std::memcpy(pPack, pCursor, sizeof(SScorePack)); pCursor += sizeof(SScorePack);
 
         pPack->iStatus = 0u;
 
@@ -641,7 +641,7 @@ coreBool cSave::__RestoreScoreQueueData(coreSet<sScorePack*>* OUTPUT pQueue, con
 
 // ****************************************************************
 // 
-void cSave::__CreateReplayQueueData(const coreSet<sReplayPack*>& apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
+void CSave::__CreateReplayQueueData(const coreSet<SReplayPack*>& apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 {
     ASSERT(ppData && piSize)
 
@@ -650,7 +650,7 @@ void cSave::__CreateReplayQueueData(const coreSet<sReplayPack*>& apQueue, coreBy
 
     // 
     const coreUint32 iQueueNum  = apQueue.size();
-    const coreUint32 iQueueSize = sizeof(coreUint32) + sizeof(coreUint64) * iQueueNum + std::accumulate(apQueue.begin(), apQueue.end(), 0u, [](const coreUint32 A, const sReplayPack* B) {return A + B->iSize;});
+    const coreUint32 iQueueSize = sizeof(coreUint32) + sizeof(coreUint64) * iQueueNum + std::accumulate(apQueue.begin(), apQueue.end(), 0u, [](const coreUint32 A, const SReplayPack* B) {return A + B->iSize;});
 
     if(iQueueNum)
     {
@@ -680,7 +680,7 @@ void cSave::__CreateReplayQueueData(const coreSet<sReplayPack*>& apQueue, coreBy
 
 // ****************************************************************
 // 
-coreBool cSave::__RestoreReplayQueueData(coreSet<sReplayPack*>* OUTPUT pQueue, const coreByte* pData, const coreUint32 iSize)
+coreBool CSave::__RestoreReplayQueueData(coreSet<SReplayPack*>* OUTPUT pQueue, const coreByte* pData, const coreUint32 iSize)
 {
     if(iSize < sizeof(coreUint32)) return false;
 
@@ -694,7 +694,7 @@ coreBool cSave::__RestoreReplayQueueData(coreSet<sReplayPack*>* OUTPUT pQueue, c
 
     for(coreUintW i = 0u, ie = iQueueNum; i < ie; ++i)
     {
-        sReplayPack* pPack = MANAGED_NEW(sReplayPack);
+        SReplayPack* pPack = MANAGED_NEW(SReplayPack);
         std::memcpy(pPack, pCursor, sizeof(coreUint64)); pCursor += sizeof(coreUint64);
 
         pPack->pData = new coreByte[pPack->iSize];
@@ -711,9 +711,9 @@ coreBool cSave::__RestoreReplayQueueData(coreSet<sReplayPack*>* OUTPUT pQueue, c
 
 // ****************************************************************
 // 
-coreUint64 cSave::__GenerateChecksum(const sHeader& oHeader)
+coreUint64 CSave::__GenerateChecksum(const SHeader& oHeader)
 {
     // 
-    STATIC_ASSERT(offsetof(sHeader, iChecksum) == sizeof(sHeader) - sizeof(sHeader::iChecksum))
-    return coreHashXXH64(r_cast<const coreByte*>(&oHeader), sizeof(sHeader) - sizeof(sHeader::iChecksum));
+    STATIC_ASSERT(offsetof(SHeader, iChecksum) == sizeof(SHeader) - sizeof(SHeader::iChecksum))
+    return coreHashXXH64(r_cast<const coreByte*>(&oHeader), sizeof(SHeader) - sizeof(SHeader::iChecksum));
 }

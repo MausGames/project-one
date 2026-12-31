@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cCombatText::cCombatText()noexcept
+CCombatText::CCombatText()noexcept
 : m_afTime        {}
 , m_aiType        {}
 , m_apOrder       {}
@@ -88,7 +88,7 @@ cCombatText::cCombatText()noexcept
 
 // ****************************************************************
 // render the combat text
-void cCombatText::Render()
+void CCombatText::Render()
 {
     // 
     const coreVector2 vCorner = coreVector2(0.5f,0.5f) * (g_vGameResolution * Core::Graphics->GetViewResolution().zw());
@@ -123,7 +123,7 @@ void cCombatText::Render()
 
 // ****************************************************************
 // move the combat text
-void cCombatText::Move()
+void CCombatText::Move()
 {
     if(SPECIAL_FROZEN) return;
 
@@ -133,7 +133,7 @@ void cCombatText::Move()
     // 
     for(coreUintW i = 0u; i < COMBAT_LABELS; ++i)
     {
-        cGuiLabel& oLabel = m_aLabel[i];
+        UGuiLabel& oLabel = m_aLabel[i];
         coreFlow&  fTime  = m_afTime[i];
         if(!fTime) continue;
 
@@ -185,8 +185,8 @@ void cCombatText::Move()
             // 
             if((m_aiType[i] == COMBAT_TYPE_COUNTDOWN) && (m_aiType[j] == COMBAT_TYPE_COUNTDOWN)) continue;
 
-            cGuiLabel& A = m_aLabel[i];
-            cGuiLabel& B = m_aLabel[j];
+            UGuiLabel& A = m_aLabel[i];
+            UGuiLabel& B = m_aLabel[j];
 
             // 
             const coreVector2 vRange = (A.GetSize()     + B.GetSize()) * 0.5f;
@@ -209,7 +209,7 @@ void cCombatText::Move()
         // 
         oLabel.RetrieveTextSize([=, this](const coreVector2 vSize)
         {
-            m_aLabel[i].SetCenter(cCombatText::__RestrictCenter(vPosition, vSize, m_aLabel[i].GetCenter()));
+            m_aLabel[i].SetCenter(CCombatText::__RestrictCenter(vPosition, vSize, m_aLabel[i].GetCenter()));
         });
 
         // 
@@ -219,8 +219,8 @@ void cCombatText::Move()
     // 
     for(coreUintW i = 0u; i < COMBAT_MARKERS; ++i)
     {
-        cGuiLabel&  oMarker = m_aMarker    [i];
-        cGuiObject& oBack   = m_aMarkerBack[i];
+        UGuiLabel&  oMarker = m_aMarker    [i];
+        UGuiObject& oBack   = m_aMarkerBack[i];
         if(!oMarker.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
@@ -262,7 +262,7 @@ void cCombatText::Move()
         const coreVector2 vPosition  = coreVector2(m_BadgeIcon.GetPosition().x, LERPB(0.0f, 0.05f, 1.0f - m_fBadgeTime));
         const coreVector2 vSize      = coreVector2(1.0f,1.0f) * 0.12f * LERPB(0.5f, 1.0f, MIN1((1.0f - m_fBadgeTime) * 10.0f));
         const coreVector2 vDirection = coreVector2::Direction(LERPB(0.5f*PI, 2.0f*PI, MIN1((1.0f - m_fBadgeTime) * 1.5f)));
-        const coreVector2 vCenter    = cCombatText::__RestrictCenter(vPosition, m_BadgeIcon.GetSize(), m_BadgeIcon.GetCenter());
+        const coreVector2 vCenter    = CCombatText::__RestrictCenter(vPosition, m_BadgeIcon.GetSize(), m_BadgeIcon.GetCenter());
         const coreFloat   fAlpha     = BLENDH3(MIN1(m_fBadgeTime * 8.0f)) * fAlphaFull;
 
         // 
@@ -296,7 +296,7 @@ void cCombatText::Move()
         const coreVector2 vPosition  = coreVector2(m_TrophyIcon.GetPosition().x, LERPB(0.0f, 0.05f, 1.0f - m_fTrophyTime));
         const coreVector2 vSize      = coreVector2(1.0f,1.0f) * 0.12f * LERPB (0.5f, 1.0f, MIN1((1.0f - m_fTrophyTime) * 10.0f));
         const coreVector2 vDirection = coreVector2::Direction(LERPB(-1.0f*PI, 2.0f*PI, MIN1((1.0f - m_fTrophyTime) * 1.5f)));
-        const coreVector2 vCenter    = cCombatText::__RestrictCenter(vPosition, m_TrophyIcon.GetSize(), m_TrophyIcon.GetCenter());
+        const coreVector2 vCenter    = CCombatText::__RestrictCenter(vPosition, m_TrophyIcon.GetSize(), m_TrophyIcon.GetCenter());
         const coreFloat   fAlpha     = BLENDH3(MIN1(m_fTrophyTime * 8.0f)) * fAlphaFull;
 
         // 
@@ -321,7 +321,7 @@ void cCombatText::Move()
 
 // ****************************************************************
 // 
-void cCombatText::DrawScore(const coreUint32 iValue, const coreVector3 vPosition, const coreBool bBig)
+void CCombatText::DrawScore(const coreUint32 iValue, const coreVector3 vPosition, const coreBool bBig)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 0u))
     {
@@ -330,7 +330,7 @@ void cCombatText::DrawScore(const coreUint32 iValue, const coreVector3 vPosition
     }
 }
 
-void cCombatText::DrawExtra(const coreUint32 iValue, const coreVector3 vPosition, const coreBool bBig)
+void CCombatText::DrawExtra(const coreUint32 iValue, const coreVector3 vPosition, const coreBool bBig)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 0u))
     {
@@ -339,7 +339,7 @@ void cCombatText::DrawExtra(const coreUint32 iValue, const coreVector3 vPosition
     }
 }
 
-void cCombatText::DrawChain(const coreUint32 iValue, const coreVector3 vPosition)
+void CCombatText::DrawChain(const coreUint32 iValue, const coreVector3 vPosition)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 0u))
     {
@@ -348,7 +348,7 @@ void cCombatText::DrawChain(const coreUint32 iValue, const coreVector3 vPosition
     }
 }
 
-void cCombatText::DrawShift(const coreUint32 iValue, const coreVector3 vPosition)
+void CCombatText::DrawShift(const coreUint32 iValue, const coreVector3 vPosition)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 0u))
     {
@@ -357,7 +357,7 @@ void cCombatText::DrawShift(const coreUint32 iValue, const coreVector3 vPosition
     }
 }
 
-void cCombatText::DrawProgress(const coreUint32 iCurrent, const coreUint32 iTotal, const coreVector3 vPosition)
+void CCombatText::DrawProgress(const coreUint32 iCurrent, const coreUint32 iTotal, const coreVector3 vPosition)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 1u))
     {
@@ -366,7 +366,7 @@ void cCombatText::DrawProgress(const coreUint32 iCurrent, const coreUint32 iTota
     }
 }
 
-void cCombatText::DrawCountdown(const coreUint32 iCurrent, const coreUint32 iTotal, const coreVector3 vPosition)
+void CCombatText::DrawCountdown(const coreUint32 iCurrent, const coreUint32 iTotal, const coreVector3 vPosition)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 1u))
     {
@@ -375,7 +375,7 @@ void cCombatText::DrawCountdown(const coreUint32 iCurrent, const coreUint32 iTot
     }
 }
 
-void cCombatText::DrawText(const coreChar* pcText, const coreVector3 vPosition, const coreVector3 vColor)
+void CCombatText::DrawText(const coreChar* pcText, const coreVector3 vPosition, const coreVector3 vColor)
 {
     if(HAS_BIT(g_CurConfig.Game.iCombatText, 1u))
     {
@@ -387,10 +387,10 @@ void cCombatText::DrawText(const coreChar* pcText, const coreVector3 vPosition, 
 
 // ****************************************************************
 // 
-void cCombatText::DrawBadge(const coreUint32 iValue, const coreVector3 vPosition)
+void CCombatText::DrawBadge(const coreUint32 iValue, const coreVector3 vPosition)
 {
     // 
-    const coreVector2 vOnScreen = cCombatText::__TransformPosition(vPosition);
+    const coreVector2 vOnScreen = CCombatText::__TransformPosition(vPosition);
 
     // 
     m_BadgeIcon.SetCenter   (vOnScreen);
@@ -414,10 +414,10 @@ void cCombatText::DrawBadge(const coreUint32 iValue, const coreVector3 vPosition
 
 // ****************************************************************
 // 
-void cCombatText::DrawTrophy(const coreVector3 vPosition)
+void CCombatText::DrawTrophy(const coreVector3 vPosition)
 {
     // 
-    const coreVector2 vOnScreen = cCombatText::__TransformPosition(vPosition);
+    const coreVector2 vOnScreen = CCombatText::__TransformPosition(vPosition);
 
     // 
     m_TrophyIcon.SetCenter(vOnScreen);
@@ -435,14 +435,14 @@ void cCombatText::DrawTrophy(const coreVector3 vPosition)
 
 // ****************************************************************
 // 
-void cCombatText::AttachMarker(const coreUintW iIndex, const coreChar* pcText, const coreVector3 vPosition, const coreVector3 vColor, const coreBool bCover)
+void CCombatText::AttachMarker(const coreUintW iIndex, const coreChar* pcText, const coreVector3 vPosition, const coreVector3 vColor, const coreBool bCover)
 {
     ASSERT(iIndex < COMBAT_MARKERS)
 
     if(!HAS_BIT(g_CurConfig.Game.iCombatText, 3u)) return;
 
     // 
-    const coreVector2 vOnScreen = cCombatText::__TransformPosition(vPosition);
+    const coreVector2 vOnScreen = CCombatText::__TransformPosition(vPosition);
 
     // 
     m_aMarker[iIndex].SetText   (pcText);
@@ -470,7 +470,7 @@ void cCombatText::AttachMarker(const coreUintW iIndex, const coreChar* pcText, c
 
 // ****************************************************************
 // 
-void cCombatText::UpdateLayout()
+void CCombatText::UpdateLayout()
 {
     // 
     const coreFloat   fSide  = NEG(g_CurConfig.Game.iMirrorMode == 1u);
@@ -522,7 +522,7 @@ void cCombatText::UpdateLayout()
 
 // ****************************************************************
 // reset the combat text
-void cCombatText::Reset()
+void CCombatText::Reset()
 {
     // stop all animation timers
     std::memset(m_afTime, 0, sizeof(m_afTime));
@@ -545,12 +545,12 @@ void cCombatText::Reset()
 
 // ****************************************************************
 // 
-void cCombatText::__DrawLabel(const coreChar* pcText, const coreVector3 vPosition, const coreBool bBig, const coreVector3 vColor, const coreUint8 iType)
+void CCombatText::__DrawLabel(const coreChar* pcText, const coreVector3 vPosition, const coreBool bBig, const coreVector3 vColor, const coreUint8 iType)
 {
     ASSERT(pcText)
 
     // 
-    const coreVector2 vOnScreen = cCombatText::__TransformPosition(vPosition);
+    const coreVector2 vOnScreen = CCombatText::__TransformPosition(vPosition);
 
     // 
     const coreUintW iFrom = bBig ? COMBAT_LABELS_SMALL : 0u;
@@ -588,7 +588,7 @@ void cCombatText::__DrawLabel(const coreChar* pcText, const coreVector3 vPositio
 
 // ****************************************************************
 // 
-void cCombatText::__AddOrder(cGuiLabel* pLabel)
+void CCombatText::__AddOrder(UGuiLabel* pLabel)
 {
     ASSERT(pLabel && (m_iOrderNum < COMBAT_LABELS))
 
@@ -600,7 +600,7 @@ void cCombatText::__AddOrder(cGuiLabel* pLabel)
 
 // ****************************************************************
 // 
-void cCombatText::__RemoveOrder(cGuiLabel* pLabel)
+void CCombatText::__RemoveOrder(UGuiLabel* pLabel)
 {
     ASSERT(pLabel && (m_iOrderNum > 0u))
 
@@ -610,7 +610,7 @@ void cCombatText::__RemoveOrder(cGuiLabel* pLabel)
         if(m_apOrder[i] == pLabel)
         {
             // 
-            std::memmove(m_apOrder + i, m_apOrder + i + 1u, (m_iOrderNum - i - 1u) * sizeof(cGuiLabel*));
+            std::memmove(m_apOrder + i, m_apOrder + i + 1u, (m_iOrderNum - i - 1u) * sizeof(UGuiLabel*));
             m_iOrderNum -= 1u;
 
             return;
@@ -624,7 +624,7 @@ void cCombatText::__RemoveOrder(cGuiLabel* pLabel)
 
 // ****************************************************************
 // 
-coreVector2 cCombatText::__TransformPosition(const coreVector3 vPosition)
+coreVector2 CCombatText::__TransformPosition(const coreVector3 vPosition)
 {
     // 
     const coreFloat   fSide  = NEG(g_CurConfig.Game.iMirrorMode == 1u);
@@ -637,7 +637,7 @@ coreVector2 cCombatText::__TransformPosition(const coreVector3 vPosition)
 
 // ****************************************************************
 // 
-coreVector2 cCombatText::__RestrictCenter(const coreVector2 vPosition, const coreVector2 vSize, const coreVector2 vCenter)
+coreVector2 CCombatText::__RestrictCenter(const coreVector2 vPosition, const coreVector2 vSize, const coreVector2 vCenter)
 {
     if(g_bTiltMode)
     {

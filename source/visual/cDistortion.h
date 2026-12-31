@@ -29,7 +29,7 @@
 
 // ****************************************************************
 // distortion-effect class
-class cDistortion final : public coreResourceRelation
+class CDistortion final : public coreResourceRelation
 {
 private:
     coreFrameBuffer m_FrameBuffer;                // distortion frame buffer (reduced resolution)
@@ -47,9 +47,9 @@ private:
 
 
 public:
-    cDistortion()noexcept;
+    CDistortion()noexcept;
 
-    DISABLE_COPY(cDistortion)
+    DISABLE_COPY(CDistortion)
 
     // update the distortion-effect
     void Update();

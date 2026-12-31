@@ -137,14 +137,14 @@
 
 // ****************************************************************
 // constructor
-cProjectOneBoss::cProjectOneBoss()noexcept
+CProjectOneBoss::CProjectOneBoss()noexcept
 : m_vRoadsignPos     (coreVector2(0.0f,0.0f))
 , m_fRoadsignTime    (0.0f)
 , m_fSmoothThrust    (0.0f)
 , m_vOldDir          (coreVector2(0.0f,-1.0f))
 , m_fArrowValue      (0.0f)
 , m_iHelperState     (0u)
-, m_vLevelColor      (cProjectOneBoss::Color2)
+, m_vLevelColor      (CProjectOneBoss::Color2)
 , m_fAnimation       (0.0f)
 , m_fChromaValue     (0.0f)
 , m_fChromaSpeed     (1.0f)
@@ -310,7 +310,7 @@ cProjectOneBoss::cProjectOneBoss()noexcept
 
 // ****************************************************************
 // destructor
-cProjectOneBoss::~cProjectOneBoss()
+CProjectOneBoss::~CProjectOneBoss()
 {
     // 
     this->Kill(false);   // TODO 1: kill(false) could be dangerous on all bosses, e.g. inner-mission is already gone
@@ -323,30 +323,30 @@ cProjectOneBoss::~cProjectOneBoss()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::CalcColor(const coreUintW iIndex, coreVector3* OUTPUT pvEnergyColor, coreVector3* OUTPUT pvBlockColor, coreVector3* OUTPUT pvLevelColor, coreVector3* OUTPUT pvBackColor, coreVector3* OUTPUT pvBackColor2, coreVector3* OUTPUT pvLedColor)
+void CProjectOneBoss::CalcColor(const coreUintW iIndex, coreVector3* OUTPUT pvEnergyColor, coreVector3* OUTPUT pvBlockColor, coreVector3* OUTPUT pvLevelColor, coreVector3* OUTPUT pvBackColor, coreVector3* OUTPUT pvBackColor2, coreVector3* OUTPUT pvLedColor)
 {
     ASSERT(pvEnergyColor && pvBlockColor && pvLevelColor && pvBackColor && pvBackColor2 && pvLedColor)
 
     switch(iIndex)
     {
     default: UNREACHABLE
-    case 0u: (*pvEnergyColor) = COLOR_PLAYER_YELLOW;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_YELLOW,  1.0f); (*pvLevelColor) = COLOR_MENU_YELLOW;  (*pvBackColor) = cDesertBackground ::Color; (*pvBackColor2) = cDesertBackground ::Color2; (*pvLedColor) = COLOR_LED_YELLOW;  break;
-    case 1u: (*pvEnergyColor) = COLOR_PLAYER_ORANGE;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_ORANGE,  1.0f); (*pvLevelColor) = COLOR_MENU_ORANGE;  (*pvBackColor) = cVolcanoBackground::Color; (*pvBackColor2) = cVolcanoBackground::Color2; (*pvLedColor) = COLOR_LED_ORANGE;  break;
-    case 2u: (*pvEnergyColor) = COLOR_PLAYER_RED;     (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_RED,     0.9f); (*pvLevelColor) = COLOR_MENU_RED;     (*pvBackColor) = cMossBackground   ::Color; (*pvBackColor2) = cMossBackground   ::Color2; (*pvLedColor) = COLOR_LED_RED;     break;
-    case 3u: (*pvEnergyColor) = COLOR_PLAYER_MAGENTA; (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_MAGENTA, 0.9f); (*pvLevelColor) = COLOR_MENU_MAGENTA; (*pvBackColor) = cSpaceBackground  ::Color; (*pvBackColor2) = cSpaceBackground  ::Color2; (*pvLedColor) = COLOR_LED_MAGENTA; break;
-    case 4u: (*pvEnergyColor) = COLOR_PLAYER_PURPLE;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_PURPLE,  1.0f); (*pvLevelColor) = COLOR_MENU_PURPLE;  (*pvBackColor) = cCloudBackground  ::Color; (*pvBackColor2) = cCloudBackground  ::Color2; (*pvLedColor) = COLOR_LED_PURPLE;  break;
-    case 5u: (*pvEnergyColor) = COLOR_PLAYER_BLUE;    (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_BLUE,    1.0f); (*pvLevelColor) = COLOR_MENU_BLUE;    (*pvBackColor) = cSnowBackground   ::Color; (*pvBackColor2) = cSnowBackground   ::Color2; (*pvLedColor) = COLOR_LED_BLUE;    break;
-    case 6u: (*pvEnergyColor) = COLOR_PLAYER_CYAN;    (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_CYAN,    1.0f); (*pvLevelColor) = COLOR_MENU_CYAN;    (*pvBackColor) = cSeaBackground    ::Color; (*pvBackColor2) = cSeaBackground    ::Color2; (*pvLedColor) = COLOR_LED_CYAN;    break;
-    case 7u: (*pvEnergyColor) = COLOR_PLAYER_GREEN;   (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_GREEN,   1.0f); (*pvLevelColor) = COLOR_MENU_GREEN;   (*pvBackColor) = cGrassBackground  ::Color; (*pvBackColor2) = cGrassBackground  ::Color2; (*pvLedColor) = COLOR_LED_GREEN;   break;
-    case 8u: (*pvEnergyColor) = COLOR_PLAYER_WHITE;   (*pvBlockColor) = DARK_COLOR_DEFAULT;                                          (*pvLevelColor) = COLOR_MENU_WHITE;   (*pvBackColor) = cDarkBackground   ::Color; (*pvBackColor2) = cDarkBackground   ::Color2; (*pvLedColor) = COLOR_LED_WHITE;   break;
-    case 9u: (*pvEnergyColor) = COLOR_PLAYER_WHITE;   (*pvBlockColor) = DARK_COLOR_DEFAULT;                                          (*pvLevelColor) = COLOR_MENU_WHITE;   (*pvBackColor) = cDarkBackground   ::Color; (*pvBackColor2) = cDarkBackground   ::Color2; (*pvLedColor) = COLOR_LED_WHITE;   break;
+    case 0u: (*pvEnergyColor) = COLOR_PLAYER_YELLOW;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_YELLOW,  1.0f); (*pvLevelColor) = COLOR_MENU_YELLOW;  (*pvBackColor) = CDesertBackground ::Color; (*pvBackColor2) = CDesertBackground ::Color2; (*pvLedColor) = COLOR_LED_YELLOW;  break;
+    case 1u: (*pvEnergyColor) = COLOR_PLAYER_ORANGE;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_ORANGE,  1.0f); (*pvLevelColor) = COLOR_MENU_ORANGE;  (*pvBackColor) = CVolcanoBackground::Color; (*pvBackColor2) = CVolcanoBackground::Color2; (*pvLedColor) = COLOR_LED_ORANGE;  break;
+    case 2u: (*pvEnergyColor) = COLOR_PLAYER_RED;     (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_RED,     0.9f); (*pvLevelColor) = COLOR_MENU_RED;     (*pvBackColor) = CMossBackground   ::Color; (*pvBackColor2) = CMossBackground   ::Color2; (*pvLedColor) = COLOR_LED_RED;     break;
+    case 3u: (*pvEnergyColor) = COLOR_PLAYER_MAGENTA; (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_MAGENTA, 0.9f); (*pvLevelColor) = COLOR_MENU_MAGENTA; (*pvBackColor) = CSpaceBackground  ::Color; (*pvBackColor2) = CSpaceBackground  ::Color2; (*pvLedColor) = COLOR_LED_MAGENTA; break;
+    case 4u: (*pvEnergyColor) = COLOR_PLAYER_PURPLE;  (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_PURPLE,  1.0f); (*pvLevelColor) = COLOR_MENU_PURPLE;  (*pvBackColor) = CCloudBackground  ::Color; (*pvBackColor2) = CCloudBackground  ::Color2; (*pvLedColor) = COLOR_LED_PURPLE;  break;
+    case 5u: (*pvEnergyColor) = COLOR_PLAYER_BLUE;    (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_BLUE,    1.0f); (*pvLevelColor) = COLOR_MENU_BLUE;    (*pvBackColor) = CSnowBackground   ::Color; (*pvBackColor2) = CSnowBackground   ::Color2; (*pvLedColor) = COLOR_LED_BLUE;    break;
+    case 6u: (*pvEnergyColor) = COLOR_PLAYER_CYAN;    (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_CYAN,    1.0f); (*pvLevelColor) = COLOR_MENU_CYAN;    (*pvBackColor) = CSeaBackground    ::Color; (*pvBackColor2) = CSeaBackground    ::Color2; (*pvLedColor) = COLOR_LED_CYAN;    break;
+    case 7u: (*pvEnergyColor) = COLOR_PLAYER_GREEN;   (*pvBlockColor) = LERP(coreVector3(1.0f,1.0f,1.0f), COLOR_MENU_GREEN,   1.0f); (*pvLevelColor) = COLOR_MENU_GREEN;   (*pvBackColor) = CGrassBackground  ::Color; (*pvBackColor2) = CGrassBackground  ::Color2; (*pvLedColor) = COLOR_LED_GREEN;   break;
+    case 8u: (*pvEnergyColor) = COLOR_PLAYER_WHITE;   (*pvBlockColor) = DARK_COLOR_DEFAULT;                                          (*pvLevelColor) = COLOR_MENU_WHITE;   (*pvBackColor) = CDarkBackground   ::Color; (*pvBackColor2) = CDarkBackground   ::Color2; (*pvLedColor) = COLOR_LED_WHITE;   break;
+    case 9u: (*pvEnergyColor) = COLOR_PLAYER_WHITE;   (*pvBlockColor) = DARK_COLOR_DEFAULT;                                          (*pvLevelColor) = COLOR_MENU_WHITE;   (*pvBackColor) = CDarkBackground   ::Color; (*pvBackColor2) = CDarkBackground   ::Color2; (*pvLedColor) = COLOR_LED_WHITE;   break;
     }
 }
 
 
 // ****************************************************************
 // 
-void cProjectOneBoss::CalcColorLerp(const coreFloat fValue, coreVector3* OUTPUT pvEnergyColor, coreVector3* OUTPUT pvBlockColor, coreVector3* OUTPUT pvLevelColor, coreVector3* OUTPUT pvBackColor, coreVector3* OUTPUT pvBackColor2, coreVector3* OUTPUT pvLedColor)
+void CProjectOneBoss::CalcColorLerp(const coreFloat fValue, coreVector3* OUTPUT pvEnergyColor, coreVector3* OUTPUT pvBlockColor, coreVector3* OUTPUT pvLevelColor, coreVector3* OUTPUT pvBackColor, coreVector3* OUTPUT pvBackColor2, coreVector3* OUTPUT pvLedColor)
 {
     ASSERT(fValue >= 0.0f)
 
@@ -354,10 +354,10 @@ void cProjectOneBoss::CalcColorLerp(const coreFloat fValue, coreVector3* OUTPUT 
     const coreUintW iTo   = (F_TO_UI(fValue) + 1u) % 8u;
 
     coreVector3 vEnergyColorA, vBlockColorA, vLevelColorA, vBackColorA, vBackColor2A, vLedColorA;
-    cProjectOneBoss::CalcColor(iFrom, &vEnergyColorA, &vBlockColorA, &vLevelColorA, &vBackColorA, &vBackColor2A, &vLedColorA);
+    CProjectOneBoss::CalcColor(iFrom, &vEnergyColorA, &vBlockColorA, &vLevelColorA, &vBackColorA, &vBackColor2A, &vLedColorA);
 
     coreVector3 vEnergyColorB, vBlockColorB, vLevelColorB, vBackColorB, vBackColor2B, vLedColorB;
-    cProjectOneBoss::CalcColor(iTo, &vEnergyColorB, &vBlockColorB, &vLevelColorB, &vBackColorB, &vBackColor2B, &vLedColorB);
+    CProjectOneBoss::CalcColor(iTo, &vEnergyColorB, &vBlockColorB, &vLevelColorB, &vBackColorB, &vBackColor2B, &vLedColorB);
 
     (*pvEnergyColor) = LERP(vEnergyColorA, vEnergyColorB, FRACT(fValue));
     (*pvBlockColor)  = LERP(vBlockColorA,  vBlockColorB,  FRACT(fValue));
@@ -370,7 +370,7 @@ void cProjectOneBoss::CalcColorLerp(const coreFloat fValue, coreVector3* OUTPUT 
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__ResurrectOwn()
+void CProjectOneBoss::__ResurrectOwn()
 {
     // 
     this->__SwitchHealth(9u);
@@ -383,7 +383,7 @@ void cProjectOneBoss::__ResurrectOwn()
     g_pGame->GetCurMission()->SetDelay(true);
 
     // 
-    const cDataTable* pTable         = g_pGame->GetPlayer(0u)->GetDataTable();
+    const CDataTable* pTable         = g_pGame->GetPlayer(0u)->GetDataTable();
     const coreBool    bFromBeginning = pTable->GetMedalSegment(MISSION_INTRO, 0u) != MEDAL_NONE;
     const coreUint16  iContinuesUsed = pTable->GetCounterTotal().iContinuesUsed;
     const coreUint8*  piShield       = g_pGame->GetOptions().aiShield;
@@ -406,7 +406,7 @@ void cProjectOneBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__KillOwn(const coreBool bAnimated)
+void CProjectOneBoss::__KillOwn(const coreBool bAnimated)
 {
     // 
     for(coreUintW i = 0u; i < PROJECTONE_FRAGMENTS; ++i) this->__DisableFragment(i, bAnimated);
@@ -450,7 +450,7 @@ void cProjectOneBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__RenderOwnUnder()
+void CProjectOneBoss::__RenderOwnUnder()
 {
     if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_HIDDEN))
     {
@@ -469,7 +469,7 @@ void cProjectOneBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__RenderOwnTop()
+void CProjectOneBoss::__RenderOwnTop()
 {
     if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_HIDDEN))
     {
@@ -501,9 +501,9 @@ void cProjectOneBoss::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveOwn()
+void CProjectOneBoss::__MoveOwn()
 {
-    cDarkBackground* pBackground = d_cast<cDarkBackground*>(g_pEnvironment->GetBackground());
+    CDarkBackground* pBackground = d_cast<CDarkBackground*>(g_pEnvironment->GetBackground());
 
     // 
     this->_UpdateBoss();
@@ -512,7 +512,7 @@ void cProjectOneBoss::__MoveOwn()
     m_fAnimation.UpdateMod(1.0f, 20.0f);
 
     // 
-    cPlayer* pOther = g_pGame->GetPlayer(1u);
+    CPlayer* pOther = g_pGame->GetPlayer(1u);
     STATIC_ASSERT(GAME_PLAYERS == 2u)
 
     coreFloat fThrustOverride = 0.0f;
@@ -530,7 +530,7 @@ void cProjectOneBoss::__MoveOwn()
 
         for(coreUintW i = 0u; i < PROJECTONE_SHIELDS; ++i)
         {
-            cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+            CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
 
             if(PHASE_BEGINNING2) pHelper->Resurrect(false);
 
@@ -682,7 +682,7 @@ void cProjectOneBoss::__MoveOwn()
             }
         }
 
-        cItem* pItem = g_pGame->GetItemManager()->GetNumItems() ? g_pGame->GetItemManager()->GetItem(0u) : NULL;
+        IItem* pItem = g_pGame->GetItemManager()->GetNumItems() ? g_pGame->GetItemManager()->GetItem(0u) : NULL;
 
         if(m_aiCounter[FRAGMENT_PHASE] == 2)
         {
@@ -702,7 +702,7 @@ void cProjectOneBoss::__MoveOwn()
 
             g_pGame->GetInterface()->SetVisible(false);
 
-            d_cast<cAterMission*>(g_pGame->GetCurMission())->LaunchSecret();
+            d_cast<CAterMission*>(g_pGame->GetCurMission())->LaunchSecret();
         }
         else if(!this->GetCurHealth())   // instead of ReachedDeath
         {
@@ -716,7 +716,7 @@ void cProjectOneBoss::__MoveOwn()
 
             if(m_aiCounter[FRAGMENT_PHASE])
             {
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->ActivateNormalShading();
                     g_pSpecialEffects->CreateSplashDark(pPlayer->GetPosition(), SPECIAL_SPLASH_SMALL);
@@ -742,7 +742,7 @@ void cProjectOneBoss::__MoveOwn()
             m_pNightmareSound->PlayRelative(this, 0.3f, 1.0f, false, SOUND_EFFECT, CORE_AUDIO_EFFECT_NONE);
         }
 
-        cPlayer* pPlayer = g_pGame->GetPlayer(0u);
+        CPlayer* pPlayer = g_pGame->GetPlayer(0u);
 
         coreBool bFinished = true;
         for(coreUintW i = 0u; i < PROJECTONE_FRAGMENTS; ++i)
@@ -884,9 +884,9 @@ void cProjectOneBoss::__MoveOwn()
             //this->__SwitchColor(9u, true, true);
             //m_vColorFrom = m_vColorTo;   // was overridden
 
-            d_cast<cAterMission*>(g_pGame->GetCurMission())->TransformPlayers();
+            d_cast<CAterMission*>(g_pGame->GetCurMission())->TransformPlayers();
 
-            cPlayer* pPlayer = g_pGame->GetPlayer(0u);
+            CPlayer* pPlayer = g_pGame->GetPlayer(0u);
 
             pPlayer->SetPosition   (this->GetPosition());
             pPlayer->SetDirection  (coreVector3(0.0f,1.0f,0.0f));
@@ -967,8 +967,8 @@ void cProjectOneBoss::__MoveOwn()
         {
             if(HAS_BIT(m_iHelperState, i)) continue;
 
-            cHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
-            cCustomEnemy* pShield = &m_aShield[i];
+            CHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+            CCustomEnemy* pShield = &m_aShield[i];
 
             if(PHASE_MAINTIME_POINT(0.0f)) pHelper->Resurrect(false);
             if(PHASE_MAINTIME_POINT(1.0f / 0.3f - 1.0f)) pShield->Resurrect();
@@ -1007,7 +1007,7 @@ void cProjectOneBoss::__MoveOwn()
             {
                 if(HAS_BIT(m_iHelperState, i)) continue;
 
-                cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+                CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
 
                 const coreVector2 vPos = pHelper->GetPosition().xy();
                 const coreVector2 vDir = vPos.Normalized();
@@ -1046,8 +1046,8 @@ void cProjectOneBoss::__MoveOwn()
         {
             if(HAS_BIT(m_iHelperState, i)) continue;
 
-            cHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
-            cCustomEnemy* pShield = &m_aShield[i];
+            CHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+            CCustomEnemy* pShield = &m_aShield[i];
 
             if(PHASE_MAINTIME_POINT(0.2f)) pHelper->Resurrect(true);
             if(PHASE_MAINTIME_POINT(0.0f)) pShield->Resurrect();
@@ -1086,7 +1086,7 @@ void cProjectOneBoss::__MoveOwn()
             {
                 if(HAS_BIT(m_iHelperState, i)) continue;
 
-                cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+                CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
 
                 const coreVector2 vPos = pHelper->GetPosition().xy();
                 const coreVector2 vDir = vPos.Normalized();
@@ -1121,8 +1121,8 @@ void cProjectOneBoss::__MoveOwn()
         {
             if(HAS_BIT(m_iHelperState, i)) continue;
 
-            cHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
-            cCustomEnemy* pShield = &m_aShield[i];
+            CHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+            CCustomEnemy* pShield = &m_aShield[i];
 
             if(i == iIndex)
             {
@@ -1158,8 +1158,8 @@ void cProjectOneBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < PROJECTONE_SHIELDS; ++i)
             {
-                cHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
-                cCustomEnemy* pShield = &m_aShield[i];
+                CHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+                CCustomEnemy* pShield = &m_aShield[i];
 
                 pHelper->Kill(false);
                 pShield->Kill(false);
@@ -1190,7 +1190,7 @@ void cProjectOneBoss::__MoveOwn()
     // 
     else if(m_iPhase == 41u)
     {
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_WHITE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_WHITE);
 
         if(PHASE_BEGINNING2)
         {
@@ -1225,7 +1225,7 @@ void cProjectOneBoss::__MoveOwn()
         {
             m_bDead = false;
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->GetScoreTable()->CancelCooldown();
             });
@@ -1258,7 +1258,7 @@ void cProjectOneBoss::__MoveOwn()
             g_pSpecialEffects->PlaySound(this->GetPosition(), 1.0f, 1.0f, SOUND_EFFECT_SHAKE_02);
             g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_BIG, 250u);
 
-            g_pGame->ForEachPlayerAll([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreVector2 vDiff = pPlayer->GetPosition().xy() - this->GetPosition().xy();
 
@@ -1324,7 +1324,7 @@ void cProjectOneBoss::__MoveOwn()
     // 
     for(coreUintW i = 0u; i < PROJECTONE_SHIELDS; ++i)
     {
-        const cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+        const CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
 
         m_aShield[i].SetPosition (pHelper->GetPosition());
         m_aShield[i].SetTexOffset(coreVector2(0.0f, 0.1f * m_fAnimation + I_TO_F(i) / I_TO_F(PROJECTONE_SHIELDS)));
@@ -1543,12 +1543,12 @@ void cProjectOneBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveYellow()
+void CProjectOneBoss::__MoveYellow()
 {
     ASSERT((m_iPhase >= 50u) && (m_iPhase <= 59u))
 
-    cAterMission*   pAter   = d_cast<cAterMission*>  (g_pGame->GetCurMission());
-    cHarenaMission* pHarena = d_cast<cHarenaMission*>(pAter->GetInnerMission());
+    CAterMission*   pAter   = d_cast<CAterMission*>  (g_pGame->GetCurMission());
+    CHarenaMission* pHarena = d_cast<CHarenaMission*>(pAter->GetInnerMission());
 
     // 
     const auto nCreateSmokeFunc = [](const coreVector2 vPosition)
@@ -1713,7 +1713,7 @@ void cProjectOneBoss::__MoveYellow()
                     if(PHASE_MAINTIME_AFTER(1.2f))
                     {
                         // # delay by one frame
-                        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_aClone[i], [&](const cBullet* pBullet, const coreObject3D* pClone, const coreVector3 vIntersection, const coreBool bFirstHit)
+                        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_aClone[i], [&](const IBullet* pBullet, const coreObject3D* pClone, const coreVector3 vIntersection, const coreBool bFirstHit)
                         {
                             if(!HAS_BIT(m_aiCounter[GHOST_ACTIVE], i)) return;
                             REMOVE_BIT(m_aiCounter[GHOST_ACTIVE], i)
@@ -1759,7 +1759,7 @@ void cProjectOneBoss::__MoveYellow()
                 {
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iNum - 1u) * 0.5f) * 22.0f) + fBase);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_GREEN);
@@ -1824,7 +1824,7 @@ void cProjectOneBoss::__MoveYellow()
         const coreBool bIsActive = pHarena->GetSpikeLaunched(j);
         const coreBool bIsQuiet  = pHarena->GetSpikeQuiet   (j);
 
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             const coreVector2 vDiff = pPlayer->GetPosition().xy() - pBoard->GetPosition().xy();
 
@@ -1843,12 +1843,12 @@ void cProjectOneBoss::__MoveYellow()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveOrange()
+void CProjectOneBoss::__MoveOrange()
 {
     ASSERT((m_iPhase >= 60u) && (m_iPhase <= 69u))
 
-    cAterMission* pAter = d_cast<cAterMission*>(g_pGame->GetCurMission());
-    cGeluMission* pGelu = d_cast<cGeluMission*>(pAter->GetInnerMission());
+    CAterMission* pAter = d_cast<CAterMission*>(g_pGame->GetCurMission());
+    CGeluMission* pGelu = d_cast<CGeluMission*>(pAter->GetInnerMission());
 
     coreVector2 vWallOffset = coreVector2(0.0f,0.0f);
 
@@ -1882,7 +1882,7 @@ void cProjectOneBoss::__MoveOrange()
             pGelu->SetWaySpooky(true);
         }
 
-        g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
         {
             if(pPlayer->WasDamaged()) ADD_BIT(m_iSlowdown, 0u)
         });
@@ -1917,7 +1917,7 @@ void cProjectOneBoss::__MoveOrange()
 
         if(PHASE_MAINTIME_POINT(2.0f))
         {
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->AddStatus(PLAYER_STATUS_NO_INPUT_MOVE);
 
@@ -1933,7 +1933,7 @@ void cProjectOneBoss::__MoveOrange()
 
         if(PHASE_MAINTIME_AFTER(2.0f))
         {
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreVector2 vDiff2 = pGelu->GetOrb(i)->GetPosition().xy() - pPlayer->GetPosition().xy();
                 if(!vDiff2.IsNull())
@@ -1976,7 +1976,7 @@ void cProjectOneBoss::__MoveOrange()
             {
                 if(pGelu->IsWayVisible(i))
                 {
-                    g_pGame->ForEachPlayer([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                    g_pGame->ForEachPlayer([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                     {
                         if(pPlayer->IsNormal()) pPlayer->TakeDamage(5, ELEMENT_MAGENTA, pPlayer->GetPosition().xy());
                     });
@@ -2001,7 +2001,7 @@ void cProjectOneBoss::__MoveOrange()
 
             g_pGame->RepairPlayer();
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_MOVE);
             });
@@ -2076,7 +2076,7 @@ void cProjectOneBoss::__MoveOrange()
     // 
     else if(m_iPhase == 64u)
     {
-        g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
         {
             if(pPlayer->WasDamaged()) ADD_BIT(m_iSlowdown, 1u)
         });
@@ -2193,7 +2193,7 @@ void cProjectOneBoss::__MoveOrange()
                 const coreVector2 vPos = coreVector2(1.2f,1.2f);
                 const coreVector2 vDir = coreVector2(1.0f,0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(i + 1, 0.0f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_GHOST);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(i + 1, 0.0f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_GHOST);
             }
 
             g_pSpecialEffects->ShakeScreen(SPECIAL_SHAKE_TINY);
@@ -2227,7 +2227,7 @@ void cProjectOneBoss::__MoveOrange()
     // 
     else if(m_iPhase == 67u)
     {
-        pAter->SetCollEnemyBullet([COLL_THIS](const cEnemy* pEnemy, const cBullet* pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
+        pAter->SetCollEnemyBullet([COLL_THIS](const IEnemy* pEnemy, const IBullet* pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
         {
             if(!bFirstHit) return;
 
@@ -2260,8 +2260,8 @@ void cProjectOneBoss::__MoveOrange()
 
                 const coreFloat fSpeed = 0.5f + 0.05f * I_TO_F(j % 10u);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.4f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.4f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_CYAN);
@@ -2292,7 +2292,7 @@ void cProjectOneBoss::__MoveOrange()
             this->SetCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * PROJECTONE_COLL_SCALE);
             this->RemoveStatus(ENEMY_STATUS_GHOST_PLAYER);
 
-            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cQuadBullet>(true);
+            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CQuadBullet>(true);
 
             pAter->ResetCollEnemyBullet();
 
@@ -2331,13 +2331,13 @@ void cProjectOneBoss::__MoveOrange()
     const coreVector2 vPlayerAreaFrom = PLAYER_AREA_DEFAULT.xy() + vWallOffset * 2.2f * FOREGROUND_AREA;
     const coreVector2 vPlayerAreaTo   = PLAYER_AREA_DEFAULT.zw() - vWallOffset * 2.2f * FOREGROUND_AREA;
 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->SetArea(coreVector4(vPlayerAreaFrom, vPlayerAreaTo));
     });
 
     coreUintW aiIndex[POST_WALLS] = {};
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cConeBullet>([&](cConeBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CConeBullet>([&](CConeBullet* OUTPUT pBullet)
     {
         const coreUintW iWall = pBullet->GetDamage() - 1;
         ASSERT(iWall < POST_WALLS)
@@ -2366,7 +2366,7 @@ void cProjectOneBoss::__MoveOrange()
 
     if((aiIndex[0] == 20u) && ((this->GetCurHealth() > 0) && !m_bDead))
     {
-        g_pGame->ForEachPlayer([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             if(pPlayer->IsNormal())
             {
@@ -2388,17 +2388,17 @@ void cProjectOneBoss::__MoveOrange()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveRed()
+void CProjectOneBoss::__MoveRed()
 {
     ASSERT((m_iPhase >= 70u) && (m_iPhase <= 79u))
 
-    cAterMission*   pAter   = d_cast<cAterMission*>  (g_pGame->GetCurMission());
-    cMuscusMission* pMuscus = d_cast<cMuscusMission*>(pAter->GetInnerMission());
+    CAterMission*   pAter   = d_cast<CAterMission*>  (g_pGame->GetCurMission());
+    CMuscusMission* pMuscus = d_cast<CMuscusMission*>(pAter->GetInnerMission());
 
-    cDarkBackground* pBackground = d_cast<cDarkBackground*>(g_pEnvironment->GetBackground());
+    CDarkBackground* pBackground = d_cast<CDarkBackground*>(g_pEnvironment->GetBackground());
 
     // 
-    const cEnemySquad* pSquad2 = g_pGame->GetCurMission()->GetEnemySquad(1u);
+    const CEnemySquad* pSquad2 = g_pGame->GetCurMission()->GetEnemySquad(1u);
     ASSERT(pSquad2->GetNumEnemies() == PROJECTONE_ENEMIES_LEGION)
 
     // ################################################################
@@ -2527,7 +2527,7 @@ void cProjectOneBoss::__MoveRed()
 
             for(coreUintW i = 0u; i < PROJECTONE_ENEMIES_LEGION; ++i)
             {
-                cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                 pEnemy->Resurrect();
 
@@ -2560,12 +2560,12 @@ void cProjectOneBoss::__MoveRed()
                 {
                     if(g_pGame->IsEasy() && (i % 2u)) continue;
 
-                    const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                    const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = MapStepRotated90(vBase, i);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.3f);
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), 25.0f, 1u, COLOR_ENERGY_CYAN);
                     g_pSpecialEffects->PlaySound(pEnemy->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2580,7 +2580,7 @@ void cProjectOneBoss::__MoveRed()
                 {
                     if(g_pGame->IsEasy() && !(i % 2u)) continue;
 
-                    const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                    const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                     for(coreUintW j = 30u; j--; )
                     {
@@ -2591,7 +2591,7 @@ void cProjectOneBoss::__MoveRed()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = MapStepRotated90(vBase, i);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.3f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.3f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_CYAN);
@@ -2615,12 +2615,12 @@ void cProjectOneBoss::__MoveRed()
 
                     if(((iTick % 30u) < 15u) == ((i % 2u) != 0u)) continue;
 
-                    const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                    const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = pEnemy->AimAtPlayerDual(i % 2u).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.3f);
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), 25.0f, 1u, COLOR_ENERGY_CYAN);
                     g_pSpecialEffects->PlaySound(pEnemy->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2635,7 +2635,7 @@ void cProjectOneBoss::__MoveRed()
                 {
                     if(g_pGame->IsEasy() && !(i % 2u)) continue;
 
-                    const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                    const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                     for(coreUintW j = 35u; j--; )
                     {
@@ -2648,7 +2648,7 @@ void cProjectOneBoss::__MoveRed()
 
                         const coreFloat fSpeed = 0.6f * vBase.Length();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_CYAN);
@@ -2674,13 +2674,13 @@ void cProjectOneBoss::__MoveRed()
                 {
                     if(g_pGame->IsEasy() && ((i % 2u) != ((iTeleport - 4u) % 2u))) continue;
 
-                    const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                    const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = MapStepRotated90(vBase, i);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.3f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.3f);
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), 25.0f, 1u, COLOR_ENERGY_CYAN);
                     g_pSpecialEffects->PlaySound(pEnemy->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2702,9 +2702,9 @@ void cProjectOneBoss::__MoveRed()
            this->ReachedHealth(90)               ||
            bFinished)
         {
-            const auto nTeleportFunc = [&](cEnemy* OUTPUT pEnemy)
+            const auto nTeleportFunc = [&](IEnemy* OUTPUT pEnemy)
             {
-                cPlayer* pPlayer = pEnemy->NearestPlayerDual(iTeleport % 2u);
+                CPlayer* pPlayer = pEnemy->NearestPlayerDual(iTeleport % 2u);
 
                 const coreVector3 vOldPos = pPlayer->GetPosition();
                 const coreVector3 vNewPos = pEnemy ->GetPosition();
@@ -2712,7 +2712,7 @@ void cProjectOneBoss::__MoveRed()
                 pPlayer->SetPosition(vNewPos);
                 pEnemy ->SetPosition(vOldPos);
 
-                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                 {
                     if(pBullet->GetOwner() == pPlayer) pBullet->Deactivate(true);
                 });
@@ -2764,7 +2764,7 @@ void cProjectOneBoss::__MoveRed()
     // ################################################################
     // ################################################################
 
-    g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         for(coreUintW j = 0u; j < MUSCUS_PEARLS; ++j)
         {
@@ -2804,7 +2804,7 @@ void cProjectOneBoss::__MoveRed()
         const coreObject3D* pGenerate = pMuscus->GetGenerate(j);
         if(!pGenerate->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
-        g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
         {
             const coreVector2 vDiff = pGenerate->GetPosition().xy() - pPlayer->GetPosition().xy();
             if(vDiff.LengthSq() < fShowRange)
@@ -2818,15 +2818,15 @@ void cProjectOneBoss::__MoveRed()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveMagenta()
+void CProjectOneBoss::__MoveMagenta()
 {
     ASSERT((m_iPhase >= 80u) && (m_iPhase <= 89u))
 
-    cAterMission*    pAter    = d_cast<cAterMission*>   (g_pGame->GetCurMission());
-    cRutilusMission* pRutilus = d_cast<cRutilusMission*>(pAter->GetInnerMission());
+    CAterMission*    pAter    = d_cast<CAterMission*>   (g_pGame->GetCurMission());
+    CRutilusMission* pRutilus = d_cast<CRutilusMission*>(pAter->GetInnerMission());
 
     // 
-    const cEnemySquad* pSquad1 = pAter->GetEnemySquad(0u);
+    const CEnemySquad* pSquad1 = pAter->GetEnemySquad(0u);
     ASSERT(pSquad1->GetNumEnemies() == PROJECTONE_ENEMIES_METEOR)
 
     const coreFloat fBackSpeed = (GetCurBackRotation() ? 1.0f : 0.5f);
@@ -2890,7 +2890,7 @@ void cProjectOneBoss::__MoveMagenta()
 
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F((j * 2u + 1u) % 5u) - 2.0f) * 3.2f) + fBase);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.4f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_ORANGE);
@@ -2937,7 +2937,7 @@ void cProjectOneBoss::__MoveMagenta()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = this->AimAtPlayerDual(iAimIndex).Normalized();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f)->AddStatus(BULLET_STATUS_IMMORTAL);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_YELLOW);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2987,7 +2987,7 @@ void cProjectOneBoss::__MoveMagenta()
 
         this->ToAxis(vNewAxis);
 
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->SetPosition   (MapToAxis(MapToAxisInv(pPlayer->GetPosition   (), vOldAxis), vNewAxis));
             pPlayer->SetDirection  (MapToAxis(MapToAxisInv(pPlayer->GetDirection  (), vOldAxis), vNewAxis));
@@ -3005,7 +3005,7 @@ void cProjectOneBoss::__MoveMagenta()
             const coreVector2 vPos = this->GetPosition().xy();
             const coreVector2 vDir = this->AimAtPlayerDual(iAimIndex).Normalized();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_PURPLE);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -3015,7 +3015,7 @@ void cProjectOneBoss::__MoveMagenta()
         {
             PHASE_CHANGE_INC
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->SetDirection(coreVector3(AlongCrossNormal(pPlayer->GetDirection().xy()), 0.0f));
             });
@@ -3123,7 +3123,7 @@ void cProjectOneBoss::__MoveMagenta()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MovePurple()
+void CProjectOneBoss::__MovePurple()
 {
     ASSERT((m_iPhase >= 90u) && (m_iPhase <= 99u))
 
@@ -3135,7 +3135,7 @@ void cProjectOneBoss::__MovePurple()
         {
             PHASE_CHANGE_INC
 
-            constexpr coreUint8 aiNewOrder[] = {cConeBullet::ID, cOrbBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CConeBullet::ID, COrbBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         });
     }
@@ -3191,8 +3191,8 @@ void cProjectOneBoss::__MovePurple()
             const coreVector2 vDir = this->GetDirection().xy();
             const coreVector2 vTan = vDir.Rotated90() * 1.5f;
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.3f, this, vPos + vTan, vDir)->ChangeSize(1.5f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.3f, this, vPos - vTan, vDir)->ChangeSize(1.5f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.3f, this, vPos + vTan, vDir)->ChangeSize(1.5f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.3f, this, vPos - vTan, vDir)->ChangeSize(1.5f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 1u, COLOR_ENERGY_YELLOW);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -3223,8 +3223,8 @@ void cProjectOneBoss::__MovePurple()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * DEG_TO_RAD(27.0f));
 
-                                       g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos,  vDir)->ChangeSize(1.7f);
-                if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos, -vDir)->ChangeSize(1.7f);
+                                       g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos,  vDir)->ChangeSize(1.7f);
+                if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos, -vDir)->ChangeSize(1.7f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_GREEN);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -3241,7 +3241,7 @@ void cProjectOneBoss::__MovePurple()
 
                     const coreFloat fSpeed = 0.82f - 0.02f * ABS(I_TO_F(2u - j));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.6f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_ORANGE);
@@ -3282,7 +3282,7 @@ void cProjectOneBoss::__MovePurple()
             this->DefaultMoveLerp(coreVector2(1.4f,0.0f), coreVector2(0.95f,0.0f), fTime);
         });
 
-        const cPlayer* pPlayer = this->NearestPlayerDual(1u);
+        const CPlayer* pPlayer = this->NearestPlayerDual(1u);
 
         this->SetPosition (coreVector3(this->GetPosition().x, pPlayer->GetPosition().y, this->GetPosition().z));
         this->SetDirection(coreVector3(-1.0f,0.0f,0.0f));
@@ -3296,7 +3296,7 @@ void cProjectOneBoss::__MovePurple()
                 const coreVector2 vDir = coreVector2(-1.0f,0.0f);
                 const coreVector2 vPos = (vDir * -1.2f + vDir.Rotated90() * ((I_TO_F(i) - 19.5f - 0.5f) * 0.055f)) * FOREGROUND_AREA;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.5f);
             }
         });
 
@@ -3313,7 +3313,7 @@ void cProjectOneBoss::__MovePurple()
                 {
                     const coreVector2 vPos = this->GetPosition().xy() + coreVector2::Direction(I_TO_F(j) / 10.0f * (2.0f*PI)) * 5.0f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.7f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(this->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_BLUE);
@@ -3359,7 +3359,7 @@ void cProjectOneBoss::__MovePurple()
                 {
                     const coreFloat fSpeed = 0.1f + 0.1f * I_TO_F(j);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.5f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_CYAN);
@@ -3405,8 +3405,8 @@ void cProjectOneBoss::__MovePurple()
 
                 const coreVector2 vDir = coreVector2::Direction(I_TO_F(j) / 18.0f * (1.0f*PI));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.2f, this, vPos,  vDir)->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.2f, this, vPos, -vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.2f, this, vPos,  vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.2f, this, vPos, -vDir)->ChangeSize(1.3f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_RED);
@@ -3443,22 +3443,22 @@ void cProjectOneBoss::__MovePurple()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveBlue()
+void CProjectOneBoss::__MoveBlue()
 {
     ASSERT((m_iPhase >= 100u) && (m_iPhase <= 119u))
 
-    cAterMission*  pAter  = d_cast<cAterMission*> (g_pGame->GetCurMission());
-    cCalorMission* pCalor = d_cast<cCalorMission*>(pAter->GetInnerMission());
+    CAterMission*  pAter  = d_cast<CAterMission*> (g_pGame->GetCurMission());
+    CCalorMission* pCalor = d_cast<CCalorMission*>(pAter->GetInnerMission());
 
-    cSnow*        pSnow    = pCalor->GetSnow();
-    cCustomEnemy* pBoulder = pCalor->GetBoulder();
+    CSnow*        pSnow    = pCalor->GetSnow();
+    CCustomEnemy* pBoulder = pCalor->GetBoulder();
 
     coreFloat fDistance = 0.0f;
 
     const coreVector2 vBaseDir = g_pGame->FindPlayerDual(0u)->GetDirection().xy();
 
     coreBool bSameBase = true;
-    g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         if(!SameDirection(vBaseDir, pPlayer->GetDirection().xy()))
             bSameBase = false;
@@ -3479,7 +3479,7 @@ void cProjectOneBoss::__MoveBlue()
         {
             PHASE_CHANGE_INC
 
-            constexpr coreUint8 aiNewOrder[] = {cQuadBullet::ID, cConeBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CQuadBullet::ID, CConeBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         });
     }
@@ -3500,14 +3500,14 @@ void cProjectOneBoss::__MoveBlue()
 
                 if(!g_pGame->IsEasy())
                 {
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, vPos,             vDir)            ->ChangeSize(1.3f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, vPos.Rotated90(), vDir.Rotated90())->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, vPos,             vDir)            ->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, vPos.Rotated90(), vDir.Rotated90())->ChangeSize(1.3f);
                 }
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, (-vPos + vShift),             -vDir)            ->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, (-vPos + vShift).Rotated90(), -vDir.Rotated90())->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, (-vPos - vShift),             -vDir)            ->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.8f, this, (-vPos - vShift).Rotated90(), -vDir.Rotated90())->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, (-vPos + vShift),             -vDir)            ->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, (-vPos + vShift).Rotated90(), -vDir.Rotated90())->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, (-vPos - vShift),             -vDir)            ->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.8f, this, (-vPos - vShift).Rotated90(), -vDir.Rotated90())->ChangeSize(1.3f);
             }
         });
 
@@ -3520,7 +3520,7 @@ void cProjectOneBoss::__MoveBlue()
             const coreVector2 vPos = this->GetPosition().xy();
             const coreVector2 vDir = (m_avVector[SHOT_TARGET].xy() - vPos).Normalized();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.4f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 2u, COLOR_ENERGY_CYAN);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -3553,7 +3553,7 @@ void cProjectOneBoss::__MoveBlue()
                 const coreVector2 vPos = m_vGlobalDir * FOREGROUND_AREA * 1.25f;
                 const coreVector2 vDir = coreVector2(0.0f,1.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.0f, this, vPos, vDir)->ChangeSize(3.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.0f, this, vPos, vDir)->ChangeSize(3.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
         });
     }
@@ -3632,7 +3632,7 @@ void cProjectOneBoss::__MoveBlue()
 
                     const coreVector2 vDir = coreVector2::Direction((I_TO_F(j) + 0.5f) * (2.0f*PI) / I_TO_F(iNum));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.6f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_ORANGE);
@@ -3695,7 +3695,7 @@ void cProjectOneBoss::__MoveBlue()
             {
                 PHASE_CHANGE_INC
 
-                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([&](cOrbBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([&](COrbBullet* OUTPUT pBullet)
                 {
                     pBullet->Deactivate(false);
 
@@ -3787,7 +3787,7 @@ void cProjectOneBoss::__MoveBlue()
                 const coreVector2 vPos = coreVector2((j % 2u) ? 1.75f : 1.77f, (I_TO_F(j) - 14.5f + NEG(iTick % 2u) * 0.25f) * 0.08f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(-1.0f,0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
         });
 
@@ -3852,7 +3852,7 @@ void cProjectOneBoss::__MoveBlue()
 
             g_pEnvironment->SetTargetDirectionNow(vEnvDir);
 
-            g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->SetPosition(pPlayer->GetPosition() + coreVector3(vPush, 0.0f));
             });
@@ -3877,7 +3877,7 @@ void cProjectOneBoss::__MoveBlue()
 
     if(pSnow->IsActive())
     {
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([&](cOrbBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([&](COrbBullet* OUTPUT pBullet)
         {
             coreVector2 vNewPos = pBullet->GetPosition().xy() + vGlobalMove;
 
@@ -3892,7 +3892,7 @@ void cProjectOneBoss::__MoveBlue()
         });
     }
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cFlipBullet>([](cFlipBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CFlipBullet>([](CFlipBullet* OUTPUT pBullet)
     {
         if(pBullet->GetFlyTime() >= 5.0f) pBullet->RemoveStatus(BULLET_STATUS_IMMORTAL);
     });
@@ -3915,12 +3915,12 @@ void cProjectOneBoss::__MoveBlue()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveCyan()
+void CProjectOneBoss::__MoveCyan()
 {
     ASSERT((m_iPhase >= 120u) && (m_iPhase <= 129u))
 
-    cAterMission* pAter = d_cast<cAterMission*>(g_pGame->GetCurMission());
-    cNevoMission* pNevo = d_cast<cNevoMission*>(pAter->GetInnerMission());
+    CAterMission* pAter = d_cast<CAterMission*>(g_pGame->GetCurMission());
+    CNevoMission* pNevo = d_cast<CNevoMission*>(pAter->GetInnerMission());
 
     // ################################################################
     // 
@@ -3930,7 +3930,7 @@ void cProjectOneBoss::__MoveCyan()
         {
             PHASE_CHANGE_INC
 
-            constexpr coreUint8 aiNewOrder[] = {cFlipBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CFlipBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         });
     }
@@ -4072,7 +4072,7 @@ void cProjectOneBoss::__MoveCyan()
                     }
                 };
 
-                g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW j)
+                g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW j)
                 {
                     if(pPlayer->IsRolling()) return;
                     nTriggerFunc(pPlayer, j);
@@ -4168,7 +4168,7 @@ void cProjectOneBoss::__MoveCyan()
             const coreVector2 vPos = this->GetPosition ().xy();
             const coreVector2 vDir = this->GetDirection().xy();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.7f)->AddStatus(BULLET_STATUS_IMMORTAL);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.7f)->AddStatus(BULLET_STATUS_IMMORTAL);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_PURPLE);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -4179,7 +4179,7 @@ void cProjectOneBoss::__MoveCyan()
             const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * GA);
             const coreVector2 vPos = (vDir + vDir.Rotated90() * 0.2f) * -1.2f * FOREGROUND_AREA * SQRT2;
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(5, 0.2f, this, vPos, vDir)->ChangeSize(1.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(5, 0.2f, this, vPos, vDir)->ChangeSize(1.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
         });
 
         PHASE_CONTROL_TICKER(3u, 0u, fArrowSpeed, LERP_LINEAR)
@@ -4193,7 +4193,7 @@ void cProjectOneBoss::__MoveCyan()
             g_pSpecialEffects->PlaySound(this->GetPosition(), 1.0f, 1.0f, SOUND_EFFECT_DUST);
         });
 
-        pAter->SetCollEnemyBullet([COLL_VAL(pNevo)](const cEnemy* pEnemy, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
+        pAter->SetCollEnemyBullet([COLL_VAL(pNevo)](const IEnemy* pEnemy, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
         {
             if(!bFirstHit) return;
 
@@ -4207,9 +4207,9 @@ void cProjectOneBoss::__MoveCyan()
             }
         });
 
-        pAter->SetCollBulletBullet([](const cBullet* pBulletPlayer, cBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
+        pAter->SetCollBulletBullet([](const IBullet* pBulletPlayer, IBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)   // on base mission
         {
-            if(pBulletEnemy->GetID() != cFlipBullet::ID) return;
+            if(pBulletEnemy->GetID() != CFlipBullet::ID) return;
 
             pBulletEnemy->Deactivate(true, vIntersection.xy(), pBulletPlayer->GetFlyDir());
 
@@ -4250,14 +4250,14 @@ void cProjectOneBoss::__MoveCyan()
 
     for(coreUintW i = 0u; i < NEVO_BOMBS; ++i)
     {
-        const cLodObject* pBomb = pNevo->GetBomb(i);
+        const CLodObject* pBomb = pNevo->GetBomb(i);
 
         if(pNevo->GetBombGone(i))
         {
             const coreVector2 vPos = pBomb->GetPosition ().xy();
             const coreVector2 vDir = pBomb->GetDirection().xy();
 
-            g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreVector2 vDiff = MapToAxisInv(pPlayer->GetPosition().xy() - vPos, vDir);
 
@@ -4272,12 +4272,12 @@ void cProjectOneBoss::__MoveCyan()
         }
     }
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([](cGrowBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([](CGrowBullet* OUTPUT pBullet)
     {
         if(pBullet->GetFlyTime() >= 10.0f) pBullet->RemoveStatus(BULLET_STATUS_IMMORTAL);
     });
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cFlipBullet>([&](cFlipBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CFlipBullet>([&](CFlipBullet* OUTPUT pBullet)
     {
         const coreVector2 vFlyDir = pBullet->GetFlyDir();
 
@@ -4297,12 +4297,12 @@ void cProjectOneBoss::__MoveCyan()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveGreen()
+void CProjectOneBoss::__MoveGreen()
 {
     ASSERT((m_iPhase >= 130u) && (m_iPhase <= 139u))
 
-    cAterMission*   pAter   = d_cast<cAterMission*>  (g_pGame->GetCurMission());
-    cViridoMission* pVirido = d_cast<cViridoMission*>(pAter->GetInnerMission());
+    CAterMission*   pAter   = d_cast<CAterMission*>  (g_pGame->GetCurMission());
+    CViridoMission* pVirido = d_cast<CViridoMission*>(pAter->GetInnerMission());
 
     // ################################################################
     // 
@@ -4312,7 +4312,7 @@ void cProjectOneBoss::__MoveGreen()
         {
             PHASE_CHANGE_INC
 
-            constexpr coreUint8 aiNewOrder[] = {cConeBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CConeBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         });
     }
@@ -4380,7 +4380,7 @@ void cProjectOneBoss::__MoveGreen()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 45.0f));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.8f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.4f, this, vPos, vDir)->ChangeSize(1.8f);
             }
 
             g_pSpecialEffects->CreateSplashColor(this->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_MAGENTA);
@@ -4399,7 +4399,7 @@ void cProjectOneBoss::__MoveGreen()
             pVirido->SetLaserIgnore(0u);
             pVirido->SetLaserCross (true);
 
-            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cViewBullet>(true);
+            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CViewBullet>(true);
 
             this->SetDirection(coreVector3(0.0f,-1.0f,0.0f));
 
@@ -4447,7 +4447,7 @@ void cProjectOneBoss::__MoveGreen()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = g_pGame->IsEasy() ? coreVector2(0.0f,1.0f) : this->AimAtPlayerDual(1u).Normalized();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.4f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.4f)->AddStatus(BULLET_STATUS_IMMORTAL);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 1u, COLOR_ENERGY_CYAN);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -4509,7 +4509,7 @@ void cProjectOneBoss::__MoveGreen()
 
                 pVirido->SetBarrierReflect(false);
 
-                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cQuadBullet>(true);
+                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CQuadBullet>(true);
             }
 
             for(coreUintW i = 0u; i < 12u; ++i)
@@ -4601,7 +4601,7 @@ void cProjectOneBoss::__MoveGreen()
 
                     const coreFloat fSpeed = (iTick % 2u) ? 0.9f : 0.85f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 1u, COLOR_ENERGY_YELLOW);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -4618,8 +4618,8 @@ void cProjectOneBoss::__MoveGreen()
                     const coreVector2 vPos = this->GetPosition ().xy();
                     const coreVector2 vDir = this->GetDirection().xy();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 0.4f, this, vPos,  vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 0.4f, this, vPos, -vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 0.4f, this, vPos,  vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 0.4f, this, vPos, -vDir)->ChangeSize(1.8f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 1u, COLOR_ENERGY_ORANGE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -4687,7 +4687,7 @@ void cProjectOneBoss::__MoveGreen()
 
     const coreVector2 vMove = this->NearestPlayerDual(1u)->GetMove() * -0.5f;
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
     {
         const coreVector2 vNewPos = pBullet->GetPosition().xy() + vMove;
 
@@ -4698,12 +4698,12 @@ void cProjectOneBoss::__MoveGreen()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveWhite()
+void CProjectOneBoss::__MoveWhite()
 {
     ASSERT((m_iPhase >= 140u) && (m_iPhase <= 149u))
 
     coreVector3 vEnergyColor, vBlockColor, vLevelColor, vBackColor, vBackColor2, vLedColor;
-    cProjectOneBoss::CalcColorLerp(m_fLifeTime, &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
+    CProjectOneBoss::CalcColorLerp(m_fLifeTime, &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
 
     this->__SetEnergyColor(vEnergyColor);
 
@@ -4712,7 +4712,7 @@ void cProjectOneBoss::__MoveWhite()
     m_vColorTo    = vBlockColor;
     m_vLevelColor = vLevelColor;
 
-    d_cast<cDarkBackground*>(g_pEnvironment->GetBackground())->SetColor(vBackColor, vBackColor2);
+    d_cast<CDarkBackground*>(g_pEnvironment->GetBackground())->SetColor(vBackColor, vBackColor2);
 
     // ################################################################
     // 
@@ -4722,7 +4722,7 @@ void cProjectOneBoss::__MoveWhite()
         {
             g_pEnvironment->SetTargetSpeed(4.0f, 0.2f);
 
-            constexpr coreUint8 aiNewOrder[] = {cSpearBullet::ID, cConeBullet::ID, cTriangleBullet::ID, cViewBullet::ID, cFlipBullet::ID, cOrbBullet::ID, cQuadBullet::ID, cWaveBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CSpearBullet::ID, CConeBullet::ID, CTriangleBullet::ID, CViewBullet::ID, CFlipBullet::ID, COrbBullet::ID, CQuadBullet::ID, CWaveBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         }
 
@@ -4860,7 +4860,7 @@ void cProjectOneBoss::__MoveWhite()
         const coreMatrix2 mRota2 = coreMatrix3::Rotation(TIME * -1.2f * STEP(0.4f, 0.6f, fValue) * fAttackSpeed).m12();
         const coreMatrix2 mRota3 = mRota2.Transposed();
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](IBullet* OUTPUT pBullet)
         {
             const coreInt32 iDamage = pBullet->GetDamage();
             if((iDamage != 2) && (iDamage != 3) && (iDamage != 4)) return;
@@ -4878,7 +4878,7 @@ void cProjectOneBoss::__MoveWhite()
 
         PHASE_CONTROL_TICKER(2u, 0u, FRAMERATE_MIN, LERP_LINEAR)
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](IBullet* OUTPUT pBullet)
             {
                 const coreInt32 iDamage = pBullet->GetDamage();
                 if((iDamage != 5) && (iDamage != 6)) return;
@@ -4918,7 +4918,7 @@ void cProjectOneBoss::__MoveWhite()
 
                 this->_EndBoss();
 
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_SHOOT | PLAYER_STATUS_NO_INPUT_RAPID);
                 });
@@ -4937,7 +4937,7 @@ void cProjectOneBoss::__MoveWhite()
     // ################################################################
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->SetInterrupt(5.0f);   // will naturally run out at the end
     });
@@ -4946,7 +4946,7 @@ void cProjectOneBoss::__MoveWhite()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__MoveIntro()
+void CProjectOneBoss::__MoveIntro()
 {
     ASSERT((m_iPhase >= 150u) && (m_iPhase <= 159u))
 
@@ -5041,7 +5041,7 @@ void cProjectOneBoss::__MoveIntro()
 
             if(iTick == 0u)
             {
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cRayBullet>(1, 8.0f, this, vPos, vDir)->ChangeScale(1.2f)->MakeWhite();
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CRayBullet>(1, 8.0f, this, vPos, vDir)->ChangeScale(1.2f)->MakeWhite();
 
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_RAY);
             }
@@ -5053,8 +5053,8 @@ void cProjectOneBoss::__MoveIntro()
             {
                 const coreVector2 vTan = vDir.Rotated90() * 1.5f;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cRayBullet>(1, 8.0f, this, vPos + vTan, vDir)->MakeWhite();
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cRayBullet>(1, 8.0f, this, vPos - vTan, vDir)->MakeWhite();
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CRayBullet>(1, 8.0f, this, vPos + vTan, vDir)->MakeWhite();
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CRayBullet>(1, 8.0f, this, vPos - vTan, vDir)->MakeWhite();
 
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_RAY);
             }
@@ -5072,7 +5072,7 @@ void cProjectOneBoss::__MoveIntro()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableFragment(const coreUintW iIndex)
+void CProjectOneBoss::__EnableFragment(const coreUintW iIndex)
 {
     ASSERT(iIndex < PROJECTONE_FRAGMENTS)
     coreObject3D& oFragment = m_aFragment[iIndex];
@@ -5087,7 +5087,7 @@ void cProjectOneBoss::__EnableFragment(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableFragment(const coreUintW iIndex, const coreBool bAnimated)
+void CProjectOneBoss::__DisableFragment(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < PROJECTONE_FRAGMENTS)
     coreObject3D& oFragment = m_aFragment[iIndex];
@@ -5113,7 +5113,7 @@ void cProjectOneBoss::__DisableFragment(const coreUintW iIndex, const coreBool b
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableRoadsign(const coreVector2 vPosition, const coreVector2 vDirection)
+void CProjectOneBoss::__EnableRoadsign(const coreVector2 vPosition, const coreVector2 vDirection)
 {
     // 
     WARN_IF(m_Roadsign.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableRoadsign(false);
@@ -5131,7 +5131,7 @@ void cProjectOneBoss::__EnableRoadsign(const coreVector2 vPosition, const coreVe
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableRoadsign(const coreBool bAnimated)
+void CProjectOneBoss::__DisableRoadsign(const coreBool bAnimated)
 {
     // 
     if(!m_Roadsign.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -5145,7 +5145,7 @@ void cProjectOneBoss::__DisableRoadsign(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__ShowArrow()
+void CProjectOneBoss::__ShowArrow()
 {
     // 
     if(m_fArrowValue <= 0.0f) this->__EnableArrow();
@@ -5155,7 +5155,7 @@ void cProjectOneBoss::__ShowArrow()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__StartFeeling()
+void CProjectOneBoss::__StartFeeling()
 {
     // 
     this->AddStatus(ENEMY_STATUS_GHOST);
@@ -5167,7 +5167,7 @@ void cProjectOneBoss::__StartFeeling()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EndFeeling()
+void CProjectOneBoss::__EndFeeling()
 {
     // 
     this->RemoveStatus(ENEMY_STATUS_GHOST);
@@ -5179,7 +5179,7 @@ void cProjectOneBoss::__EndFeeling()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableRange()
+void CProjectOneBoss::__EnableRange()
 {
     WARN_IF(m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableRange();
 
@@ -5194,7 +5194,7 @@ void cProjectOneBoss::__EnableRange()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableRange()
+void CProjectOneBoss::__DisableRange()
 {
     if(!m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -5206,7 +5206,7 @@ void cProjectOneBoss::__DisableRange()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableArrow()
+void CProjectOneBoss::__EnableArrow()
 {
     WARN_IF(m_Arrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableArrow();
 
@@ -5221,7 +5221,7 @@ void cProjectOneBoss::__EnableArrow()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableArrow()
+void CProjectOneBoss::__DisableArrow()
 {
     if(!m_Arrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -5233,7 +5233,7 @@ void cProjectOneBoss::__DisableArrow()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableWind()
+void CProjectOneBoss::__EnableWind()
 {
     WARN_IF(m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableWind();
 
@@ -5248,7 +5248,7 @@ void cProjectOneBoss::__EnableWind()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableWind()
+void CProjectOneBoss::__DisableWind()
 {
     if(!m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -5260,7 +5260,7 @@ void cProjectOneBoss::__DisableWind()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableBubble()
+void CProjectOneBoss::__EnableBubble()
 {
     WARN_IF(m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableBubble();
 
@@ -5275,7 +5275,7 @@ void cProjectOneBoss::__EnableBubble()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableBubble()
+void CProjectOneBoss::__DisableBubble()
 {
     if(!m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -5287,7 +5287,7 @@ void cProjectOneBoss::__DisableBubble()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EnableExhaust()
+void CProjectOneBoss::__EnableExhaust()
 {
     WARN_IF(m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableExhaust();
 
@@ -5302,7 +5302,7 @@ void cProjectOneBoss::__EnableExhaust()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__DisableExhaust()
+void CProjectOneBoss::__DisableExhaust()
 {
     if(!m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -5314,7 +5314,7 @@ void cProjectOneBoss::__DisableExhaust()
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__SetEnergyColor(const coreVector3 vColor)
+void CProjectOneBoss::__SetEnergyColor(const coreVector3 vColor)
 {
     m_Range  .SetColor3(vColor);
     m_Arrow  .SetColor3(vColor * (0.9f/1.1f));
@@ -5325,7 +5325,7 @@ void cProjectOneBoss::__SetEnergyColor(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__SwitchHealth(const coreUintW iIndex)
+void CProjectOneBoss::__SwitchHealth(const coreUintW iIndex)
 {
     // 
     coreInt32 iHealth;
@@ -5356,10 +5356,10 @@ void cProjectOneBoss::__SwitchHealth(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__SwitchColor(const coreUintW iIndex, const coreBool bWave, const coreBool bMenu)
+void CProjectOneBoss::__SwitchColor(const coreUintW iIndex, const coreBool bWave, const coreBool bMenu)
 {
     coreVector3 vEnergyColor, vBlockColor, vLevelColor, vBackColor, vBackColor2, vLedColor;
-    cProjectOneBoss::CalcColor(iIndex, &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
+    CProjectOneBoss::CalcColor(iIndex, &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
 
     // 
     this->__SetEnergyColor(vEnergyColor);
@@ -5381,38 +5381,38 @@ void cProjectOneBoss::__SwitchColor(const coreUintW iIndex, const coreBool bWave
     {
         m_vLevelColor = vLevelColor;
 
-        d_cast<cDarkBackground*>(g_pEnvironment->GetBackground())->SetColor(vBackColor, vBackColor2);
+        d_cast<CDarkBackground*>(g_pEnvironment->GetBackground())->SetColor(vBackColor, vBackColor2);
     }
 }
 
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__RequestMission(const coreUintW iIndex)
+void CProjectOneBoss::__RequestMission(const coreUintW iIndex)
 {
-    cAterMission* pAter = d_cast<cAterMission*>(g_pGame->GetCurMission());
+    CAterMission* pAter = d_cast<CAterMission*>(g_pGame->GetCurMission());
 
     // 
     switch(iIndex)
     {
     default: UNREACHABLE
-    case 0u: pAter->RequestInnerMission(cHarenaMission ::ID); break;   // yellow
-    case 1u: pAter->RequestInnerMission(cGeluMission   ::ID); break;   // orange
-    case 2u: pAter->RequestInnerMission(cMuscusMission ::ID); break;   // red
-    case 3u: pAter->RequestInnerMission(cRutilusMission::ID); break;   // magenta
-    case 4u: pAter->RequestInnerMission(cNoMission     ::ID); break;   // purple
-    case 5u: pAter->RequestInnerMission(cCalorMission  ::ID); break;   // blue
-    case 6u: pAter->RequestInnerMission(cNevoMission   ::ID); break;   // cyan
-    case 7u: pAter->RequestInnerMission(cViridoMission ::ID); break;   // green
-    case 8u: pAter->RequestInnerMission(cNoMission     ::ID); break;   // white
-    case 9u: pAter->RequestInnerMission(cNoMission     ::ID); break;   // intro
+    case 0u: pAter->RequestInnerMission(CHarenaMission ::ID); break;   // yellow
+    case 1u: pAter->RequestInnerMission(CGeluMission   ::ID); break;   // orange
+    case 2u: pAter->RequestInnerMission(CMuscusMission ::ID); break;   // red
+    case 3u: pAter->RequestInnerMission(CRutilusMission::ID); break;   // magenta
+    case 4u: pAter->RequestInnerMission(CNoMission     ::ID); break;   // purple
+    case 5u: pAter->RequestInnerMission(CCalorMission  ::ID); break;   // blue
+    case 6u: pAter->RequestInnerMission(CNevoMission   ::ID); break;   // cyan
+    case 7u: pAter->RequestInnerMission(CViridoMission ::ID); break;   // green
+    case 8u: pAter->RequestInnerMission(CNoMission     ::ID); break;   // white
+    case 9u: pAter->RequestInnerMission(CNoMission     ::ID); break;   // intro
     }
 }
 
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__StartMission(const coreUintW iIndex)
+void CProjectOneBoss::__StartMission(const coreUintW iIndex)
 {
     // 
     const coreUint8 iCurContinue = g_pGame->GetContinuesCur();
@@ -5443,18 +5443,18 @@ void cProjectOneBoss::__StartMission(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bReturn)
+void CProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bReturn)
 {
-    cAterMission* pAter  = d_cast<cAterMission*>(g_pGame->GetCurMission());
-    cMission*     pInner = pAter->GetInnerMission();
+    CAterMission* pAter  = d_cast<CAterMission*>(g_pGame->GetCurMission());
+    IMission*     pInner = pAter->GetInnerMission();
 
     // 
     const coreInt32 iID = pInner->GetID();
 
     // 
-    if(iID == cViridoMission::ID)
+    if(iID == CViridoMission::ID)
     {
-        cViridoMission* pVirido = d_cast<cViridoMission*>(pInner);
+        CViridoMission* pVirido = d_cast<CViridoMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < VIRIDO_BARRIERS; ++i) pVirido->DisableBarrier(i, bAnimated);
@@ -5462,9 +5462,9 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
         for(coreUintW i = 0u; i < VIRIDO_SHADOWS;  ++i) pVirido->DisableShadow (i, bAnimated);
         for(coreUintW i = 0u; i < VIRIDO_HINTS;    ++i) pVirido->DisableHint   (i, bAnimated);
     }
-    else if(iID == cNevoMission::ID)
+    else if(iID == CNevoMission::ID)
     {
-        cNevoMission* pNevo = d_cast<cNevoMission*>(pInner);
+        CNevoMission* pNevo = d_cast<CNevoMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < NEVO_BOMBS;  ++i) pNevo->DisableBomb (i, bAnimated);
@@ -5473,9 +5473,9 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
         for(coreUintW i = 0u; i < NEVO_ARROWS; ++i) pNevo->DisableArrow(i, bAnimated);
 
     }
-    else if(iID == cHarenaMission::ID)
+    else if(iID == CHarenaMission::ID)
     {
-        cHarenaMission* pHarena = d_cast<cHarenaMission*>(pInner);
+        CHarenaMission* pHarena = d_cast<CHarenaMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < HARENA_SPIKES; ++i) pHarena->DisableSpike(i, bAnimated);
@@ -5484,18 +5484,18 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
         if(bAnimated) pHarena->GetEnemySquad(0u)->ClearEnemies(true);
         if(bAnimated) pHarena->GetEnemySquad(1u)->ClearEnemies(true);
     }
-    else if(iID == cRutilusMission::ID)
+    else if(iID == CRutilusMission::ID)
     {
-        cRutilusMission* pRutilus = d_cast<cRutilusMission*>(pInner);
+        CRutilusMission* pRutilus = d_cast<CRutilusMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < RUTILUS_PLATES; ++i) pRutilus->DisablePlate(i, bAnimated);
         pRutilus->DisableArea(bAnimated);
         pRutilus->DisableWave(bAnimated);
     }
-    else if(iID == cGeluMission::ID)
+    else if(iID == CGeluMission::ID)
     {
-        cGeluMission* pGelu = d_cast<cGeluMission*>(pInner);
+        CGeluMission* pGelu = d_cast<CGeluMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < GELU_FANGS; ++i) pGelu->DisableFang(i, bAnimated);
@@ -5503,9 +5503,9 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
         for(coreUintW i = 0u; i < GELU_ORBS;  ++i) pGelu->DisableOrb (i, bAnimated);
         for(coreUintW i = 0u; i < GELU_LINES; ++i) pGelu->DisableLine(i, bAnimated);
     }
-    else if(iID == cCalorMission::ID)
+    else if(iID == CCalorMission::ID)
     {
-        cCalorMission* pCalor = d_cast<cCalorMission*>(pInner);
+        CCalorMission* pCalor = d_cast<CCalorMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < CALOR_STARS; ++i) pCalor->DisableStar(i, bAnimated);
@@ -5514,15 +5514,15 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
         // 
         pCalor->GetBoulder()->Kill(bAnimated);
     }
-    else if(iID == cMuscusMission::ID)
+    else if(iID == CMuscusMission::ID)
     {
-        cMuscusMission* pMuscus = d_cast<cMuscusMission*>(pInner);
+        CMuscusMission* pMuscus = d_cast<CMuscusMission*>(pInner);
 
         // 
         for(coreUintW i = 0u; i < MUSCUS_GENERATES; ++i) pMuscus->DisableGenerate(i, bAnimated);
         for(coreUintW i = 0u; i < MUSCUS_PEARLS;    ++i) pMuscus->DisablePearl   (i, bAnimated);
     }
-    else if(iID == cNoMission::ID)
+    else if(iID == CNoMission::ID)
     {
         // nothing
     }
@@ -5540,17 +5540,17 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
     pAter->GetEnemySquad(1u)->ClearEnemies(bAnimated);
 
     // 
-    cBackground* pBackground = g_pEnvironment->GetBackground();
-    if(pBackground->GetID() == cDarkBackground::ID)
+    IBackground* pBackground = g_pEnvironment->GetBackground();
+    if(pBackground->GetID() == CDarkBackground::ID)
     {
-        d_cast<cDarkBackground*>(pBackground)->GetHeadlight()->SetAlpha(0.0f);
+        d_cast<CDarkBackground*>(pBackground)->GetHeadlight()->SetAlpha(0.0f);
     }
 
     // 
     g_pPostProcessing->Reset();
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->SetDirection (coreVector3(AlongCrossNormal(pPlayer->GetDirection().xy()), 0.0f));
         pPlayer->SetArea      (PLAYER_AREA_DEFAULT);
@@ -5578,7 +5578,7 @@ void cProjectOneBoss::__EndMission(const coreBool bAnimated, const coreBool bRet
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EndExplosion(const coreBool bClear)
+void CProjectOneBoss::__EndExplosion(const coreBool bClear)
 {
     if(coreMath::PopCount(m_iHelperState) == (g_pGame->IsEasy() ? 4u : 6u))
     {
@@ -5607,7 +5607,7 @@ void cProjectOneBoss::__EndExplosion(const coreBool bClear)
     g_pGame->RepairPlayer();
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         if(pPlayer->HasStatus(PLAYER_STATUS_SHIELDED))
         {
@@ -5632,7 +5632,7 @@ void cProjectOneBoss::__EndExplosion(const coreBool bClear)
 
 // ****************************************************************
 // 
-void cProjectOneBoss::__EndAnimation(const coreFloat fTime)
+void CProjectOneBoss::__EndAnimation(const coreFloat fTime)
 {
     const coreFloat fFrom = m_vLastDirection.xy().Angle();
     const coreFloat fTo   = fFrom + AngleDiff(1.0f*PI, fFrom) - (4.0f*PI);
@@ -5644,7 +5644,7 @@ void cProjectOneBoss::__EndAnimation(const coreFloat fTime)
 
 // ****************************************************************
 // 
-cBullet* cProjectOneBoss::__AddRainbowBullet(const coreUintW iType, const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vPos, const coreVector2 vDir)
+IBullet* CProjectOneBoss::__AddRainbowBullet(const coreUintW iType, const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vPos, const coreVector2 vDir)
 {
     //switch(iType)
     //{
@@ -5662,13 +5662,13 @@ cBullet* cProjectOneBoss::__AddRainbowBullet(const coreUintW iType, const coreIn
     switch(iType)
     {
     default: UNREACHABLE
-    case 0u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>   (iDamage, fSpeed, this, vPos - 0.7f * vDir, vDir)->ChangeSize(1.5f);
-    case 1u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.6f);
-    case 2u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.3f);
-    case 3u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>    (iDamage, fSpeed, this, vPos - 2.0f * vDir, vDir)->ChangeSize(1.5f);
-    case 4u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.55f);
-    case 5u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>     (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(2.1f);
-    case 6u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.4f);
-    case 7u: return g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.5f);
+    case 0u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>   (iDamage, fSpeed, this, vPos - 0.7f * vDir, vDir)->ChangeSize(1.5f);
+    case 1u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.6f);
+    case 2u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.3f);
+    case 3u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>    (iDamage, fSpeed, this, vPos - 2.0f * vDir, vDir)->ChangeSize(1.5f);
+    case 4u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.55f);
+    case 5u: return g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>     (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(2.1f);
+    case 6u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.4f);
+    case 7u: return g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>    (iDamage, fSpeed, this, vPos,               vDir)->ChangeSize(1.5f);
     }
 }

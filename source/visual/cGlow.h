@@ -24,18 +24,18 @@
 
 // ****************************************************************
 // glow-effect class
-class cGlow final : public cBindContainerIn
+class CGlow final : public IBindContainer
 {
 private:
-    cBlur m_Blur;         // blur aggregation object (glow frame buffer)
+    CBlur m_Blur;         // blur aggregation object (glow frame buffer)
 
     coreBool m_bActive;   // 
 
 
 public:
-    cGlow()noexcept;
+    CGlow()noexcept;
 
-    DISABLE_COPY(cGlow)
+    DISABLE_COPY(CGlow)
 
     // update the glow-effect
     void Update();

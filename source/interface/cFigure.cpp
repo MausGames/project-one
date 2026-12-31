@@ -8,13 +8,13 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreList<coreTexturePtr> cFigure::s_apTexCache = {};
-coreList<coreUint8>      cFigure::s_apTexBase  = {};
+coreList<coreTexturePtr> CFigure::s_apTexCache = {};
+coreList<coreUint8>      CFigure::s_apTexBase  = {};
 
 
 // ****************************************************************
 // constructor
-cFigure::cFigure()noexcept
+CFigure::CFigure()noexcept
 : m_iBase    (SDL_GAMEPAD_TYPE_UNKNOWN)
 , m_iBaseRef (UINT8_MAX)
 , m_iKey     (SDL_GAMEPAD_BUTTON_INVALID)
@@ -31,12 +31,12 @@ cFigure::cFigure()noexcept
 
 // ****************************************************************
 // 
-void cFigure::Render()
+void CFigure::Render()
 {
     if(!this->IsEnabled(CORE_OBJECT_ENABLE_RENDER)) return;
 
     // 
-    this->cGuiObject::Render();
+    this->UGuiObject::Render();
 
     // 
     m_Fallback.SetAlpha(this->GetAlpha());
@@ -46,15 +46,15 @@ void cFigure::Render()
 
 // ****************************************************************
 // 
-void cFigure::Move()
+void CFigure::Move()
 {
     if(!this->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) return;
 
     if((m_iBase != m_iBaseRef) || (m_iKey != m_iKeyRef))
     {
         // 
-        const coreHashString pcTexture  = cFigure::DetermineTexture  (m_iBase);
-        const coreVector2    vTexOffset = cFigure::DetermineTexOffset(m_iBase, m_iKey);
+        const coreHashString pcTexture  = CFigure::DetermineTexture  (m_iBase);
+        const coreVector2    vTexOffset = CFigure::DetermineTexOffset(m_iBase, m_iKey);
 
         // 
         this->DefineTexture(0u, pcTexture);
@@ -127,13 +127,13 @@ void cFigure::Move()
     m_Fallback.Move();
 
     // 
-    this->cGuiObject::Move();
+    this->UGuiObject::Move();
 }
 
 
 // ****************************************************************
 // 
-void cFigure::SetBaseAsType(const coreUint8 iType)
+void CFigure::SetBaseAsType(const coreUint8 iType)
 {
     // 
     this->SetBase((iType < INPUT_SETS_KEYBOARD) ? FIGURE_BASE_KEYBOARD : Core::Input->GetJoystickGamepadType(iType - INPUT_SETS_KEYBOARD));
@@ -142,16 +142,16 @@ void cFigure::SetBaseAsType(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cFigure::GlobalInit()
+void CFigure::GlobalInit()
 {
     // 
-    s_apTexCache.push_back(Core::Manager::Resource->Get(cFigure::DetermineTexture(FIGURE_BASE_KEYBOARD)));
+    s_apTexCache.push_back(Core::Manager::Resource->Get(CFigure::DetermineTexture(FIGURE_BASE_KEYBOARD)));
 }
 
 
 // ****************************************************************
 // 
-void cFigure::GlobalExit()
+void CFigure::GlobalExit()
 {
     // 
     s_apTexCache.clear();
@@ -161,7 +161,7 @@ void cFigure::GlobalExit()
 
 // ****************************************************************
 // 
-void cFigure::GlobalUpdate()
+void CFigure::GlobalUpdate()
 {
     // 
     const coreUintW iNum = Core::Input->GetJoystickNum() + 1u;
@@ -176,7 +176,7 @@ void cFigure::GlobalUpdate()
         const coreUint8 iBase = Core::Input->GetJoystickGamepadType(i - 1u);
         if(iBase != s_apTexBase[i])
         {
-            s_apTexCache[i] = Core::Manager::Resource->Get(cFigure::DetermineTexture(iBase));
+            s_apTexCache[i] = Core::Manager::Resource->Get(CFigure::DetermineTexture(iBase));
             s_apTexBase [i] = iBase;
         }
     }
@@ -185,7 +185,7 @@ void cFigure::GlobalUpdate()
 
 // ****************************************************************
 // 
-coreHashString cFigure::DetermineTexture(const coreUint8 iBase)
+coreHashString CFigure::DetermineTexture(const coreUint8 iBase)
 {
 #if defined(_CORE_SWITCH_)
 
@@ -226,7 +226,7 @@ coreHashString cFigure::DetermineTexture(const coreUint8 iBase)
 
 // ****************************************************************
 // 
-coreVector2 cFigure::DetermineTexOffset(const coreUint8 iBase, const coreInt16 iKey)
+coreVector2 CFigure::DetermineTexOffset(const coreUint8 iBase, const coreInt16 iKey)
 {
     // 
     if(iKey == INPUT_KEY_INVALID)

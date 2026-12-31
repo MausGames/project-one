@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cIcon::cIcon()noexcept
+CIcon::CIcon()noexcept
 : m_Range      (ICON_VARIATIONS)
 , m_iIndex     (0u)
 , m_fAnimation (0.0f)
@@ -55,12 +55,12 @@ cIcon::cIcon()noexcept
 
 // ****************************************************************
 // 
-void cIcon::Update()
+void CIcon::Update()
 {
     coreFloat fScale = 1.0f;
     if(STATIC_ISVALID(g_pGame))
     {
-        const cPlayer* pPlayer = g_pGame->GetPlayer(m_iIndex);
+        const CPlayer* pPlayer = g_pGame->GetPlayer(m_iIndex);
         
         if(m_aRangeRaw[0].GetModel().GetHandle() != pPlayer->GetRangeModel().GetHandle()) m_bDirty = true;
 
@@ -139,7 +139,7 @@ void cIcon::Update()
 
 // ****************************************************************
 // reset with the resource manager
-void cIcon::__Reset(const coreResourceReset eInit)
+void CIcon::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_FrameBuffer.Create(g_vGameResolution * ICON_SCALE_VECTOR, CORE_FRAMEBUFFER_CREATE_MULTISAMPLED); m_ResolvedTexture.Create(g_vGameResolution * ICON_SCALE_VECTOR, CORE_FRAMEBUFFER_CREATE_NORMAL); m_bDirty = true;}
          else {m_FrameBuffer.Delete();                                                                            m_ResolvedTexture.Delete();}

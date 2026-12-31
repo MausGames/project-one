@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cGrassBackground::cGrassBackground()noexcept
-: cBackground (false)
+CGrassBackground::CGrassBackground()noexcept
+: IBackground (false)
 , m_fLeafTime (Core::Rand->Float(10.0f))
 , m_fOffset   (0.0f)
 , m_iToken    (CORE_THREAD_TOKEN_INVALID)
@@ -24,7 +24,7 @@ cGrassBackground::cGrassBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("grass", "dust", OUTDOOR_ALGORITHM_GRASS, 4.0f, true);
+    m_pOutdoor = new COutdoor("grass", "dust", OUTDOOR_ALGORITHM_GRASS, 4.0f, true);
 
     // allocate stone list
     pList1 = new coreBatchList(GRASS_STONE_RESERVE);
@@ -46,7 +46,7 @@ cGrassBackground::cGrassBackground()noexcept
             // test for valid values
             if((fHeight > -23.0f) && (fHeight < -18.0f) && (F_TO_SI(vPosition.y+160.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(5.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(5.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -68,7 +68,7 @@ cGrassBackground::cGrassBackground()noexcept
         this->_StoreHeight(pList1, 0.2f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, GRASS_STONE_RESERVE);
+        IBackground::_FillInfinite(pList1, GRASS_STONE_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // bind list to shadow map
@@ -102,9 +102,9 @@ cGrassBackground::cGrassBackground()noexcept
                 // test for valid values
                 if((fHeight > -23.0f) && (fHeight < -18.0f) && (F_TO_SI(vPosition.y+176.0f) % 80 < 60))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(5.0f)) &&
-                       !cBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(5.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(5.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(5.0f)) &&
+                       !IBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(5.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(5.0f)))
                     {
                         // determine object type
                         const coreBool bType = (Core::Rand->Bool(0.4f) || (fHeight < -21.0f));
@@ -133,10 +133,10 @@ cGrassBackground::cGrassBackground()noexcept
         this->_StoreHeight(pList2, 0.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, GRASS_PLANT_1_RESERVE);
+        IBackground::_FillInfinite(pList1, GRASS_PLANT_1_RESERVE);
         m_apGroundObjectList.push_front(pList1);   // # front
 
-        cBackground::_FillInfinite(pList2, GRASS_PLANT_2_RESERVE);
+        IBackground::_FillInfinite(pList2, GRASS_PLANT_2_RESERVE);
         m_apGroundObjectList.push_front(pList2);   // # front
 
         // bind list to shadow map
@@ -164,10 +164,10 @@ cGrassBackground::cGrassBackground()noexcept
             // test for valid values
             if((fHeight < -23.0f) && (F_TO_SI(vPosition.y+150.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(20.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(15.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(15.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(20.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(15.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(15.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -189,7 +189,7 @@ cGrassBackground::cGrassBackground()noexcept
         this->_StoreHeight(pList1, 0.2f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, GRASS_SHIP_RESERVE);
+        IBackground::_FillInfinite(pList1, GRASS_SHIP_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // bind list to shadow map
@@ -212,9 +212,9 @@ cGrassBackground::cGrassBackground()noexcept
             // test for valid values
             if((fHeight < -23.0f) && (F_TO_SI(vPosition.y+150.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersection(m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
-                   !cBackground::_CheckIntersection(m_apGroundObjectList[1], vPosition, POW2(15.0f)) &&
-                   !cBackground::_CheckIntersection(m_apGroundObjectList[2], vPosition, POW2(15.0f)))
+                if(!IBackground::_CheckIntersection(m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
+                   !IBackground::_CheckIntersection(m_apGroundObjectList[1], vPosition, POW2(15.0f)) &&
+                   !IBackground::_CheckIntersection(m_apGroundObjectList[2], vPosition, POW2(15.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D);
@@ -272,7 +272,7 @@ cGrassBackground::cGrassBackground()noexcept
                 // test for valid values
                 if(fHeight > -15.0f)
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(6.35f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(6.35f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -298,7 +298,7 @@ cGrassBackground::cGrassBackground()noexcept
         this->_StoreHeight(pList1, -0.8f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, GRASS_FLOWER_RESERVE);
+        IBackground::_FillInfinite(pList1, GRASS_FLOWER_RESERVE);
         m_apDecalObjectList.push_back(pList1);
     }
 
@@ -321,7 +321,7 @@ cGrassBackground::cGrassBackground()noexcept
                 const coreFloat   fHeight   = Core::Rand->Float(10.0f, 40.0f);
 
                 // test for valid values
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(25.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(25.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -352,7 +352,7 @@ cGrassBackground::cGrassBackground()noexcept
         ASSERT(coreMath::IsAligned(m_iLeafNum, 4u))
 
         // post-process list and add to the air
-        cBackground::_FillInfinite(pList1, GRASS_LEAF_RESERVE);
+        IBackground::_FillInfinite(pList1, GRASS_LEAF_RESERVE);
         m_apAirObjectList.push_back(pList1);
     }
 
@@ -388,8 +388,8 @@ cGrassBackground::cGrassBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, GRASS_CLOUD_1_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, GRASS_CLOUD_1_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == GRASS_CLOUD_1_RESERVE)
@@ -427,8 +427,8 @@ cGrassBackground::cGrassBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, GRASS_CLOUD_2_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, GRASS_CLOUD_2_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == GRASS_CLOUD_2_RESERVE)
@@ -451,7 +451,7 @@ cGrassBackground::cGrassBackground()noexcept
 
 // ****************************************************************
 // destructor
-cGrassBackground::~cGrassBackground()
+CGrassBackground::~CGrassBackground()
 {
     // 
     this->__ExitOwn();
@@ -460,10 +460,10 @@ cGrassBackground::~cGrassBackground()
 
 // ****************************************************************
 // 
-void cGrassBackground::__InitOwn()
+void CGrassBackground::__InitOwn()
 {
     // create water-surface object
-    m_pWater = new cWater("environment_clouds_blue.png");
+    m_pWater = new CWater("environment_clouds_blue.png");
 
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_grass.wav");
@@ -479,7 +479,7 @@ void cGrassBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cGrassBackground::__ExitOwn()
+void CGrassBackground::__ExitOwn()
 {
     // 
     SAFE_DELETE(m_pWater)
@@ -498,7 +498,7 @@ void cGrassBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cGrassBackground::__RenderOwnBefore()
+void CGrassBackground::__RenderOwnBefore()
 {
     if(m_Cover.IsEnabled(CORE_OBJECT_ENABLE_RENDER))
     {
@@ -514,7 +514,7 @@ void cGrassBackground::__RenderOwnBefore()
 
 // ****************************************************************
 // move the grass background
-void cGrassBackground::__MoveOwn()
+void CGrassBackground::__MoveOwn()
 {
     // 
     m_fLeafTime.Update(0.5f * MAX(ABS(g_pEnvironment->GetSpeed()), 2.0f));
@@ -599,7 +599,7 @@ void cGrassBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cGrassBackground::__UpdateOwn()
+void CGrassBackground::__UpdateOwn()
 {
 #if 0
     const coreBatchList*  pGround  = m_apGroundObjectList[0];

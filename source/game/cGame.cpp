@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cGame::cGame(const sGameOptions oOptions, const coreInt32* piMissionList, const coreUintW iNumMissions)noexcept
+CGame::CGame(const SGameOptions oOptions, const coreInt32* piMissionList, const coreUintW iNumMissions)noexcept
 : m_BulletManagerPlayer (TYPE_BULLET_PLAYER)
 , m_BulletManagerEnemy  (TYPE_BULLET_ENEMY)
 
@@ -82,18 +82,18 @@ cGame::cGame(const sGameOptions oOptions, const coreInt32* piMissionList, const 
     m_CombatText.UpdateLayout();
 
     // 
-    m_pRepairEnemy = new cRepairEnemy();   // # because of enemy-registration
+    m_pRepairEnemy = new CRepairEnemy();   // # because of enemy-registration
 
     // load first mission
-    m_pCurMission = new cNoMission();
+    m_pCurMission = new CNoMission();
 
     // 
-    cHelper::GlobalReset();
+    CHelper::GlobalReset();
 
     // 
-    const coreUint8 iRaiseSpeed   = cGame::CalcRaiseSpeed (GetCurGameSpeed());
-    const coreUint8 iRaiseShield1 = cGame::CalcRaiseShield(oOptions.aiShield[0]);
-    const coreUint8 iRaiseShield2 = cGame::CalcRaiseShield(oOptions.aiShield[1]);
+    const coreUint8 iRaiseSpeed   = CGame::CalcRaiseSpeed (GetCurGameSpeed());
+    const coreUint8 iRaiseShield1 = CGame::CalcRaiseShield(oOptions.aiShield[0]);
+    const coreUint8 iRaiseShield2 = CGame::CalcRaiseShield(oOptions.aiShield[1]);
     const coreUint8 iRaiseShield  = (oOptions.iType != GAME_TYPE_SOLO) ? ((iRaiseShield1 + iRaiseShield2) / 2u) : iRaiseShield1;
     m_iRaise = iRaiseSpeed + iRaiseShield;
 
@@ -109,7 +109,7 @@ cGame::cGame(const sGameOptions oOptions, const coreInt32* piMissionList, const 
     for(coreUintW i = 0u; i < iNumMissions; ++i)
         for(coreUintW j = i+1u; j < iNumMissions; ++j)
             ASSERT((m_piMissionList[i] != m_piMissionList[j]) ||
-                   (m_piMissionList[i] == cNoMission::ID))
+                   (m_piMissionList[i] == CNoMission::ID))
 
 #endif
 }
@@ -117,7 +117,7 @@ cGame::cGame(const sGameOptions oOptions, const coreInt32* piMissionList, const 
 
 // ****************************************************************
 // destructor
-cGame::~cGame()
+CGame::~CGame()
 {
     // 
     this->__ClearAll(false);
@@ -162,7 +162,7 @@ cGame::~cGame()
 
 // ****************************************************************
 // render the game
-void cGame::Render()
+void CGame::Render()
 {
     if(g_bTiltMode)
     {
@@ -469,10 +469,10 @@ void cGame::Render()
             m_BulletManagerEnemy.Render();
             m_BulletManagerEnemy.RenderAfter();
             
-            if(m_BulletManagerPlayerTop.GetNumBulletsTypedEst<cRayBullet>  () ||
-               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<cPulseBullet>() ||
-               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<cSurgeBullet>() ||
-               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<cTeslaBullet>())
+            if(m_BulletManagerPlayerTop.GetNumBulletsTypedEst<CRayBullet>  () ||
+               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<CPulseBullet>() ||
+               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<CSurgeBullet>() ||
+               m_BulletManagerPlayerTop.GetNumBulletsTypedEst<CTeslaBullet>())
             {
                 DEPTH_PUSH
                 m_BulletManagerPlayerTop.Render();
@@ -506,7 +506,7 @@ void cGame::Render()
 
 // ****************************************************************
 // move the game
-void cGame::Move()
+void CGame::Move()
 {
     // handle intro and outro animation
     if(!this->__HandleIntro()) return;
@@ -539,7 +539,7 @@ void cGame::Move()
     //    m_Interface.SetVisible(true);
 
     // 
-    cHelper::GlobalUpdate();
+    CHelper::GlobalUpdate();
 
     // 
     m_EnemyManager.MoveBefore();
@@ -593,7 +593,7 @@ void cGame::Move()
 
 // ****************************************************************
 // render the overlay separately
-void cGame::RenderOverlay()
+void CGame::RenderOverlay()
 {
     // render interface and combat text
     m_Interface .Render();
@@ -603,7 +603,7 @@ void cGame::RenderOverlay()
 
 // ****************************************************************
 // move the overlay separately
-void cGame::MoveOverlay()
+void CGame::MoveOverlay()
 {
     // move interface and combat text
     m_Interface .Move();
@@ -613,7 +613,7 @@ void cGame::MoveOverlay()
 
 // ****************************************************************
 // 
-void cGame::MoveAlways()
+void CGame::MoveAlways()
 {
     // 
     if(m_fMusicFade)
@@ -628,7 +628,7 @@ void cGame::MoveAlways()
 
 // ****************************************************************
 // load new active mission
-void cGame::LoadMissionID(const coreInt32 iID, const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
+void CGame::LoadMissionID(const coreInt32 iID, const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
 {
     for(coreUintW i = 0u; i < GAME_HELPERS; ++i)
     {
@@ -641,26 +641,26 @@ void cGame::LoadMissionID(const coreInt32 iID, const coreUint8 iTakeFrom, const 
 
     // hold old mission (to keep resources valid)
     ASSERT(m_pCurMission)
-    const cMission* pOldMission = m_pCurMission;
+    const IMission* pOldMission = m_pCurMission;
 
     // create new mission
     switch(iID)
     {
     default: UNREACHABLE
-    case cNoMission     ::ID: m_pCurMission = new cNoMission     (); break;
-    case cViridoMission ::ID: m_pCurMission = new cViridoMission (); break;
-    case cNevoMission   ::ID: m_pCurMission = new cNevoMission   (); break;
-    case cHarenaMission ::ID: m_pCurMission = new cHarenaMission (); break;
-    case cRutilusMission::ID: m_pCurMission = new cRutilusMission(); break;
-    case cGeluMission   ::ID: m_pCurMission = new cGeluMission   (); break;
-    case cCalorMission  ::ID: m_pCurMission = new cCalorMission  (); break;
-    case cMuscusMission ::ID: m_pCurMission = new cMuscusMission (); break;
-    case cAterMission   ::ID: m_pCurMission = new cAterMission   (); break;
-    case cIntroMission  ::ID: m_pCurMission = new cIntroMission  (); break;
-    case cBonus1Mission ::ID: m_pCurMission = new cBonus1Mission (); break;
-    case cBonus2Mission ::ID: m_pCurMission = new cBonus2Mission (); break;
-    case cErrorMission  ::ID: m_pCurMission = new cErrorMission  (); break;
-    case cDemoMission   ::ID: m_pCurMission = new cDemoMission   (); break;
+    case CNoMission     ::ID: m_pCurMission = new CNoMission     (); break;
+    case CViridoMission ::ID: m_pCurMission = new CViridoMission (); break;
+    case CNevoMission   ::ID: m_pCurMission = new CNevoMission   (); break;
+    case CHarenaMission ::ID: m_pCurMission = new CHarenaMission (); break;
+    case CRutilusMission::ID: m_pCurMission = new CRutilusMission(); break;
+    case CGeluMission   ::ID: m_pCurMission = new CGeluMission   (); break;
+    case CCalorMission  ::ID: m_pCurMission = new CCalorMission  (); break;
+    case CMuscusMission ::ID: m_pCurMission = new CMuscusMission (); break;
+    case CAterMission   ::ID: m_pCurMission = new CAterMission   (); break;
+    case CIntroMission  ::ID: m_pCurMission = new CIntroMission  (); break;
+    case CBonus1Mission ::ID: m_pCurMission = new CBonus1Mission (); break;
+    case CBonus2Mission ::ID: m_pCurMission = new CBonus2Mission (); break;
+    case CErrorMission  ::ID: m_pCurMission = new CErrorMission  (); break;
+    case CDemoMission   ::ID: m_pCurMission = new CDemoMission   (); break;
     }
 
     // delete possible old mission
@@ -670,7 +670,7 @@ void cGame::LoadMissionID(const coreInt32 iID, const coreUint8 iTakeFrom, const 
     m_iCurMissionIndex = coreData::RangeIndex(m_piMissionList, m_piMissionList + m_iNumMissions, iID);
     ASSERT(m_iCurMissionIndex < m_iNumMissions)
 
-    if(iID != cNoMission::ID)
+    if(iID != CNoMission::ID)
     {
         // setup the mission
         m_pCurMission->Setup(iTakeFrom, iTakeTo);
@@ -694,7 +694,7 @@ void cGame::LoadMissionID(const coreInt32 iID, const coreUint8 iTakeFrom, const 
 
 // ****************************************************************
 // 
-void cGame::LoadMissionIndex(const coreUintW iIndex, const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
+void CGame::LoadMissionIndex(const coreUintW iIndex, const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
 {
     ASSERT(iIndex < m_iNumMissions)
     this->LoadMissionID(m_piMissionList[iIndex], iTakeFrom, iTakeTo);
@@ -703,7 +703,7 @@ void cGame::LoadMissionIndex(const coreUintW iIndex, const coreUint8 iTakeFrom, 
 
 // ****************************************************************
 // 
-void cGame::LoadNextMission()
+void CGame::LoadNextMission()
 {
     // 
     this->CloseMission();
@@ -726,9 +726,9 @@ void cGame::LoadNextMission()
 
 // ****************************************************************
 // 
-void cGame::CloseMission()
+void CGame::CloseMission()
 {
-    if(m_pCurMission->GetID() != cNoMission::ID)
+    if(m_pCurMission->GetID() != CNoMission::ID)
     {
         if((m_Options.iKind == GAME_KIND_ALL) || (m_Options.iKind == GAME_KIND_MISSION))
         {
@@ -741,7 +741,7 @@ void cGame::CloseMission()
 
 // ****************************************************************
 // 
-void cGame::StartIntro()
+void CGame::StartIntro()
 {
     ASSERT(!HAS_FLAG(m_iStatus, GAME_STATUS_PLAY))
     ASSERT(!HAS_FLAG(m_iStatus, GAME_STATUS_OUTRO))
@@ -773,7 +773,7 @@ void cGame::StartIntro()
 
 // ****************************************************************
 // 
-void cGame::StartOutro(const coreUint8 iType, const coreUint8 iSub)
+void CGame::StartOutro(const coreUint8 iType, const coreUint8 iSub)
 {
     ASSERT( HAS_FLAG(m_iStatus, GAME_STATUS_PLAY))
     ASSERT(!HAS_FLAG(m_iStatus, GAME_STATUS_INTRO))
@@ -820,7 +820,7 @@ void cGame::StartOutro(const coreUint8 iType, const coreUint8 iSub)
 
 // ****************************************************************
 // 
-void cGame::FadeMusic(const coreFloat fSpeed)
+void CGame::FadeMusic(const coreFloat fSpeed)
 {
     if(!m_fMusicFade)
     {
@@ -833,7 +833,7 @@ void cGame::FadeMusic(const coreFloat fSpeed)
 
 // ****************************************************************
 // 
-void cGame::CancelFadeMusic()
+void CGame::CancelFadeMusic()
 {
     // 
     if(m_fMusicFade) g_MusicPlayer.Stop();
@@ -845,7 +845,7 @@ void cGame::CancelFadeMusic()
 
 // ****************************************************************
 // 
-void cGame::PlayHitSound(const coreVector3 vPosition)
+void CGame::PlayHitSound(const coreVector3 vPosition)
 {
     if(!m_fHitDelay)
     {
@@ -857,7 +857,7 @@ void cGame::PlayHitSound(const coreVector3 vPosition)
 
 // ****************************************************************
 // 
-void cGame::PlayReflectSound(const coreVector3 vPosition)
+void CGame::PlayReflectSound(const coreVector3 vPosition)
 {
     if(!m_fHitDelay)
     {
@@ -869,7 +869,7 @@ void cGame::PlayReflectSound(const coreVector3 vPosition)
 
 // ****************************************************************
 // 
-void cGame::PlayVanishSound(const coreVector3 vPosition)
+void CGame::PlayVanishSound(const coreVector3 vPosition)
 {
     if(!m_fVanishDelay)
     {
@@ -881,7 +881,7 @@ void cGame::PlayVanishSound(const coreVector3 vPosition)
 
 // ****************************************************************
 // 
-void cGame::UseContinue()
+void CGame::UseContinue()
 {
     ASSERT(HAS_FLAG(m_iStatus, GAME_STATUS_DEFEATED))
 
@@ -930,7 +930,7 @@ void cGame::UseContinue()
 
 // ****************************************************************
 // 
-void cGame::UseNext()
+void CGame::UseNext()
 {
     // 
     ADD_FLAG(m_iStatus, GAME_STATUS_QUICK)
@@ -939,7 +939,7 @@ void cGame::UseNext()
 
 // ****************************************************************
 // 
-void cGame::UseRestart()
+void CGame::UseRestart()
 {
     // 
     ADD_FLAG(m_iStatus, GAME_STATUS_QUICK)
@@ -954,7 +954,7 @@ void cGame::UseRestart()
 
 // ****************************************************************
 // 
-void cGame::DisableMissionName()
+void CGame::DisableMissionName()
 {
     // 
     ADD_FLAG(m_iStatus, GAME_STATUS_NAMELESS)
@@ -963,13 +963,13 @@ void cGame::DisableMissionName()
 
 // ****************************************************************
 // 
-void cGame::RepairPlayer()
+void CGame::RepairPlayer()
 {
     if(HAS_FLAG(m_iStatus, GAME_STATUS_DEFEATED)) return;
 
     if(m_pRepairEnemy->GetPlayer())
     {
-        cPlayer* pPlayer = m_pRepairEnemy->GetPlayer();
+        CPlayer* pPlayer = m_pRepairEnemy->GetPlayer();
 
         // 
         pPlayer->Resurrect();
@@ -1025,14 +1025,14 @@ void cGame::RepairPlayer()
 
 // ****************************************************************
 // 
-void cGame::ChangeDepthLevel(const coreUint8 iLevelNear, const coreUint8 iLevelFar)const
+void CGame::ChangeDepthLevel(const coreUint8 iLevelNear, const coreUint8 iLevelFar)const
 {
     // 
     ASSERT(iLevelNear < iLevelFar)
     glDepthRange(0.05f * I_TO_F(iLevelNear), 0.05f * I_TO_F(iLevelFar));
 }
 
-void cGame::PushDepthLevel(const coreUint8 iLevels)
+void CGame::PushDepthLevel(const coreUint8 iLevels)
 {
     // 
     ASSERT(m_iDepthLevel >= (m_iDepthDebug & ~BIT(7u)) + iLevels)
@@ -1042,14 +1042,14 @@ void cGame::PushDepthLevel(const coreUint8 iLevels)
     this->ChangeDepthLevel(m_iDepthLevel, m_iDepthLevel + iLevels);
 }
 
-void cGame::PushDepthLevelShip()
+void CGame::PushDepthLevelShip()
 {
     // 
     ASSERT(m_iDepthDebug & BIT(7u))
     __DEPTH_GROUP_SHIP
 }
 
-void cGame::PopDepthLevel(const coreUint8 iLevels)
+void CGame::PopDepthLevel(const coreUint8 iLevels)
 {
     // 
     ASSERT(m_iDepthLevel < (m_iDepthDebug & ~BIT(7u)) + 10u)
@@ -1062,7 +1062,7 @@ void cGame::PopDepthLevel(const coreUint8 iLevels)
 
 // ****************************************************************
 // 
-coreVector3 cGame::CalculateCamShift()const
+coreVector3 CGame::CalculateCamShift()const
 {
     coreVector3 vShift = coreVector3(0.0f,0.0f,0.0f);
     for(coreUintW i = 0u, ie = this->GetNumPlayers(); i < ie; ++i)
@@ -1077,38 +1077,38 @@ coreVector3 cGame::CalculateCamShift()const
 
 // ****************************************************************
 // 
-void cGame::PrefetchBoss()
+void CGame::PrefetchBoss()
 {
     // 
-    m_BulletManagerEnemy.PrefetchBullet<cOrbBullet>     ();
-    m_BulletManagerEnemy.PrefetchBullet<cConeBullet>    ();
-    m_BulletManagerEnemy.PrefetchBullet<cWaveBullet>    ();
-    m_BulletManagerEnemy.PrefetchBullet<cSpearBullet>   ();
-    m_BulletManagerEnemy.PrefetchBullet<cTriangleBullet>();
-    m_BulletManagerEnemy.PrefetchBullet<cFlipBullet>    ();
-    m_BulletManagerEnemy.PrefetchBullet<cQuadBullet>    ();
-    m_BulletManagerEnemy.PrefetchBullet<cViewBullet>    ();
+    m_BulletManagerEnemy.PrefetchBullet<COrbBullet>     ();
+    m_BulletManagerEnemy.PrefetchBullet<CConeBullet>    ();
+    m_BulletManagerEnemy.PrefetchBullet<CWaveBullet>    ();
+    m_BulletManagerEnemy.PrefetchBullet<CSpearBullet>   ();
+    m_BulletManagerEnemy.PrefetchBullet<CTriangleBullet>();
+    m_BulletManagerEnemy.PrefetchBullet<CFlipBullet>    ();
+    m_BulletManagerEnemy.PrefetchBullet<CQuadBullet>    ();
+    m_BulletManagerEnemy.PrefetchBullet<CViewBullet>    ();
 }
 
 
 // ****************************************************************
 // 
-coreBool cGame::SkipLoadingBoss()const
+coreBool CGame::SkipLoadingBoss()const
 {
     // 
-    return (m_pCurMission->GetID() == cAterMission::ID);
+    return (m_pCurMission->GetID() == CAterMission::ID);
 }
 
-coreBool cGame::SkipLoadingCache()const
+coreBool CGame::SkipLoadingCache()const
 {
     // 
-    return (m_pCurMission->GetID() == cAterMission::ID);
+    return (m_pCurMission->GetID() == CAterMission::ID);
 }
 
 
 // ****************************************************************
 // 
-cPlayer* cGame::FindPlayerSide(const coreVector2 vPosition)
+CPlayer* CGame::FindPlayerSide(const coreVector2 vPosition)
 {
     STATIC_ASSERT(GAME_PLAYERS == 2u)
 
@@ -1124,7 +1124,7 @@ cPlayer* cGame::FindPlayerSide(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-cPlayer* cGame::FindPlayerDual(const coreUintW iIndex)
+CPlayer* CGame::FindPlayerDual(const coreUintW iIndex)
 {
     STATIC_ASSERT(GAME_PLAYERS == 2u)
 
@@ -1140,7 +1140,7 @@ cPlayer* cGame::FindPlayerDual(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-coreBool cGame::IsAlone()const
+coreBool CGame::IsAlone()const
 {
     STATIC_ASSERT(GAME_PLAYERS == 2u)
 
@@ -1153,7 +1153,7 @@ coreBool cGame::IsAlone()const
 
 // ****************************************************************
 // 
-coreUint8 cGame::CalcMedal(const coreFloat fTime, const coreFloat* pfMedalGoal)
+coreUint8 CGame::CalcMedal(const coreFloat fTime, const coreFloat* pfMedalGoal)
 {
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
@@ -1171,7 +1171,7 @@ coreUint8 cGame::CalcMedal(const coreFloat fTime, const coreFloat* pfMedalGoal)
 
 // ****************************************************************
 // 
-coreFloat cGame::CalcMedalTime(const coreFloat fTime, const coreFloat* pfMedalGoal)
+coreFloat CGame::CalcMedalTime(const coreFloat fTime, const coreFloat* pfMedalGoal)
 {
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
@@ -1189,7 +1189,7 @@ coreFloat cGame::CalcMedalTime(const coreFloat fTime, const coreFloat* pfMedalGo
 
 // ****************************************************************
 // 
-coreFloat cGame::CalcMedalMiss(const coreFloat fTime, const coreFloat* pfMedalGoal)
+coreFloat CGame::CalcMedalMiss(const coreFloat fTime, const coreFloat* pfMedalGoal)
 {
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
@@ -1207,7 +1207,7 @@ coreFloat cGame::CalcMedalMiss(const coreFloat fTime, const coreFloat* pfMedalGo
 
 // ****************************************************************
 // 
-coreUint32 cGame::CalcBonusTime(const coreFloat fTime, const coreFloat* pfMedalGoal)
+coreUint32 CGame::CalcBonusTime(const coreFloat fTime, const coreFloat* pfMedalGoal)
 {
     ASSERT(pfMedalGoal && (pfMedalGoal[0] < pfMedalGoal[1]) && (pfMedalGoal[1] < pfMedalGoal[2]) && (pfMedalGoal[2] < pfMedalGoal[3]) && (pfMedalGoal[3] < pfMedalGoal[4]))
 
@@ -1218,7 +1218,7 @@ coreUint32 cGame::CalcBonusTime(const coreFloat fTime, const coreFloat* pfMedalG
 
 // ****************************************************************
 // 
-coreUint32 cGame::CalcBonusMedal(const coreUint8 iMedal)
+coreUint32 CGame::CalcBonusMedal(const coreUint8 iMedal)
 {
     // 
     switch(iMedal)
@@ -1236,7 +1236,7 @@ coreUint32 cGame::CalcBonusMedal(const coreUint8 iMedal)
 
 // ****************************************************************
 // 
-coreUint32 cGame::CalcBonusBadge(const coreUint8 iBadge)
+coreUint32 CGame::CalcBonusBadge(const coreUint8 iBadge)
 {
     // 
     switch(iBadge)
@@ -1252,7 +1252,7 @@ coreUint32 cGame::CalcBonusBadge(const coreUint8 iBadge)
 
 // ****************************************************************
 // 
-coreUint32 cGame::CalcBonusSurvive(const coreUint32 iDamageTaken, const coreBool bWasDead)
+coreUint32 CGame::CalcBonusSurvive(const coreUint32 iDamageTaken, const coreBool bWasDead)
 {
     // 
     //if(!bWasDead)
@@ -1277,7 +1277,7 @@ coreUint32 cGame::CalcBonusSurvive(const coreUint32 iDamageTaken, const coreBool
 
 // ****************************************************************
 // 
-coreUint8 cGame::CalcRaiseSpeed(const coreUint8 iValue)
+coreUint8 CGame::CalcRaiseSpeed(const coreUint8 iValue)
 {
 #if 1
     return 0u;
@@ -1289,7 +1289,7 @@ coreUint8 cGame::CalcRaiseSpeed(const coreUint8 iValue)
 
 // ****************************************************************
 // 
-coreUint8 cGame::CalcRaiseShield(const coreUint8 iValue)
+coreUint8 CGame::CalcRaiseShield(const coreUint8 iValue)
 {
 #if 1
     return 0u;
@@ -1301,7 +1301,7 @@ coreUint8 cGame::CalcRaiseShield(const coreUint8 iValue)
 
 // ****************************************************************
 // handle intro animation
-coreBool cGame::__HandleIntro()
+coreBool CGame::__HandleIntro()
 {
     if(HAS_FLAG(m_iStatus, GAME_STATUS_LOADING))
     {
@@ -1358,7 +1358,7 @@ coreBool cGame::__HandleIntro()
                 return oSpline;
             }();
 
-            this->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            this->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 // calculate new player position and rotation
                 const coreFloat   fTime = CLAMP01((i ? 0.0f : 0.08f) + m_fTimeInOut / GAME_INTRO_DURATION);
@@ -1400,7 +1400,7 @@ coreBool cGame::__HandleIntro()
 
 // ****************************************************************
 // handle outro animation
-coreBool cGame::__HandleOutro()
+coreBool CGame::__HandleOutro()
 {
     if(HAS_FLAG(m_iStatus, GAME_STATUS_OUTRO) || HAS_FLAG(m_iStatus, GAME_STATUS_FINISHED))
     {
@@ -1408,7 +1408,7 @@ coreBool cGame::__HandleOutro()
         const coreFloat fOldTime = m_fTimeInOut;
         m_fTimeInOut.Update(1.0f);
 
-        this->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        this->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             if((m_iOutroType == GAME_OUTRO_MISSION) || (m_iOutroType == GAME_OUTRO_SEGMENT) || (m_iOutroType == GAME_OUTRO_BEGINNING))
             {
@@ -1456,7 +1456,7 @@ coreBool cGame::__HandleOutro()
         }
         else if(m_iOutroSub == 11u)
         {
-            cHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
+            CHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
 
             const coreFloat fTime = STEP(2.0f, 4.0f, m_fTimeInOut);
             if(fTime >= 1.0f) pHelper->Kill(false);
@@ -1466,7 +1466,7 @@ coreBool cGame::__HandleOutro()
         }
         else if(m_iOutroSub == 12u)
         {
-            cHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
+            CHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
 
             const coreFloat fTime = STEP(2.0f, 4.0f, m_fTimeInOut);
             if(fTime >= 1.0f) pHelper->Kill(false);
@@ -1476,7 +1476,7 @@ coreBool cGame::__HandleOutro()
         }
         else if(m_iOutroSub == 13u)
         {
-            cHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
+            CHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
 
             // 
             static const coreSpline2 s_Spline = []()
@@ -1498,7 +1498,7 @@ coreBool cGame::__HandleOutro()
         }
         else if(m_iOutroSub == 14u)
         {
-            cHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
+            CHelper* pHelper = this->GetHelper(ELEMENT_WHITE);
 
             // 
             static const coreSpline2 s_Spline = []()
@@ -1527,7 +1527,7 @@ coreBool cGame::__HandleOutro()
 
 // ****************************************************************
 // 
-void cGame::__HandleDefeat()
+void CGame::__HandleDefeat()
 {
     if(HAS_FLAG(m_iStatus, GAME_STATUS_PLAY))
     {
@@ -1557,7 +1557,7 @@ void cGame::__HandleDefeat()
             // 
             for(coreUintW i = 0u, ie = this->GetNumPlayers(); i < ie; ++i)
             {
-                cPlayer* pPlayer = &m_aPlayer[i];
+                CPlayer* pPlayer = &m_aPlayer[i];
 
                 // 
                 const coreBool bDefeated = pPlayer->HasStatus(PLAYER_STATUS_DEAD);
@@ -1605,15 +1605,15 @@ void cGame::__HandleDefeat()
 
 // ****************************************************************
 // handle default object collisions
-void cGame::__HandleCollisions()
+void CGame::__HandleCollisions()
 {
     // (# before enemy-bullet collision) 
-    m_ShieldManager.GetEffect(SHIELD_EFFECT_INVINCIBLE)->ForEachShield([this](coreObject3D* OUTPUT pShield, const cEnemy* pOwner)
+    m_ShieldManager.GetEffect(SHIELD_EFFECT_INVINCIBLE)->ForEachShield([this](coreObject3D* OUTPUT pShield, const IEnemy* pOwner)
     {
         // 
         if(!pOwner || pOwner->HasStatus(ENEMY_STATUS_GHOST_BULLET) || !pOwner->GetType()) return;
 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, pShield, [this](cBullet* OUTPUT pBullet, const coreObject3D* pShield, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, pShield, [this](IBullet* OUTPUT pBullet, const coreObject3D* pShield, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             // 
             if(m_bVisibleCheck && !g_pForeground->IsVisibleObject(pShield)) return;
@@ -1635,10 +1635,10 @@ void cGame::__HandleCollisions()
     
     
     // 
-    cPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_ENEMY, [this](cPlayer* OUTPUT pPlayer, cEnemy* OUTPUT pEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_ENEMY, [this](CPlayer* OUTPUT pPlayer, IEnemy* OUTPUT pEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
-        if(pEnemy->GetID() != cRepairEnemy::ID) m_pCurMission->CollPlayerEnemy(pPlayer, pEnemy, vIntersection, bFirstHit);
+        if(pEnemy->GetID() != CRepairEnemy::ID) m_pCurMission->CollPlayerEnemy(pPlayer, pEnemy, vIntersection, bFirstHit);
 
         if(bFirstHit)
         {
@@ -1657,7 +1657,7 @@ void cGame::__HandleCollisions()
     });
 
     // 
-    cPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_BULLET_ENEMY, [this](cPlayer* OUTPUT pPlayer, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_BULLET_ENEMY, [this](CPlayer* OUTPUT pPlayer, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
         m_pCurMission->CollPlayerBullet(pPlayer, pBullet, vIntersection, bFirstHit);
@@ -1676,20 +1676,20 @@ void cGame::__HandleCollisions()
     });
 
     // 
-    Core::Manager::Object->TestCollision(TYPE_ENEMY, TYPE_BULLET_PLAYER, [this](cEnemy* OUTPUT pEnemy, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+    Core::Manager::Object->TestCollision(TYPE_ENEMY, TYPE_BULLET_PLAYER, [this](IEnemy* OUTPUT pEnemy, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
         if(m_bVisibleCheck && !g_pForeground->IsVisibleObject(pEnemy)) return;
 
         // 
-        if(pEnemy->GetID() != cRepairEnemy::ID) m_pCurMission->CollEnemyBullet(pEnemy, pBullet, vIntersection, bFirstHit);
+        if(pEnemy->GetID() != CRepairEnemy::ID) m_pCurMission->CollEnemyBullet(pEnemy, pBullet, vIntersection, bFirstHit);
 
         if(bFirstHit)
         {
             if(!pEnemy->HasStatus(ENEMY_STATUS_GHOST_BULLET) && !pBullet->HasStatus(BULLET_STATUS_GHOST))
             {
                 // 
-                const coreInt32 iTaken = pEnemy->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<cPlayer*>(pBullet->GetOwner()), false);
+                const coreInt32 iTaken = pEnemy->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<CPlayer*>(pBullet->GetOwner()), false);
 
                 if(iTaken)
                 {
@@ -1709,7 +1709,7 @@ void cGame::__HandleCollisions()
                     }
 
                     // 
-                    if(!pEnemy->ReachedDeath() && (pBullet->GetID() != cFinalBullet::ID)) this->PlayHitSound(vIntersection);
+                    if(!pEnemy->ReachedDeath() && (pBullet->GetID() != CFinalBullet::ID)) this->PlayHitSound(vIntersection);
                 }
 
                 if(pBullet->HasStatus(BULLET_STATUS_ACTIVE))
@@ -1740,7 +1740,7 @@ void cGame::__HandleCollisions()
     if(m_pCurMission->HasCollBulletBullet())
     {
         // 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [this](cBullet* OUTPUT pPlayerBullet, cBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [this](IBullet* OUTPUT pPlayerBullet, IBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             // 
             m_pCurMission->CollBulletBullet(pPlayerBullet, pEnemyBullet, vIntersection, bFirstHit);
@@ -1748,7 +1748,7 @@ void cGame::__HandleCollisions()
     }
 
     // 
-    Core::Manager::Object->TestCollision(TYPE_ITEM, TYPE_BULLET_PLAYER, [this](const cItem* pItem, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+    Core::Manager::Object->TestCollision(TYPE_ITEM, TYPE_BULLET_PLAYER, [this](const IItem* pItem, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
         if(m_bVisibleCheck && !g_pForeground->IsVisibleObject(pItem)) return;
@@ -1767,7 +1767,7 @@ void cGame::__HandleCollisions()
     });
 
     // 
-    cPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_ITEM, [](cPlayer* OUTPUT pPlayer, cItem* OUTPUT pItem, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_ALL, TYPE_ITEM, [](CPlayer* OUTPUT pPlayer, IItem* OUTPUT pItem, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(pItem->GetLifeTime() < 1.0f) return;
 
@@ -1779,33 +1779,33 @@ void cGame::__HandleCollisions()
 
 // ****************************************************************
 // 
-void cGame::__HandleRainbow()
+void CGame::__HandleRainbow()
 {
     if(!m_bRainbow) return;
 
     coreVector3 vEnergyColor, vBlockColor, vLevelColor, vBackColor, vBackColor2, vLedColor;
-    cProjectOneBoss::CalcColorLerp(FMOD(m_TimeTable.GetTimeTotal() / 20.0f * 24.0f, 8.0f), &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
+    CProjectOneBoss::CalcColorLerp(FMOD(m_TimeTable.GetTimeTotal() / 20.0f * 24.0f, 8.0f), &vEnergyColor, &vBlockColor, &vLevelColor, &vBackColor, &vBackColor2, &vLedColor);
 
     for(coreUintW i = 0u, ie = this->GetNumPlayers(); i < ie; ++i)
     {
         m_aPlayer[i].OverrideColor(vEnergyColor, vLevelColor, vLedColor);
     }
 
-    cBackground* pBackground = g_pEnvironment->GetBackground();
-    if(pBackground->GetID() == cDarkBackground::ID)
+    IBackground* pBackground = g_pEnvironment->GetBackground();
+    if(pBackground->GetID() == CDarkBackground::ID)
     {
-        d_cast<cDarkBackground*>(pBackground)->SetColor(vBackColor, vBackColor2);
+        d_cast<CDarkBackground*>(pBackground)->SetColor(vBackColor, vBackColor2);
     }
-    else if(pBackground->GetID() == cNoBackground::ID)
+    else if(pBackground->GetID() == CNoBackground::ID)
     {
-        d_cast<cNoBackground*>(pBackground)->SetColor(vBackColor, vBackColor2);
+        d_cast<CNoBackground*>(pBackground)->SetColor(vBackColor, vBackColor2);
     }
 }
 
 
 // ****************************************************************
 // 
-void cGame::__ClearAll(const coreBool bAnimated)
+void CGame::__ClearAll(const coreBool bAnimated)
 {
     // 
     for(coreUintW i = 0u; i < GAME_PLAYERS; ++i)

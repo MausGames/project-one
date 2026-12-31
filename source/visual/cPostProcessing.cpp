@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cPostProcessing::cPostProcessing()noexcept
+CPostProcessing::CPostProcessing()noexcept
 : m_fSplitScreenValue (0.0f)
 , m_bSplitScreen      (false)
 , m_vDirectionConfig  (coreVector2(0.0f,1.0f))
@@ -86,7 +86,7 @@ cPostProcessing::cPostProcessing()noexcept
 
 // ****************************************************************
 // render post-processing
-void cPostProcessing::Render()
+void CPostProcessing::Render()
 {
     // switch back to default frame buffer
     if(!STATIC_ISVALID(g_pLayer)) coreFrameBuffer::EndDraw();
@@ -192,7 +192,7 @@ void cPostProcessing::Render()
         m_aInterior[i].DefineTexture(POST_TEXTURE_UNIT_DISTORTION,  NULL);
     }
 
-    // invalidate all frame buffers (# not cGlow and cDistortion, because of incremental rendering and pause)
+    // invalidate all frame buffers (# not CGlow and CDistortion, because of incremental rendering and pause)
     if(!g_pMenu->IsPaused())
     {
         g_pEnvironment->GetFrameBuffer()->Invalidate(CORE_FRAMEBUFFER_TARGET_COLOR);
@@ -203,7 +203,7 @@ void cPostProcessing::Render()
 
 // ****************************************************************
 // move post-processing
-void cPostProcessing::Move()
+void CPostProcessing::Move()
 {
     if(m_fReset)
     {
@@ -279,7 +279,7 @@ void cPostProcessing::Move()
 
 // ****************************************************************
 // 
-void cPostProcessing::RenderTilt()
+void CPostProcessing::RenderTilt()
 {
     m_Black.Render();
 
@@ -305,7 +305,7 @@ void cPostProcessing::RenderTilt()
 
 // ****************************************************************
 // recompile post-processing shader-programs
-void cPostProcessing::Recompile()
+void CPostProcessing::Recompile()
 {
 #if !defined(CONFIG_FORCE)
 
@@ -353,7 +353,7 @@ void cPostProcessing::Recompile()
 
 // ****************************************************************
 // 
-void cPostProcessing::Reset()
+void CPostProcessing::Reset()
 {
     // 
     this->SetSplitScreen  (false);
@@ -370,7 +370,7 @@ void cPostProcessing::Reset()
 
 // ****************************************************************
 // 
-void cPostProcessing::UpdateLayout()
+void CPostProcessing::UpdateLayout()
 {
     // 
     this->SetSize(coreVector2(NEG(g_CurConfig.Game.iMirrorMode), 1.0f));
@@ -392,7 +392,7 @@ void cPostProcessing::UpdateLayout()
 
 // ****************************************************************
 // 
-void cPostProcessing::FixupOverdraw()
+void CPostProcessing::FixupOverdraw()
 {
     if(!m_fOverdrawAlpha && m_Black.GetAlpha())
     {
@@ -409,7 +409,7 @@ void cPostProcessing::FixupOverdraw()
 
 // ****************************************************************
 // set wallpaper opacity
-void cPostProcessing::SetWallOpacity(const coreFloat fOpacity)
+void CPostProcessing::SetWallOpacity(const coreFloat fOpacity)
 {
     ASSERT((fOpacity >= 0.0f) && (fOpacity <= 1.0f))
 
@@ -421,7 +421,7 @@ void cPostProcessing::SetWallOpacity(const coreFloat fOpacity)
 
 // ****************************************************************
 // reset with the resource manager
-void cPostProcessing::__Reset(const coreResourceReset eInit)
+void CPostProcessing::__Reset(const coreResourceReset eInit)
 {
     if(eInit) this->__UpdateWall();
 }
@@ -429,7 +429,7 @@ void cPostProcessing::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // update interiors
-void cPostProcessing::__UpdateInterior()
+void CPostProcessing::__UpdateInterior()
 {
     // 
     this->SetDirection(MapToAxis(m_vDirectionConfig, m_vDirectionGame * this->GetSize()));
@@ -492,7 +492,7 @@ void cPostProcessing::__UpdateInterior()
 
 // ****************************************************************
 // update wallpapers
-void cPostProcessing::__UpdateWall()
+void CPostProcessing::__UpdateWall()
 {
     // place objects left-right or top-down depending on window aspect ratio
     const coreVector2 vResolution = Core::System->GetResolution();
@@ -527,7 +527,7 @@ void cPostProcessing::__UpdateWall()
 
 // ****************************************************************
 // update separator
-void cPostProcessing::__UpdateSeparator()
+void CPostProcessing::__UpdateSeparator()
 {
     if(m_fSplitScreenValue)
     {
@@ -545,7 +545,7 @@ void cPostProcessing::__UpdateSeparator()
 
 // ****************************************************************
 // 
-void cPostProcessing::__UpdateData()
+void CPostProcessing::__UpdateData()
 {
     if(m_bSplitScreen)
     {

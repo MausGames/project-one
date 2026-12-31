@@ -47,13 +47,13 @@
 
 // ****************************************************************
 // shadow map class
-class cShadow final : public cBindContainerIn, public coreResourceRelation
+class CShadow final : public IBindContainer, public coreResourceRelation
 {
 private:
     coreFrameBuffer m_FrameBuffer;                      // shadow map frame buffer
     coreUint8       m_iLevel;                           // current configuration level
 
-    static cBindContainer s_GlobalContainer;            // global shadow-casting objects (in all frame buffers)
+    static CBindContainer s_GlobalContainer;            // global shadow-casting objects (in all frame buffers)
 
     static coreProgramPtr s_pProgramSingle;             // shader-program for single shadow-casting objects
     static coreProgramPtr s_pProgramInstanced;          // shader-program for instanced shadow-casting objects
@@ -64,9 +64,9 @@ private:
 
 
 public:
-    cShadow()noexcept;
+    CShadow()noexcept;
 
-    DISABLE_COPY(cShadow)
+    DISABLE_COPY(CShadow)
 
     // update the shadow map
     void Update();
@@ -97,7 +97,7 @@ public:
     static inline coreBool IsSupported() {return CORE_GL_SUPPORT(ARB_depth_texture);}
 
     // access global bind container
-    static inline cBindContainer* GetGlobalContainer() {return &s_GlobalContainer;}
+    static inline CBindContainer* GetGlobalContainer() {return &s_GlobalContainer;}
 
 
 private:

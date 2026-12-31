@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Harena mission
-void cHarenaMission::__SetupOwn()
+void CHarenaMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cHarenaMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cDesertBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CDesertBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -46,7 +46,7 @@ void cHarenaMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 0u, 1u, 2u})
     {
-        cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+        CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetOutdoor()->LerpHeightNow(-0.5f, -30.0f);
         pBackground->SetGroundDensity(0u, 0.0f);
@@ -137,7 +137,7 @@ void cHarenaMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 158u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 158u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -203,7 +203,7 @@ void cHarenaMission::__SetupOwn()
         const coreUint32 iChangeCountPrev = iChangeCount;
         fChangeTime += 1.0f * TIME;
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
 
         if((m_iStageSub == 5u) && STAGE_BEGINNING2)
         {
@@ -502,7 +502,7 @@ void cHarenaMission::__SetupOwn()
             }
         }
 
-        const auto nAimFunc = [&](cEnemy* OUTPUT pEnemy, const coreUintW i)
+        const auto nAimFunc = [&](IEnemy* OUTPUT pEnemy, const coreUintW i)
         {
             coreVector2 vDir;
                  if(i <  48u) vDir = pEnemy->AimAtPlayerDual((i / 8u) % 2u);
@@ -675,8 +675,8 @@ void cHarenaMission::__SetupOwn()
                             const coreVector2 vDir = pEnemy->GetDirection().xy();
                             const coreVector2 vTan = vDir.Rotated90();
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.3f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.3f);
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.3f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.3f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.3f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.3f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.3f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.3f);
 
                             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 3u, COLOR_ENERGY_ORANGE);
                             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -810,8 +810,8 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
     });
 
     // ################################################################
@@ -860,7 +860,7 @@ void cHarenaMission::__SetupOwn()
     {
         constexpr coreUintW iNumEnemies = 8u;
 
-        STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, iNumEnemies)
+        STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, iNumEnemies)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -892,7 +892,7 @@ void cHarenaMission::__SetupOwn()
             STAGE_GET_VEC2      (vSpawnPos)
         STAGE_GET_END
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
 
         if(STAGE_BEGINNING)
         {
@@ -908,7 +908,7 @@ void cHarenaMission::__SetupOwn()
             this->EnableCorrect();
         }
 
-        const auto nAttackFunc = [&](cEnemy* pEnemy, const coreUintW i)
+        const auto nAttackFunc = [&](IEnemy* pEnemy, const coreUintW i)
         {
             const coreVector2 vPos  = pEnemy->GetPosition().xy();
             const coreFloat   fBase = pEnemy->AimAtPlayerDual((iIteration % 2u) ? 0u : 1u).Angle();
@@ -918,14 +918,14 @@ void cHarenaMission::__SetupOwn()
             {
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iNum - 1u) * 0.5f) * 3.0f) + fBase);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.6f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.6f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_MAGENTA);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
         };
 
-        const auto nPunishFunc = [&](cEnemy* pEnemy)
+        const auto nPunishFunc = [&](IEnemy* pEnemy)
         {
             const coreVector2 vPos = pEnemy->GetPosition().xy();
 
@@ -935,8 +935,8 @@ void cHarenaMission::__SetupOwn()
 
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 18.0f));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.6f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.6f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.6f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.6f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_MAGENTA);
@@ -1309,7 +1309,7 @@ void cHarenaMission::__SetupOwn()
 
         if(!m_iInsanity)
         {
-            cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+            CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
             pBackground->SetVeilAlpha(STEPH3(0.0f, 30.0f, m_fStageTime));
 
@@ -1327,8 +1327,8 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -1349,7 +1349,7 @@ void cHarenaMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 2u})
     {
-        cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+        CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->SetVeilAlpha(1.0f);
         pBackground->SetTrail(false);
@@ -1407,7 +1407,7 @@ void cHarenaMission::__SetupOwn()
             return (!m_iInsanity && g_pGame->IsTask() && std::memchr(aiTarget, iIndex, ARRAY_SIZE(aiTarget)));
         };
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, iNumEnemies)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, iNumEnemies)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1451,7 +1451,7 @@ void cHarenaMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -1472,7 +1472,7 @@ void cHarenaMission::__SetupOwn()
             {
                 if(STAGE_BEGINNING2)
                 {
-                    const cEnemy* pBig = pSquad1->GetEnemy(iBigIndex);
+                    const IEnemy* pBig = pSquad1->GetEnemy(iBigIndex);
 
                     for(coreUintW i = 0u; i < HARENA_FLUMMIS; ++i)
                     {
@@ -1757,7 +1757,7 @@ void cHarenaMission::__SetupOwn()
                     }
                     else if(i < 59u)
                     {
-                        const cEnemy* pMover = pSquad1->GetEnemy(iMoverIndex);
+                        const IEnemy* pMover = pSquad1->GetEnemy(iMoverIndex);
 
                         vPos = pMover->GetPosition ().xy() / FOREGROUND_AREA;
                         vDir = pMover->GetDirection().xy();
@@ -1811,7 +1811,7 @@ void cHarenaMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
 
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                 }
@@ -1867,7 +1867,7 @@ void cHarenaMission::__SetupOwn()
 
         if(!m_iInsanity)
         {
-            cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+            CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
             if(STAGE_BEGINNING)
             {
@@ -1896,8 +1896,8 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
     });
 
     // ################################################################
@@ -1921,7 +1921,7 @@ void cHarenaMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 3u})
     {
-        cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+        CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->SetVeilAlpha(1.0f);
 
@@ -1994,7 +1994,7 @@ void cHarenaMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 16u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 16u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2003,7 +2003,7 @@ void cHarenaMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cArrowEnemy, iNumEnemies)
+        STAGE_ADD_SQUAD(pSquad2, CArrowEnemy, iNumEnemies)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2060,7 +2060,7 @@ void cHarenaMission::__SetupOwn()
         {
             for(coreUintW i = iTakeStart, ie = pSquad2->GetNumEnemies(); i < ie; ++i)
             {
-                cEnemy* pCurrent = pSquad2->GetEnemy(i);
+                IEnemy* pCurrent = pSquad2->GetEnemy(i);
 
                 if(pCurrent->HasStatus(ENEMY_STATUS_DEAD))
                 {
@@ -2077,7 +2077,7 @@ void cHarenaMission::__SetupOwn()
                                     else pCurrent->SetBaseColor(COLOR_SHIP_MAGENTA);
                     }
 
-                    d_cast<cArrowEnemy*>(pCurrent)->SetAngle(0.0f);
+                    d_cast<CArrowEnemy*>(pCurrent)->SetAngle(0.0f);
 
                     pCurrent->SetPosition(coreVector3(HIDDEN_POS, 0.0f));
                     pCurrent->Resurrect();
@@ -2090,7 +2090,7 @@ void cHarenaMission::__SetupOwn()
             return pSquad2->GetEnemy(0u);
         };
 
-        const auto nReturnChildFunc = [&](cEnemy* OUTPUT pEnemy, const coreUintW i, const coreBool bAnimated)
+        const auto nReturnChildFunc = [&](IEnemy* OUTPUT pEnemy, const coreUintW i, const coreBool bAnimated)
         {
             pEnemy->Kill(bAnimated);
             iTakeStart = MIN(iTakeStart, i);
@@ -2184,7 +2184,7 @@ void cHarenaMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -2200,7 +2200,7 @@ void cHarenaMission::__SetupOwn()
         {
             if(STAGE_TICK_FREE(10.0f, 0.0f) && (s_iTick < 30u))
             {
-                cEnemy*         pChild = nTakeChildFunc(0u, 1u);
+                IEnemy*         pChild = nTakeChildFunc(0u, 1u);
                 const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                 const coreFloat   fOff = POS(s_iTick < 15u);
@@ -2229,7 +2229,7 @@ void cHarenaMission::__SetupOwn()
                 }
                 else
                 {
-                    cEnemy*         pChild = nTakeChildFunc(0u);
+                    IEnemy*         pChild = nTakeChildFunc(0u);
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = g_pGame->FindPlayerDual((m_iStageSub == 4u) ? 0u : 1u)->GetPosition().y;
@@ -2247,7 +2247,7 @@ void cHarenaMission::__SetupOwn()
             {
                 for(coreUintW j = 0u; j < 16u; ++j)
                 {
-                    cEnemy*         pChild = nTakeChildFunc(0u, nHasBreak());
+                    IEnemy*         pChild = nTakeChildFunc(0u, nHasBreak());
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = (I_TO_F(j) - 7.5f) * 0.1375f;
@@ -2267,7 +2267,7 @@ void cHarenaMission::__SetupOwn()
                 {
                     if((s_iTick % 2u) == ((j / 4u) % 2u)) continue;
 
-                    cEnemy*         pChild = nTakeChildFunc(0u, nHasBreak());
+                    IEnemy*         pChild = nTakeChildFunc(0u, nHasBreak());
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = (I_TO_F(j) - 7.5f) * 0.1375f;
@@ -2285,7 +2285,7 @@ void cHarenaMission::__SetupOwn()
             {
                 for(coreUintW j = 0u; j < 32u; ++j)
                 {
-                    cEnemy*         pChild = nTakeChildFunc(0u);
+                    IEnemy*         pChild = nTakeChildFunc(0u);
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = (I_TO_F(j % 16u) - 7.5f) * 0.1375f;
@@ -2309,7 +2309,7 @@ void cHarenaMission::__SetupOwn()
 
                 if(!iLoopState)
                 {
-                    cEnemy*         pChild = nTakeChildFunc(0u);
+                    IEnemy*         pChild = nTakeChildFunc(0u);
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreVector2 vDir = StepRotated90(iLoopCount1 % 4u);
@@ -2324,7 +2324,7 @@ void cHarenaMission::__SetupOwn()
                 {
                     iLoopCount2 += 1u;
 
-                    cEnemy*         pChild = nTakeChildFunc(0u);
+                    IEnemy*         pChild = nTakeChildFunc(0u);
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreFloat   fOff = (I_TO_F(((iLoopCount2 / 2u) * 7u) % 17u) - 8.0f) * 0.1375f;
@@ -2347,9 +2347,9 @@ void cHarenaMission::__SetupOwn()
         {
             FOR_EACH(it, m_avChildData)
             {
-                const sChildData& oData = (*it);
+                const SChildData& oData = (*it);
 
-                cEnemy*         pChild = nTakeChildFunc(oData.iType);
+                IEnemy*         pChild = nTakeChildFunc(oData.iType);
                 const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                 pChild->SetPosition(coreVector3(oData.vPosition, 0.0f));
@@ -2405,7 +2405,7 @@ void cHarenaMission::__SetupOwn()
             {
                 if(STAGE_TICK_LIFETIME(10.0f, 0.0f) && InBetween(s_iTick % 30u, 5u, 20u))
                 {
-                    cEnemy*         pChild = nTakeChildFunc(0u);
+                    IEnemy*         pChild = nTakeChildFunc(0u);
                     const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                     const coreVector2 vAim = pEnemy->GetDirection().xy();
@@ -2424,7 +2424,7 @@ void cHarenaMission::__SetupOwn()
                 {
                     for(coreUintW j = 0u; j < 20u; ++j)
                     {
-                        cEnemy*         pChild = nTakeChildFunc(1u);
+                        IEnemy*         pChild = nTakeChildFunc(1u);
                         const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                         pChild->SetPosition(pEnemy->GetPosition());
@@ -2442,7 +2442,7 @@ void cHarenaMission::__SetupOwn()
                 {
                     for(coreUintW j = 0u; j < 10u; ++j)
                     {
-                        cEnemy*         pChild = nTakeChildFunc(i << 2u, (i < 3u) ? nHasBreak() : 0u);
+                        IEnemy*         pChild = nTakeChildFunc(i << 2u, (i < 3u) ? nHasBreak() : 0u);
                         const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                         pChild->SetPosition(pEnemy->GetPosition());
@@ -2458,7 +2458,7 @@ void cHarenaMission::__SetupOwn()
                         {
                             if((j % 6u) < 3u) continue;
 
-                            cEnemy*         pChild = nTakeChildFunc(i << 2u, nHasBreak());
+                            IEnemy*         pChild = nTakeChildFunc(i << 2u, nHasBreak());
                             const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                             pChild->SetPosition(pEnemy->GetPosition());
@@ -2473,7 +2473,7 @@ void cHarenaMission::__SetupOwn()
                     {
                         for(coreUintW j = 0u, je = (k < 2u) ? 12u : 6u; j < je; ++j)
                         {
-                            cEnemy*         pChild = nTakeChildFunc(i << 2u, nHasBreak());
+                            IEnemy*         pChild = nTakeChildFunc(i << 2u, nHasBreak());
                             const coreUintW iIndex = pSquad2->GetIndex(pChild);
 
                             pChild->SetPosition(pEnemy->GetPosition());
@@ -2570,7 +2570,7 @@ void cHarenaMission::__SetupOwn()
 
         if(!m_iInsanity)
         {
-            cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+            CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
             pBackground->SetVeilAlpha(1.0f - STEPH3(0.0f, 30.0f, m_fStageTime));
 
@@ -2583,8 +2583,8 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
     });
 
     // ################################################################
@@ -2600,7 +2600,7 @@ void cHarenaMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 4u})
     {
-        cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+        CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->SetVeilAlpha(0.0f);
 
@@ -2636,7 +2636,7 @@ void cHarenaMission::__SetupOwn()
         constexpr coreUintW iNumData  = 16u;
         constexpr coreUintW iChampion = 58u;
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 59u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 59u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2711,7 +2711,7 @@ void cHarenaMission::__SetupOwn()
             std::memset(afIntroTime, 0, sizeof(coreFloat) * iNumData);
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
 
         if((m_iStageSub == 3u) && STAGE_SUBTIME_POINT(4.0f))
         {
@@ -3118,7 +3118,7 @@ void cHarenaMission::__SetupOwn()
 
         if(!m_iInsanity)
         {
-            cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+            CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
             pBackground->SetGroundDensity(0u, 1.0f - STEPH3(0.0f, 30.0f, m_fStageTime));
             pBackground->SetGroundDensity(1u, 1.0f - STEPH3(0.0f, 30.0f, m_fStageTime));
@@ -3141,7 +3141,7 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
     });
 
     // ################################################################
@@ -3193,7 +3193,7 @@ void cHarenaMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 69u)                                    
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 69u)                                    
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -3223,7 +3223,7 @@ void cHarenaMission::__SetupOwn()
             constexpr coreUintW aiChiefOrder[] = {6u, 3u, 0u, 7u, 4u, 8u, 1u, 5u, 2u};
 
             ASSERT(iChiefNum < ARRAY_SIZE(aiChiefOrder))
-            cEnemy* pNewChief = pSquad1->GetEnemy(aiChiefOrder[iChiefNum]);
+            IEnemy* pNewChief = pSquad1->GetEnemy(aiChiefOrder[iChiefNum]);
 
             pNewChief->SetSize     (pNewChief->GetSize() * 1.25f);
             pNewChief->SetBaseColor(COLOR_SHIP_BLUE);
@@ -3295,8 +3295,8 @@ void cHarenaMission::__SetupOwn()
 
                         const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 4.5f) + fBase);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.2f, pEnemy, vPos,  vDir)->ChangeSize(1.15f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.2f, pEnemy, vPos, -vDir)->ChangeSize(1.15f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.2f, pEnemy, vPos,  vDir)->ChangeSize(1.15f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.2f, pEnemy, vPos, -vDir)->ChangeSize(1.15f);
                     }
                 }
             }
@@ -3306,22 +3306,22 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -3339,7 +3339,7 @@ void cHarenaMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+        CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->SetGroundDensity(0u, 0.0f);
         pBackground->SetGroundDensity(1u, 0.0f);
@@ -3364,11 +3364,11 @@ void cHarenaMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cRocketBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CRocketBullet>();
         g_pGame->PrefetchBoss();
     });
 

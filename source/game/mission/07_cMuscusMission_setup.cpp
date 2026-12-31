@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Muscus mission
-void cMuscusMission::__SetupOwn()
+void CMuscusMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -43,7 +43,7 @@ void cMuscusMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cMossBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CMossBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -58,7 +58,7 @@ void cMuscusMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 0u, 1u})
     {
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetHeadlight()->ResetFlicker();
         pBackground->SetEnableLightning(false);
@@ -136,7 +136,7 @@ void cMuscusMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 65u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 65u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -146,7 +146,7 @@ void cMuscusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cArrowEnemy, 5u)
+        STAGE_ADD_SQUAD(pSquad2, CArrowEnemy, 5u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -167,9 +167,9 @@ void cMuscusMission::__SetupOwn()
 
         ASSERT(pSquad1->GetNumEnemiesAlive() <= iNumData)
 
-        cHeadlight* pHeadlight = d_cast<cMossBackground*>(g_pEnvironment->GetBackground())->GetHeadlight();
+        CHeadlight* pHeadlight = d_cast<CMossBackground*>(g_pEnvironment->GetBackground())->GetHeadlight();
 
-        const auto nVisibilityFunc = [](const cPlayer* pPlayer, const coreVector2 vPosition)
+        const auto nVisibilityFunc = [](const CPlayer* pPlayer, const coreVector2 vPosition)
         {
             const coreVector2 vPos = pPlayer->GetPosition ().xy();
             const coreVector2 vDir = pPlayer->GetDirection().xy();
@@ -183,7 +183,7 @@ void cMuscusMission::__SetupOwn()
             return (1.0f - STEPH3(fLen, fLen + 4.0f, ABS(fSide))) * (1.0f - STEPH3(1.0f, 1.1f, fMax / FOREGROUND_AREA.x));
         };
 
-        const auto nVisibilityNearFunc = [](const cPlayer* pPlayer, const coreVector2 vPosition)
+        const auto nVisibilityNearFunc = [](const CPlayer* pPlayer, const coreVector2 vPosition)
         {
             const coreVector2 vPos = pPlayer->GetPosition ().xy();
             const coreVector2 vDir = pPlayer->GetDirection().xy();
@@ -267,7 +267,7 @@ void cMuscusMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
 
         if((m_iStageSub == 7u) && STAGE_BEGINNING2)
         {
@@ -575,8 +575,8 @@ void cMuscusMission::__SetupOwn()
                     {
                         const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) + fShift) * (180.0f / I_TO_F(iNum))));
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.9f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.9f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_BLUE);
@@ -591,7 +591,7 @@ void cMuscusMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = g_pGame->IsEasy() ? ((i < 12u || i == 28u) ? -pEnemy->GetPosition().xy().Normalized() : pEnemy->GetDirection().xy()) : pEnemy->AimAtPlayerDual(i % 2u).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, (i == 27u) ? 0.0f : 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.9f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, (i == 27u) ? 0.0f : 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.9f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_BLUE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -650,8 +650,8 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
     });
 
     // ################################################################
@@ -662,7 +662,7 @@ void cMuscusMission::__SetupOwn()
 
         this->DisableSun(false);
 
-        cHeadlight* pHeadlight = d_cast<cMossBackground*>(g_pEnvironment->GetBackground())->GetHeadlight();
+        CHeadlight* pHeadlight = d_cast<CMossBackground*>(g_pEnvironment->GetBackground())->GetHeadlight();
 
         pHeadlight->ResetFlicker();
 
@@ -730,7 +730,7 @@ void cMuscusMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 100u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 100u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -863,7 +863,7 @@ void cMuscusMission::__SetupOwn()
         {
             fSpawn -= 1.0f;
 
-            const cPlayer*  pTarget = g_pGame->FindPlayerDual(iSpawnTick % 2u);
+            const CPlayer*  pTarget = g_pGame->FindPlayerDual(iSpawnTick % 2u);
             const coreFloat fOffset = (ROUND(((pTarget->GetPosition().x / FOREGROUND_AREA.x) / fStep) + 0.5f) - 0.5f) * fStep;
 
             if(m_iStageSub < 2u)
@@ -1026,7 +1026,7 @@ void cMuscusMission::__SetupOwn()
             iSpawnCount += 1u;   // reset on sub-stage
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
 
         if(m_iStageSub == 1u)
         {
@@ -1079,7 +1079,7 @@ void cMuscusMission::__SetupOwn()
                 g_pSpecialEffects->PlaySound(coreVector3(0.0f,0.0f,0.0f), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_09);
                 g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
 
-                cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+                CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
                 pBackground->GetHeadlight()->ResetFlicker();
                 pBackground->SetEnableLightning(true);
@@ -1275,7 +1275,7 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
     });
 
     // ################################################################
@@ -1294,7 +1294,7 @@ void cMuscusMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 2u})
     {
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetHeadlight()->ResetFlicker();
         pBackground->SetEnableLightning(true);
@@ -1362,7 +1362,7 @@ void cMuscusMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1391,7 +1391,7 @@ void cMuscusMission::__SetupOwn()
             STAGE_GET_VEC2_ARRAY (avPearlMove, MUSCUS_PEARLS)
         STAGE_GET_END
 
-        cEnemy* pKnight = pSquad1->GetEnemy(0u);
+        IEnemy* pKnight = pSquad1->GetEnemy(0u);
 
         const auto nCreatePearlWaveFunc = [this](const coreUintW iCount)
         {
@@ -1473,7 +1473,7 @@ void cMuscusMission::__SetupOwn()
         const coreFloat fOldShootTime = fShootTime;
         fShootTime += 1.0f * TIME;
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
 
         if((m_iStageSub == 3u) && STAGE_BEGINNING2)
         {
@@ -1755,7 +1755,7 @@ void cMuscusMission::__SetupOwn()
             }
             else if(m_iStageSub <= 9u)
             {
-                const cPlayer*  pPlayer = pEnemy->NearestPlayerDual((m_iStageSub == 8u) ? 0u : 1u);
+                const CPlayer*  pPlayer = pEnemy->NearestPlayerDual((m_iStageSub == 8u) ? 0u : 1u);
                 const coreFloat fDiff   = pPlayer->GetPosition().x - fEnemySide;
                 const coreFloat fSpeed  = LERPH3(0.0f, 3.0f, fEnemyTime);
 
@@ -1806,7 +1806,7 @@ void cMuscusMission::__SetupOwn()
                         {
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 2.0f) * 5.0f) + fBase);
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 10u, COLOR_ENERGY_CYAN);
@@ -1826,7 +1826,7 @@ void cMuscusMission::__SetupOwn()
 
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 9.5f) * 5.0f) + fBase);
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 10u, COLOR_ENERGY_CYAN);
@@ -1840,7 +1840,7 @@ void cMuscusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = pEnemy->AimAtPlayerDual((s_iTick / 16u) % 2u).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_CYAN);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1853,7 +1853,7 @@ void cMuscusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = coreVector2(0.0f,-1.0f);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_CYAN);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1866,7 +1866,7 @@ void cMuscusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = g_pGame->IsEasy() ? pEnemy->GetDirection().xy() : pEnemy->AimAtPlayerDual((s_iTick / 4u) % 2u).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_CYAN);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1885,8 +1885,8 @@ void cMuscusMission::__SetupOwn()
 
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 4.5f) + fBase);
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 10u, COLOR_ENERGY_CYAN);
@@ -1933,7 +1933,7 @@ void cMuscusMission::__SetupOwn()
             }
         });
 
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
         const coreFloat fAlpha  = pBackground->GetLightningAlpha ();
         const coreBool  bStatus = pBackground->GetLightningStatus();
@@ -1960,8 +1960,8 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
     });
 
     // ################################################################
@@ -2038,7 +2038,7 @@ void cMuscusMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, 160u)
+        STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, 160u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2093,7 +2093,7 @@ void cMuscusMission::__SetupOwn()
             nInitFunc(48u, coreVector2( 0.0f, 0.3f));
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cMinerEnemy, 13u)
+        STAGE_ADD_SQUAD(pSquad2, CMinerEnemy, 13u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2117,7 +2117,7 @@ void cMuscusMission::__SetupOwn()
 
         ASSERT((pSquad1->GetNumEnemiesAlive() <= iNumData) || (m_iStageSub >= 19u))
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -2130,11 +2130,11 @@ void cMuscusMission::__SetupOwn()
         constexpr coreFloat fBulletSpeed = 1.2f;
         constexpr coreFloat fMoveSpeed   = (fBulletSpeed * BULLET_SPEED_FACTOR) / FOREGROUND_AREA.y;
 
-        const auto nTeleportFunc = [&](const cEnemy* pEnemy, const coreBool bTransform, const coreBool bHelper)
+        const auto nTeleportFunc = [&](const IEnemy* pEnemy, const coreBool bTransform, const coreBool bHelper)
         {
             if(pEnemy->ReachedDeath())
             {
-                cPlayer* pPlayer = pEnemy->LastAttacker();
+                CPlayer* pPlayer = pEnemy->LastAttacker();
                 if(!pPlayer->IsEnemyLook())
                 {
                     const coreVector3 vOldPos = pPlayer->GetPosition();
@@ -2142,7 +2142,7 @@ void cMuscusMission::__SetupOwn()
 
                     pPlayer->SetPosition(vNewPos);
 
-                    g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                    g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                     {
                         if(pBullet->GetOwner() == pPlayer) pBullet->Deactivate(true);
                     });
@@ -2248,7 +2248,7 @@ void cMuscusMission::__SetupOwn()
 
         const auto nShootWaveFunc = [&](const coreVector2 vDir)
         {
-            cEnemy* pEnemy = pSquad1->GetEnemy(0u);
+            IEnemy* pEnemy = pSquad1->GetEnemy(0u);
 
             for(coreUintW i = 0u; i < 40u; ++i)
             {
@@ -2256,7 +2256,7 @@ void cMuscusMission::__SetupOwn()
 
                 const coreVector2 vPos = (vDir * -1.2f + vDir.Rotated90() * ((I_TO_F(i) - 19.5f) * 0.055f)) * FOREGROUND_AREA;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, fBulletSpeed, pEnemy, vPos, vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, fBulletSpeed, pEnemy, vPos, vDir)->ChangeSize(1.5f);
             }
 
             if(m_iStageSub == 16u)
@@ -2524,7 +2524,7 @@ void cMuscusMission::__SetupOwn()
 
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 2.0f) * 5.0f) + fBase);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_MAGENTA);
@@ -2533,7 +2533,7 @@ void cMuscusMission::__SetupOwn()
 
             if(pEnemy->ReachedDeath())
             {
-                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cViewBullet>([&](cViewBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CViewBullet>([&](CViewBullet* OUTPUT pBullet)
                 {
                     if(pBullet->GetOwner() == pEnemy) pBullet->Deactivate(true);
                 });
@@ -2544,7 +2544,7 @@ void cMuscusMission::__SetupOwn()
         {
             STAGE_COLL_ENEMY_BULLET(pEnemy, pBullet, vIntersection, bFirstHit, COLL_THIS)
             {
-                if(pBullet->GetID() == cViewBullet::ID)
+                if(pBullet->GetID() == CViewBullet::ID)
                 {
                     if(m_iStageSub < 19u) pBullet->AddStatus   (BULLET_STATUS_GHOST);
                                      else pBullet->RemoveStatus(BULLET_STATUS_GHOST);
@@ -2554,7 +2554,7 @@ void cMuscusMission::__SetupOwn()
 
         if(STAGE_CLEARED) nReturnFunc();
 
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
         const coreFloat fAlpha  = pBackground->GetLightningAlpha ();
         const coreBool  bStatus = pBackground->GetLightningStatus();
@@ -2584,9 +2584,9 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -2684,7 +2684,7 @@ void cMuscusMission::__SetupOwn()
             pPath4->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, iNumEnemies)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, iNumEnemies)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2784,7 +2784,7 @@ void cMuscusMission::__SetupOwn()
                 {
                     afAliveTime[i] = 6.0f;
 
-                    cEnemy* pEnemy = pSquad1->GetEnemy(aaiRepeat[i][2]);
+                    IEnemy* pEnemy = pSquad1->GetEnemy(aaiRepeat[i][2]);
 
                     pEnemy->RemoveStatus(ENEMY_STATUS_GHOST);
                     pEnemy->SetCurHealth(1);
@@ -2802,7 +2802,7 @@ void cMuscusMission::__SetupOwn()
             {
                 if(afAliveTime[i])
                 {
-                    cEnemy* pEnemy = pSquad1->GetEnemy(aaiRepeat[i][2]);
+                    IEnemy* pEnemy = pSquad1->GetEnemy(aaiRepeat[i][2]);
 
                     m_aZombie[i % MUSCUS_ZOMBIES].SetPosition (pEnemy->GetPosition () - pEnemy->GetDirection() * 0.4f);
                     m_aZombie[i % MUSCUS_ZOMBIES].SetDirection(pEnemy->GetDirection());
@@ -2865,7 +2865,7 @@ void cMuscusMission::__SetupOwn()
             vLegionTarget = LERPH3(vLegionPos.xy(), vLegionPos.zw(), CLAMP01(2.0f - fLegionTime));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -2999,7 +2999,7 @@ void cMuscusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = (s_iTick % 2u) ? pEnemy->AimAtPlayerDual((s_iTick / 2u) % 2u).Normalized() : (vPos - vLegionTarget).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.3f);   // not immortal
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.3f);   // not immortal
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vNewPos, 0.0f), 10.0f, 3u, COLOR_ENERGY_RED);
                         g_pSpecialEffects->PlaySound(coreVector3(vNewPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -3026,7 +3026,7 @@ void cMuscusMission::__SetupOwn()
             }
         });
 
-        cEnemy* pDummy = pSquad1->GetEnemy(0u);
+        IEnemy* pDummy = pSquad1->GetEnemy(0u);
 
         if((iStageMini == 1u) || (iStageMini == 8u))   // open and half open quad [fixed]
         {
@@ -3048,7 +3048,7 @@ void cMuscusMission::__SetupOwn()
                         const coreFloat   fSpeed = vTarget.Length() * 0.7f;
                         const coreInt32   iRota  = (iStageMini == 8u) ? ((s_iTick % 2u) ? 7 : 6) : 5;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
                 }
                 else nStageMiniChangeFunc(iStageMini + 1u);
@@ -3071,7 +3071,7 @@ void cMuscusMission::__SetupOwn()
                             const coreFloat   fSpeed = vTarget.Length() * 1.0f;
                             const coreInt32   iRota  = 5;
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                         }
                     }
                 }
@@ -3098,8 +3098,8 @@ void cMuscusMission::__SetupOwn()
 
                         if(g_pGame->IsEasy() && (((s_iTick % 2u) != 0u) != bFlip)) continue;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
                 }
                 else nStageMiniChangeFunc(iStageMini + 1u);
@@ -3120,7 +3120,7 @@ void cMuscusMission::__SetupOwn()
                         const coreFloat   fSpeed = 1.0f;
                         const coreInt32   iRota  = (i < 10u) ? 7 : 6;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
                 }
                 else nStageMiniChangeFunc(iStageMini + 1u);
@@ -3146,7 +3146,7 @@ void cMuscusMission::__SetupOwn()
                         const coreFloat   fSpeed = vTarget.Length() * (((s_iTick % 2u) == (((i + iNum / 2u) / iNum) % 2u)) ? 0.5f : 1.0f);
                         const coreInt32   iRota  = (s_iTick >= 6u) ? ((s_iTick % 2u) ? 7 : 6) : 5;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
                 }
                 else nStageMiniChangeFunc(iStageMini + 1u);
@@ -3169,8 +3169,8 @@ void cMuscusMission::__SetupOwn()
                             const coreFloat   fSpeed = vTarget.Length() * 1.3f;
                             const coreInt32   iRota  = 5;
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                         }
                     }
                 }
@@ -3196,7 +3196,7 @@ void cMuscusMission::__SetupOwn()
                             const coreFloat   fSpeed = vTarget.Length() * 1.0f;
                             const coreInt32   iRota  = (s_iTick % 2u) ? 7 : 6;
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                         }
                     }
                 }
@@ -3217,8 +3217,8 @@ void cMuscusMission::__SetupOwn()
                     const coreFloat   fSpeed = vTarget.Length() * 1.3f;
                     const coreInt32   iRota  = 5;
 
-                                           g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                    if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                                           g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy,  vPos,  vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(iRota, fSpeed, pDummy, -vPos, -vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
                 else nStageMiniChangeFunc(iStageMini + 1u);
             }
@@ -3229,7 +3229,7 @@ void cMuscusMission::__SetupOwn()
             const coreMatrix2 mBulletRota    = coreMatrix3::Rotation(0.7f * TIME).m12();
             const coreMatrix2 mBulletRotaRev = mBulletRota.Transposed();
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTriangleBullet>([&](cTriangleBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTriangleBullet>([&](CTriangleBullet* OUTPUT pBullet)
             {
                 switch(pBullet->GetDamage())
                 {
@@ -3264,7 +3264,7 @@ void cMuscusMission::__SetupOwn()
             if(!iEnemyTouch) STAGE_BADGE(2u, BADGE_HARD, pHelper->GetPosition())
         }
 
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
 
         const coreFloat fAlpha  = pBackground->GetLightningAlpha ();
         const coreBool  bStatus = pBackground->GetLightningStatus();
@@ -3291,8 +3291,8 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
     });
 
     // ################################################################
@@ -3352,7 +3352,7 @@ void cMuscusMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 6u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 6u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -3362,7 +3362,7 @@ void cMuscusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCinderEnemy, 10u)
+        STAGE_ADD_SQUAD(pSquad2, CCinderEnemy, 10u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -3381,7 +3381,7 @@ void cMuscusMission::__SetupOwn()
         {
             if(pEnemy->ReachedDeath() && ((i < 2u) || pSquad2->GetEnemy(i ^ 0x01u)->HasStatus(ENEMY_STATUS_DEAD)))
             {
-                cEnemy* pParent = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
+                IEnemy* pParent = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
                 pParent->Kill(true);
             }
         });
@@ -3423,7 +3423,7 @@ void cMuscusMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
             }
         });
 
@@ -3433,7 +3433,7 @@ void cMuscusMission::__SetupOwn()
 
             if((i < 6u) || !aiFreeState[i-6u])
             {
-                const cEnemy*     pParent    = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
+                const IEnemy*     pParent    = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
                 const coreVector2 vParentDir = ((pEnemy->GetPosition().xy() + pParent->GetMove()) - pParent->GetPosition().xy()).Normalized();
 
                 const coreFloat fAngleFrom = vParentDir.Angle();
@@ -3461,7 +3461,7 @@ void cMuscusMission::__SetupOwn()
 
         STAGE_COLL_ENEMY_BULLET(pEnemy, pBullet, vIntersection, bFirstHit, COLL_VAL(pSquad1), COLL_VAL(pSquad2), COLL_VAL(afTarget), COLL_VAL(afSign), COLL_VAL(aiFreeState), COLL_VAL(aiFreeMove))
         {
-            if(!bFirstHit || (pEnemy->GetID() != cCinderEnemy::ID)) return;
+            if(!bFirstHit || (pEnemy->GetID() != CCinderEnemy::ID)) return;
 
             const coreUintW i          = pSquad2->GetIndex(pEnemy);
             const coreFloat fNewTarget = AlongCrossNormal(pBullet->GetFlyDir()).Angle() + EPSILON;
@@ -3473,7 +3473,7 @@ void cMuscusMission::__SetupOwn()
             }
             else if(!aiFreeState[i-6u])
             {
-                const cEnemy*     pParent    = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
+                const IEnemy*     pParent    = pSquad1->GetEnemy((i < 2u) ? i : ((i+2u) / 2u));
                 const coreVector2 vParentDir = (pEnemy->GetPosition().xy() - pParent->GetPosition().xy()).Normalized();
 
                 const coreFloat fAngleFrom = vParentDir.Angle();
@@ -3489,22 +3489,22 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -3538,7 +3538,7 @@ void cMuscusMission::__SetupOwn()
     // boss
     STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        UNUSED STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, GEMINGA_ENEMIES_TELEPORT)
+        UNUSED STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, GEMINGA_ENEMIES_TELEPORT)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -3548,7 +3548,7 @@ void cMuscusMission::__SetupOwn()
             });
         });
 
-        UNUSED STAGE_ADD_SQUAD(pSquad2, cScoutEnemy, GEMINGA_ENEMIES_LEGION)
+        UNUSED STAGE_ADD_SQUAD(pSquad2, CScoutEnemy, GEMINGA_ENEMIES_LEGION)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -3562,8 +3562,8 @@ void cMuscusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
         g_pGame->PrefetchBoss();
     });
 

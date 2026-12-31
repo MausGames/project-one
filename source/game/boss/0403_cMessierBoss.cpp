@@ -43,7 +43,7 @@
 
 // ****************************************************************
 // constructor
-cMessierBoss::cMessierBoss()noexcept
+CMessierBoss::CMessierBoss()noexcept
 : m_fRingTime     (0.0f)
 , m_fRingScreen   (0.0f)
 , m_aafClockAlpha {}
@@ -154,7 +154,7 @@ cMessierBoss::cMessierBoss()noexcept
 
 // ****************************************************************
 // destructor
-cMessierBoss::~cMessierBoss()
+CMessierBoss::~CMessierBoss()
 {
     if(m_bSkipped) return;
 
@@ -171,15 +171,15 @@ cMessierBoss::~cMessierBoss()
 
 // ****************************************************************
 // 
-void cMessierBoss::__ResurrectOwn()
+void CMessierBoss::__ResurrectOwn()
 {
-    cRutilusMission* pMission = d_cast<cRutilusMission*>(g_pGame->GetCurMission());
+    CRutilusMission* pMission = d_cast<CRutilusMission*>(g_pGame->GetCurMission());
 
     // 
     pMission->SetAreaUpdate(false);
 
     // 
-    constexpr coreUint8 aiNewOrder[] = {cFlipBullet::ID};
+    constexpr coreUint8 aiNewOrder[] = {CFlipBullet::ID};
     g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
 
     // 
@@ -189,9 +189,9 @@ void cMessierBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cMessierBoss::__KillOwn(const coreBool bAnimated)
+void CMessierBoss::__KillOwn(const coreBool bAnimated)
 {
-    cRutilusMission* pMission = d_cast<cRutilusMission*>(g_pGame->GetCurMission());
+    CRutilusMission* pMission = d_cast<CRutilusMission*>(g_pGame->GetCurMission());
 
     // 
     for(coreUintW i = 0u; i < RUTILUS_PLATES; ++i) pMission->DisablePlate(i, bAnimated);
@@ -215,7 +215,7 @@ void cMessierBoss::__KillOwn(const coreBool bAnimated)
     g_pPostProcessing->Reset();
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->SetDirection(coreVector3(AlongCrossNormal(pPlayer->GetDirection().xy()), 0.0f));
         pPlayer->RemoveStatus(PLAYER_STATUS_HEALER);
@@ -230,7 +230,7 @@ void cMessierBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMessierBoss::__RenderOwnUnder()
+void CMessierBoss::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -245,7 +245,7 @@ void cMessierBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cMessierBoss::__RenderOwnOver()
+void CMessierBoss::__RenderOwnOver()
 {
     if(m_aRing[0].IsEnabled(CORE_OBJECT_ENABLE_MOVE))
     {
@@ -263,7 +263,7 @@ void cMessierBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cMessierBoss::__RenderOwnTop()
+void CMessierBoss::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -303,16 +303,16 @@ void cMessierBoss::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cMessierBoss::__MoveOwn()
+void CMessierBoss::__MoveOwn()
 {
-    cRutilusMission* pMission = d_cast<cRutilusMission*>(g_pGame->GetCurMission());
+    CRutilusMission* pMission = d_cast<CRutilusMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
 
     // 
-    const cEnemySquad* pSquad1 = pMission->GetEnemySquad(0u);
-    const cEnemySquad* pSquad2 = pMission->GetEnemySquad(1u);
+    const CEnemySquad* pSquad1 = pMission->GetEnemySquad(0u);
+    const CEnemySquad* pSquad2 = pMission->GetEnemySquad(1u);
     ASSERT(pSquad1->GetNumEnemies() == MESSIER_ENEMIES_SMALL)
     ASSERT(pSquad2->GetNumEnemies() == MESSIER_ENEMIES_BIG)
     
@@ -324,7 +324,7 @@ void cMessierBoss::__MoveOwn()
     const coreFloat fTotalSpeed = pMission->GetAreaSpeed() * m_fTimeFactor;
 
     // 
-    cSpaceBackground* pBackground = d_cast<cSpaceBackground*>(g_pEnvironment->GetBackground());
+    CSpaceBackground* pBackground = d_cast<CSpaceBackground*>(g_pEnvironment->GetBackground());
     pBackground->SetMeteorSpeed(fTotalSpeed);
 
     
@@ -630,10 +630,10 @@ void cMessierBoss::__MoveOwn()
                 const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 4.0f) * fAngle) + fBase);
                 const coreFloat   fSpeed = 1.4f - ABS(I_TO_F(j - 4u)) * 0.13f;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, fSpeed, this, vPos + vDir * 1.5f,  vDir)->ChangeSize(1.7f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, fSpeed, this, vPos - vDir * 1.5f,  vDir)->ChangeSize(1.7f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, fSpeed, this, vPos - vDir * 1.5f, -vDir)->ChangeSize(1.7f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, fSpeed, this, vPos + vDir * 1.5f, -vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, fSpeed, this, vPos + vDir * 1.5f,  vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, fSpeed, this, vPos - vDir * 1.5f,  vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, fSpeed, this, vPos - vDir * 1.5f, -vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, fSpeed, this, vPos + vDir * 1.5f, -vDir)->ChangeSize(1.7f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_YELLOW);
@@ -745,7 +745,7 @@ void cMessierBoss::__MoveOwn()
             {
                 if(!m_iTimeRevert)
                 {
-                    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                     {
                         pPlayer->AddStatus(PLAYER_STATUS_HEALER);
                     });
@@ -769,7 +769,7 @@ void cMessierBoss::__MoveOwn()
         {
             PHASE_CHANGE_TO(60u)
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->RemoveStatus(PLAYER_STATUS_HEALER);
             });
@@ -801,7 +801,7 @@ void cMessierBoss::__MoveOwn()
 
         if(PHASE_MAINTIME_POINT(1.0f))
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](IBullet* OUTPUT pBullet)
             {
                 if(g_pForeground->IsVisiblePoint(pBullet->GetPosition().xy(), 1.2f))
                 {
@@ -872,7 +872,7 @@ void cMessierBoss::__MoveOwn()
                     pSquad2->GetEnemy(i)->Resurrect();
                 }
 
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->AddStatus(PLAYER_STATUS_GYRO);
                     pPlayer->AddStatus(PLAYER_STATUS_ARRANGE);
@@ -901,8 +901,8 @@ void cMessierBoss::__MoveOwn()
                     const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 180.0f / 48.0f) + fBase);
                     const coreFloat   fSpeed = ((j / 12u) % 2u) ? 0.6f : 0.35f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.1f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.1f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.1f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.1f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_RED);
@@ -921,10 +921,10 @@ void cMessierBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(m_fLifeTime * (0.08f*PI));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, this, vPos,  vDir)            ->ChangeSize(1.5f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, this, vPos, -vDir)            ->ChangeSize(1.5f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, this, vPos,  vDir.Rotated90())->ChangeSize(1.5f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, this, vPos, -vDir.Rotated90())->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.0f, this, vPos,  vDir)            ->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.0f, this, vPos, -vDir)            ->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.0f, this, vPos,  vDir.Rotated90())->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.0f, this, vPos, -vDir.Rotated90())->ChangeSize(1.5f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_MAGENTA);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -939,7 +939,7 @@ void cMessierBoss::__MoveOwn()
                     const coreVector2 vPos = this->GetPosition().xy();
                     const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * GA);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.9f, this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.9f, this, vPos, vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 5u, COLOR_ENERGY_PURPLE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -995,7 +995,7 @@ void cMessierBoss::__MoveOwn()
 
             g_pEnvironment->SetTargetSpeedNow(0.0f);
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->SetDirection(coreVector3(AlongCrossNormal(pPlayer->GetDirection().xy()), 0.0f));
                 pPlayer->RemoveStatus(PLAYER_STATUS_GYRO);
@@ -1127,7 +1127,7 @@ void cMessierBoss::__MoveOwn()
         {
             this->Kill(false);
 
-            g_pEnvironment->ChangeBackground(cSpaceBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CSpaceBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(ENVIRONMENT_DEFAULT_SPEED);
         }
     }
@@ -1243,7 +1243,7 @@ void cMessierBoss::__MoveOwn()
         }
 
         // 
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             // 
             const coreMatrix2 vRota   = nRotaFunc(pPlayer->GetPosition().xy());
@@ -1269,7 +1269,7 @@ void cMessierBoss::__MoveOwn()
 
     if(!GetCurBackRotation())
     {
-        d_cast<cSpaceBackground*>(g_pEnvironment->GetBackground())->SetCoverDir(g_pPostProcessing->GetDirectionGame());
+        d_cast<CSpaceBackground*>(g_pEnvironment->GetBackground())->SetCoverDir(g_pPostProcessing->GetDirectionGame());
     }
 
     // 
@@ -1371,7 +1371,7 @@ void cMessierBoss::__MoveOwn()
     // 
     if(m_iTimeRevert < 3u)
     {
-        g_pGame->GetBulletManagerEnemy()->ForEachBullet([this](cBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBullet([this](IBullet* OUTPUT pBullet)
         {
             if(!pBullet->HasStatus(BULLET_STATUS_IMMORTAL)) return;
 
@@ -1424,15 +1424,15 @@ void cMessierBoss::__MoveOwn()
                 {
                     const coreVector2 vDir2 = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 120.0f));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f * 0.8f, this, vPos, vDir2)->ChangeSize(1.7f);
 
                     if(!g_pGame->IsEasy())
                     {
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f * 0.8f, this, vPos, -vDir2)->ChangeSize(1.7f);
                     }
                 }
 
@@ -1449,7 +1449,7 @@ void cMessierBoss::__MoveOwn()
         });
     }
 
-    g_pGame->ForEachPlayerAll([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](const CPlayer* pPlayer, const coreUintW i)
     {
         if(pPlayer->WasDamaged())
         {
@@ -1458,7 +1458,7 @@ void cMessierBoss::__MoveOwn()
         }
     });
 
-    const auto nHideFunc = [this](cEnemy* OUTPUT pEnemy)
+    const auto nHideFunc = [this](IEnemy* OUTPUT pEnemy)
     {
         if(m_iPhase >= 33u) pEnemy->Kill(false);
     };
@@ -1508,7 +1508,7 @@ void cMessierBoss::__MoveOwn()
     
     
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pYellowHelper->GetLifeTime() * 0.5f;
@@ -1519,7 +1519,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pOrangeHelper->GetLifeTime() * 0.3f;
@@ -1530,7 +1530,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat   fTime = pRedHelper->GetLifeTime() * 0.2f;
@@ -1544,7 +1544,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if((pMagentaHelper->GetLifeTime() >= 12.0f) || this->ReachedDeath())
@@ -1554,7 +1554,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pPurpleHelper->GetLifeTime() * 0.2f;
@@ -1565,7 +1565,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pBlueHelper->GetLifeTime() * 0.4f;
@@ -1576,7 +1576,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pCyanHelper->GetLifeTime() >= 6.0f)
@@ -1586,7 +1586,7 @@ void cMessierBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pGreenHelper->GetPosition().xy() + coreVector2(10.0f * TIME, 0.0f);
@@ -1603,7 +1603,7 @@ void cMessierBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cMessierBoss::__EnableRings()
+void CMessierBoss::__EnableRings()
 {
     WARN_IF(m_aRing[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableRings(false);
 
@@ -1626,7 +1626,7 @@ void cMessierBoss::__EnableRings()
 
 // ****************************************************************
 // 
-void cMessierBoss::__DisableRings(const coreBool bAnimated)
+void CMessierBoss::__DisableRings(const coreBool bAnimated)
 {
     if(!m_aRing[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1641,7 +1641,7 @@ void cMessierBoss::__DisableRings(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMessierBoss::__EnableClock()
+void CMessierBoss::__EnableClock()
 {
     WARN_IF(m_aClock[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableClock(false);
 
@@ -1679,7 +1679,7 @@ void cMessierBoss::__EnableClock()
 
 // ****************************************************************
 // 
-void cMessierBoss::__DisableClock(const coreBool bAnimated)
+void CMessierBoss::__DisableClock(const coreBool bAnimated)
 {
     if(!m_aClock[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1702,7 +1702,7 @@ void cMessierBoss::__DisableClock(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMessierBoss::__EnableBubble(const coreVector3 vColor)
+void CMessierBoss::__EnableBubble(const coreVector3 vColor)
 {
     WARN_IF(m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableBubble(false);
 
@@ -1720,7 +1720,7 @@ void cMessierBoss::__EnableBubble(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-void cMessierBoss::__DisableBubble(const coreBool bAnimated)
+void CMessierBoss::__DisableBubble(const coreBool bAnimated)
 {
     if(!m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1738,7 +1738,7 @@ void cMessierBoss::__DisableBubble(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMessierBoss::__EnableHole()
+void CMessierBoss::__EnableHole()
 {
     WARN_IF(m_aHole[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableHole(false);
 
@@ -1758,7 +1758,7 @@ void cMessierBoss::__EnableHole()
 
 // ****************************************************************
 // 
-void cMessierBoss::__DisableHole(const coreBool bAnimated)
+void CMessierBoss::__DisableHole(const coreBool bAnimated)
 {
     if(!m_aHole[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1779,10 +1779,10 @@ void cMessierBoss::__DisableHole(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMessierBoss::__SetWavePosition(const coreVector2 vPosition)
+void CMessierBoss::__SetWavePosition(const coreVector2 vPosition)
 {
     // 
-    d_cast<cRutilusMission*>(g_pGame->GetCurMission())->SetWavePosition(vPosition * FOREGROUND_AREA);
+    d_cast<CRutilusMission*>(g_pGame->GetCurMission())->SetWavePosition(vPosition * FOREGROUND_AREA);
 
     // 
     for(coreUintW j = 0u; j < 60u; ++j)
@@ -1801,7 +1801,7 @@ void cMessierBoss::__SetWavePosition(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-void cMessierBoss::__AddBullet(const coreUintW iType, const coreFloat fSpeed, const coreVector2 vPosition, const coreVector2 vDirection)
+void CMessierBoss::__AddBullet(const coreUintW iType, const coreFloat fSpeed, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     // 
     const coreInt32 iDamage = F_TO_SI(fSpeed / MESSIER_SHOOT_STEP);
@@ -1812,13 +1812,13 @@ void cMessierBoss::__AddBullet(const coreUintW iType, const coreFloat fSpeed, co
     const coreVector2 vDir = vDirection;
 
     // 
-    cBullet* pBullet;
+    IBullet* pBullet;
     switch(iType)
     {
     default: UNREACHABLE
-    case 0u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.7f); break;
-    case 1u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet> (iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.7f); break;
-    case 2u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.3f); break;
+    case 0u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.7f); break;
+    case 1u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet> (iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.7f); break;
+    case 2u: pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(iDamage, fSpeed, this, vPos, vDir)->ChangeSize(1.3f); break;
     }
 
     // 
@@ -1828,7 +1828,7 @@ void cMessierBoss::__AddBullet(const coreUintW iType, const coreFloat fSpeed, co
 
 // ****************************************************************
 // 
-coreBool cMessierBoss::__PhaseTicker(const coreUintW iIndex, const coreFloat fRate)
+coreBool CMessierBoss::__PhaseTicker(const coreUintW iIndex, const coreFloat fRate)
 {
     ASSERT(iIndex < MESSIER_SHOOT_TIMES)
     coreFlow&   fShootTime = m_afShootTime[iIndex];

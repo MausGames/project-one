@@ -73,7 +73,7 @@ STATIC_ASSERT((REPLAY_RUNS + 1u <= BIT(2u)) && (REPLAY_MISSIONS <= BIT(4u)) && (
 #endif
 #define REPLAY_SLOTS (20u)
 
-enum eReplayType : coreUint8
+enum EReplayType : coreUint8
 {
     REPLAY_TYPE_MOVE    = 0u,   // 
     REPLAY_TYPE_PRESS   = 1u,   // 
@@ -81,7 +81,7 @@ enum eReplayType : coreUint8
     REPLAY_TYPE_EVENT   = 3u    // 
 };
 
-enum eReplayEvent : coreUint8
+enum EReplayEvent : coreUint8
 {
     REPLAY_EVENT_SYNC      = 0u,   // 
     REPLAY_EVENT_SHOOT_ON  = 1u,   // 
@@ -90,14 +90,14 @@ enum eReplayEvent : coreUint8
     REPLAY_EVENT_RAPID_OFF = 4u    // 
 };
 
-enum eReplayMode : coreUint8
+enum EReplayMode : coreUint8
 {
     REPLAY_MODE_DISABLED  = 0u,   // 
     REPLAY_MODE_RECORDING = 1u,   // 
     REPLAY_MODE_PLAYBACK  = 2u    // 
 };
 
-enum eReplayChange : coreUint8
+enum EReplayChange : coreUint8
 {
     REPLAY_CHANGE_PROGRESS_FRAGMENT_0   = 0u,     // 
     REPLAY_CHANGE_PROGRESS_FRAGMENT_1   = 1u,     // 
@@ -114,7 +114,7 @@ enum eReplayChange : coreUint8
     REPLAY_CHANGE_CONFIG_HIT_STOP       = 103u    // 
 };
 
-enum eReplayStatus : coreUint8
+enum EReplayStatus : coreUint8
 {
     REPLAY_STATUS_DOWNLOADED     = 0u,   // 
     REPLAY_STATUS_ONECOLORCLEAR  = 1u,   // 
@@ -126,11 +126,11 @@ STATIC_ASSERT(REPLAY_CHANGE_PROGRESS_FRAGMENT_8 - REPLAY_CHANGE_PROGRESS_FRAGMEN
 
 // ****************************************************************
 // 
-class cReplay final
+class CReplay final
 {
 public:
     // 
-    struct sHeader final
+    struct SHeader final
     {
         coreUint32  iMagic;                                                                              // 
         coreUint32  iVersion;                                                                            // 
@@ -262,7 +262,7 @@ public:
     };
 
     // 
-    struct sSnapshot final
+    struct SSnapshot final
     {
         coreUint32  iFrame;                            // 
         coreUint16  iIdentifier;                       // 
@@ -280,7 +280,7 @@ public:
     };
 
     // 
-    struct sChange final
+    struct SChange final
     {
         coreUint32 iFrame;   // 
         coreUint8  iType;    // 
@@ -288,11 +288,11 @@ public:
     };
 
     // 
-    struct sPacket final
+    struct SPacket final
     {
         coreUint16 iData;    // 
     };
-    struct sPacketRaw final
+    struct SPacketRaw final
     {
         coreUint16 iFrame;   // 
         coreUint8  iType;    // 
@@ -300,22 +300,22 @@ public:
     };
 
     // 
-    struct sInfo final
+    struct SInfo final
     {
         coreString sPath;     // 
         coreUint8  iSlot;     // 
-        sHeader    oHeader;   // 
+        SHeader    oHeader;   // 
     };
 
 
 private:
-    sHeader m_Header;                                 // 
+    SHeader m_Header;                                 // 
 
-    coreList<sSnapshot> m_aSnapshot;                  // 
-    coreList<sChange>   m_aChange;                    // 
-    coreList<sPacket>   m_aaPacket[REPLAY_PLAYERS];   // 
+    coreList<SSnapshot> m_aSnapshot;                  // 
+    coreList<SChange>   m_aChange;                    // 
+    coreList<SPacket>   m_aaPacket[REPLAY_PLAYERS];   // 
 
-    sGameInput m_aInput[REPLAY_PLAYERS];              // 
+    SGameInput m_aInput[REPLAY_PLAYERS];              // 
 
     coreUint32 m_iCurFrame;                           // 
     coreUint32 m_iCurSnapshot;                        // 
@@ -324,14 +324,14 @@ private:
 
     coreUint16 m_iEnvState;                           // 
 
-    eReplayMode m_eMode;                              // 
-    eSaveStatus m_eStatus;                            // 
+    EReplayMode m_eMode;                              // 
+    ESaveStatus m_eStatus;                            // 
 
 
 public:
-    cReplay()noexcept;
+    CReplay()noexcept;
 
-    DISABLE_COPY(cReplay)
+    DISABLE_COPY(CReplay)
 
     // 
     void CreateGame();
@@ -375,12 +375,12 @@ public:
     inline void ResetStatus() {m_eStatus = SAVE_STATUS_OK;}
 
     // 
-    inline const sHeader&     GetHeader()const {return m_Header;}
-    inline const eReplayMode& GetMode  ()const {return m_eMode;}
-    inline const eSaveStatus& GetStatus()const {return m_eStatus;}
+    inline const SHeader&     GetHeader()const {return m_Header;}
+    inline const EReplayMode& GetMode  ()const {return m_eMode;}
+    inline const ESaveStatus& GetStatus()const {return m_eStatus;}
 
     // 
-    static void LoadInfoList(coreList<sInfo>* OUTPUT paInfoList);
+    static void LoadInfoList(coreList<SInfo>* OUTPUT paInfoList);
 
     // 
     static coreBool RenameReplay(const coreChar* pcPath, const coreChar* pcName);
@@ -396,14 +396,14 @@ private:
     coreBool __GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize);
 
     // 
-    static sPacket    __Pack  (const sPacketRaw& oPacket);
-    static sPacketRaw __Unpack(const sPacket&    oPacket);
+    static SPacket    __Pack  (const SPacketRaw& oPacket);
+    static SPacketRaw __Unpack(const SPacket&    oPacket);
 
     // 
-    static void __CheckHeader(sHeader* OUTPUT pHeader);
+    static void __CheckHeader(SHeader* OUTPUT pHeader);
 
     // 
-    static coreUint64 __GenerateChecksum(const sHeader& oHeader);
+    static coreUint64 __GenerateChecksum(const SHeader& oHeader);
 };
 
 

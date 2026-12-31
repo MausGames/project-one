@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cCrashManager::cCrashManager()noexcept
+CCrashManager::CCrashManager()noexcept
 : m_aStatus        {}
 , m_fSmokeTimer    (0.0f)
 , m_iActiveObjects (0u)
@@ -28,7 +28,7 @@ cCrashManager::cCrashManager()noexcept
 
 // ****************************************************************
 // destructor
-cCrashManager::~cCrashManager()
+CCrashManager::~CCrashManager()
 {
     // 
     ASSERT(!m_nCallback)
@@ -37,7 +37,7 @@ cCrashManager::~cCrashManager()
 
 // ****************************************************************
 // render the crash manager
-void cCrashManager::Render()
+void CCrashManager::Render()
 {
     if(!m_iActiveObjects) return;
 
@@ -49,12 +49,12 @@ void cCrashManager::Render()
 
 // ****************************************************************
 // move the crash manager
-void cCrashManager::Move()
+void CCrashManager::Move()
 {
     if(!m_iActiveObjects) return;
 
     // 
-    const cOutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
+    const COutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
     if(!pOutdoor || !pOutdoor->IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->ClearCrashes(true);
 
     // 
@@ -66,8 +66,8 @@ void cCrashManager::Move()
 
     for(coreUintW i = 0u; i < CRASH_OBJECTS; ++i)
     {
-        cLodObject& oObject = m_aObject[i];
-        sStatus&    oStatus = m_aStatus[i];
+        CLodObject& oObject = m_aObject[i];
+        SStatus&    oStatus = m_aStatus[i];
 
         if(oObject.IsEnabled(CORE_OBJECT_ENABLE_ALL))
         {
@@ -116,7 +116,7 @@ void cCrashManager::Move()
                 g_pEnvironment->GetBackground()->AddDecal(pDecal, vDecalPos, CRASH_OBJECTS, "effect_decal_single_inst_program", LIST_KEY);
 
                 // 
-                cCrashManager::__DisableObject(&oObject, true);
+                CCrashManager::__DisableObject(&oObject, true);
                 m_iActiveObjects -= 1u;
             }
         }
@@ -126,16 +126,16 @@ void cCrashManager::Move()
 
 // ****************************************************************
 // 
-void cCrashManager::AddCrash(const cLodObject& oBase, const coreVector2 vTarget, void* pData)
+void CCrashManager::AddCrash(const CLodObject& oBase, const coreVector2 vTarget, void* pData)
 {
     // 
-    const cOutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
+    const COutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
     if(!pOutdoor || !pOutdoor->IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
     for(coreUintW i = 0u; i < CRASH_OBJECTS; ++i)
     {
-        cLodObject& oObject = m_aObject[i];
-        sStatus&    oStatus = m_aStatus[i];
+        CLodObject& oObject = m_aObject[i];
+        SStatus&    oStatus = m_aStatus[i];
 
         if(!oObject.IsEnabled(CORE_OBJECT_ENABLE_ALL))
         {
@@ -161,7 +161,7 @@ void cCrashManager::AddCrash(const cLodObject& oBase, const coreVector2 vTarget,
             oStatus.pData = pData;
 
             // 
-            cCrashManager::__EnableObject(&oObject);
+            CCrashManager::__EnableObject(&oObject);
             m_iActiveObjects += 1u;
 
             return;
@@ -178,16 +178,16 @@ void cCrashManager::AddCrash(const cLodObject& oBase, const coreVector2 vTarget,
 
 // ****************************************************************
 // 
-void cCrashManager::ClearCrashes(const coreBool bAnimated)
+void CCrashManager::ClearCrashes(const coreBool bAnimated)
 {
     for(coreUintW i = 0u; i < CRASH_OBJECTS; ++i)
     {
-        cLodObject& oObject = m_aObject[i];
+        CLodObject& oObject = m_aObject[i];
 
         if(oObject.IsEnabled(CORE_OBJECT_ENABLE_ALL))
         {
             // 
-            cCrashManager::__DisableObject(&oObject, bAnimated);
+            CCrashManager::__DisableObject(&oObject, bAnimated);
             m_iActiveObjects -= 1u;
         }
     }
@@ -199,22 +199,22 @@ void cCrashManager::ClearCrashes(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCrashManager::__EnableObject(cLodObject* OUTPUT pObject)
+void CCrashManager::__EnableObject(CLodObject* OUTPUT pObject)
 {
     ASSERT(!pObject->IsEnabled(CORE_OBJECT_ENABLE_ALL))
 
     // 
     pObject->SetEnabled(CORE_OBJECT_ENABLE_ALL);
-    cShadow::GetGlobalContainer()->BindObject(pObject);
+    CShadow::GetGlobalContainer()->BindObject(pObject);
 }
 
-void cCrashManager::__DisableObject(cLodObject* OUTPUT pObject, const coreBool bAnimated)
+void CCrashManager::__DisableObject(CLodObject* OUTPUT pObject, const coreBool bAnimated)
 {
     ASSERT(pObject->IsEnabled(CORE_OBJECT_ENABLE_ALL))
 
     // 
     pObject->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
-    cShadow::GetGlobalContainer()->UnbindObject(pObject);
+    CShadow::GetGlobalContainer()->UnbindObject(pObject);
 
     // 
     pObject->DefineModelHigh(NULL);

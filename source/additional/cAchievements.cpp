@@ -318,7 +318,7 @@ void InitLeaderboards()
 
 // ****************************************************************
 // 
-static void FillBaseScoreData(sScoreData* pData)
+static void FillBaseScoreData(SScoreData* pData)
 {
     ASSERT(pData)
 
@@ -328,7 +328,7 @@ static void FillBaseScoreData(sScoreData* pData)
 
 // ****************************************************************
 // 
-static void DeletePack(cSave::sScorePack* pPack)
+static void DeletePack(CSave::SScorePack* pPack)
 {
     const coreUint16 iReplayID = pPack->oData.iReplayID;
 
@@ -356,7 +356,7 @@ static void DeletePack(cSave::sScorePack* pPack)
             {
                 if((*it)->iID == iReplayID)
                 {
-                    cSave::sReplayPack* pReplay = (*it);   // # copy out of iterator
+                    CSave::SReplayPack* pReplay = (*it);   // # copy out of iterator
 
                     g_pSave->GetReplayQueue()->erase(it);
                     SAFE_DELETE_ARRAY(pReplay->pData)
@@ -380,7 +380,7 @@ static void QueueReplay(coreUint16* OUTPUT piReplayID, coreByte** OUTPUT ppRepla
     ASSERT(!(*piReplayID))
 
     // 
-    cSave::sReplayPack* pPack = MANAGED_NEW(cSave::sReplayPack);
+    CSave::SReplayPack* pPack = MANAGED_NEW(CSave::SReplayPack);
 
     // ...
 
@@ -395,17 +395,17 @@ static void QueueReplay(coreUint16* OUTPUT piReplayID, coreByte** OUTPUT ppRepla
 
 // ****************************************************************
 // 
-static void QueueScore(const coreUint8 iMissionIndex, const coreUint8 iSegmentIndex, const coreUint32 iScore, const coreBool bPure, const sScoreData& oData)
+static void QueueScore(const coreUint8 iMissionIndex, const coreUint8 iSegmentIndex, const coreUint32 iScore, const coreBool bPure, const SScoreData& oData)
 {
     // 
-    cSave::sScorePack* pPack = MANAGED_NEW(cSave::sScorePack);
+    CSave::SScorePack* pPack = MANAGED_NEW(CSave::SScorePack);
 
     // ...
 
     // 
     FOR_EACH(it, *g_pSave->GetScoreQueue())
     {
-        cSave::sScorePack* pCur = (*it);
+        CSave::SScorePack* pCur = (*it);
 
         if(((pCur->iStatus == 0u) || (pCur->iStatus == 2u) || (pCur->iStatus == 4u)) &&
            (pCur->iType         == pPack->iType)         &&
@@ -428,19 +428,19 @@ static void QueueScore(const coreUint8 iMissionIndex, const coreUint8 iSegmentIn
 
 // ****************************************************************
 // 
-static void QueueTime(const coreUint8 iMissionIndex, const coreUint8 iSegmentIndex, const coreUint32 iTimeShifted, const coreBool bPure, const sScoreData& oData)
+static void QueueTime(const coreUint8 iMissionIndex, const coreUint8 iSegmentIndex, const coreUint32 iTimeShifted, const coreBool bPure, const SScoreData& oData)
 {
 #if 0   // # disable time leaderboards
 
     // 
-    cSave::sScorePack* pPack = MANAGED_NEW(cSave::sScorePack);
+    CSave::SScorePack* pPack = MANAGED_NEW(CSave::SScorePack);
 
     // ...
 
     // 
     FOR_EACH(it, *g_pSave->GetScoreQueue())
     {
-        cSave::sScorePack* pCur = (*it);
+        CSave::SScorePack* pCur = (*it);
 
         if(((pCur->iStatus == 0u) || (pCur->iStatus == 2u) || (pCur->iStatus == 4u)) &&
            (pCur->iType         == pPack->iType)         &&
@@ -465,7 +465,7 @@ static void QueueTime(const coreUint8 iMissionIndex, const coreUint8 iSegmentInd
 
 // ****************************************************************
 // 
-static coreBool IsPure(const sScoreData& oData)
+static coreBool IsPure(const SScoreData& oData)
 {
     return (oData.iConfigGameSpeed    == SCORE_PURE_GAMESPEED)    &&
            (oData.iConfigBackRotation == SCORE_PURE_BACKROTATION) &&
@@ -485,7 +485,7 @@ void UploadLeaderboardsArcade(const coreUint32 iScore, const coreUint32 iTimeShi
     ASSERT(STATIC_ISVALID(g_pGame))
 
     // 
-    sScoreData oData = {};
+    SScoreData oData = {};
     FillBaseScoreData(&oData);
 
     // ...
@@ -541,7 +541,7 @@ void UploadLeaderboardsMission(const coreUintW iMissionIndex, const coreUint32 i
     ASSERT(iMissionIndex < SCORE_MISSIONS)
 
     // 
-    sScoreData oData = {};
+    SScoreData oData = {};
     FillBaseScoreData(&oData);
 
     // ...
@@ -598,7 +598,7 @@ void UploadLeaderboardsSegment(const coreUintW iMissionIndex, const coreUintW iS
     ASSERT(iSegmentIndex < SCORE_SEGMENTS)
 
     // 
-    sScoreData oData = {};
+    SScoreData oData = {};
     FillBaseScoreData(&oData);
 
     // ...
@@ -665,7 +665,7 @@ void CheckLeaderboards()
 
     // ...
 
-    std::sort(g_pSave->GetScoreQueue()->begin(), g_pSave->GetScoreQueue()->end(), [](const cSave::sScorePack* A, const cSave::sScorePack* B)
+    std::sort(g_pSave->GetScoreQueue()->begin(), g_pSave->GetScoreQueue()->end(), [](const CSave::SScorePack* A, const CSave::SScorePack* B)
     {
         // pure before any
         if( HAS_BIT(A->iType, 7u) && !HAS_BIT(B->iType, 7u)) return true;
@@ -690,7 +690,7 @@ void CheckLeaderboards()
 
     FOR_EACH(it, *g_pSave->GetScoreQueue())
     {
-        cSave::sScorePack* pCur = (*it);
+        CSave::SScorePack* pCur = (*it);
 
         const coreBool bHasReplay = (pCur->oData.iReplayID != 0u);
 
@@ -750,21 +750,21 @@ void CheckLeaderboards()
 
 // ****************************************************************
 // 
-const sScoreData* GetScoreData(const corePlatformScore* pScore)
+const SScoreData* GetScoreData(const corePlatformScore* pScore)
 {
-    static sScoreData s_Static;
+    static SScoreData s_Static;
 
     if(!pScore->iDataSize)
     {
-        std::memset(&s_Static, 0, sizeof(sScoreData));
+        std::memset(&s_Static, 0, sizeof(SScoreData));
         return &s_Static;
     }
 
-    const sScoreData* pData = r_cast<const sScoreData*>(pScore->aData);
+    const SScoreData* pData = r_cast<const SScoreData*>(pScore->aData);
 
     if(pData->iVersion <= 2u)
     {
-        std::memcpy (&s_Static, pData, sizeof(sScoreData));
+        std::memcpy (&s_Static, pData, sizeof(SScoreData));
         std::memmove(&s_Static.iSystemOs,      r_cast<coreByte*>(&s_Static) + 34u, sizeof(coreUint8)  * 3u);
         std::memmove( s_Static.aiScoreMission, r_cast<coreByte*>(&s_Static) + 40u, sizeof(coreUint32) * SCORE_MISSIONS);
 

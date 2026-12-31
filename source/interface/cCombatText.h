@@ -30,7 +30,7 @@
 
 #define COMBAT_MARKERS (8u)
 
-enum eCombatType : coreUint8
+enum ECombatType : coreUint8
 {
     COMBAT_TYPE_SCORE = 0u,
     COMBAT_TYPE_EXTRA,
@@ -44,29 +44,29 @@ enum eCombatType : coreUint8
 
 // ****************************************************************
 // combat text class
-class cCombatText final
+class CCombatText final
 {
 private:
-    cGuiLabel m_aLabel[COMBAT_LABELS];            // label objects to display combat text
+    UGuiLabel m_aLabel[COMBAT_LABELS];            // label objects to display combat text
     coreFlow  m_afTime[COMBAT_LABELS];            // animation timers
     coreUint8 m_aiType[COMBAT_LABELS];            // 
 
-    cGuiLabel* m_apOrder[COMBAT_LABELS];          // 
+    UGuiLabel* m_apOrder[COMBAT_LABELS];          // 
     coreUint8  m_iOrderNum;                       // 
 
-    cGuiLabel  m_aMarker      [COMBAT_MARKERS];   // 
-    cGuiObject m_aMarkerBack  [COMBAT_MARKERS];   // 
+    UGuiLabel  m_aMarker      [COMBAT_MARKERS];   // 
+    UGuiObject m_aMarkerBack  [COMBAT_MARKERS];   // 
     coreFlow   m_afMarkerAlpha[COMBAT_MARKERS];   // 
     coreUint16 m_iMarkerCover;                    // 
     coreUint16 m_iMarkerState;                    // 
 
-    cGuiObject m_BadgeIcon;                       // 
-    cGuiObject m_BadgeBack;                       // 
-    cGuiLabel  m_BadgeLabel;                      // 
+    UGuiObject m_BadgeIcon;                       // 
+    UGuiObject m_BadgeBack;                       // 
+    UGuiLabel  m_BadgeLabel;                      // 
     coreFlow   m_fBadgeTime;                      // 
 
-    cGuiObject m_TrophyIcon;                      // 
-    cGuiObject m_TrophyBack;                      // 
+    UGuiObject m_TrophyIcon;                      // 
+    UGuiObject m_TrophyBack;                      // 
     coreFlow   m_fTrophyTime;                     // 
 
     coreUint8 m_iLastScore;                       // 
@@ -79,9 +79,9 @@ private:
 
 
 public:
-    cCombatText()noexcept;
+    CCombatText()noexcept;
 
-    DISABLE_COPY(cCombatText)
+    DISABLE_COPY(CCombatText)
 
     // render and move the combat text
     void Render();
@@ -117,8 +117,8 @@ private:
     void __DrawLabel(const coreChar* pcText, const coreVector3 vPosition, const coreBool bBig, const coreVector3 vColor, const coreUint8 iType);
 
     // 
-    void __AddOrder   (cGuiLabel* pLabel);
-    void __RemoveOrder(cGuiLabel* pLabel);
+    void __AddOrder   (UGuiLabel* pLabel);
+    void __RemoveOrder(UGuiLabel* pLabel);
 
     // 
     static coreVector2 __TransformPosition(const coreVector3 vPosition);

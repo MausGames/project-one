@@ -55,7 +55,7 @@ Tesla
 
 // ****************************************************************
 // update the weapon
-coreBool cWeapon::Update(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
+coreBool IWeapon::Update(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
 {
     ASSERT(m_pOwner)
     STATIC_ASSERT(WEAPON_MODES <= BITSOF(iShootStatus))
@@ -99,13 +99,13 @@ coreBool cWeapon::Update(const coreUint8 iShootStatus, const coreFloat fShootSpe
 
 // ****************************************************************
 // 
-void cWeapon::Render()
+void IWeapon::Render()
 {
     // 
     this->__RenderOwn();
 }
 
-void cWeapon::RenderAfter()
+void IWeapon::RenderAfter()
 {
     // 
     this->__RenderAfterOwn();
@@ -114,7 +114,7 @@ void cWeapon::RenderAfter()
 
 // ****************************************************************
 // 
-void cWeapon::Move()
+void IWeapon::Move()
 {
     // 
     this->__MoveOwn();
@@ -123,7 +123,7 @@ void cWeapon::Move()
 
 // ****************************************************************
 // 
-void cWeapon::Prefetch()
+void IWeapon::Prefetch()
 {
     // 
     this->__PrefetchOwn();
@@ -132,16 +132,16 @@ void cWeapon::Prefetch()
 
 // ****************************************************************
 // 
-coreBool cWeapon::_IsOwnerDarkShading()const
+coreBool IWeapon::_IsOwnerDarkShading()const
 {
     // 
-    return true;//(g_pGame->GetCurMission()->GetID() != cIntroMission::ID);//m_pOwner->IsDarkShading();
+    return true;//(g_pGame->GetCurMission()->GetID() != CIntroMission::ID);//m_pOwner->IsDarkShading();
 }
 
 
 // ****************************************************************
 // 
-coreBool cWeapon::_IsOwnerRainbow()const
+coreBool IWeapon::_IsOwnerRainbow()const
 {
     return g_pGame->GetRainbow();
 }
@@ -149,7 +149,7 @@ coreBool cWeapon::_IsOwnerRainbow()const
 
 // ****************************************************************
 // 
-coreVector3 cWeapon::_GetEnergyColor()const
+coreVector3 IWeapon::_GetEnergyColor()const
 {
     return m_pOwner->GetEnergyColor();
 }
@@ -157,7 +157,7 @@ coreVector3 cWeapon::_GetEnergyColor()const
 
 // ****************************************************************
 // 
-void cWeapon::_TrackBullet()
+void IWeapon::_TrackBullet()
 {
     // 
     m_pOwner->GetDataTable()->EditCounterTotal  ()->iBulletsShot += 1u;
@@ -174,7 +174,7 @@ void cWeapon::_TrackBullet()
 
 // ****************************************************************
 // constructor
-cRayWeapon::cRayWeapon()noexcept
+CRayWeapon::CRayWeapon()noexcept
 : m_fMuzzleTime  (0.0f)
 , m_fMuzzleAnim  (0.0f)
 , m_fMuzzleScale (0.0f)
@@ -199,7 +199,7 @@ cRayWeapon::cRayWeapon()noexcept
 
 // ****************************************************************
 // 
-cRayWeapon::~cRayWeapon()
+CRayWeapon::~CRayWeapon()
 {
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aMuzzle); ++i)
         g_pGlow->UnbindObject(&m_aMuzzle[i]);
@@ -208,7 +208,7 @@ cRayWeapon::~cRayWeapon()
 
 // ****************************************************************
 // 
-void cRayWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
+void CRayWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
 {
     //if(iShootStatus) m_fVolume.UpdateMin1(0.2f);
     //            else m_fVolume = 0.0f;
@@ -224,7 +224,7 @@ void cRayWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShoo
 
 // ****************************************************************
 // 
-void cRayWeapon::__TriggerOwn(const coreUint8 iMode)
+void CRayWeapon::__TriggerOwn(const coreUint8 iMode)
 {
     // 
     const coreVector2 vPos = m_pOwner->GetPosition ().xy();
@@ -240,7 +240,7 @@ void cRayWeapon::__TriggerOwn(const coreUint8 iMode)
         if(m_CooldownTimer.GetStatus()) return;
 
         // 
-        this->_MakeWhite(g_pGame->GetBulletManagerPlayer()->AddBullet<cRayBullet>(4 * iSign, 6.0f, m_pOwner, vPos, vDir))->ChangeScale(1.3f);
+        this->_MakeWhite(g_pGame->GetBulletManagerPlayer()->AddBullet<CRayBullet>(4 * iSign, 6.0f, m_pOwner, vPos, vDir))->ChangeScale(1.3f);
 
         // 
         m_CooldownTimer.SetValue(-1.1f);
@@ -250,10 +250,10 @@ void cRayWeapon::__TriggerOwn(const coreUint8 iMode)
     else if(iMode == 1u)
     {
         // 
-        g_pGame->GetBulletManagerPlayer()->AddBullet<cRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir.Rotated45());
-        g_pGame->GetBulletManagerPlayer()->AddBullet<cRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir.Rotated90());
-        g_pGame->GetBulletManagerPlayer()->AddBullet<cRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir.Rotated90());
-        g_pGame->GetBulletManagerPlayer()->AddBullet<cRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir.Rotated135());
+        g_pGame->GetBulletManagerPlayer()->AddBullet<CRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir.Rotated45());
+        g_pGame->GetBulletManagerPlayer()->AddBullet<CRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir.Rotated90());
+        g_pGame->GetBulletManagerPlayer()->AddBullet<CRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir.Rotated90());
+        g_pGame->GetBulletManagerPlayer()->AddBullet<CRocketBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir.Rotated135());
 
         // 
         //if(m_pRocketSound.IsUsable()) m_pRocketSound->PlayPosition(NULL, 1.0f, 1.0f, false, SOUND_EFFECT, m_pOwner->GetPosition());
@@ -266,8 +266,8 @@ void cRayWeapon::__TriggerOwn(const coreUint8 iMode)
         {
             const coreVector2 vDir2 = coreVector2::Direction(0.25f * PI * I_TO_F(i));
 
-            g_pGame->GetBulletManagerPlayer()->AddBullet<cMineBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir2);
-            g_pGame->GetBulletManagerPlayer()->AddBullet<cMineBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir2);
+            g_pGame->GetBulletManagerPlayer()->AddBullet<CMineBullet>(6 * iSign, 1.0f, m_pOwner, vPos,  vDir2);
+            g_pGame->GetBulletManagerPlayer()->AddBullet<CMineBullet>(6 * iSign, 1.0f, m_pOwner, vPos, -vDir2);
         }
 
         // 
@@ -278,7 +278,7 @@ void cRayWeapon::__TriggerOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // 
-void cRayWeapon::__ReleaseOwn(const coreUint8 iMode)
+void CRayWeapon::__ReleaseOwn(const coreUint8 iMode)
 {
     if(m_iBurst == 1u) m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
     
@@ -289,7 +289,7 @@ void cRayWeapon::__ReleaseOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // shoot with the ray weapon
-void cRayWeapon::__ShootOwn()
+void CRayWeapon::__ShootOwn()
 {
     m_fMuzzleTime = 1.0f;
     
@@ -301,10 +301,10 @@ void cRayWeapon::__ShootOwn()
     // 
     const coreInt32 iSign = m_pOwner->HasStatus(PLAYER_STATUS_HEALER) ? -1 : 1;
     
-    cBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
+    CBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
     
     
-    const coreVector2 vOffset = vDir * (cRayBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
+    const coreVector2 vOffset = vDir * (CRayBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
     // 
     if(!m_iBurst)
@@ -312,7 +312,7 @@ void cRayWeapon::__ShootOwn()
         m_iBurst = 1u;
 
         // (# bit less, as it basically merges upcoming damage) 
-        this->_MakeWhite(pManager->AddBullet<cRayBullet>(5 * iSign, cRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.4f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CRayBullet>(5 * iSign, CRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.4f)->ChangeHeight(m_pOwner->GetPosition().z);
 
         // 
         m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
@@ -325,9 +325,9 @@ void cRayWeapon::__ShootOwn()
         m_iBurst = 2u;
 
         // 
-        this->_MakeWhite(pManager->AddBullet<cRayBullet>(1 * iSign, cRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset + vTan*1.55f, vDir))->ChangeScale(1.1f)->ChangeHeight(m_pOwner->GetPosition().z);
-        this->_MakeWhite(pManager->AddBullet<cRayBullet>(1 * iSign, cRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset - vTan*1.55f, vDir))->ChangeScale(1.1f)->ChangeHeight(m_pOwner->GetPosition().z);
-        //this->_MakeWhite(pManager->AddBullet<cRayBullet>(2 * iSign, 6.0f, m_pOwner, vPos, vDir))->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CRayBullet>(1 * iSign, CRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset + vTan*1.55f, vDir))->ChangeScale(1.1f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CRayBullet>(1 * iSign, CRayBullet::ConfigSpeed(), m_pOwner, vPos + vOffset - vTan*1.55f, vDir))->ChangeScale(1.1f)->ChangeHeight(m_pOwner->GetPosition().z);
+        //this->_MakeWhite(pManager->AddBullet<CRayBullet>(2 * iSign, 6.0f, m_pOwner, vPos, vDir))->ChangeHeight(m_pOwner->GetPosition().z);
 
         // play bullet sound-effect
         g_pSpecialEffects->PlaySound(m_pOwner->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_RAY);
@@ -337,7 +337,7 @@ void cRayWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cRayWeapon::__RenderOwn()
+void CRayWeapon::__RenderOwn()
 {
     // 
     for(coreUintW i = 0u; i < ARRAY_SIZE(m_aMuzzle); ++i)
@@ -349,7 +349,7 @@ void cRayWeapon::__RenderOwn()
 
 // ****************************************************************
 // 
-void cRayWeapon::__MoveOwn()
+void CRayWeapon::__MoveOwn()
 {
     const coreFloat fShootSpeed = m_pOwner->GetShootSpeed();
     
@@ -385,15 +385,15 @@ void cRayWeapon::__MoveOwn()
 
 // ****************************************************************
 // 
-void cRayWeapon::__PrefetchOwn()
+void CRayWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cRayBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CRayBullet>();
 }
 
 
 // ****************************************************************
 // constructor
-cPulseWeapon::cPulseWeapon()noexcept
+CPulseWeapon::CPulseWeapon()noexcept
 : m_fCharge      (0.0f)
 , m_iShotType    (0u)
 , m_fMuzzleTime  (0.0f)
@@ -437,7 +437,7 @@ cPulseWeapon::cPulseWeapon()noexcept
 
 // ****************************************************************
 // 
-cPulseWeapon::~cPulseWeapon()
+CPulseWeapon::~CPulseWeapon()
 {
     // 
     g_pGlow->UnbindObject(&m_Charge);
@@ -448,7 +448,7 @@ cPulseWeapon::~cPulseWeapon()
 
 // ****************************************************************
 // 
-void cPulseWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
+void CPulseWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fShootSpeed)
 {
 
     const coreFloat fFactor = m_CooldownTimer.GetSpeed() / WEAPON_PULSE_CHARGE / 3.0f;
@@ -467,7 +467,7 @@ void cPulseWeapon::__UpdateOwn(const coreUint8 iShootStatus, const coreFloat fSh
 
 // ****************************************************************
 // 
-void cPulseWeapon::__ReleaseOwn(const coreUint8 iMode)
+void CPulseWeapon::__ReleaseOwn(const coreUint8 iMode)
 {
     if(m_iBurst == 1u) m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
     
@@ -478,7 +478,7 @@ void cPulseWeapon::__ReleaseOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // shoot with the pulse weapon
-void cPulseWeapon::__ShootOwn()
+void CPulseWeapon::__ShootOwn()
 {
 
     // 
@@ -488,9 +488,9 @@ void cPulseWeapon::__ShootOwn()
     // 
     const coreInt32 iSign = m_pOwner->HasStatus(PLAYER_STATUS_HEALER) ? -1 : 1;
     
-    cBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
+    CBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
     
-    const coreVector2 vOffset = vDir * (cPulseBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
+    const coreVector2 vOffset = vDir * (CPulseBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
 
     
@@ -512,13 +512,13 @@ void cPulseWeapon::__ShootOwn()
         for(coreUintW i = 12u - iCount; i < 12u; ++i)
         {
             const coreVector2 vPart = MapToAxis(coreVector2::Direction((I_TO_F(aiAngle[i]) - 6.0f) * (0.03f*PI)), vDir);
-            const coreFloat fSpeed = cPulseBullet::ConfigSpeed() * (1.0f - 0.05f * ABS(I_TO_F(aiAngle[i]) - 6.0f));
+            const coreFloat fSpeed = CPulseBullet::ConfigSpeed() * (1.0f - 0.05f * ABS(I_TO_F(aiAngle[i]) - 6.0f));
             
-            this->_MakeWhite(pManager->AddBullet<cPulseBullet>(2 * iSign, fSpeed, m_pOwner, vPos + vOffset, vPart))->ChangeScale(1.6f)->ChangeHeight(m_pOwner->GetPosition().z);
+            this->_MakeWhite(pManager->AddBullet<CPulseBullet>(2 * iSign, fSpeed, m_pOwner, vPos + vOffset, vPart))->ChangeScale(1.6f)->ChangeHeight(m_pOwner->GetPosition().z);
         }
 
         //  
-        this->_MakeWhite(pManager->AddBullet<cPulseBullet>(((iCount == 12u) ? 3 : 2) * iSign, cPulseBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.8f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CPulseBullet>(((iCount == 12u) ? 3 : 2) * iSign, CPulseBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.8f)->ChangeHeight(m_pOwner->GetPosition().z);
         
         m_iShotType = 0u;
     }
@@ -531,7 +531,7 @@ void cPulseWeapon::__ShootOwn()
         const coreVector2 vTan = vDir.Rotated90();
         const coreVector2 vNewDir = (vDir + vTan * ((m_iShotType < 3u) ? (1.0f * I_TO_F(m_iShotType - 1u)) : 0.0f) * 0.05f).Normalized();
 
-        this->_MakeWhite(pManager->AddBullet<cPulseBullet>(2 * iSign, cPulseBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vNewDir))->ChangeScale(1.8f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CPulseBullet>(2 * iSign, CPulseBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vNewDir))->ChangeScale(1.8f)->ChangeHeight(m_pOwner->GetPosition().z);
     }
 
     // 
@@ -547,7 +547,7 @@ void cPulseWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cPulseWeapon::__RenderOwn()
+void CPulseWeapon::__RenderOwn()
 {
     // 
     m_Muzzle.Render();
@@ -556,7 +556,7 @@ void cPulseWeapon::__RenderOwn()
 
 // ****************************************************************
 // 
-void cPulseWeapon::__RenderAfterOwn()
+void CPulseWeapon::__RenderAfterOwn()
 {
     // 
     m_Charge.Render();
@@ -569,7 +569,7 @@ void cPulseWeapon::__RenderAfterOwn()
 
 // ****************************************************************
 // 
-void cPulseWeapon::__MoveOwn()
+void CPulseWeapon::__MoveOwn()
 {
     const coreFloat fShootSpeed = m_pOwner->GetShootSpeed();
     const coreFloat fAnimSpeed  = m_pOwner->GetAnimSpeed();
@@ -628,15 +628,15 @@ void cPulseWeapon::__MoveOwn()
 
 // ****************************************************************
 // 
-void cPulseWeapon::__PrefetchOwn()
+void CPulseWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cPulseBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CPulseBullet>();
 }
 
 
 // ****************************************************************
 // constructor
-cWaveWeapon::cWaveWeapon()noexcept
+CWaveWeapon::CWaveWeapon()noexcept
 {
     // set base fire-rate
     m_CooldownTimer.SetSpeed(16.0f);
@@ -645,7 +645,7 @@ cWaveWeapon::cWaveWeapon()noexcept
 
 // ****************************************************************
 // 
-void cWaveWeapon::__ReleaseOwn(const coreUint8 iMode)
+void CWaveWeapon::__ReleaseOwn(const coreUint8 iMode)
 {
     if(m_iBurst == 1u) m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
     
@@ -656,7 +656,7 @@ void cWaveWeapon::__ReleaseOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // shoot with the wave weapon
-void cWaveWeapon::__ShootOwn()
+void CWaveWeapon::__ShootOwn()
 {
     // 
     const coreVector2 vPos = m_pOwner->GetPosition ().xy();
@@ -665,20 +665,20 @@ void cWaveWeapon::__ShootOwn()
     // 
     const coreInt32 iSign = m_pOwner->HasStatus(PLAYER_STATUS_HEALER) ? -1 : 1;
     
-    cBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
+    CBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
     
-    const coreVector2 vOffset = vDir * (cSurgeBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
+    const coreVector2 vOffset = vDir * (CSurgeBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
     if(!m_iBurst)
     {
         m_iBurst = 1u;
 
-        this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(3 * iSign, cSurgeBullet::ConfigSpeed() * 1.1f, m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.6f)->ChangeHeight(m_pOwner->GetPosition().z)->ChangeCollisionModifier(coreVector3(0.8f * (1.0f/1.6f),1.0f,2.0f));
-        this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed() * 1.0f, m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(3 * iSign, CSurgeBullet::ConfigSpeed() * 1.1f, m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.6f)->ChangeHeight(m_pOwner->GetPosition().z)->ChangeCollisionModifier(coreVector3(0.8f * (1.0f/1.6f),1.0f,2.0f));
+        this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed() * 1.0f, m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
 
         if(!m_pOwner->HasStatus(PLAYER_STATUS_WEAK_BACK))
         {
-            this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed() * 1.0f, m_pOwner, vPos - vOffset, -vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
+            this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed() * 1.0f, m_pOwner, vPos - vOffset, -vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
         }
 
         // 
@@ -691,18 +691,18 @@ void cWaveWeapon::__ShootOwn()
         // 
         if(m_pOwner->HasStatus(PLAYER_STATUS_WEAK_BACK))
         {
-            //this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
+            //this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
             for(coreUintW i = 0u; i < 2u; ++i)
             {
                 const coreVector2 vPart = MapToAxis(coreVector2::Direction((I_TO_F(i) - 0.5f) * (0.2f*PI)), vDir);
 
-                this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vPart))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
+                this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vPart))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
             }
         }
         else
         {
-            this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
-            this->_MakeWhite(pManager->AddBullet<cSurgeBullet>(2 * iSign, cSurgeBullet::ConfigSpeed(), m_pOwner, vPos - vOffset, -vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
+            this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed(), m_pOwner, vPos + vOffset,  vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
+            this->_MakeWhite(pManager->AddBullet<CSurgeBullet>(2 * iSign, CSurgeBullet::ConfigSpeed(), m_pOwner, vPos - vOffset, -vDir))->ChangeScale(1.2f)->ChangeHeight(m_pOwner->GetPosition().z);
         }
     }
 
@@ -713,15 +713,15 @@ void cWaveWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cWaveWeapon::__PrefetchOwn()
+void CWaveWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cSurgeBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CSurgeBullet>();
 }
 
 
 // ****************************************************************
 // constructor
-cTeslaWeapon::cTeslaWeapon()noexcept
+CTeslaWeapon::CTeslaWeapon()noexcept
 : m_iStrikeType   (0)
 , m_fStrikeOffset (0.0f)
 {
@@ -732,19 +732,19 @@ cTeslaWeapon::cTeslaWeapon()noexcept
 
 // ****************************************************************
 // 
-void cTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
+void CTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
 {
     //if(iMode != 1u) return;
 
     const coreObject3D* apStrikeEmitter[WEAPON_TESLA_TARGETS];
-    cEnemy*             apStrikeTarget [WEAPON_TESLA_TARGETS];
+    IEnemy*             apStrikeTarget [WEAPON_TESLA_TARGETS];
     coreUintW           iNum = 0u;
 
     coreList<const coreObject3D*> apNode;
 
     // 
     apNode.reserve(16u);
-    g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cTeslaBullet>([&](const cTeslaBullet* pBullet)
+    g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CTeslaBullet>([&](const CTeslaBullet* pBullet)
     {
         if(pBullet->GetOwner() == m_pOwner)
             apNode.push_back(pBullet);
@@ -760,7 +760,7 @@ void cTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
         const coreObject3D* pObject = (*it);
 
         // 
-        g_pGame->GetEnemyManager()->ForEachEnemy([&](cEnemy* OUTPUT pEnemy)
+        g_pGame->GetEnemyManager()->ForEachEnemy([&](IEnemy* OUTPUT pEnemy)
         {
             // 
             if(iNum == WEAPON_TESLA_TARGETS)
@@ -820,7 +820,7 @@ void cTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
         for(coreUintW i = 0u; i < iNum; ++i)
         {
             const coreObject3D* pEmitter = apStrikeEmitter[i];
-            cEnemy*             pTarget  = apStrikeTarget [i];
+            IEnemy*             pTarget  = apStrikeTarget [i];
 
             // 
             const coreVector2 vPosFrom = pEmitter->GetPosition().xy();
@@ -843,7 +843,7 @@ void cTeslaWeapon::__TriggerOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // 
-void cTeslaWeapon::__ReleaseOwn(const coreUint8 iMode)
+void CTeslaWeapon::__ReleaseOwn(const coreUint8 iMode)
 {
     if(m_iBurst == 1u) m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
     
@@ -854,18 +854,18 @@ void cTeslaWeapon::__ReleaseOwn(const coreUint8 iMode)
 
 // ****************************************************************
 // shoot with the tesla weapon
-void cTeslaWeapon::__ShootOwn()
+void CTeslaWeapon::__ShootOwn()
 {
     return;
     coreUintW iCount = 0u;
     
-    const auto nCountFunc = [&](const cTeslaBullet* pBullet)
+    const auto nCountFunc = [&](const CTeslaBullet* pBullet)
     {
         if((pBullet->GetOwner() == m_pOwner) && g_pForeground->IsVisibleObject(pBullet))
             iCount += 1u;
     };
-    g_pGame->GetBulletManagerPlayer   ()->ForEachBulletTyped<cTeslaBullet>(nCountFunc);
-    g_pGame->GetBulletManagerPlayerTop()->ForEachBulletTyped<cTeslaBullet>(nCountFunc);
+    g_pGame->GetBulletManagerPlayer   ()->ForEachBulletTyped<CTeslaBullet>(nCountFunc);
+    g_pGame->GetBulletManagerPlayerTop()->ForEachBulletTyped<CTeslaBullet>(nCountFunc);
     
     // TODO 1: reset cooldown
     if(iCount >= 3u) return;
@@ -879,16 +879,16 @@ void cTeslaWeapon::__ShootOwn()
     // 
     const coreInt32 iSign = m_pOwner->HasStatus(PLAYER_STATUS_HEALER) ? -1 : 1;
     
-    cBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
+    CBulletManager* pManager = m_pOwner->HasStatus(PLAYER_STATUS_TOP) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
     
-    const coreVector2 vOffset = vDir * (cTeslaBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
+    const coreVector2 vOffset = vDir * (CTeslaBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
     if(!m_iBurst)
     {
         m_iBurst = 1u;
 
         // 
-        this->_MakeWhite(pManager->AddBullet<cTeslaBullet>(3 * iSign, cTeslaBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CTeslaBullet>(3 * iSign, CTeslaBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
 
         // 
        // m_CooldownTimer.SetValue(m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) - 1.0f);
@@ -898,7 +898,7 @@ void cTeslaWeapon::__ShootOwn()
         m_iBurst = 2u;
 
         // 
-        this->_MakeWhite(pManager->AddBullet<cTeslaBullet>(3 * iSign, cTeslaBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
+        this->_MakeWhite(pManager->AddBullet<CTeslaBullet>(3 * iSign, CTeslaBullet::ConfigSpeed(), m_pOwner, vPos + vOffset, vDir))->ChangeScale(1.0f)->ChangeHeight(m_pOwner->GetPosition().z);
     }
 
     // play bullet sound-effect
@@ -908,15 +908,15 @@ void cTeslaWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cTeslaWeapon::__PrefetchOwn()
+void CTeslaWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cTeslaBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CTeslaBullet>();
 }
 
 
 // ****************************************************************
 // constructor
-cEnemyWeapon::cEnemyWeapon()noexcept
+CEnemyWeapon::CEnemyWeapon()noexcept
 {
     // set base fire-rate
     m_CooldownTimer.SetSpeed(10.0f);
@@ -925,7 +925,7 @@ cEnemyWeapon::cEnemyWeapon()noexcept
 
 // ****************************************************************
 // shoot with the enemy weapon
-void cEnemyWeapon::__ShootOwn()
+void CEnemyWeapon::__ShootOwn()
 {
     // 
     const coreVector2 vPos  = m_pOwner->GetPosition ().xy();
@@ -938,7 +938,7 @@ void cEnemyWeapon::__ShootOwn()
 
         const coreVector2 vOffset = vDir * (4.0f * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
-        this->_MakeWhite(g_pGame->GetBulletManagerPlayer()->AddBullet<cViewBullet>(1, 4.0f, m_pOwner, vPos + vOffset, vDir))->ChangeSize(1.5f);
+        this->_MakeWhite(g_pGame->GetBulletManagerPlayer()->AddBullet<CViewBullet>(1, 4.0f, m_pOwner, vPos + vOffset, vDir))->ChangeSize(1.5f);
     }
 
     // play bullet sound-effect
@@ -948,15 +948,15 @@ void cEnemyWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cEnemyWeapon::__PrefetchOwn()
+void CEnemyWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cViewBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CViewBullet>();
 }
 
 
 // ****************************************************************
 // constructor
-cFinalWeapon::cFinalWeapon()noexcept
+CFinalWeapon::CFinalWeapon()noexcept
 {
     // set base fire-rate
     m_CooldownTimer.SetSpeed(20.0f);
@@ -965,7 +965,7 @@ cFinalWeapon::cFinalWeapon()noexcept
 
 // ****************************************************************
 // shoot with the final weapon
-void cFinalWeapon::__ShootOwn()
+void CFinalWeapon::__ShootOwn()
 {
     // 
     const coreVector2 vPos = m_pOwner->GetPosition ().xy();
@@ -973,16 +973,16 @@ void cFinalWeapon::__ShootOwn()
     //const coreVector2 vTan = vDir.Rotated90();
 
     // 
-    cBulletManager* pManager = ((vDir.y <= 0.0f) && m_pOwner->GetTilt()) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
+    CBulletManager* pManager = ((vDir.y <= 0.0f) && m_pOwner->GetTilt()) ? g_pGame->GetBulletManagerPlayerTop() : g_pGame->GetBulletManagerPlayer();
     
     const coreMatrix3 mTiltMat  = coreMatrix4::RotationX(m_pOwner->GetTilt()).m123();
     const coreVector3 vRealDir  = coreVector3(vDir, 0.0f) * mTiltMat;
     //const coreVector3 vRealTan  = coreVector3(vTan, 0.0f) * mTiltMat;
     
-    const coreVector3 vOffset = vRealDir * (cFinalBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
+    const coreVector3 vOffset = vRealDir * (CFinalBullet::ConfigSpeed() * BULLET_SPEED_FACTOR * m_CooldownTimer.GetValue(CORE_TIMER_GET_NORMAL) * RCP(m_CooldownTimer.GetSpeed() * m_pOwner->GetShootSpeed()));
 
 
-    this->_MakeWhite(pManager->AddBullet<cFinalBullet>(2, cFinalBullet::ConfigSpeed(), m_pOwner, vPos, vDir))->ChangeScale(1.5f)->SetTiltProperties(m_pOwner->GetPosition() + vOffset, vRealDir)->ChangeHeight(m_pOwner->GetPosition().z);
+    this->_MakeWhite(pManager->AddBullet<CFinalBullet>(2, CFinalBullet::ConfigSpeed(), m_pOwner, vPos, vDir))->ChangeScale(1.5f)->SetTiltProperties(m_pOwner->GetPosition() + vOffset, vRealDir)->ChangeHeight(m_pOwner->GetPosition().z);
 
     // play bullet sound-effect
     g_pSpecialEffects->PlaySound(m_pOwner->GetPosition(), 1.0f, 1.0f, SOUND_WEAPON_RAY);
@@ -991,7 +991,7 @@ void cFinalWeapon::__ShootOwn()
 
 // ****************************************************************
 // 
-void cFinalWeapon::__PrefetchOwn()
+void CFinalWeapon::__PrefetchOwn()
 {
-    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<cFinalBullet>();
+    g_pGame->GetBulletManagerPlayer()->PrefetchBullet<CFinalBullet>();
 }

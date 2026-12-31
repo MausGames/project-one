@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cMuscusMission::cMuscusMission()noexcept
+CMuscusMission::CMuscusMission()noexcept
 : m_Generate       (MUSCUS_GENERATES)
 , m_GenerateWave   (MUSCUS_GENERATES)
 , m_afGenerateTime {}
@@ -148,7 +148,7 @@ cMuscusMission::cMuscusMission()noexcept
 
 // ****************************************************************
 // destructor
-cMuscusMission::~cMuscusMission()
+CMuscusMission::~CMuscusMission()
 {
     // 
     g_pGlow->UnbindList(&m_Generate);
@@ -166,7 +166,7 @@ cMuscusMission::~cMuscusMission()
 
 // ****************************************************************
 // 
-void cMuscusMission::EnableGenerate(const coreUintW iIndex)
+void CMuscusMission::EnableGenerate(const coreUintW iIndex)
 {
     ASSERT(iIndex < MUSCUS_GENERATES)
     coreObject3D* pGenerate = (*m_Generate    .List())[iIndex];
@@ -195,7 +195,7 @@ void cMuscusMission::EnableGenerate(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cMuscusMission::DisableGenerate(const coreUintW iIndex, const coreBool bAnimated)
+void CMuscusMission::DisableGenerate(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < MUSCUS_GENERATES)
     coreObject3D* pGenerate = (*m_Generate    .List())[iIndex];
@@ -221,7 +221,7 @@ void cMuscusMission::DisableGenerate(const coreUintW iIndex, const coreBool bAni
 
 // ****************************************************************
 // 
-void cMuscusMission::EnablePearl(const coreUintW iIndex)
+void CMuscusMission::EnablePearl(const coreUintW iIndex)
 {
     ASSERT(iIndex < MUSCUS_PEARLS)
     coreObject3D* pPearl = (*m_Pearl    .List())[iIndex];
@@ -250,7 +250,7 @@ void cMuscusMission::EnablePearl(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cMuscusMission::DisablePearl(const coreUintW iIndex, const coreBool bAnimated)
+void CMuscusMission::DisablePearl(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < MUSCUS_PEARLS)
     coreObject3D* pPearl = (*m_Pearl    .List())[iIndex];
@@ -276,7 +276,7 @@ void cMuscusMission::DisablePearl(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cMuscusMission::EnableZombie(const coreUintW iIndex)
+void CMuscusMission::EnableZombie(const coreUintW iIndex)
 {
     ASSERT(iIndex < MUSCUS_ZOMBIES)
     coreObject3D& oZombie = m_aZombie[iIndex];
@@ -292,7 +292,7 @@ void cMuscusMission::EnableZombie(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cMuscusMission::DisableZombie(const coreUintW iIndex, const coreBool bAnimated)
+void CMuscusMission::DisableZombie(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < MUSCUS_ZOMBIES)
     coreObject3D& oZombie = m_aZombie[iIndex];
@@ -311,7 +311,7 @@ void cMuscusMission::DisableZombie(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cMuscusMission::EnableSun()
+void CMuscusMission::EnableSun()
 {
     // 
     WARN_IF(m_Sun.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableSun(false);
@@ -334,7 +334,7 @@ void cMuscusMission::EnableSun()
 
 // ****************************************************************
 // 
-void cMuscusMission::DisableSun(const coreBool bAnimated)
+void CMuscusMission::DisableSun(const coreBool bAnimated)
 {
     // 
     if(!m_Sun.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -355,7 +355,7 @@ void cMuscusMission::DisableSun(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cMuscusMission::StartDiamond(const coreUintW iIndex)
+void CMuscusMission::StartDiamond(const coreUintW iIndex)
 {
     WARN_IF(m_iDiamondIndex != UINT8_MAX) this->EndDiamond(false);
 
@@ -380,7 +380,7 @@ void cMuscusMission::StartDiamond(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cMuscusMission::EndDiamond(const coreBool bAnimated)
+void CMuscusMission::EndDiamond(const coreBool bAnimated)
 {
     if(m_iDiamondIndex == UINT8_MAX) return;
 
@@ -404,7 +404,7 @@ void cMuscusMission::EndDiamond(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-coreFloat cMuscusMission::RetrievePearlPitch()
+coreFloat CMuscusMission::RetrievePearlPitch()
 {
     constexpr coreFloat afTable[] = {0.9f, 0.95f, 1.0f, 1.05f, 1.1f};
 
@@ -419,7 +419,7 @@ coreFloat cMuscusMission::RetrievePearlPitch()
 
 // ****************************************************************
 // 
-void cMuscusMission::StrikeAttack(const coreUintW iIndex, cPlayer* pPlayer, const cShip* pTarget)
+void CMuscusMission::StrikeAttack(const coreUintW iIndex, CPlayer* pPlayer, const IShip* pTarget)
 {
     ASSERT(iIndex < MUSCUS_PEARLS)
     const coreObject3D* pPearl = (*m_Pearl.List())[iIndex];
@@ -452,7 +452,7 @@ void cMuscusMission::StrikeAttack(const coreUintW iIndex, cPlayer* pPlayer, cons
 
 // ****************************************************************
 // 
-void cMuscusMission::__RenderOwnBottom()
+void CMuscusMission::__RenderOwnBottom()
 {
     DEPTH_PUSH
 
@@ -464,7 +464,7 @@ void cMuscusMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cMuscusMission::__RenderOwnOver()
+void CMuscusMission::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -500,7 +500,7 @@ void cMuscusMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cMuscusMission::__RenderOwnTop()
+void CMuscusMission::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -519,7 +519,7 @@ void cMuscusMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cMuscusMission::__MoveOwnAfter()
+void CMuscusMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -576,7 +576,7 @@ void cMuscusMission::__MoveOwnAfter()
         if(HAS_BIT(m_iGenerateTest, i))
         {
             // 
-            cPlayer::TestCollision(this->IsGenerateDiamond(i) ? PLAYER_TEST_ALL : PLAYER_TEST_NORMAL, pGenerate, [&](cPlayer* OUTPUT pPlayer, const coreObject3D* pGenerate, const coreVector3 vIntersection, const coreBool bFirstHit)
+            CPlayer::TestCollision(this->IsGenerateDiamond(i) ? PLAYER_TEST_ALL : PLAYER_TEST_NORMAL, pGenerate, [&](CPlayer* OUTPUT pPlayer, const coreObject3D* pGenerate, const coreVector3 vIntersection, const coreBool bFirstHit)
             {
                 if(!bFirstHit) return;
 

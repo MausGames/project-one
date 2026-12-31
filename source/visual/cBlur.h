@@ -15,7 +15,7 @@
 
 // ****************************************************************
 // blur aggregation class
-class cBlur final : public coreResourceRelation
+class CBlur final : public coreResourceRelation
 {
 private:
     coreFrameBuffer m_aFrameBuffer[2];   // blur frame buffers (reduced resolution)
@@ -28,9 +28,9 @@ private:
 
 
 public:
-    cBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept;
+    CBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept;
 
-    DISABLE_COPY(cBlur)
+    DISABLE_COPY(CBlur)
 
     // start and end blur aggregation
     void Start();

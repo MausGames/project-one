@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cAterMission::cAterMission()noexcept
+CAterMission::CAterMission()noexcept
 : m_pInnerMission (NULL)
 , m_iNextID       (-1)
 , m_bTurfState    (false)
@@ -23,13 +23,13 @@ cAterMission::cAterMission()noexcept
     m_apBoss[1] = &m_Eigengrau;
 
     // 
-    this->LoadInnerMission(cNoMission::ID);
+    this->LoadInnerMission(CNoMission::ID);
 }
 
 
 // ****************************************************************
 // destructor
-cAterMission::~cAterMission()
+CAterMission::~CAterMission()
 {
     // 
     SAFE_DELETE(m_pInnerMission)
@@ -38,7 +38,7 @@ cAterMission::~cAterMission()
 
 // ****************************************************************
 // 
-void cAterMission::RequestInnerMission(const coreInt32 iID)
+void CAterMission::RequestInnerMission(const coreInt32 iID)
 {
     ASSERT(m_iNextID == -1)
     m_iNextID = iID;
@@ -47,23 +47,23 @@ void cAterMission::RequestInnerMission(const coreInt32 iID)
 
 // ****************************************************************
 // 
-void cAterMission::LoadInnerMission(const coreInt32 iID)
+void CAterMission::LoadInnerMission(const coreInt32 iID)
 {
     // hold old mission (to keep resources valid)
-    const cMission* pOldMission = m_pInnerMission;
+    const IMission* pOldMission = m_pInnerMission;
 
     // create new mission
     switch(iID)
     {
     default: UNREACHABLE
-    case cNoMission     ::ID: m_pInnerMission = new cNoMission     (); break;
-    case cViridoMission ::ID: m_pInnerMission = new cViridoMission (); break;
-    case cNevoMission   ::ID: m_pInnerMission = new cNevoMission   (); break;
-    case cHarenaMission ::ID: m_pInnerMission = new cHarenaMission (); break;
-    case cRutilusMission::ID: m_pInnerMission = new cRutilusMission(); break;
-    case cGeluMission   ::ID: m_pInnerMission = new cGeluMission   (); break;
-    case cCalorMission  ::ID: m_pInnerMission = new cCalorMission  (); break;
-    case cMuscusMission ::ID: m_pInnerMission = new cMuscusMission (); break;
+    case CNoMission     ::ID: m_pInnerMission = new CNoMission     (); break;
+    case CViridoMission ::ID: m_pInnerMission = new CViridoMission (); break;
+    case CNevoMission   ::ID: m_pInnerMission = new CNevoMission   (); break;
+    case CHarenaMission ::ID: m_pInnerMission = new CHarenaMission (); break;
+    case CRutilusMission::ID: m_pInnerMission = new CRutilusMission(); break;
+    case CGeluMission   ::ID: m_pInnerMission = new CGeluMission   (); break;
+    case CCalorMission  ::ID: m_pInnerMission = new CCalorMission  (); break;
+    case CMuscusMission ::ID: m_pInnerMission = new CMuscusMission (); break;
     }
 
     // delete possible old mission
@@ -75,23 +75,23 @@ void cAterMission::LoadInnerMission(const coreInt32 iID)
 
 // ****************************************************************
 // 
-void cAterMission::TransformPlayers()
+void CAterMission::TransformPlayers()
 {
-    cPlayer* pPlayer = g_pGame->GetPlayer(0u);
+    CPlayer* pPlayer = g_pGame->GetPlayer(0u);
 
     // 
     pPlayer->Configure  (PLAYER_SHIP_P1);
-    pPlayer->EquipWeapon(0u, cFinalWeapon::ID);
+    pPlayer->EquipWeapon(0u, CFinalWeapon::ID);
     pPlayer->EquipShield(0);
     pPlayer->SetScale   (1.5f / PLAYER_SIZE_FACTOR);
     pPlayer->AddStatus  (PLAYER_STATUS_KEEP_RANGE);
 
     if(g_pGame->IsMulti())
     {
-        cPlayer* pOther = g_pGame->GetPlayer(1u);
+        CPlayer* pOther = g_pGame->GetPlayer(1u);
 
         // 
-        pOther->EquipWeapon(0u, cFinalWeapon::ID);
+        pOther->EquipWeapon(0u, CFinalWeapon::ID);
         pOther->EquipShield(0);
         pOther->SetScale   (1.5f / PLAYER_SIZE_FACTOR);
         pOther->AddStatus  (PLAYER_STATUS_KEEP_RANGE);
@@ -109,7 +109,7 @@ void cAterMission::TransformPlayers()
 
 // ****************************************************************
 // 
-void cAterMission::__RenderOwnBottom()
+void CAterMission::__RenderOwnBottom()
 {
     if(m_pInnerMission) m_pInnerMission->RenderBottom();
 
@@ -124,7 +124,7 @@ void cAterMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cAterMission::__RenderOwnUnder()
+void CAterMission::__RenderOwnUnder()
 {
     if(m_pInnerMission) m_pInnerMission->RenderUnder();
 }
@@ -132,7 +132,7 @@ void cAterMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cAterMission::__RenderOwnOver()
+void CAterMission::__RenderOwnOver()
 {
     if(m_pInnerMission) m_pInnerMission->RenderOver();
 }
@@ -140,7 +140,7 @@ void cAterMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cAterMission::__RenderOwnTop()
+void CAterMission::__RenderOwnTop()
 {
     if(m_pInnerMission) m_pInnerMission->RenderTop();
 }
@@ -148,7 +148,7 @@ void cAterMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cAterMission::__MoveOwnAlways()
+void CAterMission::__MoveOwnAlways()
 {
     if(m_pInnerMission) m_pInnerMission->MoveAlways();
 }
@@ -156,7 +156,7 @@ void cAterMission::__MoveOwnAlways()
 
 // ****************************************************************
 // 
-void cAterMission::__MoveOwnBefore()
+void CAterMission::__MoveOwnBefore()
 {
     if(m_pInnerMission) m_pInnerMission->MoveBefore();
 }
@@ -164,7 +164,7 @@ void cAterMission::__MoveOwnBefore()
 
 // ****************************************************************
 // 
-void cAterMission::__MoveOwnMiddle()
+void CAterMission::__MoveOwnMiddle()
 {
     if(m_pInnerMission) m_pInnerMission->MoveMiddle();
 }
@@ -172,7 +172,7 @@ void cAterMission::__MoveOwnMiddle()
 
 // ****************************************************************
 // 
-void cAterMission::__MoveOwnAfter()
+void CAterMission::__MoveOwnAfter()
 {
     if(m_pInnerMission) m_pInnerMission->MoveAfter();
 
@@ -186,15 +186,15 @@ void cAterMission::__MoveOwnAfter()
     {
         const coreFloat fOld = m_Turf.CalcPercent();
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([this](const cBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([this](const IBullet* pBullet)
         {
             m_Turf.DrawPoint(pBullet->GetPosition().xy() + 0.5f * pBullet->GetFlyMove(), 4.0f, SNOW_TYPE_ADD);
             m_Turf.DrawPoint(pBullet->GetPosition().xy(),                                4.0f, SNOW_TYPE_ADD);
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBullet([this](const cBullet* pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBullet([this](const IBullet* pBullet)
         {
-            if(pBullet->GetID() != cRayBullet::ID) return;
+            if(pBullet->GetID() != CRayBullet::ID) return;
 
             m_Turf.DrawPoint(pBullet->GetPosition().xy() + 0.5f * pBullet->GetFlyMove(), 4.0f, SNOW_TYPE_REMOVE);
             m_Turf.DrawPoint(pBullet->GetPosition().xy(),                                4.0f, SNOW_TYPE_REMOVE);

@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cQuaternionBoss::cQuaternionBoss()noexcept
+CQuaternionBoss::CQuaternionBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cQuaternionBoss::cQuaternionBoss()noexcept
 
 // ****************************************************************
 // destructor
-cQuaternionBoss::~cQuaternionBoss()
+CQuaternionBoss::~CQuaternionBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cQuaternionBoss::~cQuaternionBoss()
 
 // ****************************************************************
 // 
-void cQuaternionBoss::__MoveOwn()
+void CQuaternionBoss::__MoveOwn()
 {
 
 }

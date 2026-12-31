@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cBlur::cBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept
+CBlur::CBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const coreFloat fAttenuation)noexcept
 : m_fScale       (fScale)
 , m_fAttenuation (fAttenuation)
 {
@@ -38,7 +38,7 @@ cBlur::cBlur(const coreTextureSpec oTextureSpec, const coreFloat fScale, const c
 
 // ****************************************************************
 // start blur aggregation
-void cBlur::Start()
+void CBlur::Start()
 {
     // draw into first blur stage
     m_aFrameBuffer[0].StartDraw();
@@ -47,7 +47,7 @@ void cBlur::Start()
 
 // ****************************************************************
 // end blur aggregation
-void cBlur::End()
+void CBlur::End()
 {
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_BLEND);
@@ -79,7 +79,7 @@ void cBlur::End()
 
 // ****************************************************************
 // reset with the resource manager
-void cBlur::__Reset(const coreResourceReset eInit)
+void CBlur::__Reset(const coreResourceReset eInit)
 {
     if(eInit)
     {

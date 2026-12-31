@@ -66,7 +66,7 @@
 
 //STATIC_ASSERT(PLAYER_INTERRUPT > (1.0f / PLAYER_ROLL_SPEED))
 
-enum ePlayerStatus : coreUint32
+enum EPlayerStatus : coreUint32
 {
     PLAYER_STATUS_DEAD           = 0x0001u,   // completely removed from the game
     PLAYER_STATUS_SHIELDED       = 0x0002u,   // 
@@ -89,7 +89,7 @@ enum ePlayerStatus : coreUint32
     PLAYER_STATUS_NO_INPUT_ALL   = PLAYER_STATUS_NO_INPUT_MOVE | PLAYER_STATUS_NO_INPUT_SHOOT | PLAYER_STATUS_NO_INPUT_ROLL | PLAYER_STATUS_NO_INPUT_TURN | PLAYER_STATUS_NO_INPUT_RAPID
 };
 
-enum ePlayerTest : coreUint8
+enum EPlayerTest : coreUint8
 {
     PLAYER_TEST_NORMAL = 0x01u,   // 
     PLAYER_TEST_ROLL   = 0x02u,   // 
@@ -97,16 +97,16 @@ enum ePlayerTest : coreUint8
     PLAYER_TEST_IGNORE = 0x08u,   // 
     PLAYER_TEST_ALL    = PLAYER_TEST_NORMAL | PLAYER_TEST_ROLL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE
 };
-ENABLE_BITWISE(ePlayerTest)
+ENABLE_BITWISE(EPlayerTest)
 
 
 // ****************************************************************
 // player entity class
-class cPlayer final : public cShip
+class CPlayer final : public IShip
 {
 private:
     // 
-    struct sRayData final
+    struct SRayData final
     {
         coreUint32  iFrame;       // 
         coreVector2 vPosition;    // 
@@ -115,9 +115,9 @@ private:
 
 
 private:
-    cWeapon* m_apWeapon[PLAYER_EQUIP_WEAPONS];                // main weapon objects (bullet factories, should never be NULL)
+    IWeapon* m_apWeapon[PLAYER_EQUIP_WEAPONS];                // main weapon objects (bullet factories, should never be NULL)
 
-    const sGameInput* m_pInput;                               // pointer to associated input set (should never be NULL)
+    const SGameInput* m_pInput;                               // pointer to associated input set (should never be NULL)
     coreVector4       m_vArea;                                // 
 
     coreVector2 m_vForce;                                     // 
@@ -146,8 +146,8 @@ private:
     coreProtect<coreInt32> m_iCurShield;                      // 
     coreProtect<coreInt32> m_iPreShield;                      // 
 
-    cDataTable  m_DataTable;                                  // 
-    cScoreTable m_ScoreTable;                                 // 
+    CDataTable  m_DataTable;                                  // 
+    CScoreTable m_ScoreTable;                                 // 
 
     coreProgramPtr m_pNormalProgram;                          // 
     coreProgramPtr m_pDarkProgram;                            // 
@@ -182,17 +182,17 @@ private:
     coreObject3D m_Exhaust;                                   // 
 
     coreMap<const coreObject3D*, coreUint32> m_aiCollision;   // 
-    coreMap<const coreObject3D*, sRayData>   m_aRayData;      // 
+    coreMap<const coreObject3D*, SRayData>   m_aRayData;      // 
     
     coreBool m_bWasDamaged;
     coreBool m_bGiveUp;
 
 
 public:
-    cPlayer()noexcept;
-    ~cPlayer()final;
+    CPlayer()noexcept;
+    ~CPlayer()final;
 
-    DISABLE_COPY(cPlayer)
+    DISABLE_COPY(CPlayer)
 
     // configure the player
     void Configure   (const coreUintW iShipType);
@@ -247,7 +247,7 @@ public:
     inline coreBool IsFeeling    ()const {return (m_fFeelTime   >  PLAYER_NO_FEEL);}
     inline coreBool IsIgnoring   ()const {return (m_fIgnoreTime >  PLAYER_NO_IGNORE);}
     inline coreBool IsDarkShading()const {return (this->GetProgram().GetHandle() == m_pDarkProgram.GetHandle());}
-    inline coreBool IsEnemyLook  ()const {return (m_apWeapon[0]->GetID() == cEnemyWeapon::ID);}
+    inline coreBool IsEnemyLook  ()const {return (m_apWeapon[0]->GetID() == CEnemyWeapon::ID);}
 
     // 
     void EnableRange   ();
@@ -290,12 +290,12 @@ public:
     coreFloat   CalcMoveSpeed()const;
 
     // 
-    inline cWeapon*     GetWeapon    (const coreUintW iIndex)const {ASSERT((iIndex < PLAYER_EQUIP_WEAPONS) && m_apWeapon[iIndex]) return m_apWeapon[iIndex];}
-    inline cDataTable*  GetDataTable ()                            {return &m_DataTable;}
-    inline cScoreTable* GetScoreTable()                            {return &m_ScoreTable;}
+    inline IWeapon*     GetWeapon    (const coreUintW iIndex)const {ASSERT((iIndex < PLAYER_EQUIP_WEAPONS) && m_apWeapon[iIndex]) return m_apWeapon[iIndex];}
+    inline CDataTable*  GetDataTable ()                            {return &m_DataTable;}
+    inline CScoreTable* GetScoreTable()                            {return &m_ScoreTable;}
 
     // set object properties
-    inline void SetInput       (const sGameInput* pInput)        {m_pInput      = pInput;}
+    inline void SetInput       (const SGameInput* pInput)        {m_pInput      = pInput;}
     inline void SetArea        (const coreVector4 vArea)         {m_vArea       = vArea; ASSERT(vArea.xy() < vArea.zw())}
     inline void SetForce       (const coreVector2 vForce)        {m_vForce      = vForce;}
     inline void SetScale       (const coreFloat   fScale)        {m_fScale      = fScale;}
@@ -311,7 +311,7 @@ public:
     inline void SetCurShieldPct(const coreFloat   fCurShieldPct) {m_iCurShield = F_TO_SI(fCurShieldPct * I_TO_F(m_iMaxShield)); ASSERT((fCurShieldPct >= 0.0f) && (fCurShieldPct <= 1.0f))}
 
     // get object properties
-    inline const sGameInput*  GetInput       ()const {ASSERT(m_pInput) return m_pInput;}
+    inline const SGameInput*  GetInput       ()const {ASSERT(m_pInput) return m_pInput;}
     inline const coreVector4& GetArea        ()const {return m_vArea;}
     inline const coreVector2& GetForce       ()const {return m_vForce;}
     inline const coreFloat&   GetScale       ()const {return m_fScale;}
@@ -328,9 +328,9 @@ public:
     inline       coreFloat    GetPreShieldPct()const {return I_TO_F(m_iPreShield) / I_TO_F(m_iMaxShield);}   // # normal division
     
     // 
-    template <typename F> static FORCE_INLINE void TestCollision(const ePlayerTest eTest, const coreInt32 iType,                                                          F&& nCallback);   // [](cPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
-    template <typename F> static FORCE_INLINE void TestCollision(const ePlayerTest eTest, coreObject3D* OUTPUT pObject,                                                   F&& nCallback);   // [](cPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
-    template <typename F> static FORCE_INLINE void TestCollision(const ePlayerTest eTest, const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, F&& nCallback);   // [](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount,     const coreBool bFirstHit) -> void
+    template <typename F> static FORCE_INLINE void TestCollision(const EPlayerTest eTest, const coreInt32 iType,                                                          F&& nCallback);   // [](CPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> static FORCE_INLINE void TestCollision(const EPlayerTest eTest, coreObject3D* OUTPUT pObject,                                                   F&& nCallback);   // [](CPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> static FORCE_INLINE void TestCollision(const EPlayerTest eTest, const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, F&& nCallback);   // [](CPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount,     const coreBool bFirstHit) -> void
     
 
     void SetPosition (const coreVector3 vPosition);    // # non-virtual override
@@ -343,24 +343,24 @@ public:
 private:
     // 
     coreBool __NewCollision(const coreObject3D* pObject);
-    sRayData __NewRayData  (const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef);
+    SRayData __NewRayData  (const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef);
     void     __UpdateCollisions();
 
     // 
-    coreBool __CheckPlayerTest(const ePlayerTest eTest)const;
+    coreBool __CheckPlayerTest(const EPlayerTest eTest)const;
 
     // hide default functions
-    using cShip::ReachedHealth;
-    using cShip::ReachedHealthPct;
+    using IShip::ReachedHealth;
+    using IShip::ReachedHealthPct;
 };
 
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cPlayer::TestCollision(const ePlayerTest eTest, const coreInt32 iType, F&& nCallback)
+template <typename F> FORCE_INLINE void CPlayer::TestCollision(const EPlayerTest eTest, const coreInt32 iType, F&& nCallback)
 {
     // 
-    Core::Manager::Object->TestCollision(TYPE_PLAYER, iType, [&](cPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
+    Core::Manager::Object->TestCollision(TYPE_PLAYER, iType, [&](CPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
         if(pPlayer->__CheckPlayerTest(eTest))
@@ -379,10 +379,10 @@ template <typename F> FORCE_INLINE void cPlayer::TestCollision(const ePlayerTest
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cPlayer::TestCollision(const ePlayerTest eTest, coreObject3D* OUTPUT pObject, F&& nCallback)
+template <typename F> FORCE_INLINE void CPlayer::TestCollision(const EPlayerTest eTest, coreObject3D* OUTPUT pObject, F&& nCallback)
 {
     // 
-    Core::Manager::Object->TestCollision(TYPE_PLAYER, pObject, [&](cPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
+    Core::Manager::Object->TestCollision(TYPE_PLAYER, pObject, [&](CPlayer* OUTPUT pPlayer, coreObject3D* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         // 
         if(pPlayer->__CheckPlayerTest(eTest))
@@ -401,14 +401,14 @@ template <typename F> FORCE_INLINE void cPlayer::TestCollision(const ePlayerTest
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cPlayer::TestCollision(const ePlayerTest eTest, const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, F&& nCallback)
+template <typename F> FORCE_INLINE void CPlayer::TestCollision(const EPlayerTest eTest, const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, F&& nCallback)
 {
     // 
     const coreList<coreObject3D*>& apPlayerList = Core::Manager::Object->GetObjectList(TYPE_PLAYER);
     FOR_EACH(it, apPlayerList)
     {
         // 
-        cPlayer* pPlayer = d_cast<cPlayer*>(*it);
+        CPlayer* pPlayer = d_cast<CPlayer*>(*it);
         if(pPlayer && pPlayer->__CheckPlayerTest(eTest))
         {
             // 

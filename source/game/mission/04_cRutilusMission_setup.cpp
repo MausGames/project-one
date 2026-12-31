@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Rutilus mission
-void cRutilusMission::__SetupOwn()
+void CRutilusMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cRutilusMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cSpaceBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CSpaceBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -122,7 +122,7 @@ void cRutilusMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 110u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 110u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -131,7 +131,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cStarEnemy, 5u)
+        STAGE_ADD_SQUAD(pSquad2, CStarEnemy, 5u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -203,7 +203,7 @@ void cRutilusMission::__SetupOwn()
             g_pEnvironment->GetBackground()->SetGroundDensity(0u, 0.25f * STEP(1.0f, 24.0f, I_TO_F(m_iStageSub)));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_GREEN);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -442,7 +442,7 @@ void cRutilusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = StepRotated90(j);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(2.4f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(2.4f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_GREEN);
@@ -516,7 +516,7 @@ void cRutilusMission::__SetupOwn()
             });
         }
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pBullet)
         {
             if(SameDirection90(pBullet->GetFlyDir(), bRotated ? coreVector2(0.0f,1.0f) : coreVector2(-1.0f,0.0f)))
             {
@@ -529,8 +529,8 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
     });
 
     // ################################################################
@@ -621,7 +621,7 @@ void cRutilusMission::__SetupOwn()
             pPath4->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 116u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 116u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -631,7 +631,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCoreEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad2, CCoreEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -715,7 +715,7 @@ void cRutilusMission::__SetupOwn()
             g_pEnvironment->GetBackground()->SetGroundDensity(0u, 0.25f + 0.25f * STEP(1.0f, 22.0f, I_TO_F(m_iStageSub)));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
 
         if(STAGE_BEGINNING)
         {
@@ -861,7 +861,7 @@ void cRutilusMission::__SetupOwn()
 
         if(m_iStageSub == 21u)
         {
-            g_pGame->GetBulletManagerPlayer()->ForEachBullet([](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerPlayer()->ForEachBullet([](IBullet* OUTPUT pBullet)
             {
                 pBullet->AddStatus(BULLET_STATUS_IMMORTAL);
                 if(pBullet->GetFlyTime() >= 3.0f) pBullet->Deactivate(false);
@@ -869,7 +869,7 @@ void cRutilusMission::__SetupOwn()
         }
         else if(m_iStageSub == 22u)
         {
-            g_pGame->GetBulletManagerPlayer()->ForEachBullet([](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerPlayer()->ForEachBullet([](IBullet* OUTPUT pBullet)
             {
                 pBullet->RemoveStatus(BULLET_STATUS_IMMORTAL);
             });
@@ -898,11 +898,11 @@ void cRutilusMission::__SetupOwn()
             if(fCapsDelay < fCapsAnimation)
             {
                 // # delay by one frame
-                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_Capsule, [&](cBullet* OUTPUT pBullet, const coreObject3D* pCapsule, const coreVector3 vIntersection, const coreBool bFirstHit)
+                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_Capsule, [&](IBullet* OUTPUT pBullet, const coreObject3D* pCapsule, const coreVector3 vIntersection, const coreBool bFirstHit)
                 {
                     if(fCapsDelay < fCapsAnimation)
                     {
-                        d_cast<cPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
+                        d_cast<CPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
 
                         pBullet->Deactivate(true, vIntersection.xy());
 
@@ -932,7 +932,7 @@ void cRutilusMission::__SetupOwn()
 
         if(!GetCurBackRotation())
         {
-            d_cast<cSpaceBackground*>(g_pEnvironment->GetBackground())->SetCoverDir(g_pPostProcessing->GetDirectionGame());
+            d_cast<CSpaceBackground*>(g_pEnvironment->GetBackground())->SetCoverDir(g_pPostProcessing->GetDirectionGame());
         }
 
         if(fRotationValue != fRotationValueOld)
@@ -1114,7 +1114,7 @@ void cRutilusMission::__SetupOwn()
                 const coreVector2 vDir = pEnemy->AimAtPlayerDual((i >= 100u && i < 116u) ? 1u : (((i / 4u) + ((i >= 20u && i < 68u) ? 1u : 0u)) % 2u)).Normalized();
                 const coreVector2 vTan = vDir.Rotated90() * NEG(s_iTick % 2u);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.0f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.0f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_MAGENTA);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1125,7 +1125,7 @@ void cRutilusMission::__SetupOwn()
 
         STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
         {
-            cEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
+            IEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
 
             if(pEnemy->ReachedDeath())
             {
@@ -1146,8 +1146,8 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -1158,7 +1158,7 @@ void cRutilusMission::__SetupOwn()
 
         g_pGame->SetVisibleCheck(true);
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([](cBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([](IBullet* OUTPUT pBullet)
         {
             pBullet->RemoveStatus(BULLET_STATUS_IMMORTAL);
         });
@@ -1226,7 +1226,7 @@ void cRutilusMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 41u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 41u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1260,7 +1260,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCoreEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad2, CCoreEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1317,7 +1317,7 @@ void cRutilusMission::__SetupOwn()
             g_pEnvironment->GetBackground()->SetGroundDensity(0u, 0.5f + 0.25f * STEP(1.0f, 24.0f, I_TO_F(m_iStageSub)));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
 
         if(STAGE_BEGINNING)
         {
@@ -1403,7 +1403,7 @@ void cRutilusMission::__SetupOwn()
                 const coreVector2 vPos   = m_Safe.GetPosition().xy();
                 const coreFloat   fLenSq = POW2(m_Safe.GetSize().x);
 
-                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                 {
                     if((pBullet->GetPosition().xy() - vPos).LengthSq() < fLenSq) pBullet->Deactivate(true);
                 });
@@ -1532,7 +1532,7 @@ void cRutilusMission::__SetupOwn()
                             const coreVector2 vPos = pEnemy->GetPosition().xy();
                             const coreVector2 vDir = pEnemy->AimAtPlayerDual(i % 2u).Normalized();
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
 
                             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 1u, COLOR_ENERGY_ORANGE);
                             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1553,9 +1553,9 @@ void cRutilusMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = pEnemy->AimAtPlayerDual(i % 2u).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir *  2.0f * 0.9f, vDir)->ChangeSize(1.4f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir * -1.0f * 0.9f, vDir)->ChangeSize(1.4f * 0.9f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir * -4.0f * 0.9f, vDir)->ChangeSize(1.4f * 0.9f * 0.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir *  2.0f * 0.9f, vDir)->ChangeSize(1.4f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir * -1.0f * 0.9f, vDir)->ChangeSize(1.4f * 0.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(4, 4.0f * fEasy, pEnemy, vPos + vDir * -4.0f * 0.9f, vDir)->ChangeSize(1.4f * 0.9f * 0.9f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 5u, COLOR_ENERGY_ORANGE);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1576,7 +1576,7 @@ void cRutilusMission::__SetupOwn()
                         {
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iNum - 1u) * 0.5f) * 4.0f) + fBase);
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.4f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_ORANGE);
@@ -1589,7 +1589,7 @@ void cRutilusMission::__SetupOwn()
 
             if(pEnemy->ReachedDeath())
             {
-                const cPlayer* pPlayer = pEnemy->LastAttacker();
+                const CPlayer* pPlayer = pEnemy->LastAttacker();
                 if(pPlayer->GetMoveSpeed() >= 1.0f)
                 {
                     iFastKills += 1u;
@@ -1607,7 +1607,7 @@ void cRutilusMission::__SetupOwn()
 
         STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
         {
-            cEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
+            IEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
 
             if(pEnemy->ReachedDeath())
             {
@@ -1672,7 +1672,7 @@ void cRutilusMission::__SetupOwn()
 
                 const coreVector2 vPlayerPos = pPlayer->GetPosition().xy();
 
-                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](const cBullet* pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](const IBullet* pBullet)
                 {
                     const coreVector2 vDiff = vPlayerPos - pBullet->GetPosition().xy();
                     if(vDiff.LengthSq() < POW2(5.0f)) bGraze = true;
@@ -1697,8 +1697,8 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
     });
 
     // ################################################################
@@ -1745,7 +1745,7 @@ void cRutilusMission::__SetupOwn()
     // TASK: fly multiple times around the helper
     // ACHIEVEMENT: never hit yourself
     // TODO 1: hardmode: gravitation also influences player (and enemies ?)
-    // TODO 1: gravitation should work equally with all bullet types (use base speed, from cWeapon, or rather bullet, I have to save it anyway for length changes) [RP]
+    // TODO 1: gravitation should work equally with all bullet types (use base speed, from CWeapon, or rather bullet, I have to save it anyway for length changes) [RP]
     // TODO 1: distortion for waves ?
     // TODO 1: improve player bullet curve shape, with special vertex shader and different bullet entities
     STAGE_MAIN({TAKE_ALWAYS, 3u})
@@ -1769,7 +1769,7 @@ void cRutilusMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 108u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 108u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1778,7 +1778,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCoreEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad2, CCoreEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1828,7 +1828,7 @@ void cRutilusMission::__SetupOwn()
             g_pEnvironment->GetBackground()->SetGroundDensity(0u, 0.75f + 0.25f * STEP(1.0f, 11.0f, I_TO_F(m_iStageSub)));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_RED);
 
         if(STAGE_BEGINNING)
         {
@@ -2103,7 +2103,7 @@ void cRutilusMission::__SetupOwn()
                 pEnemy->DefaultMovePath(pPath2, vFactor, vOffset * vFactor, fLifeTime);
             }
 
-            const cPlayer* pPlayer;
+            const CPlayer* pPlayer;
                  if(i < 24u) pPlayer = pEnemy->NearestPlayerSide();
             else if(i < 48u) pPlayer = pEnemy->NearestPlayerSideRev();
             else if(i < 60u) pPlayer = pEnemy->NearestPlayerDual(((i - 48u) / 3u) % 2u);
@@ -2134,7 +2134,7 @@ void cRutilusMission::__SetupOwn()
                     const coreVector2 vPos =  vStart;
                     const coreVector2 vDir = (vTarget - vPos).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_YELLOW);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2146,7 +2146,7 @@ void cRutilusMission::__SetupOwn()
 
         STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
         {
-            cEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
+            IEnemy* pParent = pSquad1->GetEnemy(iCoreIndex);
 
             if(pEnemy->ReachedDeath())
             {
@@ -2163,9 +2163,9 @@ void cRutilusMission::__SetupOwn()
             pParent->AddStatus(ENEMY_STATUS_GHOST | ENEMY_STATUS_HIDDEN);
         });
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pBullet)
         {
-            cPlayer* pPlayer = d_cast<cPlayer*>(pBullet->GetOwner());
+            CPlayer* pPlayer = d_cast<CPlayer*>(pBullet->GetOwner());
 
             const coreVector2 vDiff = pPlayer->GetPosition().xy() - pBullet->GetPosition().xy();
             if(!vDiff.IsNull() && SameDirection90(vDiff.Normalized(), pBullet->GetFlyDir()))
@@ -2184,8 +2184,8 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
     });
 
     // ################################################################
@@ -2246,7 +2246,7 @@ void cRutilusMission::__SetupOwn()
         constexpr coreUintW iLeftover   = 2u;
         constexpr coreFloat fBaseScale  = 1.5f;
 
-        STAGE_ADD_SQUAD(pSquad1, cMeteorEnemy, iNumMeteors)
+        STAGE_ADD_SQUAD(pSquad1, CMeteorEnemy, iNumMeteors)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2257,7 +2257,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cScoutEnemy, iNumAdds2)
+        STAGE_ADD_SQUAD(pSquad2, CScoutEnemy, iNumAdds2)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2267,7 +2267,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad3, cArrowEnemy, iNumAdds3)
+        STAGE_ADD_SQUAD(pSquad3, CArrowEnemy, iNumAdds3)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad3, pEnemy, i)
             {
@@ -2277,7 +2277,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad4, cCoreEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad4, CCoreEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad4, pEnemy, i)
             {
@@ -2313,7 +2313,7 @@ void cRutilusMission::__SetupOwn()
                 if(++iCurMeteorIndex >= iNumMeteors) iCurMeteorIndex = 1u;
                 if(!iType) iCurMeteorIndex = 0u;
 
-                cEnemy* pNewEnemy = pSquad1->GetEnemy(iCurMeteorIndex);
+                IEnemy* pNewEnemy = pSquad1->GetEnemy(iCurMeteorIndex);
 
                 if(pNewEnemy->HasStatus(ENEMY_STATUS_DEAD) && !pNewEnemy->ReachedDeath())
                 {
@@ -2353,10 +2353,10 @@ void cRutilusMission::__SetupOwn()
             ASSERT(iCurAdd2Index < iNumAdds2)
             aiAddIndex[iCurAdd2Index] = iCurMeteorIndex;
 
-            cEnemy* pAdd = pSquad2->GetEnemy(iCurAdd2Index);
+            IEnemy* pAdd = pSquad2->GetEnemy(iCurAdd2Index);
             pAdd->Resurrect();
 
-            cEnemy* pParent = pSquad1->GetEnemy(iCurMeteorIndex);
+            IEnemy* pParent = pSquad1->GetEnemy(iCurMeteorIndex);
             pParent->SetBaseColor(COLOR_SHIP_BLUE / COLOR_SHIP_BLUE.Max());
             pParent->SetMaxHealth(50);
             pParent->SetCurHealth(50);
@@ -2369,10 +2369,10 @@ void cRutilusMission::__SetupOwn()
             ASSERT(iCurAdd3Index < iNumAdds3)
             aiAddIndex[iCurAdd3Index + iNumAdds2] = iCurMeteorIndex;
 
-            cEnemy* pAdd = pSquad3->GetEnemy(iCurAdd3Index);
+            IEnemy* pAdd = pSquad3->GetEnemy(iCurAdd3Index);
             pAdd->Resurrect();
 
-            cEnemy* pParent = pSquad1->GetEnemy(iCurMeteorIndex);
+            IEnemy* pParent = pSquad1->GetEnemy(iCurMeteorIndex);
             pParent->SetBaseColor(COLOR_SHIP_CYAN / COLOR_SHIP_CYAN.Max());
             pParent->SetMaxHealth(30);
             pParent->SetCurHealth(30);
@@ -2380,13 +2380,13 @@ void cRutilusMission::__SetupOwn()
             iCurAdd3Index += 1u;
         };
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
 
         g_pSpecialEffects->ShakeOverride(0.5f);
 
         if(STAGE_BEGINNING)
         {
-            constexpr coreUint8 aiNewOrder[] = {cOrbBullet::ID, cQuadBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {COrbBullet::ID, CQuadBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         }
 
@@ -2623,7 +2623,7 @@ void cRutilusMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = (coreVector2::Direction(I_TO_F(j) * GA) - avMeteorMove[i].Normalized()).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cDebrisBullet>(5, 0.1f, pEnemy, vPos, vDir)->ChangeSize(1.0f)->AddStatus(BULLET_STATUS_GHOST);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CDebrisBullet>(5, 0.1f, pEnemy, vPos, vDir)->ChangeSize(1.0f)->AddStatus(BULLET_STATUS_GHOST);
                 }
             }
 
@@ -2703,7 +2703,7 @@ void cRutilusMission::__SetupOwn()
             STAGE_LIFETIME(pEnemy, 1.0f, 0.0f)
 
             const coreUintW iIndex  = aiAddIndex[i];
-            const cEnemy*   pParent = pSquad1->GetEnemy(iIndex);
+            const IEnemy*   pParent = pSquad1->GetEnemy(iIndex);
 
             if(pParent->ReachedDeath() || !pEnemy->HasStatus(ENEMY_STATUS_GHOST))
             {
@@ -2743,7 +2743,7 @@ void cRutilusMission::__SetupOwn()
 
                     const coreFloat fSpeed = 1.0f + 0.05f * I_TO_F(s_iTick % 7u);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos, vDir)->ChangeSize(2.0f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos, vDir)->ChangeSize(2.0f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_BLUE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2770,7 +2770,7 @@ void cRutilusMission::__SetupOwn()
             STAGE_LIFETIME(pEnemy, 1.0f, 0.0f)
 
             const coreUintW iIndex  = aiAddIndex[i + iNumAdds2];
-            const cEnemy*   pParent = pSquad1->GetEnemy(iIndex);
+            const IEnemy*   pParent = pSquad1->GetEnemy(iIndex);
 
             const coreVector3 vOffset = pParent->GetRotation().QuatApply(coreVector3(0.0f,-3.5f,0.0f) * fBaseScale);
 
@@ -2778,7 +2778,7 @@ void cRutilusMission::__SetupOwn()
             pEnemy->SetDirection  (pParent->GetDirection  ());
             pEnemy->SetOrientation(pParent->GetOrientation());
 
-            d_cast<cArrowEnemy*>(pEnemy)->SetAngle(0.0f);
+            d_cast<CArrowEnemy*>(pEnemy)->SetAngle(0.0f);
 
             if(pParent->ReachedDeath())
             {
@@ -2793,8 +2793,8 @@ void cRutilusMission::__SetupOwn()
                 {
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * (180.0f / I_TO_F(iNum))));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.6f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_SMALL, COLOR_ENERGY_CYAN);
@@ -2813,7 +2813,7 @@ void cRutilusMission::__SetupOwn()
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
-            const cEnemy* pParent = pSquad1->GetEnemy(iHelperIndex);
+            const IEnemy* pParent = pSquad1->GetEnemy(iHelperIndex);
 
             const coreVector3 vOffset = pParent->GetRotation().QuatApply(coreVector3(0.0f,-3.5f,0.0f) * fBaseScale);
 
@@ -2826,7 +2826,7 @@ void cRutilusMission::__SetupOwn()
 
         if(g_pGame->IsTaskExtra())
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cDebrisBullet>([&](cDebrisBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CDebrisBullet>([&](CDebrisBullet* OUTPUT pBullet)
             {
                 STAGE_FOREACH_PLAYER(pPlayer, i)
                 {
@@ -2858,12 +2858,12 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cDebrisBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CDebrisBullet>();
     });
 
     // ################################################################
@@ -2927,7 +2927,7 @@ void cRutilusMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 126u)                     
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 126u)                     
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -3096,8 +3096,8 @@ void cRutilusMission::__SetupOwn()
                 avOldPosition[i] = m_aTeleporter[i].GetPosition().xy() / FOREGROUND_AREA;
         }
 
-        cHelper* pHelperOrange = g_pGame->GetHelper(ELEMENT_ORANGE);
-        cHelper* pHelperBlue   = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelperOrange = g_pGame->GetHelper(ELEMENT_ORANGE);
+        CHelper* pHelperBlue   = g_pGame->GetHelper(ELEMENT_BLUE);
 
         if(STAGE_BEGINNING)
         {
@@ -3200,7 +3200,7 @@ void cRutilusMission::__SetupOwn()
                 {
                     iTransitionState += 1u;
 
-                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) cRutilusMission::__TeleporterEffect(i);
+                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) CRutilusMission::__TeleporterEffect(i);
                     this->SetTeleporterActive(0u);
                 }
             }
@@ -3231,7 +3231,7 @@ void cRutilusMission::__SetupOwn()
                 {
                     iTransitionState += 1u;
 
-                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) cRutilusMission::__TeleporterEffect(i);
+                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) CRutilusMission::__TeleporterEffect(i);
                     this->SetTeleporterActive(1u);
                 }
             }
@@ -3257,7 +3257,7 @@ void cRutilusMission::__SetupOwn()
                 {
                     iTransitionState += 1u;
 
-                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) cRutilusMission::__TeleporterEffect(i);
+                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) CRutilusMission::__TeleporterEffect(i);
                     this->SetTeleporterActive(0u);
                 }
             }
@@ -3283,7 +3283,7 @@ void cRutilusMission::__SetupOwn()
                 {
                     iTransitionState += 1u;
 
-                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) cRutilusMission::__TeleporterEffect(i);
+                    for(coreUintW i = 0u; i < RUTILUS_TELEPORTER; ++i) CRutilusMission::__TeleporterEffect(i);
                     this->SetTeleporterActive(1u);
                 }
             }
@@ -3389,7 +3389,7 @@ void cRutilusMission::__SetupOwn()
                 {
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iCount - 1u) * 0.5f) * 4.0f*0.5f) + fBase);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 0.7f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 0.7f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
                 }
             }
         });
@@ -3398,22 +3398,22 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -3452,7 +3452,7 @@ void cRutilusMission::__SetupOwn()
     {
         constexpr coreFloat fBaseScale = 1.5f;
 
-        UNUSED STAGE_ADD_SQUAD(pSquad1, cMeteorEnemy, MESSIER_ENEMIES_SMALL)
+        UNUSED STAGE_ADD_SQUAD(pSquad1, CMeteorEnemy, MESSIER_ENEMIES_SMALL)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -3462,7 +3462,7 @@ void cRutilusMission::__SetupOwn()
             });
         });
 
-        UNUSED STAGE_ADD_SQUAD(pSquad2, cMeteorEnemy, MESSIER_ENEMIES_BIG)
+        UNUSED STAGE_ADD_SQUAD(pSquad2, CMeteorEnemy, MESSIER_ENEMIES_BIG)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -3476,7 +3476,7 @@ void cRutilusMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
         g_pGame->PrefetchBoss();
     });
 

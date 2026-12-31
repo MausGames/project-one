@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cSpaceBackground::cSpaceBackground()noexcept
-: cBackground    (false)
+CSpaceBackground::CSpaceBackground()noexcept
+: IBackground    (false)
 , m_vCoverDir    (coreVector2(0.0f,1.0f))
 , m_fCoverScale  (1.0f)
 , m_fMeteorSpeed (1.0f)
@@ -27,7 +27,7 @@ cSpaceBackground::cSpaceBackground()noexcept
     this->__InitOwn();
 
     // 
-    m_pOutdoor = new cOutdoor();
+    m_pOutdoor = new COutdoor();
     m_pOutdoor->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
 
     // allocate meteor list
@@ -49,7 +49,7 @@ cSpaceBackground::cSpaceBackground()noexcept
             const coreVector2 vPosition = __BACKGROUND_SCANLINE(Core::Rand->Float(-0.45f, 0.45f), i, SPACE_METEOR_NUM);
             const coreFloat   fHeight   = Core::Rand->Float(-30.0f, -5.0f);   // # shadow issues below -30.0f
 
-            if(!cBackground::_CheckIntersectionQuick3(pList1, coreVector3(vPosition, fHeight), POW2(11.5f)))
+            if(!IBackground::_CheckIntersectionQuick3(pList1, coreVector3(vPosition, fHeight), POW2(11.5f)))
             {
                 // create object
                 coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -73,7 +73,7 @@ cSpaceBackground::cSpaceBackground()noexcept
         m_iCopyUpper = pList1->GetSize();
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SPACE_METEOR_RESERVE);
+        IBackground::_FillInfinite(pList1, SPACE_METEOR_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -109,7 +109,7 @@ cSpaceBackground::cSpaceBackground()noexcept
 
 // ****************************************************************
 // destructor
-cSpaceBackground::~cSpaceBackground()
+CSpaceBackground::~CSpaceBackground()
 {
     // 
     this->__ExitOwn();
@@ -118,7 +118,7 @@ cSpaceBackground::~cSpaceBackground()
 
 // ****************************************************************
 // 
-void cSpaceBackground::__InitOwn()
+void CSpaceBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_space.wav");
@@ -134,7 +134,7 @@ void cSpaceBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cSpaceBackground::__ExitOwn()
+void CSpaceBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -150,7 +150,7 @@ void cSpaceBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cSpaceBackground::__RenderOwnBefore()
+void CSpaceBackground::__RenderOwnBefore()
 {
     glDepthMask(false);
     {
@@ -170,7 +170,7 @@ void cSpaceBackground::__RenderOwnBefore()
 
 // ****************************************************************
 // 
-void cSpaceBackground::__RenderOwnAfter()
+void CSpaceBackground::__RenderOwnAfter()
 {
     // enable the shader-program
     if(!m_Nebula.GetProgram().IsUsable()) return;
@@ -199,7 +199,7 @@ void cSpaceBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // 
-void cSpaceBackground::__MoveOwn()
+void CSpaceBackground::__MoveOwn()
 {
     // 
     const coreMatrix3 amRota[] = {coreMatrix4::RotationY(TIME * -0.7f * m_fMeteorSpeed).m123(),

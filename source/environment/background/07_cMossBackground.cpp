@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cMossBackground::cMossBackground()noexcept
-: cBackground        (false)
+CMossBackground::CMossBackground()noexcept
+: IBackground        (false)
 , m_vRainMove        (coreVector2(-0.5f,-1.2f))
 , m_fLightningDelay  (Core::Rand->Float(15.0f, 30.0f))
 , m_fLightningFlash  (0.0f)
@@ -30,7 +30,7 @@ cMossBackground::cMossBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("moss", "blood", OUTDOOR_ALGORITHM_MOSS, 4.5f, false);
+    m_pOutdoor = new COutdoor("moss", "blood", OUTDOOR_ALGORITHM_MOSS, 4.5f, false);
 
     // 
     pList1 = new coreBatchList(MOSS_TREE_1_RESERVE);
@@ -55,9 +55,9 @@ cMossBackground::cMossBackground()noexcept
             // test for valid values
             if((fHeight > -20.0f) && (fHeight < -18.0f))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(10.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList2, vPosition, POW2(10.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList3, vPosition, POW2(15.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(10.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList2, vPosition, POW2(10.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList3, vPosition, POW2(15.0f)))
                 {
                     // determine object type
                     const coreUint8 iType = Core::Rand->Bool() ? 0u : (Core::Rand->Bool(0.75f) ? 1u : 2u);
@@ -78,9 +78,9 @@ cMossBackground::cMossBackground()noexcept
                     pObject->SetColor3     (coreVector3(1.0f,1.0f,1.0f) * Core::Rand->Float(0.85f, 1.0f));
 
                     // add object to the list
-                         if(iType == 0u) cBackground::_BindSorted(pList1, pObject);
-                    else if(iType == 1u) cBackground::_BindSorted(pList2, pObject);
-                    else                 cBackground::_BindSorted(pList3, pObject);
+                         if(iType == 0u) IBackground::_BindSorted(pList1, pObject);
+                    else if(iType == 1u) IBackground::_BindSorted(pList2, pObject);
+                    else                 IBackground::_BindSorted(pList3, pObject);
                 }
             }
         }
@@ -91,13 +91,13 @@ cMossBackground::cMossBackground()noexcept
         this->_StoreHeight(pList3, 1.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, MOSS_TREE_1_RESERVE);
+        IBackground::_FillInfinite(pList1, MOSS_TREE_1_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, MOSS_TREE_2_RESERVE);
+        IBackground::_FillInfinite(pList2, MOSS_TREE_2_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
-        cBackground::_FillInfinite(pList3, MOSS_TREE_3_RESERVE);
+        IBackground::_FillInfinite(pList3, MOSS_TREE_3_RESERVE);
         m_apGroundObjectList.push_back(pList3);
 
         // 
@@ -126,7 +126,7 @@ cMossBackground::cMossBackground()noexcept
             // test for valid values
             if((fHeight > -26.0f) && (fHeight < -21.0f) && (F_TO_SI(vPosition.y+160.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(5.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(5.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -148,7 +148,7 @@ cMossBackground::cMossBackground()noexcept
         this->_StoreHeight(pList1, 5.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, MOSS_GRAVE_RESERVE);
+        IBackground::_FillInfinite(pList1, MOSS_GRAVE_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -190,8 +190,8 @@ cMossBackground::cMossBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, MOSS_CLOUD_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, MOSS_CLOUD_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == MOSS_CLOUD_RESERVE)
@@ -222,7 +222,7 @@ cMossBackground::cMossBackground()noexcept
 
 // ****************************************************************
 // destructor
-cMossBackground::~cMossBackground()
+CMossBackground::~CMossBackground()
 {
     // 
     this->__ExitOwn();
@@ -231,10 +231,10 @@ cMossBackground::~cMossBackground()
 
 // ****************************************************************
 // 
-void cMossBackground::__InitOwn()
+void CMossBackground::__InitOwn()
 {
     // 
-    m_pWater = new cRainWater("environment_clouds_grey.png");
+    m_pWater = new CRainWater("environment_clouds_grey.png");
 
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_moss.wav");
@@ -250,7 +250,7 @@ void cMossBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cMossBackground::__ExitOwn()
+void CMossBackground::__ExitOwn()
 {
     // 
     SAFE_DELETE(m_pWater)
@@ -269,7 +269,7 @@ void cMossBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cMossBackground::__RenderOwnAfter()
+void CMossBackground::__RenderOwnAfter()
 {
     // enable the shader-program
     if(!m_Rain.GetProgram().IsUsable()) return;
@@ -302,7 +302,7 @@ void cMossBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // move the moss background
-void cMossBackground::__MoveOwn()
+void CMossBackground::__MoveOwn()
 {
     // 
     const coreVector2 vEnvMove   = coreVector2(0.3f,1.0f) * (-0.35f * MAX0(g_pEnvironment->GetSpeed()));
@@ -394,7 +394,7 @@ void cMossBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cMossBackground::__UpdateOwn()
+void CMossBackground::__UpdateOwn()
 {
     // 
     if(m_Headlight.GetAlpha()) m_Headlight.UpdateDefault(0u);
@@ -403,7 +403,7 @@ void cMossBackground::__UpdateOwn()
 
 // ****************************************************************
 // 
-void cMossBackground::__UpdateLightning()
+void CMossBackground::__UpdateLightning()
 {
     const coreFloat fValue = MAX(MIN1(m_fLightningFlash), m_LightningTicker.GetStatus() ? m_LightningTicker.GetValue(CORE_TIMER_GET_REVERSED) : 0.0f);
 

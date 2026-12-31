@@ -34,10 +34,10 @@
 
 // ****************************************************************
 // tooltip class
-class cTooltip final : public cGuiObject
+class CTooltip final : public UGuiObject
 {
 private:
-    cGuiLabel m_aLine[TOOLTIP_LINES];   // text lines
+    UGuiLabel m_aLine[TOOLTIP_LINES];   // text lines
 
     coreVector2 m_vOffset;              // 
 
@@ -48,9 +48,9 @@ private:
 
 
 public:
-    cTooltip()noexcept;
+    CTooltip()noexcept;
 
-    DISABLE_COPY(cTooltip)
+    DISABLE_COPY(CTooltip)
 
     // render and move the tooltip
     void Render()final;
@@ -78,7 +78,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename... A> void cTooltip::ShowText(const coreVector2 vTarget, const coreFloat fWidth, const void* pRef, const coreChar* pcFormat, A&&... vArgs)
+template <typename... A> void CTooltip::ShowText(const coreVector2 vTarget, const coreFloat fWidth, const void* pRef, const coreChar* pcFormat, A&&... vArgs)
 {
     // show tooltip at target position
     m_bDisplay = true;
@@ -92,7 +92,7 @@ template <typename... A> void cTooltip::ShowText(const coreVector2 vTarget, cons
     this->__ShowText(fWidth, PRINT(pcFormat, std::forward<A>(vArgs)...));
 }
 
-inline void cTooltip::ShowText(const coreVector2 vTarget, const coreFloat fWidth, const coreChar* pcText)
+inline void CTooltip::ShowText(const coreVector2 vTarget, const coreFloat fWidth, const coreChar* pcText)
 {
     // forward copy of trivial string
     this->ShowText(vTarget, fWidth, pcText, "%s", pcText);

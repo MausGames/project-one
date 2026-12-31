@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cSpecialEffects::cSpecialEffects()noexcept
+CSpecialEffects::CSpecialEffects()noexcept
 : m_aParticleColor   {coreParticleSystem(1024u), coreParticleSystem(1024u)}
 , m_aParticleDark    {coreParticleSystem(512u),  coreParticleSystem(512u)}
 , m_aParticleSmoke   {coreParticleSystem(512u),  coreParticleSystem(512u)}
@@ -108,7 +108,7 @@ cSpecialEffects::cSpecialEffects()noexcept
     }
 
     // 
-    const auto nLoadSoundFunc = [this](const eSoundEffect eSoundIndex, const coreChar* pcName)
+    const auto nLoadSoundFunc = [this](const ESoundEffect eSoundIndex, const coreChar* pcName)
     {
         ASSERT(eSoundIndex < SOUND_MAX)
         coreSoundPtr& pSoundPtr = m_apSound[eSoundIndex];
@@ -196,7 +196,7 @@ cSpecialEffects::cSpecialEffects()noexcept
 
 // ****************************************************************
 // render special-effects
-void cSpecialEffects::Render()
+void CSpecialEffects::Render()
 {
     if(m_bActive)
     {
@@ -247,7 +247,7 @@ void cSpecialEffects::Render()
 }
 
 
-void cSpecialEffects::RenderBottom()
+void CSpecialEffects::RenderBottom()
 {
     if(m_bActive)
     {
@@ -283,7 +283,7 @@ void cSpecialEffects::RenderBottom()
 
 // ****************************************************************
 // move special-effects
-void cSpecialEffects::Move()
+void CSpecialEffects::Move()
 {
     // 
     m_bActive = m_aParticleColor[0].GetNumActiveParticles() || m_aParticleColor[1].GetNumActiveParticles() ||
@@ -460,7 +460,7 @@ void cSpecialEffects::Move()
 
 // ****************************************************************
 // 
-void cSpecialEffects::MoveAlways()
+void CSpecialEffects::MoveAlways()
 {
     // reset sound-guard
     std::memset(m_aiSoundGuard, 0, sizeof(m_aiSoundGuard));
@@ -477,7 +477,7 @@ void cSpecialEffects::MoveAlways()
 
 // ****************************************************************
 // 
-void cSpecialEffects::Update()
+void CSpecialEffects::Update()
 {
     // 
     const coreUintW iNum = (STATIC_ISVALID(g_pGame) && g_pGame->IsMulti()) ? SPECIAL_ICONS : 1u;
@@ -490,7 +490,7 @@ void cSpecialEffects::Update()
 
 // ****************************************************************
 // create centered particle splash
-void cSpecialEffects::CreateSplashColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor, const coreBool bDeep, const coreBool bLock, const coreFloat fSize, const coreFloat fSpeed)
+void CSpecialEffects::CreateSplashColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor, const coreBool bDeep, const coreBool bLock, const coreFloat fSize, const coreFloat fSpeed)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 0u); if(!iNum2) return;
@@ -510,7 +510,7 @@ void cSpecialEffects::CreateSplashColor(const coreVector3 vPosition, const coreF
     });
 }
 
-void cSpecialEffects::CreateSplashDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreBool bDeep, const coreBool bLock)
+void CSpecialEffects::CreateSplashDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreBool bDeep, const coreBool bLock)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 1u); if(!iNum2) return;
@@ -530,7 +530,7 @@ void cSpecialEffects::CreateSplashDark(const coreVector3 vPosition, const coreFl
     });
 }
 
-void cSpecialEffects::CreateSplashSmoke(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateSplashSmoke(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 2u); if(!iNum2) return;
@@ -550,7 +550,7 @@ void cSpecialEffects::CreateSplashSmoke(const coreVector3 vPosition, const coreF
     });
 }
 
-void cSpecialEffects::CreateSplashFire(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateSplashFire(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 3u); if(!iNum2) return;
@@ -570,7 +570,7 @@ void cSpecialEffects::CreateSplashFire(const coreVector3 vPosition, const coreFl
     });
 }
 
-void cSpecialEffects::CreateSplashDot(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateSplashDot(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 4u); if(!iNum2) return;
@@ -593,7 +593,7 @@ void cSpecialEffects::CreateSplashDot(const coreVector3 vPosition, const coreFlo
 
 // ****************************************************************
 // create directional particle blow
-void cSpecialEffects::CreateBlowColor(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateBlowColor(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     ASSERT(vDirection.IsNormalized())
 
@@ -615,7 +615,7 @@ void cSpecialEffects::CreateBlowColor(const coreVector3 vPosition, const coreVec
     });
 }
 
-void cSpecialEffects::CreateBlowDark(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum)
+void CSpecialEffects::CreateBlowDark(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum)
 {
     ASSERT(vDirection.IsNormalized())
 
@@ -637,7 +637,7 @@ void cSpecialEffects::CreateBlowDark(const coreVector3 vPosition, const coreVect
     });
 }
 
-void cSpecialEffects::CreateBlowSmoke(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateBlowSmoke(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     ASSERT(vDirection.IsNormalized())
 
@@ -659,7 +659,7 @@ void cSpecialEffects::CreateBlowSmoke(const coreVector3 vPosition, const coreVec
     });
 }
 
-void cSpecialEffects::CreateBlowFire(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateBlowFire(const coreVector3 vPosition, const coreVector3 vDirection, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     ASSERT(vDirection.IsNormalized())
 
@@ -684,7 +684,7 @@ void cSpecialEffects::CreateBlowFire(const coreVector3 vPosition, const coreVect
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateChargeColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateChargeColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 0u); if(!iNum2) return;
@@ -704,7 +704,7 @@ void cSpecialEffects::CreateChargeColor(const coreVector3 vPosition, const coreF
     });
 }
 
-void cSpecialEffects::CreateChargeDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum)
+void CSpecialEffects::CreateChargeDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 1u); if(!iNum2) return;
@@ -727,7 +727,7 @@ void cSpecialEffects::CreateChargeDark(const coreVector3 vPosition, const coreFl
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateWhirlColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
+void CSpecialEffects::CreateWhirlColor(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum, const coreVector3 vColor)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 0u); if(!iNum2) return;
@@ -748,7 +748,7 @@ void cSpecialEffects::CreateWhirlColor(const coreVector3 vPosition, const coreFl
     });
 }
 
-void cSpecialEffects::CreateWhirlDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum)
+void CSpecialEffects::CreateWhirlDark(const coreVector3 vPosition, const coreFloat fScale, const coreUintW iNum)
 {
     // 
     const coreUintW iNum2 = this->__CalcParticleNum(iNum, 1u); if(!iNum2) return;
@@ -772,7 +772,7 @@ void cSpecialEffects::CreateWhirlDark(const coreVector3 vPosition, const coreFlo
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateBreakupColor(const coreObject3D* pObject, const coreFloat fScale, const coreUintW iStep, const coreVector3 vColor)
+void CSpecialEffects::CreateBreakupColor(const coreObject3D* pObject, const coreFloat fScale, const coreUintW iStep, const coreVector3 vColor)
 {
     ASSERT(pObject)
 
@@ -812,7 +812,7 @@ void cSpecialEffects::CreateBreakupColor(const coreObject3D* pObject, const core
     });
 }
 
-void cSpecialEffects::CreateBreakupDark(const coreObject3D* pObject, const coreFloat fScale, const coreUintW iStep)
+void CSpecialEffects::CreateBreakupDark(const coreObject3D* pObject, const coreFloat fScale, const coreUintW iStep)
 {
     ASSERT(pObject)
 
@@ -855,7 +855,7 @@ void cSpecialEffects::CreateBreakupDark(const coreObject3D* pObject, const coreF
 
 // ****************************************************************
 // 
-coreFloat cSpecialEffects::CreateLightning(const coreVector2 vPosFrom, const coreVector2 vPosTo, const coreFloat fWidth, const coreVector3 vColor, const coreVector2 vTexSizeFactor, const coreFloat fTexOffset)
+coreFloat CSpecialEffects::CreateLightning(const coreVector2 vPosFrom, const coreVector2 vPosTo, const coreFloat fWidth, const coreVector3 vColor, const coreVector2 vTexSizeFactor, const coreFloat fTexOffset)
 {
     // 
     if(++m_iCurLightning >= SPECIAL_LIGHTNINGS) m_iCurLightning = 0u;
@@ -903,7 +903,7 @@ coreFloat cSpecialEffects::CreateLightning(const coreVector2 vPosFrom, const cor
     return fTexLen + fTexOffset;
 }
 
-void cSpecialEffects::CreateLightning(coreObject3D* pOwner, const coreVector2 vDirection, const coreFloat fLength, const coreFloat fWidth, const coreVector3 vColor, const coreVector2 vTexSizeFactor, const coreFloat fTexOffset)
+void CSpecialEffects::CreateLightning(coreObject3D* pOwner, const coreVector2 vDirection, const coreFloat fLength, const coreFloat fWidth, const coreVector3 vColor, const coreVector2 vTexSizeFactor, const coreFloat fTexOffset)
 {
     // 
     if(++m_iCurLightning >= SPECIAL_LIGHTNINGS) m_iCurLightning = 0u;
@@ -931,7 +931,7 @@ void cSpecialEffects::CreateLightning(coreObject3D* pOwner, const coreVector2 vD
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateGust(const coreFloat fFrequency, const coreFloat fAngle)
+void CSpecialEffects::CreateGust(const coreFloat fFrequency, const coreFloat fAngle)
 {
     // 
     m_fGustSpawn.Update(10.0f * fFrequency);
@@ -967,7 +967,7 @@ void cSpecialEffects::CreateGust(const coreFloat fFrequency, const coreFloat fAn
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateBlastSphere(const coreVector3 vPosition, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
+void CSpecialEffects::CreateBlastSphere(const coreVector3 vPosition, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
 {
     // 
     if(++m_iCurBlast >= SPECIAL_BLASTS) m_iCurBlast = 0u;
@@ -985,7 +985,7 @@ void cSpecialEffects::CreateBlastSphere(const coreVector3 vPosition, const coreF
     oBlast.SetTexSize          (coreVector2(12.0f,12.0f));
 }
 
-void cSpecialEffects::CreateBlastCube(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
+void CSpecialEffects::CreateBlastCube(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
 {
     // 
     if(++m_iCurBlast >= SPECIAL_BLASTS) m_iCurBlast = 0u;
@@ -1003,7 +1003,7 @@ void cSpecialEffects::CreateBlastCube(const coreVector3 vPosition, const coreVec
     oBlast.SetTexSize          (coreVector2(3.0f,1.2f));
 }
 
-void cSpecialEffects::CreateBlastTetra(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
+void CSpecialEffects::CreateBlastTetra(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed, const coreVector3 vColor)
 {
     // 
     if(++m_iCurBlast >= SPECIAL_BLASTS) m_iCurBlast = 0u;
@@ -1024,7 +1024,7 @@ void cSpecialEffects::CreateBlastTetra(const coreVector3 vPosition, const coreVe
 
 // ****************************************************************
 // 
-void cSpecialEffects::CreateExplosion(const coreVector3 vPosition)
+void CSpecialEffects::CreateExplosion(const coreVector3 vPosition)
 {
     // 
     if(++m_iCurExplosion >= SPECIAL_EXPLOSION) m_iCurExplosion = 0u;
@@ -1054,7 +1054,7 @@ void cSpecialEffects::CreateExplosion(const coreVector3 vPosition)
     this->RumblePlayer(NULL, SPECIAL_RUMBLE_BIG, 2000u);
 }
 
-void cSpecialEffects::CreateExplosionExt(const coreVector3 vPosition, const coreBool bSlowScreen)
+void CSpecialEffects::CreateExplosionExt(const coreVector3 vPosition, const coreBool bSlowScreen)
 {
     // 
     this->CreateExplosion (vPosition);
@@ -1069,7 +1069,7 @@ void cSpecialEffects::CreateExplosionExt(const coreVector3 vPosition, const core
 
 // ****************************************************************
 // 
-void cSpecialEffects::PlaySound(const coreVector3 vPosition, const coreFloat fVolume, const coreFloat fPitch, const eSoundEffect eSoundIndex)
+void CSpecialEffects::PlaySound(const coreVector3 vPosition, const coreFloat fVolume, const coreFloat fPitch, const ESoundEffect eSoundIndex)
 {
     ASSERT(fVolume > 0.0f)
 
@@ -1159,7 +1159,7 @@ void cSpecialEffects::PlaySound(const coreVector3 vPosition, const coreFloat fVo
     if(!g_CurConfig.Audio.i3DSound || (vPosition == SPECIAL_RELATIVE)) bRelative = true;
 
     // 
-    sSoundData& oData = m_aSoundData[eSoundIndex];
+    SSoundData& oData = m_aSoundData[eSoundIndex];
 
     // 
     if(HAS_BIT_EX(m_aiSoundGuard, eSoundIndex))
@@ -1196,7 +1196,7 @@ void cSpecialEffects::PlaySound(const coreVector3 vPosition, const coreFloat fVo
 
 // ****************************************************************
 // 
-void cSpecialEffects::StopSound(const eSoundEffect eSoundIndex)
+void CSpecialEffects::StopSound(const ESoundEffect eSoundIndex)
 {
     // 
     if(!m_apSound[eSoundIndex].IsUsable()) return;
@@ -1209,7 +1209,7 @@ void cSpecialEffects::StopSound(const eSoundEffect eSoundIndex)
 
 // ****************************************************************
 // 
-void cSpecialEffects::ExternPlayPosition(const coreSoundPtr& pSound, const void* pRef, const coreFloat fVolume, const coreFloat fPitch, const coreBool bLoop, const coreUint8 iType, const coreVector3 vPosition)
+void CSpecialEffects::ExternPlayPosition(const coreSoundPtr& pSound, const void* pRef, const coreFloat fVolume, const coreFloat fPitch, const coreBool bLoop, const coreUint8 iType, const coreVector3 vPosition)
 {
     // 
     const coreVector3 vReal = g_CurConfig.Audio.i3DSound ? (vPosition * 0.1f) : Core::Audio->GetListenerPosition();
@@ -1221,7 +1221,7 @@ void cSpecialEffects::ExternPlayPosition(const coreSoundPtr& pSound, const void*
 
 // ****************************************************************
 // 
-void cSpecialEffects::ExternSetSource(const coreSoundPtr& pSound, const coreVector3 vPosition)
+void CSpecialEffects::ExternSetSource(const coreSoundPtr& pSound, const coreVector3 vPosition)
 {
     // 
     const coreVector3 vReal = g_CurConfig.Audio.i3DSound ? (vPosition * 0.1f) : Core::Audio->GetListenerPosition();
@@ -1233,7 +1233,7 @@ void cSpecialEffects::ExternSetSource(const coreSoundPtr& pSound, const coreVect
 
 // ****************************************************************
 // 
-void cSpecialEffects::RumblePlayer(const cPlayer* pPlayer, const coreFloat fStrength, const coreUint32 iLengthMs)
+void CSpecialEffects::RumblePlayer(const CPlayer* pPlayer, const coreFloat fStrength, const coreUint32 iLengthMs)
 {
     ASSERT(fStrength && iLengthMs)
     if(!STATIC_ISVALID(g_pGame)) return;
@@ -1241,7 +1241,7 @@ void cSpecialEffects::RumblePlayer(const cPlayer* pPlayer, const coreFloat fStre
     const coreFloat fTime = I_TO_F(iLengthMs) * 0.001f;
 
     // loop through all active players
-    g_pGame->ForEachPlayerAll([&](const cPlayer* pCurPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](const CPlayer* pCurPlayer, const coreUintW i)
     {
         if((pPlayer != pCurPlayer) && (pPlayer != NULL))                                                                 return;
         if(pCurPlayer->HasStatus(PLAYER_STATUS_DEAD) && !pCurPlayer->ReachedDeath())                                     return;
@@ -1250,7 +1250,7 @@ void cSpecialEffects::RumblePlayer(const cPlayer* pPlayer, const coreFloat fStre
         const coreUint8   iRumble     = g_CurConfig.Input.aiRumble[i];
         const coreUint8   iType       = g_pGame->IsMulti() ? g_CurConfig.Input.aiType[i] : g_iTotalType;
         const coreUintW   iJoystickID = iType - INPUT_SETS_KEYBOARD;
-        const sGameInput* pCurInput   = pCurPlayer->GetInput();
+        const SGameInput* pCurInput   = pCurPlayer->GetInput();
 
         // check for valid configuration
         if(iRumble && (iJoystickID < Core::Input->GetJoystickNum()))
@@ -1273,7 +1273,7 @@ void cSpecialEffects::RumblePlayer(const cPlayer* pPlayer, const coreFloat fStre
 
 // ****************************************************************
 // 
-void cSpecialEffects::ShakeScreen(const coreFloat fStrength)
+void CSpecialEffects::ShakeScreen(const coreFloat fStrength)
 {
     // 
     m_fShakeStrength = MAX(m_fShakeStrength, fStrength);
@@ -1285,7 +1285,7 @@ void cSpecialEffects::ShakeScreen(const coreFloat fStrength)
 
 // ****************************************************************
 // 
-void cSpecialEffects::ShakeOverride(const coreFloat fOverride)
+void CSpecialEffects::ShakeOverride(const coreFloat fOverride)
 {
     ASSERT((fOverride >= 0.0f) && (fOverride <= 1.0f))
     m_fShakeOverride = fOverride;
@@ -1294,7 +1294,7 @@ void cSpecialEffects::ShakeOverride(const coreFloat fOverride)
 
 // ****************************************************************
 // 
-void cSpecialEffects::FreezeScreen(const coreFloat fTime)
+void CSpecialEffects::FreezeScreen(const coreFloat fTime)
 {
     m_fFreezeTime = MAX(m_fFreezeTime, fTime);
 }
@@ -1302,7 +1302,7 @@ void cSpecialEffects::FreezeScreen(const coreFloat fTime)
 
 // ****************************************************************
 // 
-void cSpecialEffects::SlowScreen(const coreFloat fTime)
+void CSpecialEffects::SlowScreen(const coreFloat fTime)
 {
     m_fSlowTime = MAX(m_fSlowTime, fTime);
 }
@@ -1310,7 +1310,7 @@ void cSpecialEffects::SlowScreen(const coreFloat fTime)
 
 // ****************************************************************
 // 
-void cSpecialEffects::ClearAll()
+void CSpecialEffects::ClearAll()
 {
     // 
     for(coreUintW i = 0u; i < 2u; ++i)
@@ -1340,7 +1340,7 @@ void cSpecialEffects::ClearAll()
 
 // ****************************************************************
 // 
-void cSpecialEffects::MacroExplosionColorSmall(const coreVector3 vPosition, const coreVector3 vColor)
+void CSpecialEffects::MacroExplosionColorSmall(const coreVector3 vPosition, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_SMALL);
@@ -1349,7 +1349,7 @@ void cSpecialEffects::MacroExplosionColorSmall(const coreVector3 vPosition, cons
     this         ->ShakeScreen      (SPECIAL_SHAKE_SMALL);
 }
 
-void cSpecialEffects::MacroExplosionColorBig(const coreVector3 vPosition, const coreVector3 vColor)
+void CSpecialEffects::MacroExplosionColorBig(const coreVector3 vPosition, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_BIG);
@@ -1358,7 +1358,7 @@ void cSpecialEffects::MacroExplosionColorBig(const coreVector3 vPosition, const 
     this         ->ShakeScreen      (SPECIAL_SHAKE_BIG);
 }
 
-void cSpecialEffects::MacroExplosionDarkSmall(const coreVector3 vPosition)
+void CSpecialEffects::MacroExplosionDarkSmall(const coreVector3 vPosition)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_SMALL);
@@ -1367,7 +1367,7 @@ void cSpecialEffects::MacroExplosionDarkSmall(const coreVector3 vPosition)
     this         ->ShakeScreen      (SPECIAL_SHAKE_SMALL);
 }
 
-void cSpecialEffects::MacroExplosionDarkBig(const coreVector3 vPosition)
+void CSpecialEffects::MacroExplosionDarkBig(const coreVector3 vPosition)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_BIG);
@@ -1376,7 +1376,7 @@ void cSpecialEffects::MacroExplosionDarkBig(const coreVector3 vPosition)
     this         ->ShakeScreen      (SPECIAL_SHAKE_BIG);
 }
 
-void cSpecialEffects::MacroExplosionPhysicalColorSmall(const coreVector3 vPosition, const coreVector3 vColor)
+void CSpecialEffects::MacroExplosionPhysicalColorSmall(const coreVector3 vPosition, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_SMALL);
@@ -1385,7 +1385,7 @@ void cSpecialEffects::MacroExplosionPhysicalColorSmall(const coreVector3 vPositi
     this         ->ShakeScreen      (SPECIAL_SHAKE_SMALL);
 }
 
-void cSpecialEffects::MacroExplosionPhysicalColorBig(const coreVector3 vPosition, const coreVector3 vColor)
+void CSpecialEffects::MacroExplosionPhysicalColorBig(const coreVector3 vPosition, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_BIG);
@@ -1394,7 +1394,7 @@ void cSpecialEffects::MacroExplosionPhysicalColorBig(const coreVector3 vPosition
     this         ->ShakeScreen      (SPECIAL_SHAKE_BIG);
 }
 
-void cSpecialEffects::MacroExplosionPhysicalDarkSmall(const coreVector3 vPosition)
+void CSpecialEffects::MacroExplosionPhysicalDarkSmall(const coreVector3 vPosition)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_SMALL);
@@ -1403,7 +1403,7 @@ void cSpecialEffects::MacroExplosionPhysicalDarkSmall(const coreVector3 vPositio
     this         ->ShakeScreen      (SPECIAL_SHAKE_SMALL);
 }
 
-void cSpecialEffects::MacroExplosionPhysicalDarkBig(const coreVector3 vPosition)
+void CSpecialEffects::MacroExplosionPhysicalDarkBig(const coreVector3 vPosition)
 {
     // 
     g_pDistortion->CreateWave       (vPosition, DISTORTION_WAVE_BIG);
@@ -1412,28 +1412,28 @@ void cSpecialEffects::MacroExplosionPhysicalDarkBig(const coreVector3 vPosition)
     this         ->ShakeScreen      (SPECIAL_SHAKE_BIG);
 }
 
-void cSpecialEffects::MacroEruptionColorSmall(const coreVector3 vPosition, const coreVector2 vDirection, const coreVector3 vColor)
+void CSpecialEffects::MacroEruptionColorSmall(const coreVector3 vPosition, const coreVector2 vDirection, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateBurst    (vPosition,             vDirection,        DISTORTION_BURST_SMALL);
     this         ->CreateBlowColor(vPosition, coreVector3(vDirection, 0.0f), SPECIAL_BLOW_SMALL, vColor);
 }
 
-void cSpecialEffects::MacroEruptionColorBig(const coreVector3 vPosition, const coreVector2 vDirection, const coreVector3 vColor)
+void CSpecialEffects::MacroEruptionColorBig(const coreVector3 vPosition, const coreVector2 vDirection, const coreVector3 vColor)
 {
     // 
     g_pDistortion->CreateBurst    (vPosition,             vDirection,        DISTORTION_BURST_BIG);
     this         ->CreateBlowColor(vPosition, coreVector3(vDirection, 0.0f), SPECIAL_BLOW_BIG, vColor);
 }
 
-void cSpecialEffects::MacroEruptionDarkSmall(const coreVector3 vPosition, const coreVector2 vDirection)
+void CSpecialEffects::MacroEruptionDarkSmall(const coreVector3 vPosition, const coreVector2 vDirection)
 {
     // 
     g_pDistortion->CreateBurst   (vPosition,             vDirection,        DISTORTION_BURST_SMALL);
     this         ->CreateBlowDark(vPosition, coreVector3(vDirection, 0.0f), SPECIAL_BLOW_SMALL);
 }
 
-void cSpecialEffects::MacroEruptionDarkBig(const coreVector3 vPosition, const coreVector2 vDirection)
+void CSpecialEffects::MacroEruptionDarkBig(const coreVector3 vPosition, const coreVector2 vDirection)
 {
     // 
     g_pDistortion->CreateBurst   (vPosition,             vDirection,        DISTORTION_BURST_BIG);
@@ -1443,7 +1443,7 @@ void cSpecialEffects::MacroEruptionDarkBig(const coreVector3 vPosition, const co
 
 // ****************************************************************
 // 
-void cSpecialEffects::MacroDestructionColor(const coreObject3D* pObject, const coreVector3 vColor)
+void CSpecialEffects::MacroDestructionColor(const coreObject3D* pObject, const coreVector3 vColor)
 {
     ASSERT(pObject)
 
@@ -1458,7 +1458,7 @@ void cSpecialEffects::MacroDestructionColor(const coreObject3D* pObject, const c
     this         ->ShakeScreen       (SPECIAL_SHAKE_TINY * fPower);
 }
 
-void cSpecialEffects::MacroDestructionDark(const coreObject3D* pObject)
+void CSpecialEffects::MacroDestructionDark(const coreObject3D* pObject)
 {
     ASSERT(pObject)
 
@@ -1476,7 +1476,7 @@ void cSpecialEffects::MacroDestructionDark(const coreObject3D* pObject)
 
 // ****************************************************************
 // 
-coreFloat cSpecialEffects::__GetEffectBase(const coreBool bLock)
+coreFloat CSpecialEffects::__GetEffectBase(const coreBool bLock)
 {
     // 
     if(!bLock || (m_iEffectFrame != Core::System->GetCurFrame()))
@@ -1492,7 +1492,7 @@ coreFloat cSpecialEffects::__GetEffectBase(const coreBool bLock)
 
 // ****************************************************************
 // 
-coreVector2 cSpecialEffects::__GetBreakupSide()
+coreVector2 CSpecialEffects::__GetBreakupSide()
 {
     // 
     m_iBreakupCount = (m_iBreakupCount + 3u) % 8u;
@@ -1502,7 +1502,7 @@ coreVector2 cSpecialEffects::__GetBreakupSide()
 
 // ****************************************************************
 // 
-coreUintW cSpecialEffects::__CalcParticleNum(const coreUintW iValue, const coreUintW iIndex)
+coreUintW CSpecialEffects::__CalcParticleNum(const coreUintW iValue, const coreUintW iIndex)
 {
     ASSERT(iIndex < ARRAY_SIZE(m_aiParticleFract))
     coreUint8& iFract = m_aiParticleFract[iIndex];

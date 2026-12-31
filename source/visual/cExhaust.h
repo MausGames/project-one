@@ -18,7 +18,7 @@
 #define EXHAUST_DATA_CAPACITY   (64u)   // 
 #define EXHAUST_POOL_PAGESIZE   (32u)   // 
 
-enum eExhaustType : coreUint8
+enum EExhaustType : coreUint8
 {
     EXHAUST_TYPE_SCOUT = 0u,
     EXHAUST_TYPE_WARRIOR,
@@ -34,15 +34,15 @@ enum eExhaustType : coreUint8
 
 // ****************************************************************
 // 
-class cExhaustManager final
+class CExhaustManager final
 {
 private:
     // 
-    struct sExhaustData final
+    struct SExhaustData final
     {
-        cEnemy*       pEnemy;     // 
+        IEnemy*       pEnemy;     // 
         coreObject3D* pObject;    // 
-        eExhaustType  eType;      // 
+        EExhaustType  eType;      // 
         coreUint8     iSubType;   // 
         coreUint8     iBase;      // 
     };
@@ -53,24 +53,24 @@ private:
     coreObject3D   m_aPrototype [EXHAUST_BASES];   // 
     coreMemoryPool m_ObjectPool;                   // 
 
-    coreList<sExhaustData> m_aData;                // 
+    coreList<SExhaustData> m_aData;                // 
 
     coreFlow m_fAnimation;                         // 
 
 
 public:
-    cExhaustManager()noexcept;
-    ~cExhaustManager();
+    CExhaustManager()noexcept;
+    ~CExhaustManager();
 
-    DISABLE_COPY(cExhaustManager)
+    DISABLE_COPY(CExhaustManager)
 
     // 
     void Render();
     void Move();
 
     // 
-    void BindEnemy  (cEnemy* pEnemy, const eExhaustType eType);
-    void UnbindEnemy(cEnemy* pEnemy, const eExhaustType eType);
+    void BindEnemy  (IEnemy* pEnemy, const EExhaustType eType);
+    void UnbindEnemy(IEnemy* pEnemy, const EExhaustType eType);
 };
 
 

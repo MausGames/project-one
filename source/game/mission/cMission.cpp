@@ -8,16 +8,16 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreUint16  cMission::s_iTick           = 0u;
-coreFloat   cMission::s_fLifeTimePoint  = 0.0f;
-coreFloat   cMission::s_fHealthPctPoint = 0.0f;
-coreVector2 cMission::s_vPositionPoint  = coreVector2(0.0f,0.0f);
-coreUint32  cMission::s_aiSink[2]       = {};
+coreUint16  IMission::s_iTick           = 0u;
+coreFloat   IMission::s_fLifeTimePoint  = 0.0f;
+coreFloat   IMission::s_fHealthPctPoint = 0.0f;
+coreVector2 IMission::s_vPositionPoint  = coreVector2(0.0f,0.0f);
+coreUint32  IMission::s_aiSink[2]       = {};
 
 
 // ****************************************************************
 // constructor
-cMission::cMission()noexcept
+IMission::IMission()noexcept
 : m_apBoss              {}
 , m_pCurBoss            (NULL)
 , m_iCurBossIndex       (MISSION_NO_BOSS)
@@ -51,7 +51,7 @@ cMission::cMission()noexcept
 
 // ****************************************************************
 // destructor
-cMission::~cMission()
+IMission::~IMission()
 {
     // 
     m_anStage.clear();
@@ -65,7 +65,7 @@ cMission::~cMission()
 
 // ****************************************************************
 // setup the mission
-void cMission::Setup(const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
+void IMission::Setup(const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
 {
     // 
     ASSERT(iTakeFrom <= iTakeTo)
@@ -90,7 +90,7 @@ void cMission::Setup(const coreUint8 iTakeFrom, const coreUint8 iTakeTo)
 
 // ****************************************************************
 // 
-void cMission::Open()
+void IMission::Open()
 {
     // 
     g_pSave->EditLocalStatsMission()->iCountStart += 1u;
@@ -99,7 +99,7 @@ void cMission::Open()
 
 // ****************************************************************
 // 
-void cMission::Close()
+void IMission::Close()
 {
     // 
     const coreUintW iMissionIndex = g_pGame->GetCurMissionIndex();
@@ -110,7 +110,7 @@ void cMission::Close()
 
     // 
     coreUint32 iScoreFull = 0u;
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         // 
         iScoreFull += pPlayer->GetScoreTable()->GetScoreMission(iMissionIndex);
@@ -159,21 +159,21 @@ void cMission::Close()
 
 // ****************************************************************
 // render the mission
-void cMission::RenderBottom() {this->__RenderOwnBottom();}
-void cMission::RenderUnder () {this->__RenderOwnUnder ();}
-void cMission::RenderOver  () {this->__RenderOwnOver  ();}
-void cMission::RenderTop   () {this->__RenderOwnTop   ();}
+void IMission::RenderBottom() {this->__RenderOwnBottom();}
+void IMission::RenderUnder () {this->__RenderOwnUnder ();}
+void IMission::RenderOver  () {this->__RenderOwnOver  ();}
+void IMission::RenderTop   () {this->__RenderOwnTop   ();}
 
 
 // ****************************************************************
 // move the mission
-void cMission::MoveAlways()
+void IMission::MoveAlways()
 {
     // 
     this->__MoveOwnAlways();
 }
 
-void cMission::MoveBefore()
+void IMission::MoveBefore()
 {
     // 
     this->__MoveOwnBefore();
@@ -218,13 +218,13 @@ void cMission::MoveBefore()
     while(m_bRepeat);
 }
 
-void cMission::MoveMiddle()
+void IMission::MoveMiddle()
 {
     // 
     this->__MoveOwnMiddle();
 }
 
-void cMission::MoveAfter()
+void IMission::MoveAfter()
 {
     // 
     this->__MoveOwnAfter();
@@ -239,7 +239,7 @@ void cMission::MoveAfter()
 
 // ****************************************************************
 // 
-void cMission::SkipStage()
+void IMission::SkipStage()
 {
     // 
     m_anStage.pop_back();
@@ -285,7 +285,7 @@ void cMission::SkipStage()
 
 // ****************************************************************
 // 
-void cMission::ActivateBoss(const cBoss* pBoss)
+void IMission::ActivateBoss(const IBoss* pBoss)
 {
     ASSERT(m_iCurSegmentIndex == MISSION_NO_SEGMENT)
 
@@ -309,7 +309,7 @@ void cMission::ActivateBoss(const cBoss* pBoss)
     g_pGame->FadeMusic(0.3f);
 }
 
-void cMission::DeactivateBoss()
+void IMission::DeactivateBoss()
 {
     if(m_iCurSegmentIndex == MISSION_NO_SEGMENT) return;
 
@@ -337,7 +337,7 @@ void cMission::DeactivateBoss()
 
 // ****************************************************************
 // 
-void cMission::ActivateWave(const coreUintW iIndex, const coreChar* pcName)
+void IMission::ActivateWave(const coreUintW iIndex, const coreChar* pcName)
 {
     ASSERT(m_iCurSegmentIndex == MISSION_NO_SEGMENT)
 
@@ -359,7 +359,7 @@ void cMission::ActivateWave(const coreUintW iIndex, const coreChar* pcName)
         g_pGame->GetTimeTable()->AddShiftGood(10u);
 
         // 
-        g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
            pPlayer->GetDataTable()->EditCounterTotal  ()->iShiftGoodAdded += 10u;
            pPlayer->GetDataTable()->EditCounterMission()->iShiftGoodAdded += 10u;
@@ -368,12 +368,12 @@ void cMission::ActivateWave(const coreUintW iIndex, const coreChar* pcName)
     }
 }
 
-void cMission::DeactivateWave()
+void IMission::DeactivateWave()
 {
     if(m_iCurSegmentIndex == MISSION_NO_SEGMENT) return;
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)   // # before __CloseSegment
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)   // # before __CloseSegment
     {
         if(pPlayer->HasStatus(PLAYER_STATUS_SHIELDED))
         {
@@ -408,7 +408,7 @@ void cMission::DeactivateWave()
 
 // ****************************************************************
 // 
-void cMission::GiveBadge(const coreUintW iIndex, const coreUint8 iBadge, const coreVector3 vPosition)
+void IMission::GiveBadge(const coreUintW iIndex, const coreUint8 iBadge, const coreVector3 vPosition)
 {
     ASSERT(iIndex < BADGES)
 
@@ -422,21 +422,21 @@ void cMission::GiveBadge(const coreUintW iIndex, const coreUint8 iBadge, const c
     if(bAchievement && g_bDemoVersion) return;
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->GetDataTable()->GiveBadge(iIndex);
         pPlayer->StartRolling();   // # also for achievements
     });
 
     // 
-    const coreUint32 iBonus = cGame::CalcBonusBadge(iBadge);
+    const coreUint32 iBonus = CGame::CalcBonusBadge(iBadge);
     if(iBonus)
     {
         // 
         g_pGame->GetTimeTable()->AddShiftGood(iBonus);
 
         // 
-        g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
            pPlayer->GetDataTable()->EditCounterTotal  ()->iShiftGoodAdded += iBonus;
            pPlayer->GetDataTable()->EditCounterMission()->iShiftGoodAdded += iBonus;
@@ -482,7 +482,7 @@ void cMission::GiveBadge(const coreUintW iIndex, const coreUint8 iBadge, const c
 
 // ****************************************************************
 // 
-void cMission::AddExtraScore(cPlayer* OUTPUT pPlayer, const coreUint32 iScore, const coreVector3 vPosition)
+void IMission::AddExtraScore(CPlayer* OUTPUT pPlayer, const coreUint32 iScore, const coreVector3 vPosition)
 {
     // 
     const coreUint32 iFinalScore = pPlayer->GetScoreTable()->AddScore(g_pGame->RaiseValue(iScore), true);
@@ -495,7 +495,7 @@ void cMission::AddExtraScore(cPlayer* OUTPUT pPlayer, const coreUint32 iScore, c
 
 // ****************************************************************
 // 
-void cMission::__OpenSegment()
+void IMission::__OpenSegment()
 {
     // 
     const coreUintW iMissionIndex = g_pGame->GetCurMissionIndex();
@@ -511,14 +511,14 @@ void cMission::__OpenSegment()
     g_pSave->EditLocalStatsSegment()->iCountStart += 1u;
 
     // 
-    const coreChar* pcName = PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, m_iCurSegmentIndex));
+    const coreChar* pcName = PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, m_iCurSegmentIndex));
     Core::Platform->MarkEvent(MISSION_SEGMENT_IS_BOSS(m_iCurSegmentIndex) ? "steam_combat" : "steam_flag", pcName);
 }
 
 
 // ****************************************************************
 // 
-void cMission::__CloseSegment()
+void IMission::__CloseSegment()
 {
     ASSERT(m_iCurSegmentIndex != MISSION_NO_SEGMENT)
 
@@ -539,19 +539,19 @@ void cMission::__CloseSegment()
     // 
     const coreFloat  fTime        = g_pGame->GetTimeTable()->GetTimeSegmentSafe();
     const coreFloat  fTimeShifted = MAX0(g_pGame->GetTimeTable()->GetTimeShiftedSegmentSafe());
-    const coreUint32 iBonus       = g_pGame->RaiseValue(cGame::CalcBonusTime(fTimeShifted, m_pfMedalGoal));
+    const coreUint32 iBonus       = g_pGame->RaiseValue(CGame::CalcBonusTime(fTimeShifted, m_pfMedalGoal));
 
     // 
     coreUint8  iMedal         = MEDAL_NONE;
     coreUint32 iScoreFull     = 0u;
     coreUint32 iMaxSeriesFull = 0u;
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         // 
         pPlayer->GetScoreTable()->AddScore(iBonus, false);
 
         // 
-        iMedal += cGame::CalcMedal(fTimeShifted, m_pfMedalGoal);
+        iMedal += CGame::CalcMedal(fTimeShifted, m_pfMedalGoal);
 
         // 
         iScoreFull     += pPlayer->GetScoreTable()->GetScoreSegment    (iMissionIndex, m_iCurSegmentIndex);
@@ -563,7 +563,7 @@ void cMission::__CloseSegment()
     ASSERT(iMedal != MEDAL_NONE)
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->GetDataTable()->GiveMedalSegment(iMedal);
     });
@@ -571,14 +571,14 @@ void cMission::__CloseSegment()
     // 
     const coreUint8 iShowMedal     = iMedal;
     const coreUint8 iShowMedalType = MISSION_SEGMENT_IS_BOSS(m_iCurSegmentIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE;
-    g_pGame->GetInterface()->ShowScore(iBonus, iShowMedal, iShowMedalType, cGame::CalcMedalMiss(fTimeShifted, m_pfMedalGoal));
+    g_pGame->GetInterface()->ShowScore(iBonus, iShowMedal, iShowMedalType, CGame::CalcMedalMiss(fTimeShifted, m_pfMedalGoal));
 
     // 
     g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SPECIAL_SOUND_MEDAL(iMedal));
     g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
 
     // 
-    g_pGame->ForEachPlayer([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->StartRolling();
     });
@@ -630,7 +630,7 @@ void cMission::__CloseSegment()
     }
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         const coreUint8 iBadgeAll = pPlayer->GetDataTable()->GetBadgeAll(iMissionIndex, m_iCurSegmentIndex);
         if(iBadgeAll) ADD_FLAG(g_pSave->EditProgress()->aaiBadge[iMissionIndex][m_iCurSegmentIndex], iBadgeAll)

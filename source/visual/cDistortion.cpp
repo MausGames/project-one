@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cDistortion::cDistortion()noexcept
+CDistortion::CDistortion()noexcept
 : m_iCurWave   (0u)
 , m_iCurBurst  (0u)
 , m_iCurEraser (0u)
@@ -53,7 +53,7 @@ cDistortion::cDistortion()noexcept
 
 // ****************************************************************
 // update the distortion-effect
-void cDistortion::Update()
+void CDistortion::Update()
 {
     if(!g_CurConfig.Graphics.iDistortion)
     {
@@ -123,7 +123,7 @@ void cDistortion::Update()
 
 // ****************************************************************
 // 
-void cDistortion::Move()
+void CDistortion::Move()
 {
     // 
     for(coreUintW i = 0u; i < DISTORTION_WAVES; ++i)
@@ -171,7 +171,7 @@ void cDistortion::Move()
 
 // ****************************************************************
 // create animated distortion-wave
-void cDistortion::CreateWave(const coreVector3 vPosition, const coreFloat fScale, const coreFloat fSpeed)
+void CDistortion::CreateWave(const coreVector3 vPosition, const coreFloat fScale, const coreFloat fSpeed)
 {
     // 
     if(++m_iCurWave >= DISTORTION_WAVES) m_iCurWave = 0u;
@@ -187,7 +187,7 @@ void cDistortion::CreateWave(const coreVector3 vPosition, const coreFloat fScale
 
 // ****************************************************************
 // create animated distortion-burst
-void cDistortion::CreateBurst(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed)
+void CDistortion::CreateBurst(const coreVector3 vPosition, const coreVector2 vDirection, const coreFloat fScale, const coreFloat fSpeed)
 {
     ASSERT(vDirection.IsNormalized() && (fScale > 0.0f))
 
@@ -205,7 +205,7 @@ void cDistortion::CreateBurst(const coreVector3 vPosition, const coreVector2 vDi
 
 // ****************************************************************
 // 
-void cDistortion::CreateEraser(const coreVector3 vPosition, const coreFloat fScale)
+void CDistortion::CreateEraser(const coreVector3 vPosition, const coreFloat fScale)
 {
     // 
     if(++m_iCurEraser >= DISTORTION_ERASERS) m_iCurEraser = 0u;
@@ -221,7 +221,7 @@ void cDistortion::CreateEraser(const coreVector3 vPosition, const coreFloat fSca
 
 // ****************************************************************
 // reset with the resource manager
-void cDistortion::__Reset(const coreResourceReset eInit)
+void CDistortion::__Reset(const coreResourceReset eInit)
 {
     if(eInit) m_FrameBuffer.Create(g_vGameResolution * DISTORTION_SCALE_FACTOR, CORE_FRAMEBUFFER_CREATE_NORMAL);
          else m_FrameBuffer.Delete();

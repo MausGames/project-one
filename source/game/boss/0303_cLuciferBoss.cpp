@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cLuciferBoss::cLuciferBoss()noexcept
+CLuciferBoss::CLuciferBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cLuciferBoss::cLuciferBoss()noexcept
 
 // ****************************************************************
 // destructor
-cLuciferBoss::~cLuciferBoss()
+CLuciferBoss::~CLuciferBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cLuciferBoss::~cLuciferBoss()
 
 // ****************************************************************
 // 
-void cLuciferBoss::__MoveOwn()
+void CLuciferBoss::__MoveOwn()
 {
 
 }

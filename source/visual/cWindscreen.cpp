@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cWindscreen::cWindscreen()noexcept
+CWindscreen::CWindscreen()noexcept
 : m_bActive (false)
 {
 }
@@ -19,7 +19,7 @@ cWindscreen::cWindscreen()noexcept
 
 // ****************************************************************
 // destructor
-cWindscreen::~cWindscreen()
+CWindscreen::~CWindscreen()
 {
     // remove all temporary objects
     this->ClearAdds(false);
@@ -28,7 +28,7 @@ cWindscreen::~cWindscreen()
 
 // ****************************************************************
 // render the windscreen
-void cWindscreen::Render()
+void CWindscreen::Render()
 {
     if(m_bActive)
     {
@@ -48,7 +48,7 @@ void cWindscreen::Render()
 
 // ****************************************************************
 // move the windscreen
-void cWindscreen::Move()
+void CWindscreen::Move()
 {
     // 
     m_bActive = (!m_apAddList.empty() || m_Ink.IsActive());
@@ -106,7 +106,7 @@ void cWindscreen::Move()
 
 // ****************************************************************
 // add temporary object
-void cWindscreen::AddObject(coreObject3D* pObject, const coreVector3 vRelativePos, const coreFloat fLifeTime, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey)
+void CWindscreen::AddObject(coreObject3D* pObject, const coreVector3 vRelativePos, const coreFloat fLifeTime, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey)
 {
     ASSERT(pObject && (fLifeTime > 0.0f))
 
@@ -130,7 +130,7 @@ void cWindscreen::AddObject(coreObject3D* pObject, const coreVector3 vRelativePo
 
 // ****************************************************************
 // remove all temporary objects
-void cWindscreen::ClearAdds(const coreBool bAnimated)
+void CWindscreen::ClearAdds(const coreBool bAnimated)
 {
     if(bAnimated)
     {

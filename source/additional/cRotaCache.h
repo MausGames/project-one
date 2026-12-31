@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // rotation cache class
-class cRotaCache final
+class CRotaCache final
 {
 private:
     coreFloat   m_fAngle;       // cached angle
@@ -21,9 +21,9 @@ private:
 
 
 public:
-    constexpr cRotaCache()noexcept;
+    constexpr CRotaCache()noexcept;
 
-    ENABLE_COPY(cRotaCache)
+    ENABLE_COPY(CRotaCache)
 
     // convert between angle and direction
     inline const coreFloat&   Angle    (const coreVector2 vDirection);
@@ -33,7 +33,7 @@ public:
 
 // ****************************************************************
 // constructor
-constexpr cRotaCache::cRotaCache()noexcept
+constexpr CRotaCache::CRotaCache()noexcept
 : m_fAngle     (0.0f)
 , m_vDirection (coreVector2(0.0f,1.0f))
 {
@@ -42,7 +42,7 @@ constexpr cRotaCache::cRotaCache()noexcept
 
 // ****************************************************************
 // convert direction to angle
-inline const coreFloat& cRotaCache::Angle(const coreVector2 vDirection)
+inline const coreFloat& CRotaCache::Angle(const coreVector2 vDirection)
 {
     // refresh cached angle if required
     if(!coreMath::IsNear(vDirection.x, m_vDirection.x) ||
@@ -59,7 +59,7 @@ inline const coreFloat& cRotaCache::Angle(const coreVector2 vDirection)
 
 // ****************************************************************
 // convert angle to direction
-inline const coreVector2& cRotaCache::Direction(const coreFloat fAngle)
+inline const coreVector2& CRotaCache::Direction(const coreFloat fAngle)
 {
     // wrap around angle
     const coreFloat fWrap = FmodRange(fAngle, -PI, PI);

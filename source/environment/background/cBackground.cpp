@@ -8,7 +8,7 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreMemoryPool cBackground::s_MemoryPool = coreMemoryPool(sizeof(coreObject3D), 256u);
+coreMemoryPool IBackground::s_MemoryPool = coreMemoryPool(sizeof(coreObject3D), 256u);
 
 
 // ****************************************************************
@@ -31,7 +31,7 @@ __STRING_LIST("u_av3OverlayTransform[%zu]", MAX(DESERT_SAND_NUM, SPACE_NEBULA_NU
 
 // ****************************************************************
 // constructor
-cBackground::cBackground(const coreBool bEmpty)noexcept
+IBackground::IBackground(const coreBool bEmpty)noexcept
 : m_pOutdoor (NULL)
 , m_pWater   (NULL)
 , m_bEmpty   (bEmpty)
@@ -55,7 +55,7 @@ cBackground::cBackground(const coreBool bEmpty)noexcept
 
 // ****************************************************************
 // destructor
-cBackground::~cBackground()
+IBackground::~IBackground()
 {
     // 
     m_aaiBaseHeight.clear();
@@ -95,7 +95,7 @@ cBackground::~cBackground()
 
 // ****************************************************************
 // 
-void cBackground::Exit()
+void IBackground::Exit()
 {
     // 
     this->__Reset(CORE_RESOURCE_RESET_EXIT);
@@ -104,7 +104,7 @@ void cBackground::Exit()
 
 // ****************************************************************
 // render the background
-void cBackground::Render()
+void IBackground::Render()
 {
     if(!m_FrameBuffer.GetIdentifier() || (g_eCheatRender == CHEAT_RENDER_RETRO))
     {
@@ -136,10 +136,10 @@ void cBackground::Render()
         glDisable(GL_BLEND);
         {
             // send shadow matrix to shader-programs
-            cShadow::EnableShadowRead(SHADOW_HANDLE_OBJECT);
-            cShadow::EnableShadowRead(SHADOW_HANDLE_OBJECT_INST);
+            CShadow::EnableShadowRead(SHADOW_HANDLE_OBJECT);
+            CShadow::EnableShadowRead(SHADOW_HANDLE_OBJECT_INST);
             
-            const coreBool bForce = (this->GetID() == cVolcanoBackground::ID) ;//|| (this->GetID() == cSnowBackground::ID);   // TODO 1: change to virtual config
+            const coreBool bForce = (this->GetID() == CVolcanoBackground::ID) ;//|| (this->GetID() == CSnowBackground::ID);   // TODO 1: change to virtual config
             
     if(bForce) glDepthRange(0.0f, 0.5f);
 
@@ -189,7 +189,7 @@ void cBackground::Render()
     if(m_pOutdoor)
     {
         // invalidate shadow and light map
-        if(g_CurConfig.Graphics.iShadow && cShadow::IsSupported()) m_pOutdoor->GetShadowMap()->GetFrameBuffer()->Invalidate(CORE_FRAMEBUFFER_TARGET_COLOR | CORE_FRAMEBUFFER_TARGET_DEPTH);
+        if(g_CurConfig.Graphics.iShadow && CShadow::IsSupported()) m_pOutdoor->GetShadowMap()->GetFrameBuffer()->Invalidate(CORE_FRAMEBUFFER_TARGET_COLOR | CORE_FRAMEBUFFER_TARGET_DEPTH);
         m_pOutdoor->InvalidateLightMap();
     }
 }
@@ -197,7 +197,7 @@ void cBackground::Render()
 
 // ****************************************************************
 // move the background
-void cBackground::Move()
+void IBackground::Move()
 {
     // 
     m_bFresh = false;
@@ -367,16 +367,16 @@ void cBackground::Move()
     (x).at(sListKey)->BindObject(pObject);                                                         \
 }
 
-void cBackground::AddGround(coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apGroundAddList)}
-void cBackground::AddDecal (coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apDecalAddList)}
-void cBackground::AddAir   (coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apAirAddList)}
+void IBackground::AddGround(coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apGroundAddList)}
+void IBackground::AddDecal (coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apDecalAddList)}
+void IBackground::AddAir   (coreObject3D* pObject, const coreVector3 vRelativePos, const coreUint32 iCapacity, const coreHashString& sProgramInstancedName, const coreHashString& sListKey) {__ADD_OBJECT(m_apAirAddList)}
 
 #undef __ADD_OBJECT
 
 
 // ****************************************************************
 // move temporary objects (for infinite background)
-void cBackground::ShoveAdds(const coreFloat fOffset)
+void IBackground::ShoveAdds(const coreFloat fOffset)
 {
     const auto nUpdatePosFunc = [&](coreMapStr<coreBatchList*>* OUTPUT papList)
     {
@@ -399,7 +399,7 @@ void cBackground::ShoveAdds(const coreFloat fOffset)
 
 // ****************************************************************
 // remove all temporary objects
-void cBackground::ClearAdds()
+void IBackground::ClearAdds()
 {
     const auto nRemoveAddsFunc = [](coreMapStr<coreBatchList*>* OUTPUT papList)
     {
@@ -439,16 +439,16 @@ void cBackground::ClearAdds()
     else if(bGentle) {FOR_EACH(et, *pContent) (*et)->SetEnabled(CORE_OBJECT_ENABLE_MOVE);}    \
 }
 
-void cBackground::SetGroundDensity(const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apGroundObjectList)}
-void cBackground::SetDecalDensity (const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apDecalObjectList)}
-void cBackground::SetAirDensity   (const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apAirObjectList)}
+void IBackground::SetGroundDensity(const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apGroundObjectList)}
+void IBackground::SetDecalDensity (const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apDecalObjectList)}
+void IBackground::SetAirDensity   (const coreUintW iIndex, const coreFloat fDensity, const coreBool bForce) {__SET_DENSITY(m_apAirObjectList)}
 
 #undef __SET_DENSITY
 
 
 // ****************************************************************
 // 
-void cBackground::_StoreHeight(const coreBatchList* pObjectList, const coreFloat fHeight)
+void IBackground::_StoreHeight(const coreBatchList* pObjectList, const coreFloat fHeight)
 {
     ASSERT(!m_aaiBaseHeight.count(pObjectList) && m_pOutdoor)
 
@@ -456,7 +456,7 @@ void cBackground::_StoreHeight(const coreBatchList* pObjectList, const coreFloat
     m_aaiBaseHeight[pObjectList].push_back(coreMath::Float32To16(fHeight));
 }
 
-void cBackground::_StoreHeightList(const coreBatchList* pObjectList)
+void IBackground::_StoreHeightList(const coreBatchList* pObjectList)
 {
     ASSERT(!m_aaiBaseHeight.count(pObjectList) && m_pOutdoor)
     ASSERT(pObjectList->List()->back()->GetPosition().y < (I_TO_F(OUTDOOR_HEIGHT) * OUTDOOR_DETAIL))
@@ -471,7 +471,7 @@ void cBackground::_StoreHeightList(const coreBatchList* pObjectList)
 
 // ****************************************************************
 // 
-void cBackground::_StoreNormalList(const coreBatchList* pObjectList)
+void IBackground::_StoreNormalList(const coreBatchList* pObjectList)
 {
     ASSERT(!m_aaiBaseNormal.count(pObjectList) && m_pOutdoor)
     ASSERT(pObjectList->List()->back()->GetPosition().y < (I_TO_F(OUTDOOR_HEIGHT) * OUTDOOR_DETAIL))
@@ -489,7 +489,7 @@ void cBackground::_StoreNormalList(const coreBatchList* pObjectList)
 
 // ****************************************************************
 // create infinite looking object list
-void cBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUintW iReserve)
+void IBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUintW iReserve)
 {
     coreSet<coreObject3D*>* papList = pObjectList->List();
     WARN_IF(papList->size() <= 1u) return;
@@ -528,7 +528,7 @@ void cBackground::_FillInfinite(coreBatchList* OUTPUT pObjectList, const coreUin
 
 // ****************************************************************
 // 
-void cBackground::_SortBackToFront(coreBatchList* OUTPUT pObjectList)
+void IBackground::_SortBackToFront(coreBatchList* OUTPUT pObjectList)
 {
     const std::span apSpan = (*pObjectList->List());
     WARN_IF(apSpan.size() < 2u) return;
@@ -543,7 +543,7 @@ void cBackground::_SortBackToFront(coreBatchList* OUTPUT pObjectList)
 
 // ****************************************************************
 // 
-void cBackground::_BindSorted(coreBatchList* OUTPUT pObjectList, coreObject3D* pObject)
+void IBackground::_BindSorted(coreBatchList* OUTPUT pObjectList, coreObject3D* pObject)
 {
     // 
     pObjectList->BindObject(pObject);
@@ -566,7 +566,7 @@ void cBackground::_BindSorted(coreBatchList* OUTPUT pObjectList, coreObject3D* p
 
 // ****************************************************************
 // check for intersection with other objects
-coreBool cBackground::_CheckIntersection(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
+coreBool IBackground::_CheckIntersection(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
 {
     const coreSet<coreObject3D*>* papList = pObjectList->List();
 
@@ -590,7 +590,7 @@ coreBool cBackground::_CheckIntersection(const coreBatchList* pObjectList, const
     return false;
 }
 
-coreBool cBackground::_CheckIntersectionQuick(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
+coreBool IBackground::_CheckIntersectionQuick(const coreBatchList* pObjectList, const coreVector2 vNewPos, const coreFloat fDistanceSq)
 {
     const coreSet<coreObject3D*>* papList = pObjectList->List();
 
@@ -610,7 +610,7 @@ coreBool cBackground::_CheckIntersectionQuick(const coreBatchList* pObjectList, 
     return false;
 }
 
-coreBool cBackground::_CheckIntersectionQuick3(const coreBatchList* pObjectList, const coreVector3 vNewPos, const coreFloat fDistanceSq)
+coreBool IBackground::_CheckIntersectionQuick3(const coreBatchList* pObjectList, const coreVector3 vNewPos, const coreFloat fDistanceSq)
 {
     const coreSet<coreObject3D*>* papList = pObjectList->List();
 
@@ -633,7 +633,7 @@ coreBool cBackground::_CheckIntersectionQuick3(const coreBatchList* pObjectList,
 
 // ****************************************************************
 // reset with the resource manager
-void cBackground::__Reset(const coreResourceReset eInit)
+void IBackground::__Reset(const coreResourceReset eInit)
 {
     if(eInit)
     {
@@ -665,7 +665,7 @@ void cBackground::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // reshape with the resource manager
-void cBackground::__Reshape()
+void IBackground::__Reshape()
 {
     if(m_FrameBuffer.GetColorTarget(0u).IsValid())
     {

@@ -8,12 +8,12 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-sConfig    g_CurConfig               = {};
-sConfig    g_OldConfig               = {};
-sGameInput g_aGameInput[INPUT_TYPES] = {};
-sGameInput g_TotalInput              = {};
+SConfig    g_CurConfig               = {};
+SConfig    g_OldConfig               = {};
+SGameInput g_aGameInput[INPUT_TYPES] = {};
+SGameInput g_TotalInput              = {};
 coreUint8  g_iTotalType              = INPUT_SETS_KEYBOARD;   // # always start with joystick
-sMenuInput g_MenuInput               = {};
+SMenuInput g_MenuInput               = {};
 
 static coreBool  s_abFireToggle[INPUT_TYPES + 1u] = {};   // 
 static coreBool  s_abFireSpeed [INPUT_TYPES + 1u] = {};   // 
@@ -134,7 +134,7 @@ static void UpgradeConfig()
 
 // ****************************************************************
 // check configuration for valid values
-static void CheckConfig(sConfig* OUTPUT pConfig)
+static void CheckConfig(SConfig* OUTPUT pConfig)
 {
 #if defined(CONFIG_FORCE)
 
@@ -421,7 +421,7 @@ void UpdateInput()
     for(coreUintW i = DEFINED(_CORE_SWITCH_) ? INPUT_SETS_KEYBOARD : 0u; i < INPUT_SETS; ++i)
     {
         const auto& oSet = g_CurConfig.Input.aSet[i];
-        sGameInput  oMap = {};
+        SGameInput  oMap = {};
 
         if(i < INPUT_SETS_KEYBOARD)   // # keyboard and mouse
         {
@@ -577,7 +577,7 @@ void UpdateInput()
     const coreUint8   iShift  = PackDirection(vFinal2.InvertedX()) / 2u;
 
     // 
-    const auto nDirectionFunc = [&](sGameInput* OUTPUT pInput)
+    const auto nDirectionFunc = [&](SGameInput* OUTPUT pInput)
     {
         pInput->iMoveStep = 8u;
         if(!pInput->vMove.IsNull())
@@ -642,7 +642,7 @@ void UpdateInput()
     nDirectionFunc(&g_TotalInput);
 
     // 
-    const auto nControlModeFunc = [](sGameInput* OUTPUT pInput, const coreUintW iModeIndex, const coreUintW iStateIndex)
+    const auto nControlModeFunc = [](SGameInput* OUTPUT pInput, const coreUintW iModeIndex, const coreUintW iStateIndex)
     {
         constexpr coreUint16 iTurnBits   = BIT(PLAYER_ACTION_TURN_LEFT) | BIT(PLAYER_ACTION_TURN_RIGHT);
         constexpr coreUint16 iShootBits1 = BIT(PLAYER_ACTION_SHOOT_UP) | BIT(PLAYER_ACTION_SHOOT_LEFT) | BIT(PLAYER_ACTION_SHOOT_DOWN) | BIT(PLAYER_ACTION_SHOOT_RIGHT);
@@ -658,7 +658,7 @@ void UpdateInput()
 
             if(STATIC_ISVALID(g_pGame))
             {
-                const cPlayer* pPlayer = g_pGame->GetPlayer(iModeIndex);
+                const CPlayer* pPlayer = g_pGame->GetPlayer(iModeIndex);
 
                 const coreUint8 iFireMode = g_CurConfig.Input.aiFireMode[iModeIndex];
 
@@ -741,7 +741,7 @@ void UpdateInput()
     nControlModeFunc(&g_TotalInput,    0u, 2u);
 
     // 
-    const auto nFireModeFunc = [](sGameInput* OUTPUT pInput, const coreUintW iModeIndex, const coreUintW iToggleIndex)
+    const auto nFireModeFunc = [](SGameInput* OUTPUT pInput, const coreUintW iModeIndex, const coreUintW iToggleIndex)
     {
         const coreUint8 iFireMode = g_CurConfig.Input.aiFireMode[iModeIndex];
 
@@ -782,7 +782,7 @@ void UpdateInput()
 
         if(STATIC_ISVALID(g_pGame))
         {
-            const cPlayer* pPlayer = g_pGame->GetPlayer(iModeIndex);
+            const CPlayer* pPlayer = g_pGame->GetPlayer(iModeIndex);
             if(pPlayer->HasStatus(PLAYER_STATUS_NO_INPUT_RAPID))
             {
                 SET_BIT(pInput->iActionPress,   PLAYER_ACTION_SHOOT_0,    HAS_BIT(pInput->iActionPress,   PLAYER_ACTION_SHOOT_0) || HAS_BIT(pInput->iActionPress,   PLAYER_ACTION_RAPID_FIRE))

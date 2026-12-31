@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cEnvironment::cEnvironment()noexcept
+CEnvironment::CEnvironment()noexcept
 : m_pBackground     (NULL)
 , m_pOldBackground  (NULL)
 , m_pTempBackground (NULL)
@@ -57,7 +57,7 @@ cEnvironment::cEnvironment()noexcept
 
 // ****************************************************************
 // destructor
-cEnvironment::~cEnvironment()
+CEnvironment::~CEnvironment()
 {
     // save last background
     ASSERT(m_iLastID)
@@ -75,7 +75,7 @@ cEnvironment::~cEnvironment()
 
 // ****************************************************************
 // render the environment
-void cEnvironment::Render()
+void CEnvironment::Render()
 {
     // set environment camera and light
     Core::Graphics->SetCamera(m_vCameraPos, CAMERA_DIRECTION, coreVector3(m_avDirection[0].InvertedX(), 0.0f));
@@ -123,7 +123,7 @@ void cEnvironment::Render()
 
 // ****************************************************************
 // move the environment
-void cEnvironment::Move()
+void CEnvironment::Move()
 {
     // update all transformation properties
     if(m_afStrength[0] > 0.0f) m_avDirection[0] = SmoothAim(m_avDirection[0], m_avDirection[1], m_afStrength[0]);
@@ -180,24 +180,24 @@ void cEnvironment::Move()
 
 // ****************************************************************
 // load first background
-void cEnvironment::InitBackground()
+void CEnvironment::InitBackground()
 {
     // 
     if(m_TransitionTime.GetStatus()) this->__ClearTransition();
 
     // 
     SAFE_DELETE(m_pBackground)
-    m_pBackground = new cNoBackground();
+    m_pBackground = new CNoBackground();
 
     // 
-    const coreInt32 iConfig = Core::Config->GetInt("Game", "Background", cCloudBackground::ID);
-    this->ChangeBackground((g_pSave->GetHeader().oProgress.bFirstPlay || !iConfig) ? cCloudBackground::ID : iConfig, ENVIRONMENT_MIX_CURTAIN, 0.75f, coreVector2(1.0f,0.0f));
+    const coreInt32 iConfig = Core::Config->GetInt("Game", "Background", CCloudBackground::ID);
+    this->ChangeBackground((g_pSave->GetHeader().oProgress.bFirstPlay || !iConfig) ? CCloudBackground::ID : iConfig, ENVIRONMENT_MIX_CURTAIN, 0.75f, coreVector2(1.0f,0.0f));
 }
 
 
 // ****************************************************************
 // change current background
-void cEnvironment::ChangeBackground(const coreInt32 iID, const coreUintW iTransitionType, const coreFloat fTransitionSpeed, const coreVector2 vTransitionDir)
+void CEnvironment::ChangeBackground(const coreInt32 iID, const coreUintW iTransitionType, const coreFloat fTransitionSpeed, const coreVector2 vTransitionDir)
 {
     // delete possible old background
     if(m_TransitionTime.GetStatus()) this->__ClearTransition();
@@ -210,17 +210,17 @@ void cEnvironment::ChangeBackground(const coreInt32 iID, const coreUintW iTransi
     switch(iID)
     {
     default: WARN_IF(true) {} FALLTHROUGH
-    case cCloudBackground  ::ID: m_pBackground = new cCloudBackground  (); break;   // fallback for invalid IDs
-    case cNoBackground     ::ID: m_pBackground = new cNoBackground     (); break;
-    case cGrassBackground  ::ID: m_pBackground = new cGrassBackground  (); break;
-    case cSeaBackground    ::ID: m_pBackground = new cSeaBackground    (); break;
-    case cDesertBackground ::ID: m_pBackground = new cDesertBackground (); break;
-    case cSpaceBackground  ::ID: m_pBackground = new cSpaceBackground  (); break;
-    case cVolcanoBackground::ID: m_pBackground = new cVolcanoBackground(); break;
-    case cSnowBackground   ::ID: m_pBackground = new cSnowBackground   (); break;
-    case cMossBackground   ::ID: m_pBackground = new cMossBackground   (); break;
-    case cDarkBackground   ::ID: m_pBackground = new cDarkBackground   (); break;
-    case cStomachBackground::ID: m_pBackground = new cStomachBackground(); break;
+    case CCloudBackground  ::ID: m_pBackground = new CCloudBackground  (); break;   // fallback for invalid IDs
+    case CNoBackground     ::ID: m_pBackground = new CNoBackground     (); break;
+    case CGrassBackground  ::ID: m_pBackground = new CGrassBackground  (); break;
+    case CSeaBackground    ::ID: m_pBackground = new CSeaBackground    (); break;
+    case CDesertBackground ::ID: m_pBackground = new CDesertBackground (); break;
+    case CSpaceBackground  ::ID: m_pBackground = new CSpaceBackground  (); break;
+    case CVolcanoBackground::ID: m_pBackground = new CVolcanoBackground(); break;
+    case CSnowBackground   ::ID: m_pBackground = new CSnowBackground   (); break;
+    case CMossBackground   ::ID: m_pBackground = new CMossBackground   (); break;
+    case CDarkBackground   ::ID: m_pBackground = new CDarkBackground   (); break;
+    case CStomachBackground::ID: m_pBackground = new CStomachBackground(); break;
     }
 
     // 
@@ -230,7 +230,7 @@ void cEnvironment::ChangeBackground(const coreInt32 iID, const coreUintW iTransi
     if(!fTransitionSpeed) this->__ClearTransition();
 
     // 
-    if((iID != cNoBackground::ID) && (iID != cStomachBackground::ID) && (!g_bDemoVersion || (iID != cDarkBackground::ID)))
+    if((iID != CNoBackground::ID) && (iID != CStomachBackground::ID) && (!g_bDemoVersion || (iID != CDarkBackground::ID)))
         m_iLastID = iID;
 
     if(m_pOldBackground)
@@ -255,7 +255,7 @@ void cEnvironment::ChangeBackground(const coreInt32 iID, const coreUintW iTransi
 
 // ****************************************************************
 // 
-coreFloat cEnvironment::RetrieveTransitionBlend(const cBackground* pBackground)const
+coreFloat CEnvironment::RetrieveTransitionBlend(const IBackground* pBackground)const
 {
     return BLENDH3(CLAMP01(m_TransitionTime.GetValue((m_pBackground == pBackground) ? CORE_TIMER_GET_NORMAL : CORE_TIMER_GET_REVERSED)));
 }
@@ -263,10 +263,10 @@ coreFloat cEnvironment::RetrieveTransitionBlend(const cBackground* pBackground)c
 
 // ****************************************************************
 // retrieve safe height value
-coreFloat cEnvironment::RetrieveSafeHeight(const coreVector2 vPosition, const coreFloat fFallbackHeight)const
+coreFloat CEnvironment::RetrieveSafeHeight(const coreVector2 vPosition, const coreFloat fFallbackHeight)const
 {
     // check for available outdoor-surface
-    const cOutdoor* pOutdoor = m_pBackground->GetOutdoor();
+    const COutdoor* pOutdoor = m_pBackground->GetOutdoor();
     if(!pOutdoor) return fFallbackHeight;
 
     // retrieve height value
@@ -276,12 +276,12 @@ coreFloat cEnvironment::RetrieveSafeHeight(const coreVector2 vPosition, const co
 
 // ****************************************************************
 // retrieve safe ray intersection point
-coreVector3 cEnvironment::RetrieveSafeIntersect(const coreVector3 vRayPosition, const coreVector3 vRayDirection, const coreFloat fFallbackHeight)const
+coreVector3 CEnvironment::RetrieveSafeIntersect(const coreVector3 vRayPosition, const coreVector3 vRayDirection, const coreFloat fFallbackHeight)const
 {
     ASSERT(vRayDirection.z < 0.0f)
 
     // check for available outdoor-surface
-    const cOutdoor* pOutdoor = m_pBackground->GetOutdoor();
+    const COutdoor* pOutdoor = m_pBackground->GetOutdoor();
     if(!pOutdoor) return vRayPosition + vRayDirection * ((vRayPosition.z - fFallbackHeight) * RCP(vRayDirection.z));
 
     // retrieve ray intersection point
@@ -291,7 +291,7 @@ coreVector3 cEnvironment::RetrieveSafeIntersect(const coreVector3 vRayPosition, 
 
 // ****************************************************************
 // reset with the resource manager
-void cEnvironment::__Reset(const coreResourceReset eInit)
+void CEnvironment::__Reset(const coreResourceReset eInit)
 {
     if(eInit)
     {
@@ -311,7 +311,7 @@ void cEnvironment::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // 
-void cEnvironment::__ClearTransition()
+void CEnvironment::__ClearTransition()
 {
     ASSERT(m_pOldBackground)
 
@@ -322,7 +322,7 @@ void cEnvironment::__ClearTransition()
     m_MixObject.DefineTexture(0u, NULL);
     m_MixObject.DefineTexture(1u, NULL);
 
-    if(m_pBackground->GetID() == cNoBackground::ID)
+    if(m_pBackground->GetID() == CNoBackground::ID)
     {
         ASSERT(!m_pTempBackground)
 

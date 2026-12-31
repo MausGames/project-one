@@ -8,13 +8,13 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreFlow    cHelper::s_fAnimation = 0.0f;
-coreVector2 cHelper::s_vDirection = coreVector2(0.0f,1.0f);
+coreFlow    CHelper::s_fAnimation = 0.0f;
+coreVector2 CHelper::s_vDirection = coreVector2(0.0f,1.0f);
 
 
 // ****************************************************************
 // constructor
-cHelper::cHelper()noexcept
+CHelper::CHelper()noexcept
 : m_fLifeTime       (0.0f)
 , m_fLifeTimeBefore (0.0f)
 , m_bSmooth         (false)
@@ -46,7 +46,7 @@ cHelper::cHelper()noexcept
 
 // ****************************************************************
 // destructor
-cHelper::~cHelper()
+CHelper::~CHelper()
 {
     // 
     this->Kill(false);
@@ -55,7 +55,7 @@ cHelper::~cHelper()
 
 // ****************************************************************
 // configure the helper
-void cHelper::Configure(const coreUint8 iElement)
+void CHelper::Configure(const coreUint8 iElement)
 {
     // 
     m_iElement = iElement;
@@ -92,16 +92,16 @@ void cHelper::Configure(const coreUint8 iElement)
 
 // ****************************************************************
 // render the helper
-void cHelper::Render()
+void CHelper::Render()
 {
     if(!HAS_FLAG(m_iStatus, HELPER_STATUS_DEAD) && !HAS_FLAG(m_iStatus, HELPER_STATUS_BOTTOM) && !HAS_FLAG(m_iStatus, HELPER_STATUS_TOP))
     {
         // 
-        cLodObject::RenderHighObject(this);
+        CLodObject::RenderHighObject(this);
     }
 }
 
-void cHelper::RenderBefore()
+void CHelper::RenderBefore()
 {
     if(!HAS_FLAG(m_iStatus, HELPER_STATUS_DEAD))
     {
@@ -122,13 +122,13 @@ void cHelper::RenderBefore()
         if(HAS_FLAG(m_iStatus, HELPER_STATUS_BOTTOM))
         {
             // 
-            cLodObject::RenderHighObject(this);
+            CLodObject::RenderHighObject(this);
             g_pOutline->GetStyle(OUTLINE_STYLE_FLAT_FULL)->ApplyObject(this);
         }
     }
 }
 
-void cHelper::RenderAfter()
+void CHelper::RenderAfter()
 {
     if(!HAS_FLAG(m_iStatus, HELPER_STATUS_DEAD))
     {
@@ -136,7 +136,7 @@ void cHelper::RenderAfter()
         {
             // 
             g_pOutline->GetStyle(OUTLINE_STYLE_FLAT_FULL)->ApplyObject(this);   // # depth-test disabled
-            cLodObject::RenderHighObject(this);
+            CLodObject::RenderHighObject(this);
         }
     }
 }
@@ -144,7 +144,7 @@ void cHelper::RenderAfter()
 
 // ****************************************************************
 // move the helper
-void cHelper::Move()
+void CHelper::Move()
 {
     // 
     this->_UpdateAlwaysBefore();
@@ -197,7 +197,7 @@ void cHelper::Move()
 
 // ****************************************************************
 // add helper to the game
-void cHelper::Resurrect(const coreBool bSmooth)
+void CHelper::Resurrect(const coreBool bSmooth)
 {
     // resurrect helper
     if(!HAS_FLAG(m_iStatus, HELPER_STATUS_DEAD)) return;
@@ -228,7 +228,7 @@ void cHelper::Resurrect(const coreBool bSmooth)
     g_pGlow->BindObject(&m_Wind);
 
     // add ship to global shadow and outline
-    cShadow::GetGlobalContainer()->BindObject(this);
+    CShadow::GetGlobalContainer()->BindObject(this);
     if(!bBottom && !bTop) g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->BindObject(this);
 
     // add ship to the game
@@ -238,7 +238,7 @@ void cHelper::Resurrect(const coreBool bSmooth)
 
 // ****************************************************************
 // remove helper from the game
-void cHelper::Kill(const coreBool bAnimated)
+void CHelper::Kill(const coreBool bAnimated)
 {
     // kill helper
     if(HAS_FLAG(m_iStatus, HELPER_STATUS_DEAD)) return;
@@ -264,7 +264,7 @@ void cHelper::Kill(const coreBool bAnimated)
     }
 
     // remove ship from global shadow and outline
-    cShadow::GetGlobalContainer()->UnbindObject(this);
+    CShadow::GetGlobalContainer()->UnbindObject(this);
     if(!bBottom && !bTop) g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->UnbindObject(this);
 
     // remove ship from the game
@@ -274,7 +274,7 @@ void cHelper::Kill(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cHelper::EnableShield()
+void CHelper::EnableShield()
 {
     WARN_IF(m_pShield) return;
 
@@ -312,7 +312,7 @@ void cHelper::EnableShield()
 
 // ****************************************************************
 // 
-void cHelper::DisableShield(const coreBool bAnimated)
+void CHelper::DisableShield(const coreBool bAnimated)
 {
     if(!m_pShield) return;
 
@@ -326,7 +326,7 @@ void cHelper::DisableShield(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cHelper::GlobalUpdate()
+void CHelper::GlobalUpdate()
 {
     // 
     s_fAnimation.UpdateMod(1.0f, 10.0f);
@@ -336,7 +336,7 @@ void cHelper::GlobalUpdate()
 
 // ****************************************************************
 // 
-void cHelper::GlobalReset()
+void CHelper::GlobalReset()
 {
     // 
     s_fAnimation = 0.0f;

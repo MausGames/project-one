@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cMusicBox::cMusicBox()noexcept
+CMusicBox::CMusicBox()noexcept
 : m_iSelection (MUSIC_DEFAULT)
 , m_fDelay     (0.0f)
 {
@@ -123,7 +123,7 @@ cMusicBox::cMusicBox()noexcept
 
 // ****************************************************************
 // render the music box
-void cMusicBox::Render()
+void CMusicBox::Render()
 {
     // 
     m_Background.SetAlpha(this->GetAlpha() * 0.5f);
@@ -155,7 +155,7 @@ void cMusicBox::Render()
 
 // ****************************************************************
 // move the music box
-void cMusicBox::Move()
+void CMusicBox::Move()
 {
     // 
     m_Navigator.Update();
@@ -175,7 +175,7 @@ void cMusicBox::Move()
             else if(m_aLine[i].GetAlpha())      m_aLine[i].Interact();   // # requires interaction for transition
 
             // 
-            cMenu::UpdateLine(&m_aLine[i], false, g_aMusicTrack[i].vColor);
+            CMenu::UpdateLine(&m_aLine[i], false, g_aMusicTrack[i].vColor);
 
             if(m_aLine[i].IsClicked())
             {
@@ -241,7 +241,7 @@ void cMusicBox::Move()
 
     // 
     m_BackButton.Interact();
-    cMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
+    CMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
 
     // 
     m_Background.SetTexOffset(MENU_LAYER_TEXOFFSET);
@@ -267,7 +267,7 @@ void cMusicBox::Move()
 
 // ****************************************************************
 // 
-void cMusicBox::ResetSelection()
+void CMusicBox::ResetSelection()
 {
     // 
     m_iSelection = MUSIC_DEFAULT;
@@ -282,7 +282,7 @@ void cMusicBox::ResetSelection()
 
 // ****************************************************************
 // 
-void cMusicBox::ResetNavigator()
+void CMusicBox::ResetNavigator()
 {
     if(m_iSelection < MUSIC_TRACKS)
     {

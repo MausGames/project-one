@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cConfigMenu::cConfigMenu()noexcept
+CConfigMenu::CConfigMenu()noexcept
 : coreMenu           (SURFACE_CONFIG_MAX, SURFACE_CONFIG_VIDEO)
 , m_apcDescKey       {}
 , m_iCurMonitorIndex (Core::System->GetDisplayIndex())
@@ -200,7 +200,7 @@ cConfigMenu::cConfigMenu()noexcept
 
     #define __SET_OPTION(x,n,s)                                                                                          \
     {                                                                                                                    \
-        cGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                       \
+        UGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                       \
         oLabel.SetTextLanguage("CONFIG_" #n);                                                                            \
                                                                                                                          \
         x.Construct   (MENU_SWITCHBOX, MENU_FONT_DYNAMIC_1, MENU_FONT_ICON_1 + MENU_SWITCHBOX_ZOOM, MENU_OUTLINE_SMALL); \
@@ -296,7 +296,7 @@ cConfigMenu::cConfigMenu()noexcept
 
     #define __SET_INPUT_SWITCH(x,n)                                                                                                  \
     {                                                                                                                                \
-        cGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                                   \
+        UGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                                   \
         oLabel.SetTextLanguage("CONFIG_" #n);                                                                                        \
                                                                                                                                      \
         m_aInput[i].x.Construct   (MENU_SWITCHBOX, MENU_FONT_DYNAMIC_1, MENU_FONT_ICON_1 + MENU_SWITCHBOX_ZOOM, MENU_OUTLINE_SMALL); \
@@ -311,7 +311,7 @@ cConfigMenu::cConfigMenu()noexcept
     }
     #define __SET_INPUT_BUTTON(x,n,f)                                                                                      \
     {                                                                                                                      \
-        cGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                         \
+        UGuiLabel& oLabel = m_aLabel[ENTRY_ ## n];                                                                         \
         oLabel.SetTextLanguage("CONFIG_" #n);                                                                              \
                                                                                                                            \
         m_aInput[i].x.Construct   (MENU_SWITCHBOX);                                                                        \
@@ -503,7 +503,7 @@ cConfigMenu::cConfigMenu()noexcept
     m_MirrorModeNew.SetIndex   (NEW_CONFIG_MIRRORMODE);
 
     // fill configuration entries
-    const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+    const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
 
     for(coreUintW i = 0u, ie = aLanguageList.size(); i < ie; i++)
         m_Language.AddEntry(aLanguageList[i].sName.c_str(), i);
@@ -534,7 +534,7 @@ cConfigMenu::cConfigMenu()noexcept
     for(coreUintW i = 2u, ie = iMaxAnisotropy; i <= ie; i <<= 1u) m_TextureFilter.AddEntry(PRINT("%zux", i), i);
     m_RenderQuality  .AddEntryLanguage("VALUE_LOW",              0u);
     m_RenderQuality  .AddEntryLanguage("VALUE_HIGH",             1u);
-    if(cShadow::IsSupported())
+    if(CShadow::IsSupported())
     {
         m_ShadowQuality.AddEntryLanguage("VALUE_LOW",  1u);
         m_ShadowQuality.AddEntryLanguage("VALUE_HIGH", 2u);
@@ -546,7 +546,7 @@ cConfigMenu::cConfigMenu()noexcept
     m_WaterQuality   .AddEntryLanguage("VALUE_LOW",              0u);
     m_WaterQuality   .AddEntryLanguage("VALUE_HIGH",             1u);
     for(coreUintW i = 0u; i <= 200u; i += 5u) m_ParticleEffects.AddEntry(PRINT("%zu%%", i), i);
-    for(coreUintW i = 0u; i <= 80u;  i += 1u) m_ShakeEffects   .AddEntry(PRINT("%d%%",  cConfigMenu::__ShakeToInt16(i)), i);
+    for(coreUintW i = 0u; i <= 80u;  i += 1u) m_ShakeEffects   .AddEntry(PRINT("%d%%",  CConfigMenu::__ShakeToInt16(i)), i);
     m_FlashEffects   .AddEntryLanguage("VALUE_OFF",              0u);
     m_FlashEffects   .AddEntryLanguage("VALUE_ON",               1u);
     m_HitStopEffects .AddEntryLanguage("VALUE_OFF",              0u);
@@ -716,7 +716,7 @@ cConfigMenu::cConfigMenu()noexcept
 
 // ****************************************************************
 // move the config menu
-void cConfigMenu::Move()
+void CConfigMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -726,10 +726,10 @@ void cConfigMenu::Move()
     m_iStatus = MAX(m_iStatus - 100, 0);
 
     // 
-         if(m_VideoTab.IsClicked()) cMenu::ChangeTab(this, SURFACE_CONFIG_VIDEO);
-    else if(m_AudioTab.IsClicked()) cMenu::ChangeTab(this, SURFACE_CONFIG_AUDIO);
-    else if(m_InputTab.IsClicked()) cMenu::ChangeTab(this, SURFACE_CONFIG_INPUT);
-    else if(m_GameTab .IsClicked()) cMenu::ChangeTab(this, SURFACE_CONFIG_GAME);
+         if(m_VideoTab.IsClicked()) CMenu::ChangeTab(this, SURFACE_CONFIG_VIDEO);
+    else if(m_AudioTab.IsClicked()) CMenu::ChangeTab(this, SURFACE_CONFIG_AUDIO);
+    else if(m_InputTab.IsClicked()) CMenu::ChangeTab(this, SURFACE_CONFIG_INPUT);
+    else if(m_GameTab .IsClicked()) CMenu::ChangeTab(this, SURFACE_CONFIG_GAME);
 
     // 
     switch(this->GetCurSurface())
@@ -760,21 +760,21 @@ void cConfigMenu::Move()
                 this->__UpdateWaterQuality();
 
             // 
-            cMenu::UpdateSwitchBox(&m_Monitor);
-            cMenu::UpdateSwitchBox(&m_Resolution);
-            cMenu::UpdateSwitchBox(&m_DisplayMode);
-            cMenu::UpdateSwitchBox(&m_Vsync);
-            cMenu::UpdateSwitchBox(&m_Brightness);
-            cMenu::UpdateSwitchBox(&m_AntiAliasing);
-            cMenu::UpdateSwitchBox(&m_TextureFilter);
-            cMenu::UpdateSwitchBox(&m_RenderQuality);
-            cMenu::UpdateSwitchBox(&m_ShadowQuality);
-            cMenu::UpdateSwitchBox(&m_WaterQuality);
-            cMenu::UpdateSwitchBox(&m_ParticleEffects);
-            cMenu::UpdateSwitchBox(&m_ShakeEffects);
-            cMenu::UpdateSwitchBox(&m_FlashEffects);
-            cMenu::UpdateSwitchBox(&m_HitStopEffects);
-            cMenu::UpdateSwitchBox(&m_ChromaEffects);
+            CMenu::UpdateSwitchBox(&m_Monitor);
+            CMenu::UpdateSwitchBox(&m_Resolution);
+            CMenu::UpdateSwitchBox(&m_DisplayMode);
+            CMenu::UpdateSwitchBox(&m_Vsync);
+            CMenu::UpdateSwitchBox(&m_Brightness);
+            CMenu::UpdateSwitchBox(&m_AntiAliasing);
+            CMenu::UpdateSwitchBox(&m_TextureFilter);
+            CMenu::UpdateSwitchBox(&m_RenderQuality);
+            CMenu::UpdateSwitchBox(&m_ShadowQuality);
+            CMenu::UpdateSwitchBox(&m_WaterQuality);
+            CMenu::UpdateSwitchBox(&m_ParticleEffects);
+            CMenu::UpdateSwitchBox(&m_ShakeEffects);
+            CMenu::UpdateSwitchBox(&m_FlashEffects);
+            CMenu::UpdateSwitchBox(&m_HitStopEffects);
+            CMenu::UpdateSwitchBox(&m_ChromaEffects);
 
             // 
                  if(m_RenderQuality.GetCurValue() == 0u) m_RenderQuality.GetCaption()->SetColor3(COLOR_MENU_YELLOW);
@@ -800,17 +800,17 @@ void cConfigMenu::Move()
             if(m_EffectVolume.GetUserSwitch()) g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_BULLET_HIT);
 
             // 
-            cMenu::UpdateSwitchBox(&m_GlobalVolume);
-            cMenu::UpdateSwitchBox(&m_MusicVolume);
-            cMenu::UpdateSwitchBox(&m_EffectVolume, MENU_UPDATE_NO_SOUND);
-            cMenu::UpdateSwitchBox(&m_AmbientVolume);
-            cMenu::UpdateSwitchBox(&m_MenuVolume);
-            cMenu::UpdateSwitchBox(&m_AudioQuality);
-            cMenu::UpdateSwitchBox(&m_AudioMode);
-            cMenu::UpdateSwitchBox(&m_3DSound);
+            CMenu::UpdateSwitchBox(&m_GlobalVolume);
+            CMenu::UpdateSwitchBox(&m_MusicVolume);
+            CMenu::UpdateSwitchBox(&m_EffectVolume, MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateSwitchBox(&m_AmbientVolume);
+            CMenu::UpdateSwitchBox(&m_MenuVolume);
+            CMenu::UpdateSwitchBox(&m_AudioQuality);
+            CMenu::UpdateSwitchBox(&m_AudioMode);
+            CMenu::UpdateSwitchBox(&m_3DSound);
 
             // 
-            const auto nColorFunc = [](const coreUint8 iValue) {return LerpTernary(COLOR_MENU_RED, COLOR_MENU_YELLOW, COLOR_MENU_GREEN, cConfigMenu::__VolumeToFloat(iValue));};
+            const auto nColorFunc = [](const coreUint8 iValue) {return LerpTernary(COLOR_MENU_RED, COLOR_MENU_YELLOW, COLOR_MENU_GREEN, CConfigMenu::__VolumeToFloat(iValue));};
             m_GlobalVolume .GetCaption()->SetColor3(nColorFunc(m_GlobalVolume .GetCurValue()));
             m_MusicVolume  .GetCaption()->SetColor3(nColorFunc(m_MusicVolume  .GetCurValue()));
             m_EffectVolume .GetCaption()->SetColor3(nColorFunc(m_EffectVolume .GetCurValue()));
@@ -840,11 +840,11 @@ void cConfigMenu::Move()
             STATIC_ASSERT(MENU_CONFIG_INPUTS == 2u)
 
             // 
-            cMenu::UpdateButton(&m_SwapInput, &m_Navigator, m_SwapInput.IsFocused());
+            CMenu::UpdateButton(&m_SwapInput, &m_Navigator, m_SwapInput.IsFocused());
 
             for(coreUintW i = 0u; i < MENU_CONFIG_INPUTS; ++i)
             {
-                sPlayerInput& oInput = m_aInput[i];
+                SPlayerInput& oInput = m_aInput[i];
 
                 // 
                 if(oInput.oType.GetUserSwitch())
@@ -905,15 +905,15 @@ void cConfigMenu::Move()
                 }
 
                 // 
-                cMenu::UpdateSwitchBox(&oInput.oType);
-                cMenu::UpdateSwitchBox(&oInput.oRumble);
-                cMenu::UpdateSwitchBox(&oInput.oFireMode);
-                cMenu::UpdateSwitchBox(&oInput.oControlMode);
+                CMenu::UpdateSwitchBox(&oInput.oType);
+                CMenu::UpdateSwitchBox(&oInput.oRumble);
+                CMenu::UpdateSwitchBox(&oInput.oFireMode);
+                CMenu::UpdateSwitchBox(&oInput.oControlMode);
 
                 for(coreUintW j = 0u; j < INPUT_KEYS; ++j)
                 {
-                    cGuiButton& oButton   = this->__RetrieveInputButton  (i, j);
-                    cFigure&    oFigure   = this->__RetrieveInputFigure  (i, j);
+                    UGuiButton& oButton   = this->__RetrieveInputButton  (i, j);
+                    CFigure&    oFigure   = this->__RetrieveInputFigure  (i, j);
                     coreInt16&  iCurValue = this->__RetrieveInputCurValue(i, j);
 
                     // 
@@ -942,7 +942,7 @@ void cConfigMenu::Move()
                         const coreUint8& iType  = oInput.oType.GetCurValue();   // # referenced in lambda
 
                         // 
-                        g_pMenu->GetMsgBox()->ShowMapping(pcText, iType, [&, j](const eMsgAnswer eAnswer, const coreInt16 iKey)
+                        g_pMenu->GetMsgBox()->ShowMapping(pcText, iType, [&, j](const EMsgAnswer eAnswer, const coreInt16 iKey)
                         {
                             if(eAnswer != MSGBOX_ANSWER_KEY) return;
 
@@ -978,8 +978,8 @@ void cConfigMenu::Move()
                                                     {
                                                         if(g_CurConfig.Input.aiType[n] == k)
                                                         {
-                                                            cFigure& oOtherFigure = this->__RetrieveInputFigure(n, m);
-                                                            cConfigMenu::PrintFigure(&oOtherFigure, k, iOtherCurValue);
+                                                            CFigure& oOtherFigure = this->__RetrieveInputFigure(n, m);
+                                                            CConfigMenu::PrintFigure(&oOtherFigure, k, iOtherCurValue);
                                                             break;
                                                         }
                                                     }
@@ -1026,7 +1026,7 @@ void cConfigMenu::Move()
 
                             // 
                             iCurValue = iKey;
-                            cConfigMenu::PrintFigure(&oFigure, iType, iCurValue);
+                            CConfigMenu::PrintFigure(&oFigure, iType, iCurValue);
 
                             // 
                             this->CheckValues();
@@ -1034,7 +1034,7 @@ void cConfigMenu::Move()
                     }
 
                     // 
-                    cMenu::UpdateButton(&oButton, &m_Navigator, oButton.IsFocused());
+                    CMenu::UpdateButton(&oButton, &m_Navigator, oButton.IsFocused());
                     oButton.SetAlpha (oButton.GetAlpha () * (oButton.IsFocused() ? 1.0f : 0.75f));
                     oFigure.SetColor3(oButton.IsFocused() ? g_pMenu->GetButtonColor() : coreVector3(1.0f,1.0f,1.0f));
                 }
@@ -1087,18 +1087,18 @@ void cConfigMenu::Move()
             m_aCueLock[4].SetEnabled((STATIC_ISVALID(g_pGame))                               ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
 
             // 
-            cMenu::UpdateSwitchBox(&m_Language);
-            cMenu::UpdateSwitchBox(&m_GameDirection);
-            cMenu::UpdateSwitchBox(&m_MirrorMode);
-            cMenu::UpdateSwitchBox(&m_HudDirection);
-            cMenu::UpdateSwitchBox(&m_HudType);
-            cMenu::UpdateSwitchBox(&m_CombatText);
-            cMenu::UpdateSwitchBox(&m_BackRotation);
-            cMenu::UpdateSwitchBox(&m_BackSpeed);
-            cMenu::UpdateSwitchBox(&m_UpdateFreq);
-            cMenu::UpdateSwitchBox(&m_PureMode);
-            cMenu::UpdateSwitchBox(&m_Leaderboard);
-            cMenu::UpdateSwitchBox(&m_Version);
+            CMenu::UpdateSwitchBox(&m_Language);
+            CMenu::UpdateSwitchBox(&m_GameDirection);
+            CMenu::UpdateSwitchBox(&m_MirrorMode);
+            CMenu::UpdateSwitchBox(&m_HudDirection);
+            CMenu::UpdateSwitchBox(&m_HudType);
+            CMenu::UpdateSwitchBox(&m_CombatText);
+            CMenu::UpdateSwitchBox(&m_BackRotation);
+            CMenu::UpdateSwitchBox(&m_BackSpeed);
+            CMenu::UpdateSwitchBox(&m_UpdateFreq);
+            CMenu::UpdateSwitchBox(&m_PureMode);
+            CMenu::UpdateSwitchBox(&m_Leaderboard);
+            CMenu::UpdateSwitchBox(&m_Version);
 
             // 
             m_GameNew      .Release();
@@ -1131,7 +1131,7 @@ void cConfigMenu::Move()
         if(m_SaveButton.GetOverride() >= 0)
         {
             // 
-            g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_CONFIG_SAVE"), [this](const eMsgAnswer eAnswer)
+            g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_CONFIG_SAVE"), [this](const EMsgAnswer eAnswer)
             {
                 // 
                 if(eAnswer == MSGBOX_ANSWER_YES)
@@ -1158,16 +1158,16 @@ void cConfigMenu::Move()
         this->CheckValues();
 
     // 
-    cMenu::UpdateTab(&m_VideoTab, (this->GetCurSurface() == SURFACE_CONFIG_VIDEO), m_VideoTab.IsFocused());
-    cMenu::UpdateTab(&m_AudioTab, (this->GetCurSurface() == SURFACE_CONFIG_AUDIO), m_AudioTab.IsFocused());
-    cMenu::UpdateTab(&m_InputTab, (this->GetCurSurface() == SURFACE_CONFIG_INPUT), m_InputTab.IsFocused());
-    cMenu::UpdateTab(&m_GameTab,  (this->GetCurSurface() == SURFACE_CONFIG_GAME),  m_GameTab .IsFocused());
+    CMenu::UpdateTab(&m_VideoTab, (this->GetCurSurface() == SURFACE_CONFIG_VIDEO), m_VideoTab.IsFocused());
+    CMenu::UpdateTab(&m_AudioTab, (this->GetCurSurface() == SURFACE_CONFIG_AUDIO), m_AudioTab.IsFocused());
+    CMenu::UpdateTab(&m_InputTab, (this->GetCurSurface() == SURFACE_CONFIG_INPUT), m_InputTab.IsFocused());
+    CMenu::UpdateTab(&m_GameTab,  (this->GetCurSurface() == SURFACE_CONFIG_GAME),  m_GameTab .IsFocused());
 
     // 
-    cMenu::UpdateButton(&m_SaveButton,    &m_Navigator, m_SaveButton   .IsFocused());
-    cMenu::UpdateButton(&m_DiscardButton, &m_Navigator, m_DiscardButton.IsFocused());
-    cMenu::UpdateButton(&m_InputButton,   &m_Navigator, m_InputButton  .IsFocused());
-    cMenu::UpdateButton(&m_BackButton,    &m_Navigator, m_BackButton   .IsFocused());
+    CMenu::UpdateButton(&m_SaveButton,    &m_Navigator, m_SaveButton   .IsFocused());
+    CMenu::UpdateButton(&m_DiscardButton, &m_Navigator, m_DiscardButton.IsFocused());
+    CMenu::UpdateButton(&m_InputButton,   &m_Navigator, m_InputButton  .IsFocused());
+    CMenu::UpdateButton(&m_BackButton,    &m_Navigator, m_BackButton   .IsFocused());
 
     // 
     m_Description.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
@@ -1178,7 +1178,7 @@ void cConfigMenu::Move()
                                    m_InputBox.ContainsObject(&m_aLine[i]) ? m_InputBox.IsFocused() : true;
 
         // 
-        cMenu::UpdateLine(&m_aLine[i], bInteract);
+        CMenu::UpdateLine(&m_aLine[i], bInteract);
 
         if(m_aLine[i].IsFocused() && TIME)
         {
@@ -1229,7 +1229,7 @@ void cConfigMenu::Move()
 
 // ****************************************************************
 // 
-void cConfigMenu::CheckValues()
+void CConfigMenu::CheckValues()
 {
     const coreVector2 vCurResolution = this->__RetrieveCurResolution();
 
@@ -1253,16 +1253,16 @@ void cConfigMenu::CheckValues()
         __CHECK_VALUE(VIDEO_SHADOWQUALITY,   m_ShadowQuality         .GetCurValue()   != g_OldConfig.Graphics.iShadow)
         __CHECK_VALUE(VIDEO_WATERQUALITY,    m_WaterQuality          .GetCurValue()   != g_OldConfig.Graphics.iReflection)
         __CHECK_VALUE(VIDEO_PARTICLEEFFECTS, m_ParticleEffects       .GetCurValue()   != g_OldConfig.Graphics.iParticle)
-        __CHECK_VALUE(VIDEO_SHAKEEFFECTS,    m_ShakeEffects          .GetCurValue()   != cConfigMenu::__ShakeToUint8(g_OldConfig.Graphics.iShake))
+        __CHECK_VALUE(VIDEO_SHAKEEFFECTS,    m_ShakeEffects          .GetCurValue()   != CConfigMenu::__ShakeToUint8(g_OldConfig.Graphics.iShake))
         __CHECK_VALUE(VIDEO_FLASHEFFECTS,    m_FlashEffects          .GetCurValue()   != g_OldConfig.Graphics.iFlash)
         __CHECK_VALUE(VIDEO_HITSTOPEFFECTS,  m_HitStopEffects        .GetCurValue()   != g_OldConfig.Graphics.iHitStop)
         __CHECK_VALUE(VIDEO_CHROMAEFFECTS,   m_ChromaEffects         .GetCurValue()   != g_OldConfig.Graphics.iChroma)
 
-        __CHECK_VALUE(AUDIO_GLOBALVOLUME,    m_GlobalVolume          .GetCurValue()   != cConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME)))
-        __CHECK_VALUE(AUDIO_MUSICVOLUME,     m_MusicVolume           .GetCurValue()   != cConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME)))
-        __CHECK_VALUE(AUDIO_EFFECTVOLUME,    m_EffectVolume          .GetCurValue()   != cConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fEffectVolume))
-        __CHECK_VALUE(AUDIO_AMBIENTVOLUME,   m_AmbientVolume         .GetCurValue()   != cConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fAmbientVolume))
-        __CHECK_VALUE(AUDIO_MENUVOLUME,      m_MenuVolume            .GetCurValue()   != cConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fMenuVolume))
+        __CHECK_VALUE(AUDIO_GLOBALVOLUME,    m_GlobalVolume          .GetCurValue()   != CConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME)))
+        __CHECK_VALUE(AUDIO_MUSICVOLUME,     m_MusicVolume           .GetCurValue()   != CConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME)))
+        __CHECK_VALUE(AUDIO_EFFECTVOLUME,    m_EffectVolume          .GetCurValue()   != CConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fEffectVolume))
+        __CHECK_VALUE(AUDIO_AMBIENTVOLUME,   m_AmbientVolume         .GetCurValue()   != CConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fAmbientVolume))
+        __CHECK_VALUE(AUDIO_MENUVOLUME,      m_MenuVolume            .GetCurValue()   != CConfigMenu::__VolumeToUint8(g_OldConfig.Audio.fMenuVolume))
         __CHECK_VALUE(AUDIO_QUALITY,         m_AudioQuality          .GetCurValue()   != g_OldConfig.Audio.iQuality)
         __CHECK_VALUE(AUDIO_MODE,            m_AudioMode             .GetCurValue()   != Core::Config->GetInt(CORE_CONFIG_AUDIO_MODE))
         __CHECK_VALUE(AUDIO_3DSOUND,         m_3DSound               .GetCurValue()   != g_OldConfig.Audio.i3DSound)
@@ -1316,7 +1316,7 @@ void cConfigMenu::CheckValues()
 
 // ****************************************************************
 // 
-void cConfigMenu::LoadValues()
+void CConfigMenu::LoadValues()
 {
     const coreUintW iBrightnessIndex    = m_Brightness   .GetCurIndex();
     const coreUintW iRenderQualityIndex = m_RenderQuality.GetCurIndex();
@@ -1353,25 +1353,25 @@ void cConfigMenu::LoadValues()
     m_ShadowQuality  .SelectValue(g_CurConfig.Graphics.iShadow);
     m_WaterQuality   .SelectValue(g_CurConfig.Graphics.iReflection);
     m_ParticleEffects.SelectValue(g_CurConfig.Graphics.iParticle);
-    m_ShakeEffects   .SelectValue(cConfigMenu::__ShakeToUint8(g_CurConfig.Graphics.iShake));
+    m_ShakeEffects   .SelectValue(CConfigMenu::__ShakeToUint8(g_CurConfig.Graphics.iShake));
     m_FlashEffects   .SelectValue(g_CurConfig.Graphics.iFlash);
     m_HitStopEffects .SelectValue(g_CurConfig.Graphics.iHitStop);
     m_ChromaEffects  .SelectValue(g_CurConfig.Graphics.iChroma);
 
     // 
-    m_GlobalVolume .SelectValue(cConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME)));
-    m_MusicVolume  .SelectValue(cConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME)));
-    m_EffectVolume .SelectValue(cConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fEffectVolume));
-    m_AmbientVolume.SelectValue(cConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fAmbientVolume));
-    m_MenuVolume   .SelectValue(cConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fMenuVolume));
+    m_GlobalVolume .SelectValue(CConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME)));
+    m_MusicVolume  .SelectValue(CConfigMenu::__VolumeToUint8(Core::Config->GetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME)));
+    m_EffectVolume .SelectValue(CConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fEffectVolume));
+    m_AmbientVolume.SelectValue(CConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fAmbientVolume));
+    m_MenuVolume   .SelectValue(CConfigMenu::__VolumeToUint8(g_CurConfig.Audio.fMenuVolume));
     m_AudioQuality .SelectValue(g_CurConfig.Audio.iQuality);
     m_AudioMode    .SelectValue(Core::Config->GetInt(CORE_CONFIG_AUDIO_MODE));
     m_3DSound      .SelectValue(g_CurConfig.Audio.i3DSound);
 
     // 
-    const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+    const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
     const coreChar*            pcLanguage    = Core::Config->GetString(CORE_CONFIG_BASE_LANGUAGE);
-    m_Language     .SelectIndex(coreData::RangeIndexIf(aLanguageList.begin(), aLanguageList.end(), [&](const sLanguage& A) {return (A.sPath == pcLanguage);}));
+    m_Language     .SelectIndex(coreData::RangeIndexIf(aLanguageList.begin(), aLanguageList.end(), [&](const SLanguage& A) {return (A.sPath == pcLanguage);}));
     m_GameDirection.SelectValue(g_CurConfig.Game.iGameDirection);
     m_MirrorMode   .SelectValue(g_CurConfig.Game.iMirrorMode);
     m_HudDirection .SelectValue(g_CurConfig.Game.iHudDirection);
@@ -1417,7 +1417,7 @@ void cConfigMenu::LoadValues()
 
 // ****************************************************************
 // 
-void cConfigMenu::SaveValues()
+void CConfigMenu::SaveValues()
 {
     const coreVector2 vCurResolution = this->__RetrieveCurResolution();
 
@@ -1448,17 +1448,17 @@ void cConfigMenu::SaveValues()
     g_CurConfig.Graphics.iShadow     = m_ShadowQuality  .GetCurValue();
     g_CurConfig.Graphics.iReflection = m_WaterQuality   .GetCurValue();
     g_CurConfig.Graphics.iParticle   = m_ParticleEffects.GetCurValue();
-    g_CurConfig.Graphics.iShake      = cConfigMenu::__ShakeToInt16(m_ShakeEffects.GetCurValue());
+    g_CurConfig.Graphics.iShake      = CConfigMenu::__ShakeToInt16(m_ShakeEffects.GetCurValue());
     g_CurConfig.Graphics.iFlash      = m_FlashEffects   .GetCurValue();
     g_CurConfig.Graphics.iHitStop    = m_HitStopEffects .GetCurValue();
     g_CurConfig.Graphics.iChroma     = m_ChromaEffects  .GetCurValue();
 
     // 
-    Core::Config->SetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME, cConfigMenu::__VolumeToFloat(m_GlobalVolume.GetCurValue()));
-    Core::Config->SetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME,  cConfigMenu::__VolumeToFloat(m_MusicVolume .GetCurValue()));
-    g_CurConfig.Audio.fEffectVolume  = cConfigMenu::__VolumeToFloat(m_EffectVolume .GetCurValue());
-    g_CurConfig.Audio.fAmbientVolume = cConfigMenu::__VolumeToFloat(m_AmbientVolume.GetCurValue());
-    g_CurConfig.Audio.fMenuVolume    = cConfigMenu::__VolumeToFloat(m_MenuVolume   .GetCurValue());
+    Core::Config->SetFloat(CORE_CONFIG_AUDIO_GLOBALVOLUME, CConfigMenu::__VolumeToFloat(m_GlobalVolume.GetCurValue()));
+    Core::Config->SetFloat(CORE_CONFIG_AUDIO_MUSICVOLUME,  CConfigMenu::__VolumeToFloat(m_MusicVolume .GetCurValue()));
+    g_CurConfig.Audio.fEffectVolume  = CConfigMenu::__VolumeToFloat(m_EffectVolume .GetCurValue());
+    g_CurConfig.Audio.fAmbientVolume = CConfigMenu::__VolumeToFloat(m_AmbientVolume.GetCurValue());
+    g_CurConfig.Audio.fMenuVolume    = CConfigMenu::__VolumeToFloat(m_MenuVolume   .GetCurValue());
     g_CurConfig.Audio.iQuality       = m_AudioQuality.GetCurValue();
     Core::Config->SetInt(CORE_CONFIG_AUDIO_MODE, m_AudioMode.GetCurValue());
     g_CurConfig.Audio.i3DSound       = m_3DSound     .GetCurValue();
@@ -1556,7 +1556,7 @@ void cConfigMenu::SaveValues()
 
 // ****************************************************************
 // 
-void cConfigMenu::ResetNavigator()
+void CConfigMenu::ResetNavigator()
 {
     // 
     m_Navigator.ResetFirst();
@@ -1576,7 +1576,7 @@ void cConfigMenu::ResetNavigator()
 
 // ****************************************************************
 // convert input key to readable string                   
-void cConfigMenu::PrintFigure(cFigure* OUTPUT pFigure, const coreUint8 iType, const coreInt16 iKey)
+void CConfigMenu::PrintFigure(CFigure* OUTPUT pFigure, const coreUint8 iType, const coreInt16 iKey)
 {
     pFigure->SetBaseAsType(iType);
     pFigure->SetKey       (iKey);
@@ -1585,7 +1585,7 @@ void cConfigMenu::PrintFigure(cFigure* OUTPUT pFigure, const coreUint8 iType, co
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateBrightness()
+void CConfigMenu::__UpdateBrightness()
 {
     // 
     g_CurConfig.Graphics.iBrightness = m_Brightness.GetCurValue();
@@ -1597,7 +1597,7 @@ void cConfigMenu::__UpdateBrightness()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateRenderQuality()
+void CConfigMenu::__UpdateRenderQuality()
 {
     // 
     //g_CurConfig.Graphics.iRender = m_RenderQuality.GetCurValue();
@@ -1606,15 +1606,15 @@ void cConfigMenu::__UpdateRenderQuality()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateShadowQuality()
+void CConfigMenu::__UpdateShadowQuality()
 {
     // 
     g_CurConfig.Graphics.iShadow = m_ShadowQuality.GetCurValue();
 
     // 
-    cOutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
+    COutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
     if(pOutdoor) pOutdoor->GetShadowMap()->Reconfigure();
-    cShadow::Recompile();
+    CShadow::Recompile();
 
     // 
     g_pMenu->InvokePauseStep();
@@ -1623,7 +1623,7 @@ void cConfigMenu::__UpdateShadowQuality()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateWaterQuality()
+void CConfigMenu::__UpdateWaterQuality()
 {
     // 
     g_CurConfig.Graphics.iReflection = m_WaterQuality.GetCurValue();
@@ -1635,14 +1635,14 @@ void cConfigMenu::__UpdateWaterQuality()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateVolume()
+void CConfigMenu::__UpdateVolume()
 {
     // 
-    Core::Audio->SetGlobalVolume(cConfigMenu::__VolumeToFloat(m_GlobalVolume.GetCurValue()));
-    Core::Audio->SetMusicVolume (cConfigMenu::__VolumeToFloat(m_MusicVolume .GetCurValue()));
-    g_CurConfig.Audio.fEffectVolume  = cConfigMenu::__VolumeToFloat(m_EffectVolume .GetCurValue());
-    g_CurConfig.Audio.fAmbientVolume = cConfigMenu::__VolumeToFloat(m_AmbientVolume.GetCurValue());
-    g_CurConfig.Audio.fMenuVolume    = cConfigMenu::__VolumeToFloat(m_MenuVolume   .GetCurValue());
+    Core::Audio->SetGlobalVolume(CConfigMenu::__VolumeToFloat(m_GlobalVolume.GetCurValue()));
+    Core::Audio->SetMusicVolume (CConfigMenu::__VolumeToFloat(m_MusicVolume .GetCurValue()));
+    g_CurConfig.Audio.fEffectVolume  = CConfigMenu::__VolumeToFloat(m_EffectVolume .GetCurValue());
+    g_CurConfig.Audio.fAmbientVolume = CConfigMenu::__VolumeToFloat(m_AmbientVolume.GetCurValue());
+    g_CurConfig.Audio.fMenuVolume    = CConfigMenu::__VolumeToFloat(m_MenuVolume   .GetCurValue());
 
     // 
     Core::Audio->SetTypeVolume(g_CurConfig.Audio.fEffectVolume,  SOUND_EFFECT);
@@ -1653,14 +1653,14 @@ void cConfigMenu::__UpdateVolume()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateLanguage()
+void CConfigMenu::__UpdateLanguage()
 {
     // 
-    const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+    const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
     Core::Language->Load(aLanguageList[m_Language.GetCurIndex()].sPath.c_str());
 
     // 
-    cMenu::UpdateLanguageFont();
+    CMenu::UpdateLanguageFont();
 
     // invalidate unbound language-strings
     g_pMenu->GetTooltip()->Invalidate();    // TODO 1: not needed anymore (?)
@@ -1672,7 +1672,7 @@ void cConfigMenu::__UpdateLanguage()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateBackSpeed()
+void CConfigMenu::__UpdateBackSpeed()
 {
     // 
     g_CurConfig.Game.iBackSpeed = m_BackSpeed.GetCurValue();
@@ -1684,7 +1684,7 @@ void cConfigMenu::__UpdateBackSpeed()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdatePureModeBase()
+void CConfigMenu::__UpdatePureModeBase()
 {
     // 
     g_CurConfig.Game.iBackRotation = m_BackRotation.GetCurValue();
@@ -1695,7 +1695,7 @@ void cConfigMenu::__UpdatePureModeBase()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdatePureMode()
+void CConfigMenu::__UpdatePureMode()
 {
     // 
     g_CurConfig.Game.iPureMode = m_PureMode.GetCurValue();
@@ -1712,7 +1712,7 @@ void cConfigMenu::__UpdatePureMode()
 
 // ****************************************************************
 // 
-void cConfigMenu::__UpdateInterface()
+void CConfigMenu::__UpdateInterface()
 {
     // 
     g_CurConfig.Game.iGameDirection = m_GameDirection.GetCurValue();
@@ -1747,7 +1747,7 @@ void cConfigMenu::__UpdateInterface()
 
 // ****************************************************************
 // 
-void cConfigMenu::__LoadMonitors()
+void CConfigMenu::__LoadMonitors()
 {
     // 
     const coreUintW iOldEntry = m_Monitor.GetNumEntries() ? m_Monitor.GetCurValue() : 0u;
@@ -1777,7 +1777,7 @@ void cConfigMenu::__LoadMonitors()
 
 // ****************************************************************
 // 
-void cConfigMenu::__LoadResolutions(const coreUintW iMonitorIndex)
+void CConfigMenu::__LoadResolutions(const coreUintW iMonitorIndex)
 {
     // 
     m_asCurResolution[m_iCurMonitorIndex] = m_Resolution.GetNumEntries() ? m_Resolution.GetCurText() : "";
@@ -1807,7 +1807,7 @@ void cConfigMenu::__LoadResolutions(const coreUintW iMonitorIndex)
 
 // ****************************************************************
 // 
-void cConfigMenu::__LoadFrequencies(const coreUintW iMonitorIndex)
+void CConfigMenu::__LoadFrequencies(const coreUintW iMonitorIndex)
 {
     constexpr coreUint8 aiDefault[] = {60u, 75u, 100u, 120u, 144u, 165u, 240u};
 
@@ -1833,11 +1833,11 @@ void cConfigMenu::__LoadFrequencies(const coreUintW iMonitorIndex)
 
 // ****************************************************************
 // 
-void cConfigMenu::__LoadInputs()
+void CConfigMenu::__LoadInputs()
 {
     for(coreUintW i = 0u; i < MENU_CONFIG_INPUTS; ++i)
     {
-        sPlayerInput& oInput = m_aInput[i];
+        SPlayerInput& oInput = m_aInput[i];
 
         // 
         const coreUintW iOldEntry = oInput.oType.GetNumEntries() ? oInput.oType.GetCurValue() : 0u;
@@ -1854,10 +1854,10 @@ void cConfigMenu::__LoadInputs()
         // 
         for(coreUintW j = 0u; j < INPUT_KEYS; ++j)
         {
-            cFigure&         oFigure   = this->__RetrieveInputFigure  (i, j);
+            CFigure&         oFigure   = this->__RetrieveInputFigure  (i, j);
             const coreInt16& iCurValue = this->__RetrieveInputCurValue(i, j);
 
-            cConfigMenu::PrintFigure(&oFigure, g_CurConfig.Input.aiType[i], iCurValue);
+            CConfigMenu::PrintFigure(&oFigure, g_CurConfig.Input.aiType[i], iCurValue);
         }
 
         #if defined(_CORE_SWITCH_)
@@ -1865,12 +1865,12 @@ void cConfigMenu::__LoadInputs()
         #endif
 
         // 
-        const auto nLockFunc = [&](const coreBool bLock, cGuiButton* OUTPUT pButton, cFigure* OUTPUT pFigure, const coreInt16 iKey, const coreBool bHide)
+        const auto nLockFunc = [&](const coreBool bLock, UGuiButton* OUTPUT pButton, CFigure* OUTPUT pFigure, const coreInt16 iKey, const coreBool bHide)
         {
             pButton->SetOverride(bLock ? -1 : 0);
 
                  if(bHide) pFigure->SetEnabled(bLock ? CORE_OBJECT_ENABLE_MOVE : CORE_OBJECT_ENABLE_ALL);
-            else if(bLock) cConfigMenu::PrintFigure(pFigure, g_CurConfig.Input.aiType[i], iKey);
+            else if(bLock) CConfigMenu::PrintFigure(pFigure, g_CurConfig.Input.aiType[i], iKey);
 
         #if defined(_CORE_SWITCH_)
             if(bHideSecond) pButton->SetOverride(-1);
@@ -1906,8 +1906,8 @@ void cConfigMenu::__LoadInputs()
         const coreBool bStickyR = (!bKeyboard && (bTwinstick || bMixed));
         oInput.oFigureStickL.SetEnabled(bStickyL ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_MOVE);
         oInput.oFigureStickR.SetEnabled(bStickyR ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_MOVE);
-        if(bStickyL) cConfigMenu::PrintFigure(&oInput.oFigureStickL, g_CurConfig.Input.aiType[i], FIGURE_KEY_LEFT_STICK);
-        if(bStickyR) cConfigMenu::PrintFigure(&oInput.oFigureStickR, g_CurConfig.Input.aiType[i], FIGURE_KEY_RIGHT_STICK);
+        if(bStickyL) CConfigMenu::PrintFigure(&oInput.oFigureStickL, g_CurConfig.Input.aiType[i], FIGURE_KEY_LEFT_STICK);
+        if(bStickyR) CConfigMenu::PrintFigure(&oInput.oFigureStickR, g_CurConfig.Input.aiType[i], FIGURE_KEY_RIGHT_STICK);
 
         #if defined(_CORE_SWITCH_)
             if(bHideSecond) oInput.oFigureStickL.SetEnabled(CORE_OBJECT_ENABLE_MOVE);
@@ -1923,7 +1923,7 @@ void cConfigMenu::__LoadInputs()
 
 // ****************************************************************
 // 
-void cConfigMenu::__LoadUnlocks()
+void CConfigMenu::__LoadUnlocks()
 {
     const coreBool bMirrorMode = HAS_BIT_EX(g_pSave->GetHeader().oProgress.aiUnlock, UNLOCK_MIRRORMODE);
 
@@ -1952,9 +1952,9 @@ void cConfigMenu::__LoadUnlocks()
 
 // ****************************************************************
 // 
-void cConfigMenu::__RefreshManual()
+void CConfigMenu::__RefreshManual()
 {
-    if(STATIC_ISVALID(g_pGame) && (g_pGame->GetCurMission()->GetID() == cIntroMission::ID))
+    if(STATIC_ISVALID(g_pGame) && (g_pGame->GetCurMission()->GetID() == CIntroMission::ID))
     {
         Timeless([]()
         {
@@ -1967,7 +1967,7 @@ void cConfigMenu::__RefreshManual()
 
 // ****************************************************************
 // 
-void cConfigMenu::__RefreshTabs()
+void CConfigMenu::__RefreshTabs()
 {
     if(Core::Language->GetString("OVERFLOW_CONFIG_TABS")[0] != '0')
     {
@@ -1994,7 +1994,7 @@ void cConfigMenu::__RefreshTabs()
 
 // ****************************************************************
 // 
-coreVector2 cConfigMenu::__RetrieveCurResolution()const
+coreVector2 CConfigMenu::__RetrieveCurResolution()const
 {
     const coreUint8 iCurMonitor    = m_Monitor   .GetCurValue();
     const coreUint8 iCurResolution = m_Resolution.GetCurValue();
@@ -2010,7 +2010,7 @@ coreVector2 cConfigMenu::__RetrieveCurResolution()const
 
 // ****************************************************************
 // 
-coreBool cConfigMenu::__SetupInput()
+coreBool CConfigMenu::__SetupInput()
 {
     return false;
 }

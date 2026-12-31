@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cHarenaMission::cHarenaMission()noexcept
+CHarenaMission::CHarenaMission()noexcept
 : m_Floor        (HARENA_FLOORS)
 , m_apFloorOwner {}
 , m_Spike        (HARENA_SPIKES)
@@ -156,7 +156,7 @@ cHarenaMission::cHarenaMission()noexcept
 
 // ****************************************************************
 // destructor
-cHarenaMission::~cHarenaMission()
+CHarenaMission::~CHarenaMission()
 {
     // 
     g_pGlow->UnbindList(&m_Egg);
@@ -175,7 +175,7 @@ cHarenaMission::~cHarenaMission()
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableFloor(const coreUintW iIndex, const cShip* pOwner, const coreFloat fScale)
+void CHarenaMission::EnableFloor(const coreUintW iIndex, const IShip* pOwner, const coreFloat fScale)
 {
     ASSERT(iIndex < HARENA_FLOORS)
     coreObject3D& oFloor = m_aFloorRaw[iIndex];
@@ -196,7 +196,7 @@ void cHarenaMission::EnableFloor(const coreUintW iIndex, const cShip* pOwner, co
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableFloor(const coreUintW iIndex, const coreBool bAnimated)
+void CHarenaMission::DisableFloor(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < HARENA_FLOORS)
     coreObject3D& oFloor = m_aFloorRaw[iIndex];
@@ -214,7 +214,7 @@ void cHarenaMission::DisableFloor(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableSpike(const coreUintW iIndex, const coreBool bDelayed)
+void CHarenaMission::EnableSpike(const coreUintW iIndex, const coreBool bDelayed)
 {
     ASSERT(iIndex < HARENA_SPIKES)
     coreObject3D* pSpike = (*m_Spike     .List())[iIndex];
@@ -246,7 +246,7 @@ void cHarenaMission::EnableSpike(const coreUintW iIndex, const coreBool bDelayed
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableSpike(const coreUintW iIndex, const coreBool bAnimated)
+void CHarenaMission::DisableSpike(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < HARENA_SPIKES)
     coreObject3D* pSpike = (*m_Spike     .List())[iIndex];
@@ -269,7 +269,7 @@ void cHarenaMission::DisableSpike(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableCorrect()
+void CHarenaMission::EnableCorrect()
 {
     // 
     WARN_IF(m_Correct.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableCorrect(false);
@@ -282,7 +282,7 @@ void cHarenaMission::EnableCorrect()
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableCorrect(const coreBool bAnimated)
+void CHarenaMission::DisableCorrect(const coreBool bAnimated)
 {
     // 
     if(!m_Correct.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -294,7 +294,7 @@ void cHarenaMission::DisableCorrect(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableEgg(const coreUintW iIndex)
+void CHarenaMission::EnableEgg(const coreUintW iIndex)
 {
     ASSERT(iIndex < HARENA_EGGS)
     coreObject3D* pEgg  = (*m_Egg    .List())[iIndex];
@@ -311,7 +311,7 @@ void cHarenaMission::EnableEgg(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableEgg(const coreUintW iIndex, const coreBool bAnimated)
+void CHarenaMission::DisableEgg(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < HARENA_EGGS)
     coreObject3D* pEgg  = (*m_Egg    .List())[iIndex];
@@ -331,7 +331,7 @@ void cHarenaMission::DisableEgg(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableFlummi(const coreUintW iIndex)
+void CHarenaMission::EnableFlummi(const coreUintW iIndex)
 {
     ASSERT(iIndex < HARENA_FLUMMIS)
     coreObject3D& oFlummi = m_aFlummiRaw[iIndex];
@@ -346,7 +346,7 @@ void cHarenaMission::EnableFlummi(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableFlummi(const coreUintW iIndex, const coreBool bAnimated)
+void CHarenaMission::DisableFlummi(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < HARENA_FLUMMIS)
     coreObject3D& oFlummi = m_aFlummiRaw[iIndex];
@@ -364,7 +364,7 @@ void cHarenaMission::DisableFlummi(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cHarenaMission::EnableAim()
+void CHarenaMission::EnableAim()
 {
     // 
     WARN_IF(m_Aim.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableAim(false);
@@ -377,7 +377,7 @@ void cHarenaMission::EnableAim()
 
 // ****************************************************************
 // 
-void cHarenaMission::DisableAim(const coreBool bAnimated)
+void CHarenaMission::DisableAim(const coreBool bAnimated)
 {
     // 
     if(!m_Aim.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -393,10 +393,10 @@ void cHarenaMission::DisableAim(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cHarenaMission::CreateExternChild(const coreVector2 vPosition, const coreVector2 vMove, const coreUint8 iType)
+void CHarenaMission::CreateExternChild(const coreVector2 vPosition, const coreVector2 vMove, const coreUint8 iType)
 {
     // 
-    sChildData oData;
+    SChildData oData;
     oData.vPosition = vPosition;
     oData.vMove     = vMove;
     oData.iType     = iType;
@@ -408,7 +408,7 @@ void cHarenaMission::CreateExternChild(const coreVector2 vPosition, const coreVe
 
 // ****************************************************************
 // 
-void cHarenaMission::PlayInsanity()
+void CHarenaMission::PlayInsanity()
 {
     if(m_iInsanity == HARENA_INSANITY_P1)
     {
@@ -443,7 +443,7 @@ void cHarenaMission::PlayInsanity()
 
 // ****************************************************************
 // 
-void cHarenaMission::ChangeInsanity(const coreUint8 iInsanity)
+void CHarenaMission::ChangeInsanity(const coreUint8 iInsanity)
 {
     // 
     WARN_IF(m_iInsanity >= iInsanity) return;
@@ -468,7 +468,7 @@ void cHarenaMission::ChangeInsanity(const coreUint8 iInsanity)
 
 // ****************************************************************
 // 
-void cHarenaMission::ChangeInsanityP1()
+void CHarenaMission::ChangeInsanityP1()
 {
     // 
     this->ChangeInsanity(HARENA_INSANITY_P1);
@@ -481,7 +481,7 @@ void cHarenaMission::ChangeInsanityP1()
 
 // ****************************************************************
 // 
-void cHarenaMission::CrashEnemy(cEnemy* OUTPUT pEnemy)const
+void CHarenaMission::CrashEnemy(IEnemy* OUTPUT pEnemy)const
 {
     if(!m_iInsanity || (m_iInsanity == HARENA_INSANITY_P1)) return;
 
@@ -502,7 +502,7 @@ void cHarenaMission::CrashEnemy(cEnemy* OUTPUT pEnemy)const
 
 // ****************************************************************
 // 
-void cHarenaMission::__RenderOwnBottom()
+void CHarenaMission::__RenderOwnBottom()
 {
     DEPTH_PUSH
 
@@ -521,7 +521,7 @@ void cHarenaMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cHarenaMission::__RenderOwnUnder()
+void CHarenaMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -544,7 +544,7 @@ void cHarenaMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cHarenaMission::__RenderOwnTop()
+void CHarenaMission::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -563,7 +563,7 @@ void cHarenaMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cHarenaMission::__MoveOwnAfter()
+void CHarenaMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -575,7 +575,7 @@ void cHarenaMission::__MoveOwnAfter()
         if(!oFloor.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cShip* pOwner = m_apFloorOwner[i];
+        const IShip* pOwner = m_apFloorOwner[i];
         if(pOwner)
         {
             const coreFloat fHeight = pOwner->GetPosition().z;

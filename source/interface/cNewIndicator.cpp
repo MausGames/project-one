@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cNewIndicator::cNewIndicator()noexcept
+CNewIndicator::CNewIndicator()noexcept
 : m_fFade   (0.0f)
 , m_bLocked (false)
 , m_iIndex  (0xFFu)
@@ -32,7 +32,7 @@ cNewIndicator::cNewIndicator()noexcept
 
 // ****************************************************************
 // 
-void cNewIndicator::Render()
+void CNewIndicator::Render()
 {
     if(this->IsEnabled(CORE_OBJECT_ENABLE_RENDER))
     {
@@ -41,7 +41,7 @@ void cNewIndicator::Render()
 
         // 
         this->SetAlpha(fAlpha * 0.3f);
-        this->cGuiObject::Render();
+        this->UGuiObject::Render();
 
         // 
         m_Text.SetAlpha(fAlpha);
@@ -52,7 +52,7 @@ void cNewIndicator::Render()
 
 // ****************************************************************
 // 
-void cNewIndicator::Move()
+void CNewIndicator::Move()
 {
     // 
     if(HAS_BIT_EX(g_pSave->GetHeader().oProgress.aiNew, m_iIndex))
@@ -80,14 +80,14 @@ void cNewIndicator::Move()
         m_Text.Move();
 
         // 
-        this->cGuiObject::Move();
+        this->UGuiObject::Move();
     }
 }
 
 
 // ****************************************************************
 // 
-void cNewIndicator::Resolve()
+void CNewIndicator::Resolve()
 {
     if(!m_bLocked) REMOVE_BIT_EX(g_pSave->EditProgress()->aiNew, m_iIndex)
 }
@@ -95,7 +95,7 @@ void cNewIndicator::Resolve()
 
 // ****************************************************************
 // 
-void cNewIndicator::Acquire()
+void CNewIndicator::Acquire()
 {
     m_fFade   = HAS_BIT_EX(g_pSave->GetHeader().oProgress.aiNew, m_iIndex) ? 1.0f : 0.0f;
     m_bLocked = true;
@@ -104,7 +104,7 @@ void cNewIndicator::Acquire()
 
 // ****************************************************************
 // 
-void cNewIndicator::Release()
+void CNewIndicator::Release()
 {
     m_bLocked = false;
 }

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cEnemy::cEnemy()noexcept
+IEnemy::IEnemy()noexcept
 : m_fLifeTime        (0.0f)
 , m_fLifeTimeBefore  (0.0f)
 , m_iLastAttacker    (0u)
@@ -30,7 +30,7 @@ cEnemy::cEnemy()noexcept
 
 // ****************************************************************
 // configure the enemy
-void cEnemy::Configure(const coreInt32 iHealth, const coreVector3 vColor, const coreBool bInverted, const coreBool bIgnored, const coreBool bWhite)
+void IEnemy::Configure(const coreInt32 iHealth, const coreVector3 vColor, const coreBool bInverted, const coreBool bIgnored, const coreBool bWhite)
 {
     // set health and color
     this->SetMaxHealth(iHealth);
@@ -40,7 +40,7 @@ void cEnemy::Configure(const coreInt32 iHealth, const coreVector3 vColor, const 
 
 // ****************************************************************
 // render the enemy
-void cEnemy::Render()
+void IEnemy::Render()
 {
         if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_BOTTOM))
         if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_TOP))
@@ -50,14 +50,14 @@ void cEnemy::Render()
         this->_EnableBlink();
 
         // 
-        cLodObject::RenderHighObject(this);
+        CLodObject::RenderHighObject(this);
     }
 }
 
 
 // ****************************************************************
 // move the enemy
-void cEnemy::Move()
+void IEnemy::Move()
 {
     if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_DEAD))
     {
@@ -80,7 +80,7 @@ void cEnemy::Move()
             if(g_pForeground->IsVisibleObject(this))
             {
                 this->SetEnabled(HAS_FLAG(m_iStatus, ENEMY_STATUS_HIDDEN) ? CORE_OBJECT_ENABLE_MOVE : CORE_OBJECT_ENABLE_ALL);
-                this->ChangeType(TYPE_ENEMY);   // # make it available in cEnemyManager::ForEachEnemy
+                this->ChangeType(TYPE_ENEMY);   // # make it available in CEnemyManager::ForEachEnemy
             }
             else
             {
@@ -117,7 +117,7 @@ void cEnemy::Move()
 
 // ****************************************************************
 // reduce current health
-coreInt32 cEnemy::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact, cPlayer* OUTPUT pAttacker, const coreBool bNeutral)
+coreInt32 IEnemy::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact, CPlayer* OUTPUT pAttacker, const coreBool bNeutral)
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -215,7 +215,7 @@ coreInt32 cEnemy::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, 
 
 // ****************************************************************
 // add enemy to the game
-void cEnemy::Resurrect()
+void IEnemy::Resurrect()
 {
     // resurrect enemy
     if(!HAS_FLAG(m_iStatus, ENEMY_STATUS_DEAD)) return;
@@ -246,7 +246,7 @@ void cEnemy::Resurrect()
     else if(bSingle)
     {
         // add ship to global shadow and outline
-        cShadow::GetGlobalContainer()->BindObject(this);
+        CShadow::GetGlobalContainer()->BindObject(this);
         if(!bBottom && !bTop) g_pOutline->GetStyle(this->GetOutlineStyle())->BindObject(this);
     }
 
@@ -271,7 +271,7 @@ void cEnemy::Resurrect()
 
 // ****************************************************************
 // remove enemy from the game
-void cEnemy::Kill(const coreBool bAnimated)
+void IEnemy::Kill(const coreBool bAnimated)
 {
     // kill enemy
     if(HAS_FLAG(m_iStatus, ENEMY_STATUS_DEAD)) return;
@@ -300,7 +300,7 @@ void cEnemy::Kill(const coreBool bAnimated)
             // 
             if(HAS_BIT(m_iBaseColor, SHIP_INVERTED_BIT))
             {
-                const coreVector3 vColor = (g_pEnvironment->GetBackground()->GetID() == cSnowBackground::ID) ? COLOR_FIRE_BLUE : COLOR_FIRE_ORANGE;
+                const coreVector3 vColor = (g_pEnvironment->GetBackground()->GetID() == CSnowBackground::ID) ? COLOR_FIRE_BLUE : COLOR_FIRE_ORANGE;
                 g_pSpecialEffects->MacroDestructionColor(this, vColor);
             }
             else
@@ -309,7 +309,7 @@ void cEnemy::Kill(const coreBool bAnimated)
             }
 
             // 
-            const coreFloat fVolume = ((g_pEnvironment->GetBackground()->GetID() == cCloudBackground::ID) && (this->GetExplosionSound() == SOUND_ENEMY_EXPLOSION_10)) ? 0.8f : 1.0f;
+            const coreFloat fVolume = ((g_pEnvironment->GetBackground()->GetID() == CCloudBackground::ID) && (this->GetExplosionSound() == SOUND_ENEMY_EXPLOSION_10)) ? 0.8f : 1.0f;
             g_pSpecialEffects->PlaySound(this->GetPosition(), fVolume, this->GetExplosionPitch(), this->GetExplosionSound());
 
             // 
@@ -330,7 +330,7 @@ void cEnemy::Kill(const coreBool bAnimated)
     else if(bSingle)
     {
         // remove ship from global shadow and outline
-        cShadow::GetGlobalContainer()->UnbindObject(this);
+        CShadow::GetGlobalContainer()->UnbindObject(this);
         if(!bBottom && !bTop) g_pOutline->GetStyle(this->GetOutlineStyle())->UnbindObject(this);
     }
 
@@ -350,7 +350,7 @@ void cEnemy::Kill(const coreBool bAnimated)
 
 // ****************************************************************
 // reset base properties
-void cEnemy::ResetProperties()
+void IEnemy::ResetProperties()
 {
     // set object properties
     this->SetPosition         (coreVector3(HIDDEN_POS, 0.0f));
@@ -367,7 +367,7 @@ void cEnemy::ResetProperties()
 
 // ****************************************************************
 // 
-void cEnemy::ApplyScore(cPlayer* OUTPUT pPlayer)
+void IEnemy::ApplyScore(CPlayer* OUTPUT pPlayer)
 {
     ASSERT(STATIC_ISVALID(g_pGame))
     ASSERT(!HAS_FLAG(m_iStatus, ENEMY_STATUS_BOSS))
@@ -386,7 +386,7 @@ void cEnemy::ApplyScore(cPlayer* OUTPUT pPlayer)
     }
 }
 
-void cEnemy::ApplyScore()
+void IEnemy::ApplyScore()
 {
     // 
     this->ApplyScore(this->LastAttacker());
@@ -395,7 +395,7 @@ void cEnemy::ApplyScore()
 
 // ****************************************************************
 // 
-void cEnemy::TrackEnemy()
+void IEnemy::TrackEnemy()
 {
     // 
     g_pSave->EditGlobalStats()->iEnemiesDone += 1u;
@@ -404,7 +404,7 @@ void cEnemy::TrackEnemy()
 
 // ****************************************************************
 // 
-void cEnemy::RefreshColorAll(const coreFloat fFactor)
+void IEnemy::RefreshColorAll(const coreFloat fFactor)
 {
     // 
     this->RefreshColor(fFactor);
@@ -417,7 +417,7 @@ void cEnemy::RefreshColorAll(const coreFloat fFactor)
 
 }
 
-void cEnemy::RefreshColorAll()
+void IEnemy::RefreshColorAll()
 {
     // 
     this->RefreshColorAll(this->GetCurHealthPct());
@@ -426,7 +426,7 @@ void cEnemy::RefreshColorAll()
 
 // ****************************************************************
 // 
-void cEnemy::InvokeBlinkAll()
+void IEnemy::InvokeBlinkAll()
 {
     // 
     this->InvokeBlink();
@@ -441,7 +441,7 @@ void cEnemy::InvokeBlinkAll()
 
 // ****************************************************************
 // 
-void cEnemy::ChangeToBottom()
+void IEnemy::ChangeToBottom()
 {
     //ASSERT(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
     if(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
@@ -458,7 +458,7 @@ void cEnemy::ChangeToBottom()
     REMOVE_FLAG(m_iStatus, ENEMY_STATUS_TOP)
 }
 
-void cEnemy::ChangeToTop()
+void IEnemy::ChangeToTop()
 {
     //ASSERT(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
     if(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
@@ -475,7 +475,7 @@ void cEnemy::ChangeToTop()
     ADD_FLAG   (m_iStatus, ENEMY_STATUS_TOP)
 }
 
-void cEnemy::ChangeToNormal()
+void IEnemy::ChangeToNormal()
 {
     //ASSERT(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
     if(HAS_FLAG(m_iStatus, ENEMY_STATUS_SINGLE))
@@ -495,14 +495,14 @@ void cEnemy::ChangeToNormal()
 
 // ****************************************************************
 // 
-cPlayer* cEnemy::LastAttacker()const
+CPlayer* IEnemy::LastAttacker()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return g_pGame->GetPlayer(this->LastAttackerIndex());
 }
 
-coreUintW cEnemy::LastAttackerIndex()const
+coreUintW IEnemy::LastAttackerIndex()const
 {
     // 
     ASSERT(m_iLastAttacker < GAME_PLAYERS)
@@ -512,21 +512,21 @@ coreUintW cEnemy::LastAttackerIndex()const
 
 // ****************************************************************
 // 
-cPlayer* cEnemy::NearestPlayerSide()const
+CPlayer* IEnemy::NearestPlayerSide()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return g_pGame->FindPlayerSide(this->GetPosition().xy());
 }
 
-cPlayer* cEnemy::NearestPlayerSideRev()const
+CPlayer* IEnemy::NearestPlayerSideRev()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return g_pGame->FindPlayerSide(this->GetPosition().xy().InvertedX());
 }
 
-cPlayer* cEnemy::NearestPlayerDual(const coreUintW iIndex)const
+CPlayer* IEnemy::NearestPlayerDual(const coreUintW iIndex)const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -536,19 +536,19 @@ cPlayer* cEnemy::NearestPlayerDual(const coreUintW iIndex)const
 
 // ****************************************************************
 // 
-coreVector2 cEnemy::AimAtPlayerSide()const
+coreVector2 IEnemy::AimAtPlayerSide()const
 {
     // 
     return (this->NearestPlayerSide()->GetPosition().xy() - this->GetPosition().xy());
 }
 
-coreVector2 cEnemy::AimAtPlayerSideRev()const
+coreVector2 IEnemy::AimAtPlayerSideRev()const
 {
     // 
     return (this->NearestPlayerSideRev()->GetPosition().xy() - this->GetPosition().xy());
 }
 
-coreVector2 cEnemy::AimAtPlayerDual(const coreUintW iIndex)const
+coreVector2 IEnemy::AimAtPlayerDual(const coreUintW iIndex)const
 {
     // 
     return (this->NearestPlayerDual(iIndex)->GetPosition().xy() - this->GetPosition().xy());
@@ -557,7 +557,7 @@ coreVector2 cEnemy::AimAtPlayerDual(const coreUintW iIndex)const
 
 // ****************************************************************
 // 
-void cEnemy::_SetParent(cEnemy* pParent)
+void IEnemy::_SetParent(IEnemy* pParent)
 {
     ASSERT(!this->IsParent())
 
@@ -588,7 +588,7 @@ void cEnemy::_SetParent(cEnemy* pParent)
 
 // ****************************************************************
 // constructor
-cEnemyManager::sEnemySetGen::sEnemySetGen()noexcept
+CEnemyManager::SEnemySetGen::SEnemySetGen()noexcept
 : oEnemyActive ()
 , iTopEnemy    (0u)
 {
@@ -597,7 +597,7 @@ cEnemyManager::sEnemySetGen::sEnemySetGen()noexcept
 
 // ****************************************************************
 // constructor
-cEnemyManager::cEnemyManager()noexcept
+CEnemyManager::CEnemyManager()noexcept
 : m_apEnemySet {}
 {
 }
@@ -605,7 +605,7 @@ cEnemyManager::cEnemyManager()noexcept
 
 // ****************************************************************
 // destructor
-cEnemyManager::~cEnemyManager()
+CEnemyManager::~CEnemyManager()
 {
     ASSERT(m_apAdditional.empty())
 
@@ -620,7 +620,7 @@ cEnemyManager::~cEnemyManager()
 
 // ****************************************************************
 // render the enemy manager
-void cEnemyManager::Render()
+void CEnemyManager::Render()
 {
     // render all additional enemies
     FOR_EACH(it, m_apAdditional)
@@ -641,14 +641,14 @@ void cEnemyManager::Render()
         if(!pEnemyActive->GetNumEnabled()) continue;
 
         // render all active enemies
-        cLodObject::RenderHighList(pEnemyActive);
+        CLodObject::RenderHighList(pEnemyActive);
     }
 }
 
 #define __RENDER_OWN(f)                                               \
 {                                                                     \
     /* */                                                             \
-    const auto nRenderFunc = [](cEnemy* OUTPUT pEnemy)                \
+    const auto nRenderFunc = [](IEnemy* OUTPUT pEnemy)                \
     {                                                                 \
         if(pEnemy->HasStatus(ENEMY_STATUS_DEAD))                      \
             return;                                                   \
@@ -668,18 +668,18 @@ void cEnemyManager::Render()
                                                                       \
         /* render all active enemies */                               \
         FOR_EACH(it, *pEnemyActive->List())                           \
-            nRenderFunc(d_cast<cEnemy*>(*it));                        \
+            nRenderFunc(d_cast<IEnemy*>(*it));                        \
     }                                                                 \
 } 
 
-void cEnemyManager::RenderBottom()
+void CEnemyManager::RenderBottom()
 {
     __RENDER_OWN(__RenderOwnBottom)
 
     DEPTH_PUSH
 
     /* */ 
-    const auto nRenderFunc = [](cEnemy* OUTPUT pEnemy)
+    const auto nRenderFunc = [](IEnemy* OUTPUT pEnemy)
     {
         if(pEnemy->HasStatus(ENEMY_STATUS_DEAD))
             return;
@@ -689,7 +689,7 @@ void cEnemyManager::RenderBottom()
             pEnemy->_EnableBlink();
 
             // 
-            cLodObject::RenderHighObject(pEnemy);
+            CLodObject::RenderHighObject(pEnemy);
             g_pOutline->GetStyle(pEnemy->GetOutlineStyle())->ApplyObject(pEnemy);   // TODO 1: batching
         }
     };
@@ -706,18 +706,18 @@ void cEnemyManager::RenderBottom()
 
         /* render all active enemies */
         FOR_EACH(it, *pEnemyActive->List())
-            nRenderFunc(d_cast<cEnemy*>(*it));
+            nRenderFunc(d_cast<IEnemy*>(*it));
     }
 }
 
-void cEnemyManager::RenderUnder () {__RENDER_OWN(__RenderOwnUnder)}
-void cEnemyManager::RenderOver  () {__RENDER_OWN(__RenderOwnOver)}
-void cEnemyManager::RenderTop   () {
+void CEnemyManager::RenderUnder () {__RENDER_OWN(__RenderOwnUnder)}
+void CEnemyManager::RenderOver  () {__RENDER_OWN(__RenderOwnOver)}
+void CEnemyManager::RenderTop   () {
 
 DEPTH_PUSH
 
     /* */                                                            
-    const auto nRenderFunc2 = [](cEnemy* OUTPUT pEnemy)              
+    const auto nRenderFunc2 = [](IEnemy* OUTPUT pEnemy)              
     {                                                                
         if(pEnemy->HasStatus(ENEMY_STATUS_DEAD))                     
             return;   
@@ -727,7 +727,7 @@ DEPTH_PUSH
             pEnemy->_EnableBlink();
     
             // 
-            cLodObject::RenderHighObject(pEnemy);
+            CLodObject::RenderHighObject(pEnemy);
             g_pOutline->GetStyle(pEnemy->GetOutlineStyle())->ApplyObject(pEnemy);   // TODO 1: batching
         }
     };                                                               
@@ -744,7 +744,7 @@ DEPTH_PUSH
                                                                      
         /* render all active enemies */                              
         FOR_EACH(it, *pEnemyActive->List())                          
-            nRenderFunc2(d_cast<cEnemy*>(*it));                      
+            nRenderFunc2(d_cast<IEnemy*>(*it));                      
     }                                                                
     
 //glEnable(GL_DEPTH_TEST);
@@ -757,7 +757,7 @@ __RENDER_OWN(__RenderOwnTop)   // always after base
 
 // ****************************************************************
 // move the enemy manager
-void cEnemyManager::MoveBefore()
+void CEnemyManager::MoveBefore()
 {
     // 
     FOR_EACH(it, m_apAdditional)
@@ -771,11 +771,11 @@ void cEnemyManager::MoveBefore()
 
         // 
         FOR_EACH(it, *pEnemyActive->List())
-            d_cast<cEnemy*>(*it)->_UpdateAlwaysBefore();
+            d_cast<IEnemy*>(*it)->_UpdateAlwaysBefore();
     }
 }
 
-void cEnemyManager::MoveMiddle()
+void CEnemyManager::MoveMiddle()
 {
     // move all additional enemies (# bosses need to move before other enemies)
     FOR_EACH(it, m_apAdditional)
@@ -792,7 +792,7 @@ void cEnemyManager::MoveMiddle()
     }
 }
 
-void cEnemyManager::MoveAfter()
+void CEnemyManager::MoveAfter()
 {
     // not used
 }
@@ -800,10 +800,10 @@ void cEnemyManager::MoveAfter()
 
 // ****************************************************************
 // 
-void cEnemyManager::FreeEnemy(cEnemy** OUTPUT ppEnemy)
+void CEnemyManager::FreeEnemy(IEnemy** OUTPUT ppEnemy)
 {
-    cEnemy*       pEnemy    = (*ppEnemy);
-    sEnemySetGen* pEnemySet = m_apEnemySet[pEnemy->GetID()];
+    IEnemy*       pEnemy    = (*ppEnemy);
+    SEnemySetGen* pEnemySet = m_apEnemySet[pEnemy->GetID()];
 
     // 
     pEnemy->Kill(false);
@@ -822,7 +822,7 @@ void cEnemyManager::FreeEnemy(cEnemy** OUTPUT ppEnemy)
 
 // ****************************************************************
 // remove all enemies
-void cEnemyManager::ClearEnemies(const coreBool bAnimated)
+void CEnemyManager::ClearEnemies(const coreBool bAnimated)
 {
     // loop trough all enemy sets
     for(coreUintW i = 0u; i < ENEMY_SET_COUNT; ++i)
@@ -832,7 +832,7 @@ void cEnemyManager::ClearEnemies(const coreBool bAnimated)
 
         // deactivate all active enemies
         FOR_EACH(it, *pEnemyActive->List())
-            d_cast<cEnemy*>(*it)->Kill(bAnimated);
+            d_cast<IEnemy*>(*it)->Kill(bAnimated);
     }
 
     // deactivate all additional enemies
@@ -843,14 +843,14 @@ void cEnemyManager::ClearEnemies(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-cEnemy* cEnemyManager::FindEnemy(const coreVector2 vPosition)const
+IEnemy* CEnemyManager::FindEnemy(const coreVector2 vPosition)const
 {
     // 
-    cEnemy*   pEnemy = NULL;
+    IEnemy*   pEnemy = NULL;
     coreFloat fLenSq = FLT_MAX;
 
     // 
-    this->ForEachEnemy([&](cEnemy* OUTPUT pCurEnemy)
+    this->ForEachEnemy([&](IEnemy* OUTPUT pCurEnemy)
     {
         // 
         const coreFloat fCurLenSq = (pCurEnemy->GetPosition().xy() - vPosition).LengthSq();
@@ -868,14 +868,14 @@ cEnemy* cEnemyManager::FindEnemy(const coreVector2 vPosition)const
 
 // ****************************************************************
 // 
-cEnemy* cEnemyManager::FindEnemyRev(const coreVector2 vPosition)const
+IEnemy* CEnemyManager::FindEnemyRev(const coreVector2 vPosition)const
 {
     // 
-    cEnemy*   pEnemy = NULL;
+    IEnemy*   pEnemy = NULL;
     coreFloat fLenSq = 0.0f;
 
     // 
-    this->ForEachEnemy([&](cEnemy* OUTPUT pCurEnemy)
+    this->ForEachEnemy([&](IEnemy* OUTPUT pCurEnemy)
     {
         // 
         const coreFloat fCurLenSq = (pCurEnemy->GetPosition().xy() - vPosition).LengthSq();
@@ -893,7 +893,7 @@ cEnemy* cEnemyManager::FindEnemyRev(const coreVector2 vPosition)const
 
 // ****************************************************************
 // destructor
-cEnemySquad::~cEnemySquad()
+CEnemySquad::~CEnemySquad()
 {
     // 
     this->FreeEnemies();
@@ -902,11 +902,11 @@ cEnemySquad::~cEnemySquad()
 
 // ****************************************************************
 // 
-void cEnemySquad::FreeEnemies()
+void CEnemySquad::FreeEnemies()
 {
     // 
     FOR_EACH(it, m_apEnemy)
-        cEnemySquad::__GetDefaultEnemyManager()->FreeEnemy(&(*it));
+        CEnemySquad::__GetDefaultEnemyManager()->FreeEnemy(&(*it));
 
     // clear memory
     m_apEnemy.clear();
@@ -915,7 +915,7 @@ void cEnemySquad::FreeEnemies()
 
 // ****************************************************************
 // 
-void cEnemySquad::ClearEnemies(const coreBool bAnimated)const
+void CEnemySquad::ClearEnemies(const coreBool bAnimated)const
 {
     // 
     FOR_EACH(it, m_apEnemy)
@@ -925,14 +925,14 @@ void cEnemySquad::ClearEnemies(const coreBool bAnimated)const
 
 // ****************************************************************
 // 
-cEnemy* cEnemySquad::FindEnemy(const coreVector2 vPosition)const
+IEnemy* CEnemySquad::FindEnemy(const coreVector2 vPosition)const
 {
     // 
-    cEnemy*   pEnemy = NULL;
+    IEnemy*   pEnemy = NULL;
     coreFloat fLenSq = FLT_MAX;
 
     // 
-    this->ForEachEnemy([&](cEnemy* OUTPUT pCurEnemy, const coreUintW i)
+    this->ForEachEnemy([&](IEnemy* OUTPUT pCurEnemy, const coreUintW i)
     {
         // 
         const coreFloat fCurLenSq = (pCurEnemy->GetPosition().xy() - vPosition).LengthSq();
@@ -950,14 +950,14 @@ cEnemy* cEnemySquad::FindEnemy(const coreVector2 vPosition)const
 
 // ****************************************************************
 // 
-cEnemy* cEnemySquad::FindEnemyRev(const coreVector2 vPosition)const
+IEnemy* CEnemySquad::FindEnemyRev(const coreVector2 vPosition)const
 {
     // 
-    cEnemy*   pEnemy = NULL;
+    IEnemy*   pEnemy = NULL;
     coreFloat fLenSq = 0.0f;
 
     // 
-    this->ForEachEnemy([&](cEnemy* OUTPUT pCurEnemy, const coreUintW i)
+    this->ForEachEnemy([&](IEnemy* OUTPUT pCurEnemy, const coreUintW i)
     {
         // 
         const coreFloat fCurLenSq = (pCurEnemy->GetPosition().xy() - vPosition).LengthSq();
@@ -975,7 +975,7 @@ cEnemy* cEnemySquad::FindEnemyRev(const coreVector2 vPosition)const
 
 // ****************************************************************
 // 
-cEnemyManager* cEnemySquad::__GetDefaultEnemyManager()
+CEnemyManager* CEnemySquad::__GetDefaultEnemyManager()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
     return g_pGame->GetEnemyManager();
@@ -984,7 +984,7 @@ cEnemyManager* cEnemySquad::__GetDefaultEnemyManager()
 
 // ****************************************************************
 // constructor
-cDummyEnemy::cDummyEnemy()noexcept
+CDummyEnemy::CDummyEnemy()noexcept
 {
     // load models
     this->DefineModelHigh(Core::Manager::Object->GetLowQuad());
@@ -994,7 +994,7 @@ cDummyEnemy::cDummyEnemy()noexcept
 
 // ****************************************************************
 // constructor
-cScoutEnemy::cScoutEnemy()noexcept
+CScoutEnemy::CScoutEnemy()noexcept
 {
     // load models
     this->DefineModelHigh("ship_enemy_scout_high.md3");
@@ -1005,7 +1005,7 @@ cScoutEnemy::cScoutEnemy()noexcept
 
 // ****************************************************************
 // 
-void cScoutEnemy::__ResurrectOwn()
+void CScoutEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_SCOUT);
@@ -1014,7 +1014,7 @@ void cScoutEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cScoutEnemy::__KillOwn(const coreBool bAnimated)
+void CScoutEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_SCOUT);
@@ -1023,7 +1023,7 @@ void cScoutEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // constructor
-cWarriorEnemy::cWarriorEnemy()noexcept
+CWarriorEnemy::CWarriorEnemy()noexcept
 {
     // load models
     this->DefineModelHigh("ship_enemy_warrior_high.md3");
@@ -1034,7 +1034,7 @@ cWarriorEnemy::cWarriorEnemy()noexcept
 
 // ****************************************************************
 // 
-void cWarriorEnemy::__ResurrectOwn()
+void CWarriorEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_WARRIOR);
@@ -1043,7 +1043,7 @@ void cWarriorEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cWarriorEnemy::__KillOwn(const coreBool bAnimated)
+void CWarriorEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_WARRIOR);
@@ -1052,7 +1052,7 @@ void cWarriorEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // constructor
-cStarEnemy::cStarEnemy()noexcept
+CStarEnemy::CStarEnemy()noexcept
 : m_fAngle (0.0f)
 {
     // load models
@@ -1064,7 +1064,7 @@ cStarEnemy::cStarEnemy()noexcept
 
 // ****************************************************************
 // 
-void cStarEnemy::__ResurrectOwn()
+void CStarEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_STAR);
@@ -1073,7 +1073,7 @@ void cStarEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cStarEnemy::__KillOwn(const coreBool bAnimated)
+void CStarEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_STAR);
@@ -1082,7 +1082,7 @@ void cStarEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // move the star enemy
-void cStarEnemy::__MoveOwn()
+void CStarEnemy::__MoveOwn()
 {
     // update rotation angle (opposed to cinder enemy)
     m_fAngle.Update(-3.0f);
@@ -1094,7 +1094,7 @@ void cStarEnemy::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cArrowEnemy::cArrowEnemy()noexcept
+CArrowEnemy::CArrowEnemy()noexcept
 : m_fAngle (0.0f)
 {
     // load models
@@ -1106,7 +1106,7 @@ cArrowEnemy::cArrowEnemy()noexcept
 
 // ****************************************************************
 // 
-void cArrowEnemy::__ResurrectOwn()
+void CArrowEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_ARROW);
@@ -1115,7 +1115,7 @@ void cArrowEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cArrowEnemy::__KillOwn(const coreBool bAnimated)
+void CArrowEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_ARROW);
@@ -1124,7 +1124,7 @@ void cArrowEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // move the arrow enemy
-void cArrowEnemy::__MoveOwn()
+void CArrowEnemy::__MoveOwn()
 {
     // update rotation angle (opposed to freezer enemy)
     m_fAngle.Update(-3.0f);
@@ -1136,7 +1136,7 @@ void cArrowEnemy::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cMinerEnemy::cMinerEnemy()noexcept
+CMinerEnemy::CMinerEnemy()noexcept
 {
     // load models
     this->DefineModelHigh("ship_enemy_miner_high.md3");
@@ -1147,7 +1147,7 @@ cMinerEnemy::cMinerEnemy()noexcept
 
 // ****************************************************************
 // 
-void cMinerEnemy::__ResurrectOwn()
+void CMinerEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_MINER);
@@ -1156,7 +1156,7 @@ void cMinerEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cMinerEnemy::__KillOwn(const coreBool bAnimated)
+void CMinerEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_MINER);
@@ -1165,7 +1165,7 @@ void cMinerEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // constructor
-cFreezerEnemy::cFreezerEnemy()noexcept
+CFreezerEnemy::CFreezerEnemy()noexcept
 : m_fAngle (0.0f)
 {
     // load models
@@ -1177,7 +1177,7 @@ cFreezerEnemy::cFreezerEnemy()noexcept
 
 // ****************************************************************
 // 
-void cFreezerEnemy::__ResurrectOwn()
+void CFreezerEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_FREEZER);
@@ -1186,7 +1186,7 @@ void cFreezerEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cFreezerEnemy::__KillOwn(const coreBool bAnimated)
+void CFreezerEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_FREEZER);
@@ -1195,7 +1195,7 @@ void cFreezerEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // move the freezer enemy
-void cFreezerEnemy::__MoveOwn()
+void CFreezerEnemy::__MoveOwn()
 {
     // update rotation angle (opposed to arrow enemy)
     m_fAngle.Update(2.0f);
@@ -1207,7 +1207,7 @@ void cFreezerEnemy::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cCinderEnemy::cCinderEnemy()noexcept
+CCinderEnemy::CCinderEnemy()noexcept
 : m_fAngle (0.0f)
 {
     // load models
@@ -1219,7 +1219,7 @@ cCinderEnemy::cCinderEnemy()noexcept
 
 // ****************************************************************
 // 
-void cCinderEnemy::__ResurrectOwn()
+void CCinderEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_CINDER);
@@ -1228,7 +1228,7 @@ void cCinderEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cCinderEnemy::__KillOwn(const coreBool bAnimated)
+void CCinderEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_CINDER);
@@ -1237,7 +1237,7 @@ void cCinderEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // move the cinder enemy
-void cCinderEnemy::__MoveOwn()
+void CCinderEnemy::__MoveOwn()
 {
     // update rotation angle (opposed to star enemy)
     m_fAngle.Update(2.0f);
@@ -1249,7 +1249,7 @@ void cCinderEnemy::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cMeteorEnemy::cMeteorEnemy()noexcept
+CMeteorEnemy::CMeteorEnemy()noexcept
 {
     // load object resources
     this->DefineModelHigh("ship_meteor.md3");
@@ -1262,7 +1262,7 @@ cMeteorEnemy::cMeteorEnemy()noexcept
 
 // ****************************************************************
 // 
-void cMeteorEnemy::__ResurrectOwn()
+void CMeteorEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_METEOR);
@@ -1271,7 +1271,7 @@ void cMeteorEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cMeteorEnemy::__KillOwn(const coreBool bAnimated)
+void CMeteorEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_METEOR);
@@ -1280,7 +1280,7 @@ void cMeteorEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // constructor
-cUfoEnemy::cUfoEnemy()noexcept
+CUfoEnemy::CUfoEnemy()noexcept
 {
     // load models
     this->DefineModelHigh("ship_enemy_miner_high.md3");
@@ -1291,7 +1291,7 @@ cUfoEnemy::cUfoEnemy()noexcept
 
 // ****************************************************************
 // 
-void cUfoEnemy::__ResurrectOwn()
+void CUfoEnemy::__ResurrectOwn()
 {
     // 
     g_pGame->GetExhaustManager()->BindEnemy(this, EXHAUST_TYPE_UFO);
@@ -1300,7 +1300,7 @@ void cUfoEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cUfoEnemy::__KillOwn(const coreBool bAnimated)
+void CUfoEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGame->GetExhaustManager()->UnbindEnemy(this, EXHAUST_TYPE_UFO);
@@ -1309,7 +1309,7 @@ void cUfoEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // constructor
-cCoreEnemy::cCoreEnemy()noexcept
+CCoreEnemy::CCoreEnemy()noexcept
 {
     // load models
     this->DefineModelHigh("ship_boss_messier_core.md3");
@@ -1320,7 +1320,7 @@ cCoreEnemy::cCoreEnemy()noexcept
 
 // ****************************************************************
 // constructor
-cCustomEnemy::cCustomEnemy()noexcept
+CCustomEnemy::CCustomEnemy()noexcept
 {
     // 
     this->AddStatus(ENEMY_STATUS_SINGLE);
@@ -1332,7 +1332,7 @@ cCustomEnemy::cCustomEnemy()noexcept
 
 // ****************************************************************
 // destructor
-cCustomEnemy::~cCustomEnemy()
+CCustomEnemy::~CCustomEnemy()
 {
     // 
     this->Kill(false);
@@ -1344,7 +1344,7 @@ cCustomEnemy::~cCustomEnemy()
 
 // ****************************************************************
 // constructor
-cRepairEnemy::cRepairEnemy()noexcept
+CRepairEnemy::CRepairEnemy()noexcept
 : m_pPlayer    (NULL)
 , m_vDirection (coreVector2(0.0f,1.0f))
 , m_fAnimation (0.0f)
@@ -1381,7 +1381,7 @@ cRepairEnemy::cRepairEnemy()noexcept
 
 // ****************************************************************
 // destructor
-cRepairEnemy::~cRepairEnemy()
+CRepairEnemy::~CRepairEnemy()
 {
     // 
     this->Kill(false);
@@ -1393,7 +1393,7 @@ cRepairEnemy::~cRepairEnemy()
 
 // ****************************************************************
 // 
-void cRepairEnemy::AssignPlayer(cPlayer* pPlayer)
+void CRepairEnemy::AssignPlayer(CPlayer* pPlayer)
 {
     ASSERT(pPlayer)
 
@@ -1420,7 +1420,7 @@ void cRepairEnemy::AssignPlayer(cPlayer* pPlayer)
 
 // ****************************************************************
 // 
-void cRepairEnemy::__ResurrectOwn()
+void CRepairEnemy::__ResurrectOwn()
 {
     // 
     g_pGlow->BindObject(&m_Bubble);
@@ -1430,7 +1430,7 @@ void cRepairEnemy::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cRepairEnemy::__KillOwn(const coreBool bAnimated)
+void CRepairEnemy::__KillOwn(const coreBool bAnimated)
 {
     // 
     g_pGlow->UnbindObject(&m_Bubble);
@@ -1443,7 +1443,7 @@ void cRepairEnemy::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cRepairEnemy::__RenderOwnOver()
+void CRepairEnemy::__RenderOwnOver()
 {
     //DEPTH_PUSH   // # should not be used here, to prevent unexpected overflow
 
@@ -1469,7 +1469,7 @@ void cRepairEnemy::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cRepairEnemy::__MoveOwn()
+void CRepairEnemy::__MoveOwn()
 {
     ASSERT(m_pPlayer)
 

@@ -63,12 +63,12 @@
 #define SPECIAL_SHAKE_BIG         (1.2f)
 
 #define SPECIAL_RELATIVE            (coreVector3(0.0f,0.0f,1000.0f))
-#define SPECIAL_SOUND_MEDAL(x)      (eSoundEffect(SOUND_MEDAL_BRONZE + ((x) - MEDAL_BRONZE)))
+#define SPECIAL_SOUND_MEDAL(x)      (ESoundEffect(SOUND_MEDAL_BRONZE + ((x) - MEDAL_BRONZE)))
 #define SPECIAL_SOUND_PROGRESS(x,y) (LERP(0.7f, 1.2f, STEP(1.0f, I_TO_F((y) - 1u), I_TO_F(x))))
 
 #define SPECIAL_FROZEN (TIME < ((0.1f - EPSILON) / FRAMERATE_MAX))
 
-enum eSoundEffect : coreUint8
+enum ESoundEffect : coreUint8
 {
     SOUND_PLAYER_EXPLOSION,
 
@@ -161,11 +161,11 @@ enum eSoundEffect : coreUint8
 
 // ****************************************************************
 // special-effects class
-class cSpecialEffects final
+class CSpecialEffects final
 {
 private:
     // 
-    struct sSoundData final
+    struct SSoundData final
     {
         coreVector3 vPosition;   // 
         coreUint16  iCount;      // 
@@ -201,7 +201,7 @@ private:
     coreUintW    m_iCurExplosion;                           // 
 
     coreSoundPtr m_apSound   [SOUND_MAX];                   // 
-    sSoundData   m_aSoundData[SOUND_MAX];                   // 
+    SSoundData   m_aSoundData[SOUND_MAX];                   // 
     coreUint64   m_aiSoundGuard[2];                         // (to reduce multiple same sound-effects within one frame) 
 
     coreFlow  m_afRumbleTime    [SPECIAL_PLAYERS];          // 
@@ -217,7 +217,7 @@ private:
     coreFloat m_fSlowTime;                                  // 
     coreFloat m_fSlowStrength;                              // 
 
-    cIcon m_aIcon[SPECIAL_ICONS];                           // 
+    CIcon m_aIcon[SPECIAL_ICONS];                           // 
 
     coreUint32 m_iEffectFrame;                              // 
     coreUint8  m_iEffectCount;                              // 
@@ -228,9 +228,9 @@ private:
 
 
 public:
-    cSpecialEffects()noexcept;
+    CSpecialEffects()noexcept;
 
-    DISABLE_COPY(cSpecialEffects)
+    DISABLE_COPY(CSpecialEffects)
 
     // render and move special-effects
     void Render();
@@ -287,15 +287,15 @@ public:
     void CreateExplosionExt(const coreVector3 vPosition, const coreBool bSlowScreen = true);
 
     // 
-    void PlaySound(const coreVector3 vPosition, const coreFloat fVolume, const coreFloat fPitch, const eSoundEffect eSoundIndex);
-    void StopSound(const eSoundEffect eSoundIndex);
+    void PlaySound(const coreVector3 vPosition, const coreFloat fVolume, const coreFloat fPitch, const ESoundEffect eSoundIndex);
+    void StopSound(const ESoundEffect eSoundIndex);
 
     // 
     void ExternPlayPosition(const coreSoundPtr& pSound, const void* pRef, const coreFloat fVolume, const coreFloat fPitch, const coreBool bLoop, const coreUint8 iType, const coreVector3 vPosition);
     void ExternSetSource   (const coreSoundPtr& pSound, const coreVector3 vPosition);
 
     // 
-    void RumblePlayer(const cPlayer* pPlayer, const coreFloat fStrength, const coreUint32 iLengthMs);
+    void RumblePlayer(const CPlayer* pPlayer, const coreFloat fStrength, const coreUint32 iLengthMs);
 
     // 
     void ShakeScreen  (const coreFloat fStrength);

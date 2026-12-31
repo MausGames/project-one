@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // fullscreen layer class
-class cLayer final : public coreResourceRelation
+class CLayer final : public coreResourceRelation
 {
 private:
     coreFrameBuffer m_FrameBuffer;       // layer frame buffer (multisampled)
@@ -23,9 +23,9 @@ private:
 
 
 public:
-    cLayer()noexcept;
+    CLayer()noexcept;
 
-    DISABLE_COPY(cLayer)
+    DISABLE_COPY(CLayer)
 
     // 
     void Start();

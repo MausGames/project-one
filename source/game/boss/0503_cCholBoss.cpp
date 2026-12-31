@@ -51,7 +51,7 @@
 
 // ****************************************************************
 // constructor
-cCholBoss::cCholBoss()noexcept
+CCholBoss::CCholBoss()noexcept
 : m_aiWingState  {}
 , m_afWingTime   {}
 , m_avWingReturn {}
@@ -114,7 +114,7 @@ cCholBoss::cCholBoss()noexcept
 
 // ****************************************************************
 // destructor
-cCholBoss::~cCholBoss()
+CCholBoss::~CCholBoss()
 {
     if(m_bSkipped) return;
 
@@ -128,7 +128,7 @@ cCholBoss::~cCholBoss()
 
 // ****************************************************************
 // 
-void cCholBoss::ResurrectIntro(const coreUint8 iSub)
+void CCholBoss::ResurrectIntro(const coreUint8 iSub)
 {
     // 
     m_bForeshadow = true;
@@ -141,7 +141,7 @@ void cCholBoss::ResurrectIntro(const coreUint8 iSub)
 
 // ****************************************************************
 // 
-void cCholBoss::__ResurrectOwn()
+void CCholBoss::__ResurrectOwn()
 {
     if(m_iPhase < 200u)
     {
@@ -167,11 +167,11 @@ void cCholBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cCholBoss::__KillOwn(const coreBool bAnimated)
+void CCholBoss::__KillOwn(const coreBool bAnimated)
 {
     if(m_iPhase < 200u)
     {
-        cGeluMission* pMission = d_cast<cGeluMission*>(g_pGame->GetCurMission());
+        CGeluMission* pMission = d_cast<CGeluMission*>(g_pGame->GetCurMission());
 
         // 
         for(coreUintW i = 0u; i < GELU_FANGS; ++i) pMission->DisableFang(i, bAnimated);
@@ -186,7 +186,7 @@ void cCholBoss::__KillOwn(const coreBool bAnimated)
         g_pPostProcessing->Reset();
 
         // 
-        g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->SetArea(PLAYER_AREA_DEFAULT);
             pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_MOVE);
@@ -203,7 +203,7 @@ void cCholBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCholBoss::__RenderOwnUnder()
+void CCholBoss::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -214,9 +214,9 @@ void cCholBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cCholBoss::__MoveOwn()
+void CCholBoss::__MoveOwn()
 {
-    cGeluMission* pMission = d_cast<cGeluMission*>(g_pGame->GetCurMission());
+    CGeluMission* pMission = d_cast<CGeluMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
@@ -437,8 +437,8 @@ void cCholBoss::__MoveOwn()
                 const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j + (bFlip ? 2u : 0u)) * 4.5f + 90.0f) * NEG(bFlip));
                 const coreFloat   fSpeed = 1.0f + 0.06f * (I_TO_F(j % 4u) - 1.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.8f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.8f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.8f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.8f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_BLUE);
@@ -485,7 +485,7 @@ void cCholBoss::__MoveOwn()
 
                     const coreFloat fSpeed = LERP(1.0f, 0.4f, ABS(I_TO_F(j) - 17.5f) / 17.5f) * ((j >= 10u && j < 26u) ? 2.0f : 1.0f);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.7f);
                 }
 
                 if((m_aiCounter[INCURSION_COUNT] % 4) == 3)
@@ -600,8 +600,8 @@ void cCholBoss::__MoveOwn()
 
                     const coreFloat fSpeed = ((j % 4u) < 2u) ? 0.7f : 0.5f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.3f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.3f);
                 }
 
                 m_aiCounter[PULL_COUNT] += 1;
@@ -643,7 +643,7 @@ void cCholBoss::__MoveOwn()
         {
             m_avVector[WALL_OFFSET].z = -1.0f;
 
-            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cConeBullet>(true);
+            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CConeBullet>(true);
 
             if(this->_ResurrectHelper(ELEMENT_ORANGE, true))
             {
@@ -767,12 +767,12 @@ void cCholBoss::__MoveOwn()
             const coreVector2 vPos = this->GetPosition().xy();
             const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * GA);
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.4f);
 
             if(!g_pGame->IsEasy())
             {
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos,  vDir.Rotated120())->ChangeSize(1.4f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos, -vDir.Rotated60 ())->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos,  vDir.Rotated120())->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos, -vDir.Rotated60 ())->ChangeSize(1.4f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_RED);
@@ -974,8 +974,8 @@ void cCholBoss::__MoveOwn()
 
                     const coreFloat fSpeed = (j % 2u) ? 0.9f : 0.8f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.9f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.9f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.9f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.9f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_BIG, COLOR_ENERGY_GREEN);
@@ -1101,7 +1101,7 @@ void cCholBoss::__MoveOwn()
 
             if(fWebLevelPrev < 4.0f)
             {
-                g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     s_aiTarget [i] = 1u;
                     s_avOldMove[i] = pPlayer->GetInput()->vMove;
@@ -1128,7 +1128,7 @@ void cCholBoss::__MoveOwn()
                     s_aiTarget[iIndex] = iNewTarget;
             };
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 if(!pPlayer->HasStatus(PLAYER_STATUS_NO_INPUT_MOVE)) return;
 
@@ -1218,7 +1218,7 @@ void cCholBoss::__MoveOwn()
                 m_aWing[i].AddStatus(ENEMY_STATUS_GHOST);
             }
 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_MOVE);
             });
@@ -1262,7 +1262,7 @@ void cCholBoss::__MoveOwn()
             const coreVector2 vPos = this->GetPosition().xy();
             const coreVector2 vDir = this->GetDirection().xy().InvertedX();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_PURPLE);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1393,7 +1393,7 @@ void cCholBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 0.7f, LERP_BREAK_REV)
         {
-            cCustomEnemy& oWing = m_aWing[0];
+            CCustomEnemy& oWing = m_aWing[0];
 
             if(PHASE_BEGINNING)
             {
@@ -1442,7 +1442,7 @@ void cCholBoss::__MoveOwn()
 
     if(vPlayerAreaFrom < vPlayerAreaTo)
     {
-        g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->SetArea(coreVector4(vPlayerAreaFrom, vPlayerAreaTo));
         });
@@ -1462,7 +1462,7 @@ void cCholBoss::__MoveOwn()
     {
         if(m_aiCounter[CONE_COUNT] >= 20)
         {
-            g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 if(pPlayer->IsNormal())
                 {
@@ -1477,7 +1477,7 @@ void cCholBoss::__MoveOwn()
             });
         }
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
         {
             const coreVector2 vPos = pBullet->GetPosition().xy();
             const coreVector2 vDir = pBullet->GetFlyDir();
@@ -1520,7 +1520,7 @@ void cCholBoss::__MoveOwn()
 
     for(coreUintW i = 0u; i < CHOL_WINGS; ++i)
     {
-        cLodObject& oWing = m_aWing[i];
+        CLodObject& oWing = m_aWing[i];
 
         const coreFloat fSide = POS(i < 2u);
 
@@ -1633,7 +1633,7 @@ void cCholBoss::__MoveOwn()
                                 const coreVector2 vPos = coreVector2(1.2f,1.2f);
                                 const coreVector2 vDir = coreVector2(1.0f,0.0f);
 
-                                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(3, 0.0f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_GHOST);
+                                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(3, 0.0f, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_GHOST);
 
                                 m_aiCounter[CONE_COUNT] += 1;
                             }
@@ -1901,7 +1901,7 @@ void cCholBoss::__MoveOwn()
                     const coreVector2 vPos = m_aWing[i].GetPosition ().xy();
                     const coreVector2 vDir = m_aWing[i].GetDirection().xy();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.6f);
                 }
 
                 g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1954,7 +1954,7 @@ void cCholBoss::__MoveOwn()
 
 
     coreUintW iIndex = 0u;
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cConeBullet>([&](cConeBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CConeBullet>([&](CConeBullet* OUTPUT pBullet)
     {
         const coreUintW iWall = pBullet->GetDamage() - 1;
         ASSERT(iWall == 2u)
@@ -1985,7 +1985,7 @@ void cCholBoss::__MoveOwn()
         }
     }
 
-    g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
     {
         if(!pPlayer->GetInput()->vMove.IsNull())
         {
@@ -2029,7 +2029,7 @@ void cCholBoss::__MoveOwn()
 
     
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pYellowHelper->GetLifeTime() >= 3.0f)
@@ -2039,7 +2039,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pOrangeHelper->GetPosition().xy() + coreVector2(25.0f * TIME, 0.0f);
@@ -2053,7 +2053,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pRedHelper->GetLifeTime() * 0.8f;
@@ -2064,7 +2064,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pMagentaHelper->GetPosition().xy() + coreVector2(0.0f, -1.9f * BULLET_SPEED_FACTOR * TIME);
@@ -2078,7 +2078,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pPurpleHelper->GetPosition().xy() + coreVector2(0.0f, 15.0f * TIME);
@@ -2092,7 +2092,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pBlueHelper->GetPosition().xy() + coreVector2(0.0f, 25.0f * TIME);
@@ -2106,7 +2106,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pCyanHelper->GetLifeTime() * 0.3f;
@@ -2117,7 +2117,7 @@ void cCholBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pGreenHelper->GetLifeTime() * 0.7f;
@@ -2132,7 +2132,7 @@ void cCholBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cCholBoss::__EnableFire(const coreUint8 iType)
+void CCholBoss::__EnableFire(const coreUint8 iType)
 {
     WARN_IF(m_Fire.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableFire(false);
 
@@ -2182,7 +2182,7 @@ void cCholBoss::__EnableFire(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cCholBoss::__DisableFire(const coreBool bAnimated)
+void CCholBoss::__DisableFire(const coreBool bAnimated)
 {
     if(!m_Fire.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -2200,7 +2200,7 @@ void cCholBoss::__DisableFire(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCholBoss::__RepairWing(const coreUintW iIndex, const coreInt32 iHealth)
+void CCholBoss::__RepairWing(const coreUintW iIndex, const coreInt32 iHealth)
 {
     ASSERT(iIndex < CHOL_WINGS) 
 
@@ -2213,7 +2213,7 @@ void cCholBoss::__RepairWing(const coreUintW iIndex, const coreInt32 iHealth)
 
 // ****************************************************************
 // 
-void cCholBoss::__Impact(coreObject3D* OUTPUT pObject, const coreVector2 vPos, const coreVector3 vDir, const coreFloat fTime, const coreFloat fTimeBefore, const coreBool bBig)
+void CCholBoss::__Impact(coreObject3D* OUTPUT pObject, const coreVector2 vPos, const coreVector3 vDir, const coreFloat fTime, const coreFloat fTimeBefore, const coreBool bBig)
 {
     const coreFloat   fHeight  = g_pEnvironment->RetrieveSafeHeight(vPos);
     const coreVector3 vPoint   = coreVector3(vPos, fHeight) - vDir * 2.0f;
@@ -2259,7 +2259,7 @@ void cCholBoss::__Impact(coreObject3D* OUTPUT pObject, const coreVector2 vPos, c
 
 // ****************************************************************
 // 
-void cCholBoss::__ResurrectFake()
+void CCholBoss::__ResurrectFake()
 {
     // 
     this->SetMaxHealth(1400);
@@ -2280,7 +2280,7 @@ void cCholBoss::__ResurrectFake()
 
 // ****************************************************************
 // 
-void cCholBoss::__KillFake()
+void CCholBoss::__KillFake()
 {
     // 
     g_pGame->GetInterface()->ShowScore(CHOL_FAKE_SCORE, MEDAL_DARK, MEDAL_TYPE_BOSS, 0.0f);
@@ -2295,7 +2295,7 @@ void cCholBoss::__KillFake()
     g_pGame->RepairPlayer();
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->GetScoreTable()->CancelCooldown();
         pPlayer->StartRolling();

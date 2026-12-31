@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cDataTable::cDataTable()noexcept
+CDataTable::CDataTable()noexcept
 : m_pOwner (NULL)
 {
     // 
@@ -21,14 +21,14 @@ cDataTable::cDataTable()noexcept
 
 // ****************************************************************
 // 
-void cDataTable::Update()
+void CDataTable::Update()
 {
 }
 
 
 // ****************************************************************
 // 
-void cDataTable::Reset()
+void CDataTable::Reset()
 {
     // 
     std::memset(&m_CounterTotal,     0, sizeof(m_CounterTotal));
@@ -49,7 +49,7 @@ void cDataTable::Reset()
 
 // ****************************************************************
 // 
-void cDataTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CDataTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     ASSERT(iSegmentIndex < TABLE_SEGMENTS)
@@ -59,7 +59,7 @@ void cDataTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iS
     m_aiHelper  [iMissionIndex]                = 0u;   // reset whole mission
 }
 
-void cDataTable::RevertSegment()
+void CDataTable::RevertSegment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -69,27 +69,27 @@ void cDataTable::RevertSegment()
 
 // ****************************************************************
 // 
-cDataTable::sCounter* cDataTable::EditCounterTotal()
+CDataTable::SCounter* CDataTable::EditCounterTotal()
 {
     // 
     return &m_CounterTotal;
 }
 
-cDataTable::sCounter* cDataTable::EditCounterMission(const coreUintW iMissionIndex)
+CDataTable::SCounter* CDataTable::EditCounterMission(const coreUintW iMissionIndex)
 {
     // 
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     return &m_aCounterMission[iMissionIndex];
 }
 
-cDataTable::sCounter* cDataTable::EditCounterMission()
+CDataTable::SCounter* CDataTable::EditCounterMission()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     return this->EditCounterMission(g_pGame->GetCurMissionIndex());
 }
 
-cDataTable::sCounter* cDataTable::EditCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+CDataTable::SCounter* CDataTable::EditCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     if(iSegmentIndex != MISSION_NO_SEGMENT)
@@ -102,11 +102,11 @@ cDataTable::sCounter* cDataTable::EditCounterSegment(const coreUintW iMissionInd
     WARN_IF(false) {}
 
     // 
-    static sCounter s_CounterDummy;
+    static SCounter s_CounterDummy;
     return &s_CounterDummy;
 }
 
-cDataTable::sCounter* cDataTable::EditCounterSegment()
+CDataTable::SCounter* CDataTable::EditCounterSegment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -116,7 +116,7 @@ cDataTable::sCounter* cDataTable::EditCounterSegment()
 
 // ****************************************************************
 // 
-void cDataTable::GiveMedalArade(const coreUint8 iMedal)
+void CDataTable::GiveMedalArade(const coreUint8 iMedal)
 {
     // 
     ASSERT(iMedal < MEDAL_MAX)
@@ -137,7 +137,7 @@ void cDataTable::GiveMedalArade(const coreUint8 iMedal)
     }
 }
 
-void cDataTable::GiveMedalMission(const coreUint8 iMedal, const coreUintW iMissionIndex)
+void CDataTable::GiveMedalMission(const coreUint8 iMedal, const coreUintW iMissionIndex)
 {
     // 
     ASSERT(iMedal        < MEDAL_MAX)
@@ -159,14 +159,14 @@ void cDataTable::GiveMedalMission(const coreUint8 iMedal, const coreUintW iMissi
     }
 }
 
-void cDataTable::GiveMedalMission(const coreUint8 iMedal)
+void CDataTable::GiveMedalMission(const coreUint8 iMedal)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
     this->GiveMedalMission(iMedal, g_pGame->GetCurMissionIndex());
 }
 
-void cDataTable::GiveMedalSegment(const coreUint8 iMedal, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CDataTable::GiveMedalSegment(const coreUint8 iMedal, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     ASSERT(iMedal        < MEDAL_MAX)
@@ -189,7 +189,7 @@ void cDataTable::GiveMedalSegment(const coreUint8 iMedal, const coreUintW iMissi
     }
 }
 
-void cDataTable::GiveMedalSegment(const coreUint8 iMedal)
+void CDataTable::GiveMedalSegment(const coreUint8 iMedal)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -199,7 +199,7 @@ void cDataTable::GiveMedalSegment(const coreUint8 iMedal)
 
 // ****************************************************************
 // 
-void cDataTable::GiveFragment(const coreUintW iMissionIndex, const coreUintW iBossIndex)
+void CDataTable::GiveFragment(const coreUintW iMissionIndex, const coreUintW iBossIndex)
 {
     // 
     ASSERT(iMissionIndex < TABLE_MISSIONS)
@@ -220,7 +220,7 @@ void cDataTable::GiveFragment(const coreUintW iMissionIndex, const coreUintW iBo
     }
 }
 
-void cDataTable::GiveFragment()
+void CDataTable::GiveFragment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -230,7 +230,7 @@ void cDataTable::GiveFragment()
 
 // ****************************************************************
 // 
-void cDataTable::GiveBadge(const coreUintW iBadgeIndex, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CDataTable::GiveBadge(const coreUintW iBadgeIndex, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     ASSERT(iBadgeIndex   < TABLE_BADGES)
@@ -251,7 +251,7 @@ void cDataTable::GiveBadge(const coreUintW iBadgeIndex, const coreUintW iMission
     }
 }
 
-void cDataTable::GiveBadge(const coreUintW iBadgeIndex)
+void CDataTable::GiveBadge(const coreUintW iBadgeIndex)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -261,7 +261,7 @@ void cDataTable::GiveBadge(const coreUintW iBadgeIndex)
 
 // ****************************************************************
 // 
-void cDataTable::GiveHelper(const coreUintW iHelperIndex, const coreUintW iMissionIndex)
+void CDataTable::GiveHelper(const coreUintW iHelperIndex, const coreUintW iMissionIndex)
 {
     // 
     ASSERT(iHelperIndex  < TABLE_HELPERS)
@@ -269,7 +269,7 @@ void cDataTable::GiveHelper(const coreUintW iHelperIndex, const coreUintW iMissi
     ADD_BIT(m_aiHelper[iMissionIndex], iHelperIndex)
 }
 
-void cDataTable::GiveHelper(const coreUintW iHelperIndex)
+void CDataTable::GiveHelper(const coreUintW iHelperIndex)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -279,7 +279,7 @@ void cDataTable::GiveHelper(const coreUintW iHelperIndex)
 
 // ****************************************************************
 // constructor
-cScoreTable::cScoreTable()noexcept
+CScoreTable::CScoreTable()noexcept
 : m_pOwner (NULL)
 {
     // 
@@ -289,7 +289,7 @@ cScoreTable::cScoreTable()noexcept
 
 // ****************************************************************
 // 
-void cScoreTable::Update()
+void CScoreTable::Update()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -304,7 +304,7 @@ void cScoreTable::Update()
 
 // ****************************************************************
 // 
-void cScoreTable::Reset()
+void CScoreTable::Reset()
 {
     // reset all score values (# no memset)
     m_iScoreTotal = 0u;
@@ -335,7 +335,7 @@ void cScoreTable::Reset()
 
 // ****************************************************************
 // 
-void cScoreTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CScoreTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     ASSERT(iSegmentIndex < TABLE_SEGMENTS)
@@ -353,7 +353,7 @@ void cScoreTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW i
     m_aaiMaxSeriesSegment[iMissionIndex][iSegmentIndex] = 0u;
 }
 
-void cScoreTable::RevertSegment()
+void CScoreTable::RevertSegment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -363,7 +363,7 @@ void cScoreTable::RevertSegment()
 
 // ****************************************************************
 // 
-void cScoreTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CScoreTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     ASSERT(iSegmentIndex < TABLE_SEGMENTS)
@@ -381,7 +381,7 @@ void cScoreTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUint
     m_aaiMaxSeriesSegment[iMissionIndex][iSegmentIndex] = 0u;
 }
 
-void cScoreTable::RevertSegmentNew()
+void CScoreTable::RevertSegmentNew()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -391,7 +391,7 @@ void cScoreTable::RevertSegmentNew()
 
 // ****************************************************************
 // 
-void cScoreTable::StoreRun(const coreUintW iRunIndex, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CScoreTable::StoreRun(const coreUintW iRunIndex, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iRunIndex     < TABLE_RUNS)
     ASSERT(iMissionIndex < TABLE_MISSIONS)
@@ -410,7 +410,7 @@ void cScoreTable::StoreRun(const coreUintW iRunIndex, const coreUintW iMissionIn
 
 // ****************************************************************
 // 
-coreUint32 cScoreTable::AddScore(const coreUint32 iValue, const coreBool bModified, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+coreUint32 CScoreTable::AddScore(const coreUint32 iValue, const coreBool bModified, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     const coreUint32 iFinalValue = bModified ? this->ModifyValue(iValue) : iValue;
 
@@ -432,7 +432,7 @@ coreUint32 cScoreTable::AddScore(const coreUint32 iValue, const coreBool bModifi
     return iFinalValue;
 }
 
-coreUint32 cScoreTable::AddScore(const coreUint32 iValue, const coreBool bModified)
+coreUint32 CScoreTable::AddScore(const coreUint32 iValue, const coreBool bModified)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -442,7 +442,7 @@ coreUint32 cScoreTable::AddScore(const coreUint32 iValue, const coreBool bModifi
 
 // ****************************************************************
 // 
-void cScoreTable::AddCombo(const coreUint32 iValue)
+void CScoreTable::AddCombo(const coreUint32 iValue)
 {
     // 
     m_iCurCombo += iValue;
@@ -457,7 +457,7 @@ void cScoreTable::AddCombo(const coreUint32 iValue)
 
 // ****************************************************************
 // 
-void cScoreTable::AddChain(const coreUint32 iValue)
+void CScoreTable::AddChain(const coreUint32 iValue)
 {
     // 
     m_iCurChain += iValue;
@@ -472,7 +472,7 @@ void cScoreTable::AddChain(const coreUint32 iValue)
 
 // ****************************************************************
 // 
-void cScoreTable::TransferChain()
+void CScoreTable::TransferChain()
 {
     if(m_iCurChain)
     {
@@ -490,7 +490,7 @@ void cScoreTable::TransferChain()
 
 // ****************************************************************
 // 
-void cScoreTable::RefreshCooldown()
+void CScoreTable::RefreshCooldown()
 {
     // 
     m_fCooldown = 1.0f;
@@ -499,7 +499,7 @@ void cScoreTable::RefreshCooldown()
 
 // ****************************************************************
 // 
-void cScoreTable::CancelCooldown()
+void CScoreTable::CancelCooldown()
 {
     // 
     if(m_iCurCombo || m_iCurChain)
@@ -520,13 +520,13 @@ void cScoreTable::CancelCooldown()
 
 // ****************************************************************
 // 
-void cScoreTable::__ChangeMaxSeries(const coreUint32 iMaxValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CScoreTable::__ChangeMaxSeries(const coreUint32 iMaxValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     m_aaiMaxSeriesSegment[iMissionIndex][iSegmentIndex] = MAX(m_aaiMaxSeriesSegment[iMissionIndex][iSegmentIndex], iMaxValue);
 }
 
-void cScoreTable::__ChangeMaxSeries(const coreUint32 iMaxValue)
+void CScoreTable::__ChangeMaxSeries(const coreUint32 iMaxValue)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -536,7 +536,7 @@ void cScoreTable::__ChangeMaxSeries(const coreUint32 iMaxValue)
 
 // ****************************************************************
 // constructor
-cTimeTable::cTimeTable()noexcept
+CTimeTable::CTimeTable()noexcept
 : m_dLogicalTime  (g_adGameTime[0])
 , m_dPhysicalTime (g_adGameTime[1])
 {
@@ -547,7 +547,7 @@ cTimeTable::cTimeTable()noexcept
 
 // ****************************************************************
 // 
-void cTimeTable::Update()
+void CTimeTable::Update()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -587,7 +587,7 @@ void cTimeTable::Update()
 
 // ****************************************************************
 // 
-void cTimeTable::AddShiftGood(const coreUint16 iValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CTimeTable::AddShiftGood(const coreUint16 iValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     ASSERT(iMissionIndex < TABLE_MISSIONS)
@@ -596,7 +596,7 @@ void cTimeTable::AddShiftGood(const coreUint16 iValue, const coreUintW iMissionI
     m_aaiShiftGoodSegment[iMissionIndex][iSegmentIndex] += iValue;
 }
 
-void cTimeTable::AddShiftGood(const coreUint16 iValue)
+void CTimeTable::AddShiftGood(const coreUint16 iValue)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -606,7 +606,7 @@ void cTimeTable::AddShiftGood(const coreUint16 iValue)
 
 // ****************************************************************
 // 
-void cTimeTable::AddShiftBad(const coreUint16 iValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CTimeTable::AddShiftBad(const coreUint16 iValue, const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     ASSERT(iMissionIndex < TABLE_MISSIONS)
@@ -615,7 +615,7 @@ void cTimeTable::AddShiftBad(const coreUint16 iValue, const coreUintW iMissionIn
     m_aaiShiftBadSegment[iMissionIndex][iSegmentIndex] += iValue;
 }
 
-void cTimeTable::AddShiftBad(const coreUint16 iValue)
+void CTimeTable::AddShiftBad(const coreUint16 iValue)
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -625,7 +625,7 @@ void cTimeTable::AddShiftBad(const coreUint16 iValue)
 
 // ****************************************************************
 // 
-void cTimeTable::Reset()
+void CTimeTable::Reset()
 {
     // reset all time values (# no memset)
     m_iTimeMono  = 0u;
@@ -644,7 +644,7 @@ void cTimeTable::Reset()
 
 // ****************************************************************
 // 
-void cTimeTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CTimeTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     ASSERT(iSegmentIndex < TABLE_SEGMENTS)
@@ -661,7 +661,7 @@ void cTimeTable::RevertSegment(const coreUintW iMissionIndex, const coreUintW iS
     m_aaiShiftBadSegment [iMissionIndex][iSegmentIndex] = 0u;
 }
 
-void cTimeTable::RevertSegment()
+void CTimeTable::RevertSegment()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -671,7 +671,7 @@ void cTimeTable::RevertSegment()
 
 // ****************************************************************
 // 
-void cTimeTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CTimeTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     ASSERT(iMissionIndex < TABLE_MISSIONS)
     ASSERT(iSegmentIndex < TABLE_SEGMENTS)
@@ -684,7 +684,7 @@ void cTimeTable::RevertSegmentNew(const coreUintW iMissionIndex, const coreUintW
     m_aaiShiftBadSegment [iMissionIndex][iSegmentIndex] = 0u;
 }
 
-void cTimeTable::RevertSegmentNew()
+void CTimeTable::RevertSegmentNew()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -694,7 +694,7 @@ void cTimeTable::RevertSegmentNew()
 
 // ****************************************************************
 // 
-void cTimeTable::StartBoss(const coreUintW iMissionIndex, const coreUintW iBossIndex)
+void CTimeTable::StartBoss(const coreUintW iMissionIndex, const coreUintW iBossIndex)
 {
     // 
     ASSERT(iMissionIndex < TABLE_MISSIONS)
@@ -702,7 +702,7 @@ void cTimeTable::StartBoss(const coreUintW iMissionIndex, const coreUintW iBossI
     m_aaiTimeSegment[iMissionIndex][MISSION_BOSS_TO_SEGMENT(iBossIndex)] = ((iMissionIndex == MISSION_ATER) && (iBossIndex == 0u)) ? 0u : F_TO_UI(coreDouble(-INTERFACE_BANNER_DURATION_BOSS) / m_dPhysicalTime);
 }
 
-void cTimeTable::StartBoss()
+void CTimeTable::StartBoss()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -712,13 +712,13 @@ void cTimeTable::StartBoss()
 
 // ****************************************************************
 // 
-coreFloat cTimeTable::GetTimeSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
+coreFloat CTimeTable::GetTimeSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
 {
     // 
     return (iSegmentIndex != MISSION_NO_SEGMENT) ? MAX0(this->GetTimeSegment(iMissionIndex, iSegmentIndex)) : 0.0f;
 }
 
-coreFloat cTimeTable::GetTimeSegmentSafe()const
+coreFloat CTimeTable::GetTimeSegmentSafe()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -728,13 +728,13 @@ coreFloat cTimeTable::GetTimeSegmentSafe()const
 
 // ****************************************************************
 // 
-coreInt32 cTimeTable::GetShiftSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
+coreInt32 CTimeTable::GetShiftSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
 {
     // 
     return (iSegmentIndex != MISSION_NO_SEGMENT) ? (coreInt32(this->GetShiftBadSegment(iMissionIndex, iSegmentIndex)) - coreInt32(this->GetShiftGoodSegment(iMissionIndex, iSegmentIndex))) : 0;
 }
 
-coreInt32 cTimeTable::GetShiftSegmentSafe()const
+coreInt32 CTimeTable::GetShiftSegmentSafe()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -744,13 +744,13 @@ coreInt32 cTimeTable::GetShiftSegmentSafe()const
 
 // ****************************************************************
 // 
-coreFloat cTimeTable::GetTimeShiftedSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
+coreFloat CTimeTable::GetTimeShiftedSegmentSafe(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const
 {
     // 
     return this->GetTimeSegmentSafe(iMissionIndex, iSegmentIndex) + I_TO_F(this->GetShiftSegmentSafe(iMissionIndex, iSegmentIndex));   // # MAX0 outside
 }
 
-coreFloat cTimeTable::GetTimeShiftedSegmentSafe()const
+coreFloat CTimeTable::GetTimeShiftedSegmentSafe()const
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))

@@ -52,7 +52,7 @@
 
 // ****************************************************************
 // constructor
-cGemingaBoss::cGemingaBoss()noexcept
+CGemingaBoss::CGemingaBoss()noexcept
 : m_fMouthAngle (0.0f)
 , m_SuckEffect  (g_pSpecialEffects->GetParticleColor())
 {
@@ -189,14 +189,14 @@ cGemingaBoss::cGemingaBoss()noexcept
         }
     }
 
-    STATIC_ASSERT(offsetof(cGemingaBoss, m_InsideTop)    < offsetof(cGemingaBoss, m_Top))   // initialization order for collision detection
-    STATIC_ASSERT(offsetof(cGemingaBoss, m_InsideBottom) < offsetof(cGemingaBoss, m_Bottom))
+    STATIC_ASSERT(offsetof(CGemingaBoss, m_InsideTop)    < offsetof(CGemingaBoss, m_Top))   // initialization order for collision detection
+    STATIC_ASSERT(offsetof(CGemingaBoss, m_InsideBottom) < offsetof(CGemingaBoss, m_Bottom))
 }
 
 
 // ****************************************************************
 // destructor
-cGemingaBoss::~cGemingaBoss()
+CGemingaBoss::~CGemingaBoss()
 {
     if(m_bSkipped) return;
 
@@ -207,7 +207,7 @@ cGemingaBoss::~cGemingaBoss()
 
 // ****************************************************************
 // 
-void cGemingaBoss::ResurrectIntro()
+void CGemingaBoss::ResurrectIntro()
 {
     // 
     m_aiCounter[CONNECTED_MOUTH] = 1;
@@ -235,7 +235,7 @@ void cGemingaBoss::ResurrectIntro()
 
 // ****************************************************************
 // 
-void cGemingaBoss::__ResurrectOwn()
+void CGemingaBoss::__ResurrectOwn()
 {
     if(m_iPhase < 200u)
     {
@@ -249,7 +249,7 @@ void cGemingaBoss::__ResurrectOwn()
         this->SetPosition(coreVector3(HIDDEN_POS, 0.0f));
 
         // 
-        cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+        CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
         pBackground->SetEnableLightning(false);
 
         // 
@@ -260,11 +260,11 @@ void cGemingaBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cGemingaBoss::__KillOwn(const coreBool bAnimated)
+void CGemingaBoss::__KillOwn(const coreBool bAnimated)
 {
     if(m_iPhase < 200u)
     {
-        cMuscusMission* pMission = d_cast<cMuscusMission*>(g_pGame->GetCurMission());
+        CMuscusMission* pMission = d_cast<CMuscusMission*>(g_pGame->GetCurMission());
 
         // 
         for(coreUintW i = 0u; i < MUSCUS_PEARLS; ++i) pMission->DisablePearl(i, bAnimated);
@@ -283,7 +283,7 @@ void cGemingaBoss::__KillOwn(const coreBool bAnimated)
         //if(m_pVacuumSound->EnableRef(this)) m_pVacuumSound->Stop();
 
         // 
-        g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->RemoveStatus(PLAYER_STATUS_GHOST | PLAYER_STATUS_NO_INPUT_ALL);
         });
@@ -302,16 +302,16 @@ void cGemingaBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGemingaBoss::__MoveOwn()
+void CGemingaBoss::__MoveOwn()
 {
-    cMuscusMission* pMission = d_cast<cMuscusMission*>(g_pGame->GetCurMission());
+    CMuscusMission* pMission = d_cast<CMuscusMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
 
     // 
-    const cEnemySquad* pSquad1 = (m_iPhase == 200u) ? NULL : pMission->GetEnemySquad(0u);
-    const cEnemySquad* pSquad2 = (m_iPhase == 200u) ? NULL : pMission->GetEnemySquad(1u);
+    const CEnemySquad* pSquad1 = (m_iPhase == 200u) ? NULL : pMission->GetEnemySquad(0u);
+    const CEnemySquad* pSquad2 = (m_iPhase == 200u) ? NULL : pMission->GetEnemySquad(1u);
     ASSERT(!pSquad1 || (pSquad1->GetNumEnemies() == GEMINGA_ENEMIES_TELEPORT))
     ASSERT(!pSquad2 || (pSquad2->GetNumEnemies() == GEMINGA_ENEMIES_LEGION))
 
@@ -443,7 +443,7 @@ void cGemingaBoss::__MoveOwn()
                 //PHASE_CHANGE_TO(80u)
             }
 
-            cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+            CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
             pBackground->SetEnableLightning(true);
         });
     }
@@ -459,7 +459,7 @@ void cGemingaBoss::__MoveOwn()
 
             if(PHASE_BEGINNING)
             {
-                g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->AddStatus(PLAYER_STATUS_GHOST | PLAYER_STATUS_NO_INPUT_MOVE | PLAYER_STATUS_NO_INPUT_TURN);
 
@@ -477,7 +477,7 @@ void cGemingaBoss::__MoveOwn()
 
             const coreFloat fMoveTime = MIN1(fTime / 0.9f);
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreVector2 vPos = aMove[i].CalcPositionLerp(fMoveTime);
                 const coreVector2 vDir = coreVector2::Direction(afAngle[i] + fTime * (4.0f*PI));
@@ -490,7 +490,7 @@ void cGemingaBoss::__MoveOwn()
             {
                 PHASE_CHANGE_INC
 
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->SetPosition (coreVector3(HIDDEN_POS, 0.0f));
                     pPlayer->SetDirection(coreVector3(0.0f, 1.0f, 0.0f));
@@ -523,7 +523,7 @@ void cGemingaBoss::__MoveOwn()
             m_Top         .AddStatus(ENEMY_STATUS_GHOST);
             m_Bottom      .AddStatus(ENEMY_STATUS_GHOST);
 
-            g_pEnvironment->ChangeBackground(cStomachBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+            g_pEnvironment->ChangeBackground(CStomachBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
         });
     }
 
@@ -536,7 +536,7 @@ void cGemingaBoss::__MoveOwn()
             const coreFloat fHeightBoss = m_ChangePath.CalcPositionLerp(MIN1(BLENDS(fTime) * 1.4f)).y;
             this->SetPosition(coreVector3(0.0f, (m_vLastPosition.y + fHeightBoss) * FOREGROUND_AREA.y, 0.0f));
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreFloat fLerp = BLENDB(fTime);//BLENDB(CLAMP01((i ? 0.0f : 0.08f) + fTime));
                 const coreFloat fSide = g_pGame->IsMulti() ? (20.0f * (I_TO_F(i) - 0.5f * I_TO_F(GAME_PLAYERS - 1u))) : 0.0f;
@@ -551,7 +551,7 @@ void cGemingaBoss::__MoveOwn()
             {
                 PHASE_CHANGE_TO(60u)
 
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->RemoveStatus(PLAYER_STATUS_GHOST | PLAYER_STATUS_NO_INPUT_ALL);
                 });
@@ -571,7 +571,7 @@ void cGemingaBoss::__MoveOwn()
 
             if(PHASE_BEGINNING)
             {
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->AddStatus(PLAYER_STATUS_GHOST | PLAYER_STATUS_NO_INPUT_MOVE | PLAYER_STATUS_NO_INPUT_TURN);
 
@@ -589,7 +589,7 @@ void cGemingaBoss::__MoveOwn()
                 g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 0.5f, 1.5f, SOUND_EFFECT_SHAKE_01);
                 g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_BIG, 250u);
 
-                cStomachBackground* pBackground = d_cast<cStomachBackground*>(g_pEnvironment->GetBackground());
+                CStomachBackground* pBackground = d_cast<CStomachBackground*>(g_pEnvironment->GetBackground());
                 pBackground->GetHeadlight()->BlendOut();
             }
 
@@ -605,7 +605,7 @@ void cGemingaBoss::__MoveOwn()
             }
             
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreVector2 vMove = coreVector2(0.0f,1.0f) * (TIME * 110.0f);
                 const coreVector2 vPos  = pPlayer->GetPosition().xy() + vMove;
@@ -642,7 +642,7 @@ void cGemingaBoss::__MoveOwn()
         {
             if(PHASE_BEGINNING)
             {
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_SHOOT);
                 });
@@ -660,7 +660,7 @@ void cGemingaBoss::__MoveOwn()
 
             const coreVector2 vDir = coreVector2::Direction(fTime * (7.0f*PI));
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreFloat   fSide = g_pGame->IsMulti() ? (20.0f * (I_TO_F(i) - 0.5f * I_TO_F(GAME_PLAYERS - 1u))) : 0.0f;
                 const coreVector2 vPos  = coreVector2(fSide * fTime, -this->GetPosition().y);
@@ -680,7 +680,7 @@ void cGemingaBoss::__MoveOwn()
             {
                 PHASE_CHANGE_TO(40u)
 
-                g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->RemoveStatus(PLAYER_STATUS_GHOST | PLAYER_STATUS_NO_INPUT_ALL);
                 });
@@ -767,10 +767,10 @@ void cGemingaBoss::__MoveOwn()
 
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(i) - 6.0f) * (g_pGame->IsEasy() ? 12.0f : 10.0f)));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos2,  vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos2, -vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f, this, vPos2,  vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f, this, vPos2, -vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos2,  vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos2, -vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f, this, vPos2,  vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f, this, vPos2, -vDir)->ChangeSize(1.8f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(this->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_GREEN);
@@ -934,7 +934,7 @@ void cGemingaBoss::__MoveOwn()
 
                         const coreVector2 vPos2 = s_vPositionPoint + vBase * POS(j % 2u) + vBase.yx() * ((I_TO_F(j) - 4.0f) * 2.9f);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.3f, this, vPos2, vDir)->ChangeSize(1.6f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.3f, this, vPos2, vDir)->ChangeSize(1.6f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos2, 0.0f), 5.0f, 2u, COLOR_ENERGY_ORANGE);
                     }
@@ -1062,8 +1062,8 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = coreVector2::Direction(fBase + DEG_TO_RAD((I_TO_F(j) - 2.5f) * 9.0f));
                     const coreFloat   fSpeed = 1.8f - 0.3f * ABS(I_TO_F(j) - 2.5f);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, fSpeed,        this, vPos, vDir)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, fSpeed - 0.1f, this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, fSpeed,        this, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, fSpeed - 0.1f, this, vPos, vDir)->ChangeSize(1.7f);
                 }
 
                 g_pSpecialEffects->CreateBlowColor(coreVector3(vPos, 0.0f), coreVector3(vCur, 0.0f), SPECIAL_BLOW_TINY, COLOR_ENERGY_PURPLE);
@@ -1098,7 +1098,7 @@ void cGemingaBoss::__MoveOwn()
 
             PHASE_CONTROL_TICKER(0u, 0u, 0.2f, LERP_LINEAR)
             {
-                cEnemy* pEnemy = pSquad1->GetEnemy(iTick % GEMINGA_ENEMIES_TELEPORT);
+                IEnemy* pEnemy = pSquad1->GetEnemy(iTick % GEMINGA_ENEMIES_TELEPORT);
                 if(pEnemy->HasStatus(ENEMY_STATUS_DEAD))
                 {
                     const coreVector3 vPos = this->GetPosition() - this->GetDirection() * 7.0f;
@@ -1245,7 +1245,7 @@ void cGemingaBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < GEMINGA_ENEMIES_LEGION; ++i)
             {
-                cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                 pEnemy->Resurrect();
 
@@ -1322,7 +1322,7 @@ void cGemingaBoss::__MoveOwn()
         if(!m_avVector[PUNISH_TIME].x)
         {
             coreBool bNear = false;
-            g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
             {
                // if(pPlayer->IsNormal())
                 {
@@ -1343,7 +1343,7 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = vRange.Normalized() * -1.0f;
                     const coreFloat   fSpeed = 1.2f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
 
                 m_avVector[PUNISH_TIME].x = 1.0f;
@@ -1366,7 +1366,7 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = vRange.Normalized() * -1.0f;
                     const coreFloat   fSpeed = vRange.Length() * 0.6f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
             });
         }
@@ -1383,7 +1383,7 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = coreVector2(0.0f,-1.0f);
                     const coreFloat   fSpeed = fBase * 0.6f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>((iTick % 2u) ? 7 : 6, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>((iTick % 2u) ? 7 : 6, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
             });
         }
@@ -1402,7 +1402,7 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = vRange.Normalized() * -1.0f;
                     const coreFloat   fSpeed = vRange.Length() * 0.6f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
             });
         }
@@ -1421,7 +1421,7 @@ void cGemingaBoss::__MoveOwn()
                     const coreVector2 vDir   = vRange.Normalized() * -1.0f;
                     const coreFloat   fSpeed = vRange.Length() * (0.4f + 0.05f * ((iTick % 2u) ? (I_TO_F(5u - (i % 6u))) : I_TO_F(i % 6u)));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
             });
         }
@@ -1448,7 +1448,7 @@ void cGemingaBoss::__MoveOwn()
         {
             for(coreUintW i = 0u; i < GEMINGA_ENEMIES_LEGION; ++i)
             {
-                const cEnemy* pEnemy = pSquad2->GetEnemy(i);
+                const IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
                 avStart[i] = coreVector4(pEnemy->GetPosition().xy(), pEnemy->GetSize().x, pEnemy->GetDirection().xy().Angle());
             }
@@ -1458,7 +1458,7 @@ void cGemingaBoss::__MoveOwn()
 
         for(coreUintW i = 0u; i < GEMINGA_ENEMIES_LEGION; ++i)
         {
-            cEnemy* pEnemy = pSquad2->GetEnemy(i);
+            IEnemy* pEnemy = pSquad2->GetEnemy(i);
 
             const coreFloat fTime = BLENDBR(CLAMP01((m_fPhaseTime - I_TO_F((i * 3u) % GEMINGA_ENEMIES_LEGION) * 0.2f) * 1.0f));
 
@@ -1653,7 +1653,7 @@ void cGemingaBoss::__MoveOwn()
             const coreVector2 vPos = pSource->GetPosition().xy();
             const coreVector2 vDir = coreVector2::Direction(fBase + (0.3f*PI) * ((I_TO_F((iTick * 2u) % 5u) - 2.0f) / 2.0f));
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.7f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.7f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_YELLOW);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1678,7 +1678,7 @@ void cGemingaBoss::__MoveOwn()
 
             this->_EndBoss();
 
-            cMossBackground* pBackground = d_cast<cMossBackground*>(g_pEnvironment->GetBackground());
+            CMossBackground* pBackground = d_cast<CMossBackground*>(g_pEnvironment->GetBackground());
             pBackground->SetEnableLightning(false);
 
             g_pSpecialEffects->MacroExplosionPhysicalDarkBig(m_Top   .GetPosition());
@@ -1862,7 +1862,7 @@ void cGemingaBoss::__MoveOwn()
 
     const coreVector2 vPoint = this->GetPosition().xy() + coreVector2(0.0f,-7.0f);
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTriangleBullet>([&](cTriangleBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTriangleBullet>([&](CTriangleBullet* OUTPUT pBullet)
     {
         const coreVector2 vDiff = vPoint - pBullet->GetPosition().xy();
 
@@ -1898,7 +1898,7 @@ void cGemingaBoss::__MoveOwn()
             pBullet->Deactivate(true);
     });
 
-    pMission->SetCollEnemyBullet([COLL_THIS](const cEnemy* pEnemy, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+    pMission->SetCollEnemyBullet([COLL_THIS](const IEnemy* pEnemy, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if((pEnemy != &m_InsideTop) && (pEnemy != &m_InsideBottom)) return;
         if(!this->GetCurHealth()) return;
@@ -1922,7 +1922,7 @@ void cGemingaBoss::__MoveOwn()
         }
     });
 
-    g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         for(coreUintW j = 0u; j < MUSCUS_PEARLS; ++j)
         {
@@ -1976,8 +1976,8 @@ void cGemingaBoss::__MoveOwn()
                     {
                         const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 45.0f + 22.5f));
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.7f, this, vPos,  vDir)->ChangeSize(1.5f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.7f, this, vPos, -vDir)->ChangeSize(1.5f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.7f, this, vPos,  vDir)->ChangeSize(1.5f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.7f, this, vPos, -vDir)->ChangeSize(1.5f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_CYAN);
@@ -2002,7 +2002,7 @@ void cGemingaBoss::__MoveOwn()
 
     if(!m_aiCounter[BULLET_REFLECT])
     {
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pBullet)
         {
             if(pBullet->HasStatus(BULLET_STATUS_REFLECTED))
             {
@@ -2051,10 +2051,10 @@ void cGemingaBoss::__MoveOwn()
             {
                 const coreVector2 vDir = coreVector2::Direction(I_TO_F(j) / 30.0f * 7.0f * (0.5f*PI));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos,  vDir)            ->ChangeSize(2.0f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos, -vDir)            ->ChangeSize(2.0f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos,  vDir.Rotated90())->ChangeSize(2.0f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos, -vDir.Rotated90())->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos,  vDir)            ->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos, -vDir)            ->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos,  vDir.Rotated90())->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos, -vDir.Rotated90())->ChangeSize(2.0f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_BLUE);
@@ -2068,7 +2068,7 @@ void cGemingaBoss::__MoveOwn()
 
         if(pEnemy->ReachedDeath())
         {
-            cPlayer* pPlayer = pEnemy->LastAttacker();
+            CPlayer* pPlayer = pEnemy->LastAttacker();
             if(!pPlayer->IsEnemyLook())
             {
                 const coreVector3 vOldPos = pPlayer->GetPosition();
@@ -2076,7 +2076,7 @@ void cGemingaBoss::__MoveOwn()
 
                 pPlayer->SetPosition(vNewPos);
 
-                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                 {
                     if(pBullet->GetOwner() == pPlayer) pBullet->Deactivate(true);
                 });
@@ -2088,7 +2088,7 @@ void cGemingaBoss::__MoveOwn()
                 for(coreUintW j = iNum; j--; ) g_pSpecialEffects->CreateSplashColor(vPos + vDiff * (I_TO_F(j) / I_TO_F(iNum - 1u)), 10.0f, 1u, pPlayer->GetEnergyColor());
             }
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([&](cOrbBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([&](COrbBullet* OUTPUT pBullet)
             {
                 if(pBullet->GetOwner() == pEnemy) pBullet->Deactivate(true);
             });
@@ -2101,7 +2101,7 @@ void cGemingaBoss::__MoveOwn()
     }
     
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat   fTime = pYellowHelper->GetLifeTime() * 0.3f;
@@ -2115,7 +2115,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pOrangeHelper->GetLifeTime() * 0.5f;
@@ -2126,7 +2126,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pRedHelper->GetLifeTime() * 0.3f;
@@ -2137,7 +2137,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         pMagentaHelper->SetPosition(-m_Dharuk.GetPosition());
@@ -2149,7 +2149,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pPurpleHelper->GetLifeTime() * 0.4f;
@@ -2160,7 +2160,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vDir = m_avVector[HELPER_DATA].xy();
@@ -2175,7 +2175,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pCyanHelper->GetLifeTime() >= 3.0f)
@@ -2185,7 +2185,7 @@ void cGemingaBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         // handled in phase code

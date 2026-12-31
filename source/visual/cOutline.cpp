@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // 
-void cOutlineStyle::Construct(const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName)
+void COutlineStyle::Construct(const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName)
 {
     // load shader-programs for outlined objects
     m_pProgramSingle    = Core::Manager::Resource->Get(sProgramSingleName);
@@ -21,7 +21,7 @@ void cOutlineStyle::Construct(const coreHashString& sProgramSingleName, const co
 
 // ****************************************************************
 // apply deferred outline-style
-void cOutlineStyle::Apply()
+void COutlineStyle::Apply()
 {
     // render single objects
     FOR_EACH(it, this->GetObjectSet())
@@ -35,7 +35,7 @@ void cOutlineStyle::Apply()
 
 // ****************************************************************
 // apply immediate outline-style to single object
-void cOutlineStyle::ApplyObject(coreObject3D* pObject)const
+void COutlineStyle::ApplyObject(coreObject3D* pObject)const
 {
     pObject->Render(m_pProgramSingle);
 }
@@ -43,7 +43,7 @@ void cOutlineStyle::ApplyObject(coreObject3D* pObject)const
 
 // ****************************************************************
 // apply immediate outline-style to list with objects
-void cOutlineStyle::ApplyList(coreBatchList* pList)const
+void COutlineStyle::ApplyList(coreBatchList* pList)const
 {
     pList->Render(m_pProgramInstanced, m_pProgramSingle);
 }
@@ -51,7 +51,7 @@ void cOutlineStyle::ApplyList(coreBatchList* pList)const
 
 // ****************************************************************
 // constructor
-cOutline::cOutline()noexcept
+COutline::COutline()noexcept
 {
     // 
     m_aOutlineStyle[OUTLINE_STYLE_FULL]              .Construct("effect_outline_program",                    "effect_outline_inst_program");
@@ -69,10 +69,10 @@ cOutline::cOutline()noexcept
 
 // ****************************************************************
 // apply deferred outline-layer
-void cOutline::Apply()
+void COutline::Apply()
 {
     // 
-    if(std::any_of(m_aOutlineStyle, m_aOutlineStyle + OUTLINE_STYLES, [](const cOutlineStyle& oOutlineStyle) {return !oOutlineStyle.IsEmpty();}))
+    if(std::any_of(m_aOutlineStyle, m_aOutlineStyle + OUTLINE_STYLES, [](const COutlineStyle& oOutlineStyle) {return !oOutlineStyle.IsEmpty();}))
     {
         glDepthMask(false);
         {
@@ -87,7 +87,7 @@ void cOutline::Apply()
 
 // ****************************************************************
 // 
-void cOutline::ClearObjects()
+void COutline::ClearObjects()
 {
     // 
     for(coreUintW i = 0u; i < OUTLINE_STYLES; ++i)
@@ -97,7 +97,7 @@ void cOutline::ClearObjects()
 
 // ****************************************************************
 // 
-void cOutline::ClearLists()
+void COutline::ClearLists()
 {
     // 
     for(coreUintW i = 0u; i < OUTLINE_STYLES; ++i)

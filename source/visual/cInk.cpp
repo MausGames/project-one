@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cInk::cInk()noexcept
+CInk::CInk()noexcept
 : m_vBlotPosition (coreVector4(FLT_MAX,FLT_MAX,FLT_MAX,FLT_MAX))
 , m_vBlotAlpha    (coreVector2(0.0f,0.0f))
 , m_fAnimation    (0.0f)
@@ -26,7 +26,7 @@ cInk::cInk()noexcept
 
 // ****************************************************************
 // render the ink
-void cInk::Render()
+void CInk::Render()
 {
     if(m_vBlotAlpha.IsNull()) return;
 
@@ -80,7 +80,7 @@ void cInk::Render()
 
 // ****************************************************************
 // move the ink
-void cInk::Move()
+void CInk::Move()
 {
     if(m_vBlotAlpha.IsNull()) return;
 
@@ -98,7 +98,7 @@ void cInk::Move()
 
 // ****************************************************************
 // 
-void cInk::Enable(const coreBool bLine)
+void CInk::Enable(const coreBool bLine)
 {
     // 
     this->DefineProgram(bLine ? "effect_ink_line_program" : "effect_ink_point_program");
@@ -114,7 +114,7 @@ void cInk::Enable(const coreBool bLine)
 
 // ****************************************************************
 // 
-void cInk::Disable(const coreFloat fDelay)
+void CInk::Disable(const coreFloat fDelay)
 {
     // 
     if(!fDelay) m_vBlotAlpha = coreVector2(0.0f,0.0f);
@@ -126,7 +126,7 @@ void cInk::Disable(const coreFloat fDelay)
 
 // ****************************************************************
 // 
-void cInk::SetBlotPosition(const coreUintW iIndex, const coreVector2 vPosition)
+void CInk::SetBlotPosition(const coreUintW iIndex, const coreVector2 vPosition)
 {
     // 
     const coreVector2 vProjectedPos = g_pForeground->Project2D(coreVector3(vPosition, 0.0f));
@@ -139,7 +139,7 @@ void cInk::SetBlotPosition(const coreUintW iIndex, const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-void cInk::SetBlotAlpha(const coreUintW iIndex, coreFloat fAlpha)
+void CInk::SetBlotAlpha(const coreUintW iIndex, coreFloat fAlpha)
 {
     // 
     m_vBlotAlpha.arr(iIndex) = fAlpha;

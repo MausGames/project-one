@@ -22,7 +22,7 @@
 #define HEADLIGHT_SCALE_FACTOR (SCALE_FACTOR)   // frame buffer resolution factor
 #define HEADLIGHT_INTENSITY    (1.5f)           // 
 
-enum eHeadlightType : coreUint8
+enum EHeadlightType : coreUint8
 {
     HEADLIGHT_TYPE_ON      = 0u,   // 
     HEADLIGHT_TYPE_OFF     = 1u,   // 
@@ -32,11 +32,11 @@ enum eHeadlightType : coreUint8
 
 // ****************************************************************
 // 
-class cHeadlight final : public coreFullscreen, public coreResourceRelation
+class CHeadlight final : public coreFullscreen, public coreResourceRelation
 {
 private:
     // 
-    struct sSpotCommand final
+    struct SSpotCommand final
     {
         coreVector2 vPosition;    // 
         coreVector2 vSize;        // 
@@ -44,7 +44,7 @@ private:
     };
 
     // 
-    struct sPointCommand final
+    struct SPointCommand final
     {
         coreVector2 vPosition;   // 
         coreVector2 vSize;       // 
@@ -54,8 +54,8 @@ private:
 private:
     coreFrameBuffer m_FrameBuffer;             // 
 
-    coreList<sSpotCommand>  m_aSpotCommand;    // 
-    coreList<sPointCommand> m_aPointCommand;   // 
+    coreList<SSpotCommand>  m_aSpotCommand;    // 
+    coreList<SPointCommand> m_aPointCommand;   // 
 
     coreObject2D m_Spot;                       // 
     coreObject2D m_Point;                      // 
@@ -72,10 +72,10 @@ private:
 
 
 public:
-    cHeadlight()noexcept;
-    ~cHeadlight()final;
+    CHeadlight()noexcept;
+    ~CHeadlight()final;
 
-    DISABLE_COPY(cHeadlight)
+    DISABLE_COPY(CHeadlight)
 
     // 
     void Render()final;

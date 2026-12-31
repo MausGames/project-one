@@ -55,7 +55,7 @@
 
 // ****************************************************************
 // constructor
-cEigengrauBoss::cEigengrauBoss()noexcept
+CEigengrauBoss::CEigengrauBoss()noexcept
 : m_afParasiteAlpha   {}
 , m_afFollowerAlpha   {}
 , m_fAnimation        (0.0f)
@@ -180,7 +180,7 @@ cEigengrauBoss::cEigengrauBoss()noexcept
 
 // ****************************************************************
 // destructor
-cEigengrauBoss::~cEigengrauBoss()
+CEigengrauBoss::~CEigengrauBoss()
 {
     // 
     this->Kill(false);
@@ -189,7 +189,7 @@ cEigengrauBoss::~cEigengrauBoss()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__ResurrectOwn()
+void CEigengrauBoss::__ResurrectOwn()
 {
     // 
     this->SetAlpha(0.0f);
@@ -208,7 +208,7 @@ void cEigengrauBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__KillOwn(const coreBool bAnimated)
+void CEigengrauBoss::__KillOwn(const coreBool bAnimated)
 {
     // 
     for(coreUintW i = 0u; i < EIGENGRAU_PARASITES; ++i)
@@ -228,7 +228,7 @@ void cEigengrauBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__RenderOwnUnder()
+void CEigengrauBoss::__RenderOwnUnder()
 {
     for(coreUintW i = EIGENGRAU_LAYERS; i--; )
     {
@@ -263,7 +263,7 @@ void cEigengrauBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__RenderOwnTop()
+void CEigengrauBoss::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -292,7 +292,7 @@ void cEigengrauBoss::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__MoveOwn()
+void CEigengrauBoss::__MoveOwn()
 {
     // 
     this->_UpdateBoss();
@@ -318,7 +318,7 @@ void cEigengrauBoss::__MoveOwn()
     {
         if(PHASE_BEGINNING2)
         {
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->AddStatus   (PLAYER_STATUS_NO_INPUT_ALL);
                 pPlayer->RemoveStatus(PLAYER_STATUS_KEEP_RANGE);
@@ -332,7 +332,7 @@ void cEigengrauBoss::__MoveOwn()
         {
             const coreVector2 vTarget = m_PlayerPath.CalcPosition(0.0f);
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 const coreFloat   fSide = g_pGame->IsMulti() ? (20.0f * (I_TO_F(i) - 0.5f * I_TO_F(GAME_PLAYERS - 1u))) : 0.0f;
                 const coreVector2 vPos  = LERP(m_avVector[PLAYER_POS + i].xy(), coreVector2(fSide, (vTarget.x - 1.0f) * FOREGROUND_AREA.y), fTime);
@@ -355,7 +355,7 @@ void cEigengrauBoss::__MoveOwn()
     {
         if(PHASE_BEGINNING2)
         {
-            cDarkBackground* pBackground = d_cast<cDarkBackground*>(g_pEnvironment->GetBackground());
+            CDarkBackground* pBackground = d_cast<CDarkBackground*>(g_pEnvironment->GetBackground());
             pBackground->Dissolve();
         }
 
@@ -363,7 +363,7 @@ void cEigengrauBoss::__MoveOwn()
         {
             const coreVector4 vPlayerArea = PLAYER_AREA_DEFAULT + coreVector4(-FOREGROUND_AREA, FOREGROUND_AREA) * fTime;
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 if(PHASE_TIME_POINT(0.2f) && !i) g_pSpecialEffects->PlaySound(g_pGame->IsMulti() ? LERP(g_pGame->GetPlayer(0u)->GetPosition(), g_pGame->GetPlayer(1u)->GetPosition(), 0.5f) : pPlayer->GetPosition(), 1.0f, 1.0f, SOUND_EFFECT_FLY);
                 
@@ -387,7 +387,7 @@ void cEigengrauBoss::__MoveOwn()
             {
                 PHASE_CHANGE_INC
 
-                g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_ALL | PLAYER_STATUS_RAPID_FIRE);
                     pPlayer->AddStatus   (PLAYER_STATUS_NO_INPUT_TURN | PLAYER_STATUS_NO_INPUT_RAPID);
@@ -395,7 +395,7 @@ void cEigengrauBoss::__MoveOwn()
 
                 g_pGame->GetInterface()->SetVisible(true);
 
-                g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);   // optimization
+                g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);   // optimization
             }
         });
     }
@@ -915,7 +915,7 @@ void cEigengrauBoss::__MoveOwn()
         {
             m_fLightningDelay = 10.0f;
 
-            //pBackground->SetColor(cDarkBackground::Color, cDarkBackground::Color2);
+            //pBackground->SetColor(CDarkBackground::Color, CDarkBackground::Color2);
 
             this->_EndBoss();
 
@@ -923,7 +923,7 @@ void cEigengrauBoss::__MoveOwn()
 
             g_pGame->GetBulletManagerEnemy()->ClearBullets(true);
 
-            g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 ASSERT(!pPlayer->GetScoreTable()->GetCurChain())
 
@@ -1080,7 +1080,7 @@ void cEigengrauBoss::__MoveOwn()
 
     for(coreUintW i = 0u; i < EIGENGRAU_PARASITES; ++i)
     {
-        cEnemy& oParasite = m_aParasite[i];
+        IEnemy& oParasite = m_aParasite[i];
         if(oParasite.HasStatus(ENEMY_STATUS_DEAD)) continue;
 
         // 
@@ -1124,7 +1124,7 @@ void cEigengrauBoss::__MoveOwn()
 
     for(coreUintW i = 0u; i < EIGENGRAU_FOLLOWERS; ++i)
     {
-        cEnemy& oFollower = m_aFollower[i];
+        IEnemy& oFollower = m_aFollower[i];
         if(oFollower.HasStatus(ENEMY_STATUS_DEAD)) continue;
 
         // 
@@ -1264,7 +1264,7 @@ void cEigengrauBoss::__MoveOwn()
     // 
     if(g_pGame->IsMulti())
     {
-        g_pGame->ForEachPlayerAll([&](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([&](const CPlayer* pPlayer, const coreUintW i)
         {
             const coreVector2 vRatio = MapToAxis(Core::System->GetResolution().HighRatio(), g_pPostProcessing->GetDirection()).Processed(ABS);
 
@@ -1292,7 +1292,7 @@ void cEigengrauBoss::__MoveOwn()
     const coreMatrix2 mRota    = coreMatrix3::Rotation(m_fRotaSpeed * TIME).m12();
     const coreMatrix2 mRotaRev = mRota.Transposed();
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTiltBullet>([&](cTiltBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTiltBullet>([&](CTiltBullet* OUTPUT pBullet)
     {
         if(pBullet->GetDamage() == 6)
         {
@@ -1324,7 +1324,7 @@ void cEigengrauBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-coreVector3 cEigengrauBoss::__AimAtPlayerDual(const coreUintW iIndex)const
+coreVector3 CEigengrauBoss::__AimAtPlayerDual(const coreUintW iIndex)const
 {
     // 
     return (this->NearestPlayerDual(iIndex)->GetPosition() - this->GetPosition());
@@ -1333,18 +1333,18 @@ coreVector3 cEigengrauBoss::__AimAtPlayerDual(const coreUintW iIndex)const
 
 // ****************************************************************
 // 
-cBullet* cEigengrauBoss::__AddBullet(const coreInt32 iDamage, const coreFloat fSpeed, const coreVector3 vPos, const coreVector3 vDir)
+IBullet* CEigengrauBoss::__AddBullet(const coreInt32 iDamage, const coreFloat fSpeed, const coreVector3 vPos, const coreVector3 vDir)
 {
     constexpr coreVector2 vFakePos = coreVector2(0.0f,0.0f);
     constexpr coreVector2 vFakeDir = coreVector2(0.0f,1.0f);
 
-    return g_pGame->GetBulletManagerEnemy()->AddBullet<cTiltBullet>(iDamage, fSpeed * m_fAttackSpeed, this, vFakePos, vFakeDir)->SetTiltProperties(vPos, vDir)->ChangeSize(4.0f);
+    return g_pGame->GetBulletManagerEnemy()->AddBullet<CTiltBullet>(iDamage, fSpeed * m_fAttackSpeed, this, vFakePos, vFakeDir)->SetTiltProperties(vPos, vDir)->ChangeSize(4.0f);
 }
 
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__AddBulletLine(const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vLinePos, const coreVector2 vLineDir)
+void CEigengrauBoss::__AddBulletLine(const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vLinePos, const coreVector2 vLineDir)
 {
     for(coreUintW i = 0u; i < 45u; ++i)
     {
@@ -1360,7 +1360,7 @@ void cEigengrauBoss::__AddBulletLine(const coreInt32 iDamage, const coreFloat fS
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__AddBulletBurst()
+void CEigengrauBoss::__AddBulletBurst()
 {
     const coreVector2 vRota = coreVector2::Direction(I_TO_F(m_iBurstTick++) * (0.125f*PI));
 
@@ -1381,10 +1381,10 @@ void cEigengrauBoss::__AddBulletBurst()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__PhaseChange()
+void CEigengrauBoss::__PhaseChange()
 {
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->StartRolling();
     });
@@ -1393,10 +1393,10 @@ void cEigengrauBoss::__PhaseChange()
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__ResurrectParasite(const coreUintW iIndex)
+void CEigengrauBoss::__ResurrectParasite(const coreUintW iIndex)
 {
     ASSERT(iIndex < EIGENGRAU_PARASITES)
-    cEnemy& oParasite = m_aParasite[iIndex];
+    IEnemy& oParasite = m_aParasite[iIndex];
 
     // 
     ASSERT(oParasite.HasStatus(ENEMY_STATUS_DEAD))
@@ -1414,10 +1414,10 @@ void cEigengrauBoss::__ResurrectParasite(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__KillParasite(const coreUintW iIndex)
+void CEigengrauBoss::__KillParasite(const coreUintW iIndex)
 {
     ASSERT(iIndex < EIGENGRAU_PARASITES)
-    cEnemy& oParasite = m_aParasite[iIndex];
+    IEnemy& oParasite = m_aParasite[iIndex];
 
     // 
     if(oParasite.HasStatus(ENEMY_STATUS_GHOST) || oParasite.HasStatus(ENEMY_STATUS_DEAD)) return;
@@ -1429,10 +1429,10 @@ void cEigengrauBoss::__KillParasite(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__ResurrectFollower(const coreUintW iIndex)
+void CEigengrauBoss::__ResurrectFollower(const coreUintW iIndex)
 {
     ASSERT(iIndex < EIGENGRAU_FOLLOWERS)
-    cEnemy& oFollower = m_aFollower[iIndex];
+    IEnemy& oFollower = m_aFollower[iIndex];
 
     // 
     ASSERT(oFollower.HasStatus(ENEMY_STATUS_DEAD))
@@ -1450,10 +1450,10 @@ void cEigengrauBoss::__ResurrectFollower(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cEigengrauBoss::__KillFollower(const coreUintW iIndex)
+void CEigengrauBoss::__KillFollower(const coreUintW iIndex)
 {
     ASSERT(iIndex < EIGENGRAU_FOLLOWERS)
-    cEnemy& oFollower = m_aFollower[iIndex];
+    IEnemy& oFollower = m_aFollower[iIndex];
 
     // 
     if(oFollower.HasStatus(ENEMY_STATUS_GHOST) || oFollower.HasStatus(ENEMY_STATUS_DEAD)) return;

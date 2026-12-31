@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cViridoMission::cViridoMission()noexcept
+CViridoMission::CViridoMission()noexcept
 : m_Ball            (VIRIDO_BALLS)
 , m_BallTrail       (VIRIDO_BALLS * VIRIDO_TRAILS)
 , m_apPaddleOwner   {}
@@ -277,7 +277,7 @@ cViridoMission::cViridoMission()noexcept
 
 // ****************************************************************
 // destructor
-cViridoMission::~cViridoMission()
+CViridoMission::~CViridoMission()
 {
     // 
     g_pGlow->UnbindList(&m_Ball);
@@ -305,7 +305,7 @@ cViridoMission::~cViridoMission()
 
 // ****************************************************************
 // 
-void cViridoMission::EnableBall(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
+void CViridoMission::EnableBall(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     ASSERT(iIndex < VIRIDO_BALLS)
     coreObject3D* pBall  = (*m_Ball     .List())[iIndex];
@@ -333,7 +333,7 @@ void cViridoMission::EnableBall(const coreUintW iIndex, const coreVector2 vPosit
 
 // ****************************************************************
 // 
-void cViridoMission::DisableBall(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableBall(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_BALLS)
     coreObject3D* pBall  = (*m_Ball     .List())[iIndex];
@@ -358,7 +358,7 @@ void cViridoMission::DisableBall(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cViridoMission::EnablePaddle(const coreUintW iIndex, const cShip* pOwner)
+void CViridoMission::EnablePaddle(const coreUintW iIndex, const IShip* pOwner)
 {
     ASSERT(iIndex < VIRIDO_PADDLES)
     coreObject3D& oPaddle = m_aPaddle[iIndex];
@@ -380,7 +380,7 @@ void cViridoMission::EnablePaddle(const coreUintW iIndex, const cShip* pOwner)
 
 // ****************************************************************
 // 
-void cViridoMission::DisablePaddle(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisablePaddle(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_PADDLES)
     coreObject3D& oPaddle = m_aPaddle[iIndex];
@@ -403,7 +403,7 @@ void cViridoMission::DisablePaddle(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cViridoMission::EnableBarrier(const coreUintW iIndex, const cShip* pOwner, const coreVector2 vDirection, const coreFloat fScale)
+void CViridoMission::EnableBarrier(const coreUintW iIndex, const IShip* pOwner, const coreVector2 vDirection, const coreFloat fScale)
 {
     ASSERT(iIndex < VIRIDO_BARRIERS)
     coreObject3D& oBarrier = m_aBarrierRaw[iIndex];
@@ -430,7 +430,7 @@ void cViridoMission::EnableBarrier(const coreUintW iIndex, const cShip* pOwner, 
 
 // ****************************************************************
 // 
-void cViridoMission::DisableBarrier(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableBarrier(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_BARRIERS)
     coreObject3D& oBarrier = m_aBarrierRaw[iIndex];
@@ -458,7 +458,7 @@ void cViridoMission::DisableBarrier(const coreUintW iIndex, const coreBool bAnim
 
 // ****************************************************************
 // 
-void cViridoMission::EnableLaser(const coreUintW iIndex, const cShip* pOwner)
+void CViridoMission::EnableLaser(const coreUintW iIndex, const IShip* pOwner)
 {
     ASSERT(iIndex < VIRIDO_LASERS)
     coreObject3D* pLaser = (*m_Laser    .List())[iIndex];
@@ -481,7 +481,7 @@ void cViridoMission::EnableLaser(const coreUintW iIndex, const cShip* pOwner)
 
 // ****************************************************************
 // 
-void cViridoMission::DisableLaser(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableLaser(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_LASERS)
     coreObject3D* pLaser = (*m_Laser    .List())[iIndex];
@@ -507,7 +507,7 @@ void cViridoMission::DisableLaser(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cViridoMission::EnableShadow(const coreUintW iIndex, const cShip* pOwner, const coreVector2 vPosition, const coreBool bQuad)
+void CViridoMission::EnableShadow(const coreUintW iIndex, const IShip* pOwner, const coreVector2 vPosition, const coreBool bQuad)
 {
     ASSERT(iIndex < VIRIDO_SHADOWS)
     coreObject3D& oShadow = m_aShadowRaw[iIndex];
@@ -535,7 +535,7 @@ void cViridoMission::EnableShadow(const coreUintW iIndex, const cShip* pOwner, c
 
 // ****************************************************************
 // 
-void cViridoMission::DisableShadow(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableShadow(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_SHADOWS)
     coreObject3D& oShadow = m_aShadowRaw[iIndex];
@@ -553,7 +553,7 @@ void cViridoMission::DisableShadow(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cViridoMission::EnableHint(const coreUintW iIndex, const coreUintW iBarrier)
+void CViridoMission::EnableHint(const coreUintW iIndex, const coreUintW iBarrier)
 {
     ASSERT(iIndex < VIRIDO_HINTS)
     coreObject3D& oHint = m_aHintRaw[iIndex];
@@ -576,7 +576,7 @@ void cViridoMission::EnableHint(const coreUintW iIndex, const coreUintW iBarrier
 
 // ****************************************************************
 // 
-void cViridoMission::DisableHint(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableHint(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_HINTS)
     coreObject3D& oHint = m_aHintRaw[iIndex];
@@ -591,7 +591,7 @@ void cViridoMission::DisableHint(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cViridoMission::EnableBean(const coreUintW iIndex)
+void CViridoMission::EnableBean(const coreUintW iIndex)
 {
     ASSERT(iIndex < VIRIDO_BEANS)
     coreObject3D* pBean = (*m_Bean    .List())[iIndex];
@@ -608,7 +608,7 @@ void cViridoMission::EnableBean(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cViridoMission::DisableBean(const coreUintW iIndex, const coreBool bAnimated)
+void CViridoMission::DisableBean(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < VIRIDO_BEANS)
     coreObject3D* pBean = (*m_Bean    .List())[iIndex];
@@ -628,7 +628,7 @@ void cViridoMission::DisableBean(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cViridoMission::EnableGlobe()
+void CViridoMission::EnableGlobe()
 {
     WARN_IF(m_GlobeWave.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableGlobe(false);
 
@@ -644,7 +644,7 @@ void cViridoMission::EnableGlobe()
 
 // ****************************************************************
 // 
-void cViridoMission::DisableGlobe(const coreBool bAnimated)
+void CViridoMission::DisableGlobe(const coreBool bAnimated)
 {
     if(!m_GlobeWave.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -662,7 +662,7 @@ void cViridoMission::DisableGlobe(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cViridoMission::EnableTarget()
+void CViridoMission::EnableTarget()
 {
     // 
     WARN_IF(m_Target.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableTarget(false);
@@ -682,7 +682,7 @@ void cViridoMission::EnableTarget()
 
 // ****************************************************************
 // 
-void cViridoMission::DisableTarget(const coreBool bAnimated)
+void CViridoMission::DisableTarget(const coreBool bAnimated)
 {
     // 
     if(!m_Target.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -703,7 +703,7 @@ void cViridoMission::DisableTarget(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cViridoMission::StartDrumBeat(const coreUintW iDrum, const coreUintW iBarrier)
+void CViridoMission::StartDrumBeat(const coreUintW iDrum, const coreUintW iBarrier)
 {
     ASSERT(iDrum < VIRIDO_DRUMS)
     WARN_IF(m_aiDrumIndex[iDrum] != UINT8_MAX) return;
@@ -723,7 +723,7 @@ void cViridoMission::StartDrumBeat(const coreUintW iDrum, const coreUintW iBarri
 
 // ****************************************************************
 // 
-void cViridoMission::EndDrumBeat(const coreUintW iDrum, const coreBool bAnimated)
+void CViridoMission::EndDrumBeat(const coreUintW iDrum, const coreBool bAnimated)
 {
     ASSERT(iDrum < VIRIDO_DRUMS)
     if(m_aiDrumIndex[iDrum] == UINT8_MAX) return;
@@ -751,7 +751,7 @@ void cViridoMission::EndDrumBeat(const coreUintW iDrum, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cViridoMission::StartPoleDance(const coreUintW iIndex)
+void CViridoMission::StartPoleDance(const coreUintW iIndex)
 {
     WARN_IF(m_iPoleIndex != UINT8_MAX) return;
 
@@ -772,7 +772,7 @@ void cViridoMission::StartPoleDance(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cViridoMission::EndPoleDance(const coreBool bAnimated)
+void CViridoMission::EndPoleDance(const coreBool bAnimated)
 {
     if(m_iPoleIndex == UINT8_MAX) return;
 
@@ -795,7 +795,7 @@ void cViridoMission::EndPoleDance(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cViridoMission::SetBarrierScale(const coreUintW iIndex, const coreFloat fScale)
+void CViridoMission::SetBarrierScale(const coreUintW iIndex, const coreFloat fScale)
 {
     ASSERT(iIndex < VIRIDO_BARRIERS)
     coreObject3D& oBarrier = m_aBarrierRaw[iIndex];
@@ -809,7 +809,7 @@ void cViridoMission::SetBarrierScale(const coreUintW iIndex, const coreFloat fSc
 
 // ****************************************************************
 // 
-void cViridoMission::__RenderOwnUnder()
+void CViridoMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -850,7 +850,7 @@ void cViridoMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cViridoMission::__RenderOwnOver()
+void CViridoMission::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -872,7 +872,7 @@ void cViridoMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cViridoMission::__RenderOwnTop()
+void CViridoMission::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -895,7 +895,7 @@ void cViridoMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cViridoMission::__MoveOwnBefore()
+void CViridoMission::__MoveOwnBefore()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -913,10 +913,10 @@ void cViridoMission::__MoveOwnBefore()
         const coreVector2 vNewPos = pBall->GetPosition ().xy() + vNewDir * FOREGROUND_AREA * (HAS_BIT(m_iStickyState, 1u) ? 0.0f : (VIRIDO_BALL_SPEED * TIME));
 
         // restrict movement to the foreground area (# no position correction)
-             if((vNewPos.x < -FOREGROUND_AREA.x) && (vNewDir.x < 0.0f)) {cViridoMission::__BounceEffect(vNewPos + coreVector2(-vSize.x, 0.0f)); vNewDir.x =  ABS(vNewDir.x); if(!i) ADD_BIT(m_iBounceState, 7u)}
-        else if((vNewPos.x >  FOREGROUND_AREA.x) && (vNewDir.x > 0.0f)) {cViridoMission::__BounceEffect(vNewPos + coreVector2( vSize.x, 0.0f)); vNewDir.x = -ABS(vNewDir.x); if(!i) ADD_BIT(m_iBounceState, 7u)}
-             if((vNewPos.y < -FOREGROUND_AREA.y) && (vNewDir.y < 0.0f)) {cViridoMission::__BounceEffect(vNewPos + coreVector2( 0.0f,-vSize.y)); vNewDir.y =  ABS(vNewDir.y); if(!i) ADD_BIT(m_iBounceState, 7u)}
-        else if((vNewPos.y >  FOREGROUND_AREA.y) && (vNewDir.y > 0.0f)) {cViridoMission::__BounceEffect(vNewPos + coreVector2( 0.0f, vSize.y)); vNewDir.y = -ABS(vNewDir.y); if(!i) ADD_BIT(m_iBounceState, 7u)}
+             if((vNewPos.x < -FOREGROUND_AREA.x) && (vNewDir.x < 0.0f)) {CViridoMission::__BounceEffect(vNewPos + coreVector2(-vSize.x, 0.0f)); vNewDir.x =  ABS(vNewDir.x); if(!i) ADD_BIT(m_iBounceState, 7u)}
+        else if((vNewPos.x >  FOREGROUND_AREA.x) && (vNewDir.x > 0.0f)) {CViridoMission::__BounceEffect(vNewPos + coreVector2( vSize.x, 0.0f)); vNewDir.x = -ABS(vNewDir.x); if(!i) ADD_BIT(m_iBounceState, 7u)}
+             if((vNewPos.y < -FOREGROUND_AREA.y) && (vNewDir.y < 0.0f)) {CViridoMission::__BounceEffect(vNewPos + coreVector2( 0.0f,-vSize.y)); vNewDir.y =  ABS(vNewDir.y); if(!i) ADD_BIT(m_iBounceState, 7u)}
+        else if((vNewPos.y >  FOREGROUND_AREA.y) && (vNewDir.y > 0.0f)) {CViridoMission::__BounceEffect(vNewPos + coreVector2( 0.0f, vSize.y)); vNewDir.y = -ABS(vNewDir.y); if(!i) ADD_BIT(m_iBounceState, 7u)}
 
         // 
         pBall->SetPosition (coreVector3(vNewPos, 0.0f));
@@ -952,7 +952,7 @@ void cViridoMission::__MoveOwnBefore()
 
 // ****************************************************************
 // 
-void cViridoMission::__MoveOwnAfter()
+void CViridoMission::__MoveOwnAfter()
 {
     // 
     for(coreUintW i = 0u; i < VIRIDO_PADDLES; ++i)
@@ -965,7 +965,7 @@ void cViridoMission::__MoveOwnAfter()
         const coreBool bBoss = i ? false : true;
 
         // 
-        const cShip* pOwner = m_apPaddleOwner[i];
+        const IShip* pOwner = m_apPaddleOwner[i];
         if(pOwner)
         {
             oPaddle.SetPosition (coreVector3(pOwner->GetPosition ().xy() + pOwner->GetDirection().xy() * 3.0f, 0.0f));
@@ -998,7 +998,7 @@ void cViridoMission::__MoveOwnAfter()
         if(m_apBarrierOwner[i] != VIRIDO_BARRIER_FREE)
         {
             // 
-            const cShip* pOwner = m_apBarrierOwner[i];
+            const IShip* pOwner = m_apBarrierOwner[i];
             if(pOwner)
             {
                 oBarrier.SetPosition(coreVector3(pOwner->GetPosition().xy() + oBarrier.GetDirection().xy() * 7.0f, 0.0f));
@@ -1025,7 +1025,7 @@ void cViridoMission::__MoveOwnAfter()
             const coreVector2 vRayDir = oBarrier.GetDirection().xy().Rotated90();
 
             // 
-            cPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, vRayPos, vRayDir, &oBarrier, [&](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
+            CPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, vRayPos, vRayDir, &oBarrier, [&](CPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
             {
                 if(ABS(pfHitDistance[0]) > oBarrier.GetCollisionRange().x * m_fBarrierRange) return;
 
@@ -1057,7 +1057,7 @@ void cViridoMission::__MoveOwnAfter()
             
             if((m_avBarrierPos[i] - oBarrier.GetPosition().xy()).LengthSq() >= POW2(20.0f)) continue;       
             
-            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
             {
                 if(coreVector2::Dot(pBullet->GetFlyDir(), oBarrier.GetDirection().xy()) > 0.0f) return;
                 
@@ -1112,7 +1112,7 @@ void cViridoMission::__MoveOwnAfter()
                         if(i == m_aiDrumIndex[j])
                         {
                             // 
-                            d_cast<cPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
+                            d_cast<CPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
 
                             // 
                             m_aiDrumCount[j] += pBullet->GetDamage();
@@ -1199,7 +1199,7 @@ void cViridoMission::__MoveOwnAfter()
         const coreVector2 vRayPos = pLaser->GetPosition ().xy() - vRayDir * pLaser->GetSize().y;
 
         // (here due to ordering, to prevent player from flying through laser)
-        cPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, vRayPos, vRayDir, pLaser, [&](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
+        CPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, vRayPos, vRayDir, pLaser, [&](CPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
         {
             // 
             const coreVector4 vArea = pPlayer->GetArea();
@@ -1300,10 +1300,10 @@ void cViridoMission::__MoveOwnAfter()
         
         if(g_pGame->IsHard())
         {
-            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
             {
                 coreBool bEnemyHit = false;
-                //g_pGame->GetEnemyManager()->ForEachEnemy([&](const cEnemy* pEnemy)
+                //g_pGame->GetEnemyManager()->ForEachEnemy([&](const IEnemy* pEnemy)
                 //{
                 if(m_apLaserOwner[i])
                 {
@@ -1372,7 +1372,7 @@ void cViridoMission::__MoveOwnAfter()
         if(!oShadow.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cShip* pOwner = m_apShadowOwner[i];
+        const IShip* pOwner = m_apShadowOwner[i];
         if(pOwner)
         {
             oShadow.SetSize(coreVector3(1.0f,1.0f,1.0f) * 0.25f * pOwner->GetPosition().z * (pOwner->GetSize().z / 1.4f) * ((i < VIRIDO_SHADOWS_ENEMY) ? 1.0f : 2.0f));
@@ -1538,7 +1538,7 @@ void cViridoMission::__MoveOwnAfter()
                 if(m_iStickyState) ADD_BIT(m_iStickyState, 1u)
 
                 // 
-                cViridoMission::__BounceEffect(vImpact.xy());
+                CViridoMission::__BounceEffect(vImpact.xy());
             }
         });
     }
@@ -1556,7 +1556,7 @@ void cViridoMission::__MoveOwnAfter()
     }
 
     // 
-    cPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_VIRIDO_BALL, [](cPlayer* OUTPUT pPlayer, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_VIRIDO_BALL, [](CPlayer* OUTPUT pPlayer, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(!bFirstHit) return;
 
@@ -1568,7 +1568,7 @@ void cViridoMission::__MoveOwnAfter()
     });
 
     // 
-    Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_VIRIDO_BALL, [](cBullet* OUTPUT pBullet, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
+    Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_VIRIDO_BALL, [](IBullet* OUTPUT pBullet, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(!bFirstHit) return;
 
@@ -1582,7 +1582,7 @@ void cViridoMission::__MoveOwnAfter()
     // 
     if(false)   // !m_Vaus.HasStatus(ENEMY_STATUS_DEAD))
     {
-        cEnemy*     pCurEnemy  = NULL;
+        IEnemy*     pCurEnemy  = NULL;
         coreFloat   fCurLenSq  = FLT_MAX;
         coreVector2 vCurImpact = coreVector2(FLT_MAX,FLT_MAX);
 
@@ -1595,10 +1595,10 @@ void cViridoMission::__MoveOwnAfter()
         const coreVector2 vOldBallPos = vBallPos - vBallDir * FOREGROUND_AREA * (HAS_BIT(m_iStickyState, 1u) ? 0.0f : (VIRIDO_BALL_SPEED * TIME));
 
         // 
-        Core::Manager::Object->TestCollision(TYPE_ENEMY, &oBall, [&](cEnemy* OUTPUT pEnemy, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_ENEMY, &oBall, [&](IEnemy* OUTPUT pEnemy, const coreObject3D* pBall, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             // 
-            if(!bFirstHit || (pEnemy->GetID() != cCinderEnemy::ID)) return;
+            if(!bFirstHit || (pEnemy->GetID() != CCinderEnemy::ID)) return;
 
             // 
             const coreFloat fNewLenSq = (pEnemy->GetPosition().xy() - vOldBallPos).LengthSq();
@@ -1631,7 +1631,7 @@ void cViridoMission::__MoveOwnAfter()
             pCurEnemy->Kill(true);
 
             // 
-            cViridoMission::__BounceEffect(vCurImpact);
+            CViridoMission::__BounceEffect(vCurImpact);
         }
     }
 }
@@ -1639,7 +1639,7 @@ void cViridoMission::__MoveOwnAfter()
 
 // ****************************************************************
 // 
-void cViridoMission::__BounceEffect(const coreVector2 vEffectPos)
+void CViridoMission::__BounceEffect(const coreVector2 vEffectPos)
 {
     g_pSpecialEffects->CreateSplashColor(coreVector3(vEffectPos, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_GREEN);
 }

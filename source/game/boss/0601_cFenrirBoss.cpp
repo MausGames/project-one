@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cFenrirBoss::cFenrirBoss()noexcept
+CFenrirBoss::CFenrirBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cFenrirBoss::cFenrirBoss()noexcept
 
 // ****************************************************************
 // destructor
-cFenrirBoss::~cFenrirBoss()
+CFenrirBoss::~CFenrirBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cFenrirBoss::~cFenrirBoss()
 
 // ****************************************************************
 // 
-void cFenrirBoss::__MoveOwn()
+void CFenrirBoss::__MoveOwn()
 {
 
 }

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cTitleMenu::cTitleMenu()noexcept
+CTitleMenu::CTitleMenu()noexcept
 : coreMenu           (SURFACE_TITLE_MAX, SURFACE_TITLE_LOGO)
 , m_fPromptAnimation (-1.0f)
 , m_fPromptExpand    (-1.0f)
@@ -72,7 +72,7 @@ cTitleMenu::cTitleMenu()noexcept
 
 // ****************************************************************
 // move the title menu
-void cTitleMenu::Move()
+void CTitleMenu::Move()
 {
     // move the menu
     this->coreMenu::Move();
@@ -132,7 +132,7 @@ void cTitleMenu::Move()
 
 // ****************************************************************
 // 
-void cTitleMenu::ActivateFirstPlay()
+void CTitleMenu::ActivateFirstPlay()
 {
     // 
     this->ChangeSurface(SURFACE_TITLE_FIRST, 0.0f);
@@ -145,7 +145,7 @@ void cTitleMenu::ActivateFirstPlay()
 
 // ****************************************************************
 // 
-void cTitleMenu::DeactivateFirstPlay()
+void CTitleMenu::DeactivateFirstPlay()
 {
     // 
     this->ChangeSurface(SURFACE_TITLE_LOGO, 0.0f);

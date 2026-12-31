@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cSnow::cSnow()noexcept
+CSnow::CSnow()noexcept
 : m_fVisibility (0.0f)
 , m_fDelay      (0.0f)
 , m_bDirty      (true)
@@ -37,7 +37,7 @@ cSnow::cSnow()noexcept
 
 // ****************************************************************
 // destructor
-cSnow::~cSnow()
+CSnow::~CSnow()
 {
     // 
     ALIGNED_DELETE(m_piSnowData)
@@ -50,7 +50,7 @@ cSnow::~cSnow()
 
 // ****************************************************************
 // 
-void cSnow::Render()
+void CSnow::Render()
 {
     if(!m_fVisibility) return;
 
@@ -71,7 +71,7 @@ void cSnow::Render()
 
 // ****************************************************************
 // 
-void cSnow::Move()
+void CSnow::Move()
 {
     if(!m_fVisibility) return;
 
@@ -86,7 +86,7 @@ void cSnow::Move()
 
 // ****************************************************************
 // 
-void cSnow::Enable()
+void CSnow::Enable()
 {
     // 
     ASSERT(!m_fVisibility)
@@ -102,7 +102,7 @@ void cSnow::Enable()
 
 // ****************************************************************
 // 
-void cSnow::Disable(const coreFloat fDelay)
+void CSnow::Disable(const coreFloat fDelay)
 {
     // 
     m_fDelay = fDelay ? fDelay : FRAMERATE_MAX;
@@ -111,18 +111,18 @@ void cSnow::Disable(const coreFloat fDelay)
 
 // ****************************************************************
 // 
-coreUintW cSnow::DrawPoint(const coreVector2 vPosition, const coreFloat fSize, const eSnowType eType)
+coreUintW CSnow::DrawPoint(const coreVector2 vPosition, const coreFloat fSize, const ESnowType eType)
 {
     coreUintW iHit = 0u;
 
     // 
-    const coreVector2 vSnap = cSnow::__SnapPosition(vPosition);
+    const coreVector2 vSnap = CSnow::__SnapPosition(vPosition);
 
     // 
-    const coreUintW iFromX = cSnow::__GetMapIndex(vSnap.x - (fSize + 1.0f));
-    const coreUintW iToX   = cSnow::__GetMapIndex(vSnap.x + (fSize + 1.0f));
-    const coreUintW iFromY = cSnow::__GetMapIndex(vSnap.y - (fSize + 1.0f));
-    const coreUintW iToY   = cSnow::__GetMapIndex(vSnap.y + (fSize + 1.0f));
+    const coreUintW iFromX = CSnow::__GetMapIndex(vSnap.x - (fSize + 1.0f));
+    const coreUintW iToX   = CSnow::__GetMapIndex(vSnap.x + (fSize + 1.0f));
+    const coreUintW iFromY = CSnow::__GetMapIndex(vSnap.y - (fSize + 1.0f));
+    const coreUintW iToY   = CSnow::__GetMapIndex(vSnap.y + (fSize + 1.0f));
     ASSERT((iFromX < SNOW_SIZE) && (iToX < SNOW_SIZE) && (iFromY < SNOW_SIZE) && (iToY < SNOW_SIZE))
 
     // 
@@ -135,8 +135,8 @@ coreUintW cSnow::DrawPoint(const coreVector2 vPosition, const coreFloat fSize, c
             if((eType == SNOW_TYPE_INVERT) || (eType ? !iByte : iByte))
             {
                 // 
-                const coreFloat fPosX = cSnow::__GetMapValue(i);
-                const coreFloat fPosY = cSnow::__GetMapValue(j);
+                const coreFloat fPosX = CSnow::__GetMapValue(i);
+                const coreFloat fPosY = CSnow::__GetMapValue(j);
 
                 // 
                 if((coreVector2(fPosX, fPosY) - vSnap).LengthSq() < POW2(fSize))
@@ -156,18 +156,18 @@ coreUintW cSnow::DrawPoint(const coreVector2 vPosition, const coreFloat fSize, c
 
 // ****************************************************************
 // 
-coreUintW cSnow::DrawLine(const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const eSnowType eType)
+coreUintW CSnow::DrawLine(const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const ESnowType eType)
 {
     coreUintW iHit = 0u;
 
     // 
-    const coreVector2 vSnap = cSnow::__SnapPosition(vPosition);
+    const coreVector2 vSnap = CSnow::__SnapPosition(vPosition);
 
     // 
-    const coreUintW iFromX =  bHorizontal ? (0u)             : cSnow::__GetMapIndex(vSnap.x - fSize);
-    const coreUintW iToX   =  bHorizontal ? (SNOW_SIZE - 1u) : cSnow::__GetMapIndex(vSnap.x + fSize);
-    const coreUintW iFromY = !bHorizontal ? (0u)             : cSnow::__GetMapIndex(vSnap.y - fSize);
-    const coreUintW iToY   = !bHorizontal ? (SNOW_SIZE - 1u) : cSnow::__GetMapIndex(vSnap.y + fSize);
+    const coreUintW iFromX =  bHorizontal ? (0u)             : CSnow::__GetMapIndex(vSnap.x - fSize);
+    const coreUintW iToX   =  bHorizontal ? (SNOW_SIZE - 1u) : CSnow::__GetMapIndex(vSnap.x + fSize);
+    const coreUintW iFromY = !bHorizontal ? (0u)             : CSnow::__GetMapIndex(vSnap.y - fSize);
+    const coreUintW iToY   = !bHorizontal ? (SNOW_SIZE - 1u) : CSnow::__GetMapIndex(vSnap.y + fSize);
     ASSERT((iFromX < SNOW_SIZE) && (iToX < SNOW_SIZE) && (iFromY < SNOW_SIZE) && (iToY < SNOW_SIZE))
 
     // 
@@ -193,12 +193,12 @@ coreUintW cSnow::DrawLine(const coreVector2 vPosition, const coreFloat fSize, co
 
 // ****************************************************************
 // 
-coreUintW cSnow::DrawRay(const coreVector2 vPosition, const coreVector2 vDirection, const eSnowType eType)
+coreUintW CSnow::DrawRay(const coreVector2 vPosition, const coreVector2 vDirection, const ESnowType eType)
 {
     coreUintW iHit = 0u;
 
     // 
-    coreVector2 vCurrent = coreVector2(cSnow::__GetMapIndexFloat(vPosition.x), cSnow::__GetMapIndexFloat(vPosition.y));
+    coreVector2 vCurrent = coreVector2(CSnow::__GetMapIndexFloat(vPosition.x), CSnow::__GetMapIndexFloat(vPosition.y));
 
     // 
     ASSERT(vDirection.IsNormalized())
@@ -233,7 +233,7 @@ coreUintW cSnow::DrawRay(const coreVector2 vPosition, const coreVector2 vDirecti
 
 // ****************************************************************
 // 
-void cSnow::DrawAll(const eSnowType eType)
+void CSnow::DrawAll(const ESnowType eType)
 {
     if(eType == SNOW_TYPE_INVERT)
     {
@@ -259,13 +259,13 @@ void cSnow::DrawAll(const eSnowType eType)
 
 // ****************************************************************
 // 
-coreBool cSnow::TestCollision(const coreVector2 vPosition)const
+coreBool CSnow::TestCollision(const coreVector2 vPosition)const
 {
     ASSERT(m_fVisibility)
 
     // 
-    const coreUintW iX = cSnow::__GetMapIndex(vPosition.x);
-    const coreUintW iY = cSnow::__GetMapIndex(vPosition.y);
+    const coreUintW iX = CSnow::__GetMapIndex(vPosition.x);
+    const coreUintW iY = CSnow::__GetMapIndex(vPosition.y);
 
     // 
     return (m_piSnowData[iY * SNOW_SIZE + iX] != 0x00u);
@@ -274,12 +274,12 @@ coreBool cSnow::TestCollision(const coreVector2 vPosition)const
 
 // ****************************************************************
 // 
-coreBool cSnow::TestCollision(const coreVector2 vPosition, const coreVector2 vDirection, coreFloat* OUTPUT pfDistance)const
+coreBool CSnow::TestCollision(const coreVector2 vPosition, const coreVector2 vDirection, coreFloat* OUTPUT pfDistance)const
 {
     ASSERT(pfDistance)
 
     // 
-    coreVector2 vCurrent = coreVector2(cSnow::__GetMapIndexFloat(vPosition.x), cSnow::__GetMapIndexFloat(vPosition.y));
+    coreVector2 vCurrent = coreVector2(CSnow::__GetMapIndexFloat(vPosition.x), CSnow::__GetMapIndexFloat(vPosition.y));
 
     // 
     ASSERT(vDirection.IsNormalized())
@@ -298,8 +298,8 @@ coreBool cSnow::TestCollision(const coreVector2 vPosition, const coreVector2 vDi
         if(m_piSnowData[j * SNOW_SIZE + i] != 0x00u)
         {
             // 
-            const coreFloat fPosX = cSnow::__GetMapValue(i);
-            const coreFloat fPosY = cSnow::__GetMapValue(j);
+            const coreFloat fPosX = CSnow::__GetMapValue(i);
+            const coreFloat fPosY = CSnow::__GetMapValue(j);
 
             // 
             (*pfDistance) = (coreVector2(fPosX, fPosY) - vPosition).Length();
@@ -317,12 +317,12 @@ coreBool cSnow::TestCollision(const coreVector2 vPosition, const coreVector2 vDi
 
 // ****************************************************************
 // 
-coreBool cSnow::AnyData()const
+coreBool CSnow::AnyData()const
 {
     return std::memchr(m_piSnowData, 0xFFu, SNOW_SIZE * SNOW_SIZE);
 }
 
-coreBool cSnow::AllData()const
+coreBool CSnow::AllData()const
 {
     return !std::memchr(m_piSnowData, 0x00u, SNOW_SIZE * SNOW_SIZE);
 }
@@ -330,7 +330,7 @@ coreBool cSnow::AllData()const
 
 // ****************************************************************
 // reset with the resource manager
-void cSnow::__Reset(const coreResourceReset eInit)
+void CSnow::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_pSnowMap->Create(SNOW_SIZE, SNOW_SIZE, CORE_TEXTURE_SPEC_R8, CORE_TEXTURE_MODE_DEFAULT); m_bDirty = true;}
          else {m_pSnowMap->Unload();}
@@ -339,18 +339,18 @@ void cSnow::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // 
-coreFloat cSnow::__GetMapIndexFloat(const coreFloat fValue)
+coreFloat CSnow::__GetMapIndexFloat(const coreFloat fValue)
 {
     STATIC_ASSERT(FOREGROUND_AREA.x == FOREGROUND_AREA.y)
     return CLAMP((fValue + (FOREGROUND_AREA.x * 1.1f)) / (FOREGROUND_AREA.x * 2.2f), 0.0f, 1.0f - EPSILON) * I_TO_F(SNOW_SIZE);
 }
 
-coreUintW cSnow::__GetMapIndex(const coreFloat fValue)
+coreUintW CSnow::__GetMapIndex(const coreFloat fValue)
 {
-    return F_TO_UI(cSnow::__GetMapIndexFloat(fValue));
+    return F_TO_UI(CSnow::__GetMapIndexFloat(fValue));
 }
 
-coreFloat cSnow::__GetMapValue(const coreUintW iIndex)
+coreFloat CSnow::__GetMapValue(const coreUintW iIndex)
 {
     STATIC_ASSERT(FOREGROUND_AREA.x == FOREGROUND_AREA.y)
     return ((I_TO_F(iIndex) + 0.5f) / I_TO_F(SNOW_SIZE)) * (FOREGROUND_AREA.x * 2.2f) - (FOREGROUND_AREA.x * 1.1f);
@@ -359,7 +359,7 @@ coreFloat cSnow::__GetMapValue(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-coreVector2 cSnow::__SnapPosition(const coreVector2 vPosition)
+coreVector2 CSnow::__SnapPosition(const coreVector2 vPosition)
 {
     return (((((vPosition / (FOREGROUND_AREA * 1.1f)) * 0.5f + 0.5f) * I_TO_F(SNOW_SIZE)).Processed(ROUND) / I_TO_F(SNOW_SIZE)) * 2.0f - 1.0f) * (FOREGROUND_AREA * 1.1f);
 }

@@ -56,7 +56,7 @@
 
 // ****************************************************************
 // constructor
-cTigerBoss::cTigerBoss()noexcept
+CTigerBoss::CTigerBoss()noexcept
 : m_vBeamPos       (coreVector2(0.0f,0.0f))
 , m_fBeamTime      (0.0f)
 , m_Sting          (TIGER_STINGS)
@@ -203,7 +203,7 @@ cTigerBoss::cTigerBoss()noexcept
 
 // ****************************************************************
 // destructor
-cTigerBoss::~cTigerBoss()
+CTigerBoss::~CTigerBoss()
 {
     if(m_bSkipped) return;
 
@@ -219,7 +219,7 @@ cTigerBoss::~cTigerBoss()
 
 // ****************************************************************
 // 
-void cTigerBoss::__ResurrectOwn()
+void CTigerBoss::__ResurrectOwn()
 {
     // 
     g_pGame->GetCrashManager()->SetImpactCallback([this](void* pData)
@@ -241,9 +241,9 @@ void cTigerBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cTigerBoss::__KillOwn(const coreBool bAnimated)
+void CTigerBoss::__KillOwn(const coreBool bAnimated)
 {
-    cHarenaMission* pMission = d_cast<cHarenaMission*>(g_pGame->GetCurMission());
+    CHarenaMission* pMission = d_cast<CHarenaMission*>(g_pGame->GetCurMission());
 
     // 
     pMission->ResetCollPlayerBullet();
@@ -263,7 +263,7 @@ void cTigerBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTigerBoss::__RenderOwnBottom()
+void CTigerBoss::__RenderOwnBottom()
 {
     if(m_aBeam[0].IsEnabled(CORE_OBJECT_ENABLE_RENDER))
     {
@@ -278,7 +278,7 @@ void cTigerBoss::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cTigerBoss::__RenderOwnOver()
+void CTigerBoss::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -316,9 +316,9 @@ void cTigerBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cTigerBoss::__MoveOwn()
+void CTigerBoss::__MoveOwn()
 {
-    cHarenaMission* pMission = d_cast<cHarenaMission*>(g_pGame->GetCurMission());
+    CHarenaMission* pMission = d_cast<CHarenaMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
@@ -853,7 +853,7 @@ void cTigerBoss::__MoveOwn()
 
             constexpr coreFloat fLock = 0.75f - EPSILON;   // at a beep
 
-            cPlayer* pTarget = this->NearestPlayerDual(m_aiCounter[BEAM_SHOT] % 2);
+            CPlayer* pTarget = this->NearestPlayerDual(m_aiCounter[BEAM_SHOT] % 2);
 
             if(PHASE_TIME_BEFORE(fLock))
             {
@@ -915,7 +915,7 @@ void cTigerBoss::__MoveOwn()
         m_avVector[VEIL_VALUE].x = MIN1(m_avVector[VEIL_VALUE].x + 0.1f * TIME);
     }
 
-    cDesertBackground* pBackground = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground());
+    CDesertBackground* pBackground = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground());
     pBackground->SetVeilAlpha(BLENDS(m_avVector[VEIL_VALUE].x));
 
     if(m_iPhase >= 60u)
@@ -1028,7 +1028,7 @@ void cTigerBoss::__MoveOwn()
                 {
                     if(m_aiCounter[WEAPON_SHOT] % 4 == 2)
                     {
-                        const cPlayer* pPlayer = this->NearestPlayerDual((m_aiCounter[WEAPON_SHOT] / 4) % 2);
+                        const CPlayer* pPlayer = this->NearestPlayerDual((m_aiCounter[WEAPON_SHOT] / 4) % 2);
 
                         const coreVector2 vAim  = (pPlayer->GetPosition().xy() - g_pForeground->Project3D(this->GetPosition())).Normalized();
                         const coreVector2 vBase = g_pForeground->Project3D(m_aWeapon[0].GetPosition());
@@ -1040,7 +1040,7 @@ void cTigerBoss::__MoveOwn()
                             const coreVector2 vDir = MapStepRotated90X(vAim, i);
                             const coreVector2 vPos = vBase + vDir * 3.0f;
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cRocketBullet>(5, 1.0f, this, vPos, vDir)->SetTarget(pPlayer)->ChangeSize(1.5f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CRocketBullet>(5, 1.0f, this, vPos, vDir)->SetTarget(pPlayer)->ChangeSize(1.5f);
                         }
 
                         g_pSpecialEffects->PlaySound(coreVector3(vBase, 0.0f), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_12);
@@ -1141,7 +1141,7 @@ void cTigerBoss::__MoveOwn()
         m_AimRing.Move();
     }
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTriangleBullet>([](cTriangleBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTriangleBullet>([](CTriangleBullet* OUTPUT pBullet)
     {
         const coreInt32 iLimit = g_pGame->IsEasy() ? 3 : 2;
 
@@ -1166,7 +1166,7 @@ void cTigerBoss::__MoveOwn()
 
     const coreFloat fVelocity = (g_pGame->IsEasy() ? 3.0f : 2.0f) * TIME;
 
-    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cConeBullet>([&](cConeBullet* OUTPUT pBullet)
+    g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CConeBullet>([&](CConeBullet* OUTPUT pBullet)
     {
         const coreFloat fNewSpeed = pBullet->GetSpeed() - fVelocity;
 
@@ -1176,7 +1176,7 @@ void cTigerBoss::__MoveOwn()
 
     //const coreMatrix2 mBulletRota = coreMatrix3::Rotation(0.7f * TIME).m12();
 
-    //g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cFlipBullet>([&](cFlipBullet* OUTPUT pBullet)
+    //g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CFlipBullet>([&](CFlipBullet* OUTPUT pBullet)
     //{
     //    //pBullet->SetPosition(coreVector3(pBullet->GetPosition().xy() * mBulletRota, 0.0f));
     //    pBullet->SetFlyDir  (pBullet->GetFlyDir() * mBulletRota);
@@ -1244,7 +1244,7 @@ void cTigerBoss::__MoveOwn()
     m_Sting.MoveNormal();
 
     // 
-    g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         if(pPlayer->IsNormal())
         {
@@ -1277,18 +1277,18 @@ void cTigerBoss::__MoveOwn()
 
         // 
         m_avPushDir[0] = LERP(m_avPushDir[0], m_avPushDir[1], TIME * 3.0f);
-        d_cast<cDesertBackground*>(g_pEnvironment->GetBackground())->SetSandMove(m_avPushDir[0] * (1.0f + 3.0f * fPower));
+        d_cast<CDesertBackground*>(g_pEnvironment->GetBackground())->SetSandMove(m_avPushDir[0] * (1.0f + 3.0f * fPower));
 
         // 
         const coreVector2 vPlayerForce = vRealPushDir * (200.0f * fPower);
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->ApplyForceTimed(vPlayerForce);
         });
 
         // 
         const coreVector2 vBulletForce = vRealPushDir * (TIME * 16.0f * fPower);
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cMineBullet>([&](cMineBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CMineBullet>([&](CMineBullet* OUTPUT pBullet)
         {
             const coreVector2 vPos = pBullet->GetPosition().xy() + vBulletForce;
 
@@ -1397,18 +1397,18 @@ void cTigerBoss::__MoveOwn()
     pMission->PlayInsanity();
 
     // 
-    pMission->SetCollPlayerBullet([COLL_THIS](const cPlayer* pPlayer, const cBullet* pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+    pMission->SetCollPlayerBullet([COLL_THIS](const CPlayer* pPlayer, const IBullet* pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(!bFirstHit) return;
         if(!pPlayer->IsNormal()) return;
 
         switch(pBullet->GetID())
         {
-        case cConeBullet    ::ID: m_aiBulletHit[0] += 1u; break;
-        case cTriangleBullet::ID: m_aiBulletHit[1] += 1u; break;
-        case cFlipBullet    ::ID: m_aiBulletHit[2] += 1u; break;
-        case cWaveBullet    ::ID: m_aiBulletHit[3] += 1u; break;
-        case cRocketBullet  ::ID: m_aiBulletHit[4] += 1u; break;
+        case CConeBullet    ::ID: m_aiBulletHit[0] += 1u; break;
+        case CTriangleBullet::ID: m_aiBulletHit[1] += 1u; break;
+        case CFlipBullet    ::ID: m_aiBulletHit[2] += 1u; break;
+        case CWaveBullet    ::ID: m_aiBulletHit[3] += 1u; break;
+        case CRocketBullet  ::ID: m_aiBulletHit[4] += 1u; break;
         }
 
         if(std::all_of(m_aiBulletHit, m_aiBulletHit + TIGER_WEAPONS, [](const coreUint16 A) {return (A == 1u);}))
@@ -1430,7 +1430,7 @@ void cTigerBoss::__MoveOwn()
     
     
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         coreVector2 vNewPos = pYellowHelper->GetPosition().xy() + coreVector2(0.0f, 60.0f * TIME * m_avVector[HELPER_DATA].z);
@@ -1442,14 +1442,14 @@ void cTigerBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pOrangeHelper->GetLifeTime() >= (1.0f/0.75f)) this->_KillHelper(ELEMENT_ORANGE, false);
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pRedHelper->GetPosition().xy() + m_avVector[HELPER_DATA].xy() * (1.4f * BULLET_SPEED_FACTOR * TIME);
@@ -1463,7 +1463,7 @@ void cTigerBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pMagentaHelper->GetPosition().xy() + pMagentaHelper->GetPosition().xy().Normalized() * ((pMagentaHelper->GetLifeTime() * 20.0f + 10.0f) * TIME);
@@ -1477,7 +1477,7 @@ void cTigerBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pPurpleHelper->GetPosition().xy() + AlongCrossNormal(pPurpleHelper->GetPosition().xy()) * (MAX0(pPurpleHelper->GetLifeTime() - 1.0f) * 1.5f * TIME);
@@ -1491,21 +1491,21 @@ void cTigerBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         // handled in mission code
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pCyanHelper->GetLifeTime() >= 2.0f) this->_KillHelper(ELEMENT_CYAN, true);
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pGreenHelper->GetPosition().xy() + coreVector2(1.0f,0.0f) * (50.0f * TIME);
@@ -1522,7 +1522,7 @@ void cTigerBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cTigerBoss::__EnableBeam(const coreVector2 vPosition)
+void CTigerBoss::__EnableBeam(const coreVector2 vPosition)
 {
     // 
     WARN_IF(m_aBeam[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableBeam(false);
@@ -1562,7 +1562,7 @@ void cTigerBoss::__EnableBeam(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-void cTigerBoss::__DisableBeam(const coreBool bAnimated)
+void CTigerBoss::__DisableBeam(const coreBool bAnimated)
 {
     // 
     if(!m_aBeam[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -1583,7 +1583,7 @@ void cTigerBoss::__DisableBeam(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTigerBoss::__EnableAim(const coreUintW iIndex)
+void CTigerBoss::__EnableAim(const coreUintW iIndex)
 {
     ASSERT(iIndex < TIGER_AIMS)
     coreObject3D& oAim = m_aAim[iIndex];
@@ -1605,7 +1605,7 @@ void cTigerBoss::__EnableAim(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cTigerBoss::__DisableAim(const coreUintW iIndex, const coreBool bAnimated)
+void CTigerBoss::__DisableAim(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TIGER_AIMS)
     coreObject3D& oAim = m_aAim[iIndex];
@@ -1625,7 +1625,7 @@ void cTigerBoss::__DisableAim(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTigerBoss::__EnableStings(const coreUintW iIndex)
+void CTigerBoss::__EnableStings(const coreUintW iIndex)
 {
     ASSERT(iIndex < TIGER_SIDES)
 
@@ -1641,7 +1641,7 @@ void cTigerBoss::__EnableStings(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cTigerBoss::__DisableStings(const coreUintW iIndex, const coreBool bAnimated)
+void CTigerBoss::__DisableStings(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TIGER_SIDES)
 
@@ -1665,12 +1665,12 @@ void cTigerBoss::__DisableStings(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cTigerBoss::__EnableWind(const coreVector2 vDir)
+void CTigerBoss::__EnableWind(const coreVector2 vDir)
 {
     ASSERT(vDir.IsNormalized())
 
     // 
-    m_avPushDir[0] = d_cast<cDesertBackground*>(g_pEnvironment->GetBackground())->GetSandMove().Normalized();
+    m_avPushDir[0] = d_cast<CDesertBackground*>(g_pEnvironment->GetBackground())->GetSandMove().Normalized();
     m_avPushDir[1] = vDir;
     m_bPushState   = true;
 }
@@ -1678,7 +1678,7 @@ void cTigerBoss::__EnableWind(const coreVector2 vDir)
 
 // ****************************************************************
 // 
-void cTigerBoss::__DisableWind()
+void CTigerBoss::__DisableWind()
 {
     // 
     m_bPushState = false;
@@ -1687,7 +1687,7 @@ void cTigerBoss::__DisableWind()
 
 // ****************************************************************
 // 
-void cTigerBoss::__SwitchWeapon(const coreUintW iType)
+void CTigerBoss::__SwitchWeapon(const coreUintW iType)
 {
     ASSERT(iType < TIGER_WEAPONS)
 
@@ -1743,7 +1743,7 @@ void cTigerBoss::__SwitchWeapon(const coreUintW iType)
 
 // ****************************************************************
 // 
-void cTigerBoss::__ShootWeapon()
+void CTigerBoss::__ShootWeapon()
 {
     if((m_iWeaponType != 1u) || ((m_aiCounter[WEAPON_SHOT] - 1) % 4 >= 2))
     {
@@ -1759,7 +1759,7 @@ void cTigerBoss::__ShootWeapon()
             {
                 const coreVector2 vDir = MapToAxis(coreVector2::Direction(I_TO_F(i) * (2.0f*PI) / 72.0f), vBase);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 2.0f, this, vHit, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 2.0f, this, vHit, vDir)->ChangeSize(1.6f);
             }
 
             g_pSpecialEffects->PlaySound(coreVector3(vHit, 0.0f), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_01);
@@ -1775,8 +1775,8 @@ void cTigerBoss::__ShootWeapon()
                 const coreVector2 vPos1 = vHit + vDir.Rotated90() * (I_TO_F(i) * 2.2f);
                 const coreVector2 vPos2 = vHit - vDir.Rotated90() * (I_TO_F(i) * 2.2f);
 
-                      g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f - I_TO_F(i) * 0.035f, this, vPos1, vDir)->ChangeSize(1.5f);
-                if(i) g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f - I_TO_F(i) * 0.035f, this, vPos2, vDir)->ChangeSize(1.5f);
+                      g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f - I_TO_F(i) * 0.035f, this, vPos1, vDir)->ChangeSize(1.5f);
+                if(i) g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f - I_TO_F(i) * 0.035f, this, vPos2, vDir)->ChangeSize(1.5f);
             }
 
             g_pSpecialEffects->PlaySound(coreVector3(vHit, 0.0f), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_07);
@@ -1791,7 +1791,7 @@ void cTigerBoss::__ShootWeapon()
             {
                 const coreVector2 vPos = vHit - vDir * (I_TO_F(i) * 3.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
 
             g_pSpecialEffects->PlaySound(coreVector3(vHit, 0.0f), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_05);
@@ -1813,8 +1813,8 @@ void cTigerBoss::__ShootWeapon()
                 const coreVector2 vDir   = coreVector2::Direction(DEG_TO_RAD((I_TO_F(i) - 3.0f) * 2.4f));
                 const coreFloat   fSpeed = LERP(0.7f, 1.0f, I_TO_F(i % 15u) * 0.065f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, fSpeed, this, vHit,  vDir)->ChangeSize(1.5f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, fSpeed, this, vHit, -vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, fSpeed, this, vHit,  vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, fSpeed, this, vHit, -vDir)->ChangeSize(1.5f);
             }
 
             g_pSpecialEffects->PlaySound(coreVector3(vHit, 0.0f), 1.2f, 0.9f, SOUND_ENEMY_EXPLOSION_09);
@@ -1843,7 +1843,7 @@ void cTigerBoss::__ShootWeapon()
 
 // ****************************************************************
 // 
-void cTigerBoss::__CauseBeamDamage(cPlayer* OUTPUT pTarget)
+void CTigerBoss::__CauseBeamDamage(CPlayer* OUTPUT pTarget)
 {
     if(HAS_FLAG(g_pGame->GetStatus(), GAME_STATUS_DEFEATED)) return;
 
@@ -1856,7 +1856,7 @@ void cTigerBoss::__CauseBeamDamage(cPlayer* OUTPUT pTarget)
         g_pSpecialEffects->PlaySound(this->GetPosition(), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_09);
     }
 
-    g_pGame->ForEachPlayer([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         if(pPlayer->IsNormal())
         {
@@ -1872,7 +1872,7 @@ void cTigerBoss::__CauseBeamDamage(cPlayer* OUTPUT pTarget)
 
 // ****************************************************************
 // 
-void cTigerBoss::__CreateTrail(const coreUintW iIndex, const coreVector3 vIntersect)
+void CTigerBoss::__CreateTrail(const coreUintW iIndex, const coreVector3 vIntersect)
 {
     ASSERT(iIndex < LEVIATHAN_RAYS)
 
@@ -1944,7 +1944,7 @@ void cTigerBoss::__CreateTrail(const coreUintW iIndex, const coreVector3 vInters
 
 // ****************************************************************
 // 
-void cTigerBoss::__CreateOverdrive(const coreVector3 vIntersect)
+void CTigerBoss::__CreateOverdrive(const coreVector3 vIntersect)
 {
     // 
     constexpr coreFloat fMin = 2.5f;

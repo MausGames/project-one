@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cGeluMission::cGeluMission()noexcept
+CGeluMission::CGeluMission()noexcept
 : m_Fang           (GELU_FANGS)
 , m_iFangActive    (0u)
 , m_Way            (GELU_WAYS)
@@ -53,7 +53,7 @@ cGeluMission::cGeluMission()noexcept
         for(coreUintW i = 0u; i < GELU_FANGS_RAWS; ++i)
         {
             // load object resources
-            cLodObject* pFang = &m_aFangRaw[i];
+            CLodObject* pFang = &m_aFangRaw[i];
             pFang->DefineModelHigh("object_fang.md3");
             pFang->DefineModelLow ("object_fang.md3");
             pFang->DefineVolume   ("object_fang_volume.md3");
@@ -245,7 +245,7 @@ cGeluMission::cGeluMission()noexcept
 
 // ****************************************************************
 // destructor
-cGeluMission::~cGeluMission()
+CGeluMission::~CGeluMission()
 {
     // 
     g_pGlow->UnbindList(&m_Way);
@@ -271,10 +271,10 @@ cGeluMission::~cGeluMission()
 
 // ****************************************************************
 // 
-void cGeluMission::EnableFang(const coreUintW iIndex)
+void CGeluMission::EnableFang(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_FANGS)
-    cLodObject& oFang = m_aFangRaw[iIndex];
+    CLodObject& oFang = m_aFangRaw[iIndex];
 
     // 
     WARN_IF(oFang.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableFang(iIndex, false);
@@ -296,10 +296,10 @@ void cGeluMission::EnableFang(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableFang(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableFang(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_FANGS)
-    cLodObject& oFang = m_aFangRaw[iIndex];
+    CLodObject& oFang = m_aFangRaw[iIndex];
 
     // 
     if(!oFang.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -321,7 +321,7 @@ void cGeluMission::DisableFang(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableWay(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
+void CGeluMission::EnableWay(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     ASSERT(iIndex < GELU_WAYS)
     coreObject3D* pWay   = (*m_Way     .List())[iIndex];
@@ -354,7 +354,7 @@ void cGeluMission::EnableWay(const coreUintW iIndex, const coreVector2 vPosition
 
 // ****************************************************************
 // 
-void cGeluMission::DisableWay(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableWay(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_WAYS)
     coreObject3D* pWay   = (*m_Way     .List())[iIndex];
@@ -367,7 +367,7 @@ void cGeluMission::DisableWay(const coreUintW iIndex, const coreBool bAnimated)
     REMOVE_BIT(m_iWayActive, iIndex)
     if(!m_iWayActive)
     {
-        g_pGame->ForEachPlayer([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->RemoveStatus(PLAYER_STATUS_NO_INPUT_TURN);
         });
@@ -384,7 +384,7 @@ void cGeluMission::DisableWay(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableOrb(const coreUintW iIndex)
+void CGeluMission::EnableOrb(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_ORBS)
     coreObject3D& oOrb = m_aOrbRaw[iIndex];
@@ -402,7 +402,7 @@ void cGeluMission::EnableOrb(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableOrb(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableOrb(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_ORBS)
     coreObject3D& oOrb = m_aOrbRaw[iIndex];
@@ -433,7 +433,7 @@ void cGeluMission::DisableOrb(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableLine(const coreUintW iIndex)
+void CGeluMission::EnableLine(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_LINES)
     coreObject3D& oLine = m_aLineRaw[iIndex];
@@ -452,7 +452,7 @@ void cGeluMission::EnableLine(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableLine(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableLine(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_LINES)
     coreObject3D& oLine = m_aLineRaw[iIndex];
@@ -476,7 +476,7 @@ void cGeluMission::DisableLine(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableCoin(const coreUintW iIndex)
+void CGeluMission::EnableCoin(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_COINS)
     coreObject3D* pCoin = (*m_Coin    .List())[iIndex];
@@ -493,7 +493,7 @@ void cGeluMission::EnableCoin(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableCoin(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableCoin(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_COINS)
     coreObject3D* pCoin = (*m_Coin    .List())[iIndex];
@@ -513,7 +513,7 @@ void cGeluMission::DisableCoin(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableGap(const coreUintW iIndex)
+void CGeluMission::EnableGap(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_GAPS)
     coreObject3D& oGap = m_aGapRaw[iIndex];
@@ -536,7 +536,7 @@ void cGeluMission::EnableGap(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableGap(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableGap(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_GAPS)
     coreObject3D& oGap = m_aGapRaw[iIndex];
@@ -554,7 +554,7 @@ void cGeluMission::DisableGap(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::EnableShine(const coreUintW iIndex)
+void CGeluMission::EnableShine(const coreUintW iIndex)
 {
     ASSERT(iIndex < GELU_SHINES)
     coreObject3D& oShine = m_aShineRaw[iIndex];
@@ -578,7 +578,7 @@ void cGeluMission::EnableShine(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cGeluMission::DisableShine(const coreUintW iIndex, const coreBool bAnimated)
+void CGeluMission::DisableShine(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < GELU_SHINES)
     coreObject3D& oShine = m_aShineRaw[iIndex];
@@ -596,7 +596,7 @@ void cGeluMission::DisableShine(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cGeluMission::EnableSurfer()
+void CGeluMission::EnableSurfer()
 {
     WARN_IF(m_SurferWave.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableSurfer(false);
 
@@ -611,7 +611,7 @@ void cGeluMission::EnableSurfer()
 
 // ****************************************************************
 // 
-void cGeluMission::DisableSurfer(const coreBool bAnimated)
+void CGeluMission::DisableSurfer(const coreBool bAnimated)
 {
     if(!m_SurferWave.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -626,7 +626,7 @@ void cGeluMission::DisableSurfer(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cGeluMission::__RenderOwnBottom()
+void CGeluMission::__RenderOwnBottom()
 {
     DEPTH_PUSH
 
@@ -655,7 +655,7 @@ void cGeluMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cGeluMission::__RenderOwnUnder()
+void CGeluMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -671,7 +671,7 @@ void cGeluMission::__RenderOwnUnder()
     g_pOutline->GetStyle(OUTLINE_STYLE_FLAT_FULL)->ApplyList(&m_Coin);
 
     // 
-    if(m_Fang.GetNumEnabled()) cLodObject::RenderHighList(&m_Fang);
+    if(m_Fang.GetNumEnabled()) CLodObject::RenderHighList(&m_Fang);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->ApplyList(&m_Fang);
 
     // 
@@ -691,10 +691,10 @@ void cGeluMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cGeluMission::__MoveOwnAlways()
+void CGeluMission::__MoveOwnAlways()
 {
     // 
-    g_pGame->ForEachPlayerAll([this](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([this](const CPlayer* pPlayer, const coreUintW i)
     {
         if(!pPlayer->GetInput()->vMove.IsNull())
         {
@@ -710,7 +710,7 @@ void cGeluMission::__MoveOwnAlways()
 
 // ****************************************************************
 // 
-void cGeluMission::__MoveOwnAfter()
+void CGeluMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -721,7 +721,7 @@ void cGeluMission::__MoveOwnAfter()
     // 
     for(coreUintW i = 0u; i < GELU_FANGS; ++i)
     {
-        const cLodObject& oFang = m_aFangRaw[i];
+        const CLodObject& oFang = m_aFangRaw[i];
         if(!oFang.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
@@ -730,7 +730,7 @@ void cGeluMission::__MoveOwnAfter()
         // 
         if(oFang.GetAlpha() && g_pForeground->IsVisibleObject(&oFang))
         {
-            const auto nBulletFangCollFunc = [&](cBullet* OUTPUT pBullet)
+            const auto nBulletFangCollFunc = [&](IBullet* OUTPUT pBullet)
             {
                 const coreVector2 vDiff = pBullet->GetPosition().xy() - oFang.GetPosition().xy();
 
@@ -741,7 +741,7 @@ void cGeluMission::__MoveOwnAfter()
                     if(m_iStageSub == 19u)   // TODO 1: HACK!!! this code-block should definitely be in the actual stage
                     {
                         this->DisableFang(i, true);
-                        this->AddExtraScore(d_cast<cPlayer*>(pBullet->GetOwner()), 40u, oFang.GetPosition());
+                        this->AddExtraScore(d_cast<CPlayer*>(pBullet->GetOwner()), 40u, oFang.GetPosition());
 
                         g_pSpecialEffects->PlaySound(oFang.GetPosition(), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_01);
                         g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
@@ -763,7 +763,7 @@ void cGeluMission::__MoveOwnAfter()
 
     // 
     coreBool bSameBase = true;
-    g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
     {
         if(!SameDirection(vBaseDir, pPlayer->GetDirection().xy()))
             bSameBase = false;
@@ -825,7 +825,7 @@ void cGeluMission::__MoveOwnAfter()
             {
                 ADD_BIT(m_iWayVisible, i)
 
-                const auto nBulletWayCollFunc = [&](cBullet* OUTPUT pBullet)
+                const auto nBulletWayCollFunc = [&](IBullet* OUTPUT pBullet)
                 {
                     const coreVector2 vDiff = pBullet->GetPosition().xy() - pWay->GetPosition().xy();
 
@@ -833,7 +833,7 @@ void cGeluMission::__MoveOwnAfter()
                         pBullet->Deactivate(true);   // TODO 1: add correct impact parameter
                 };
                 g_pGame->GetBulletManagerPlayer()->ForEachBullet                 (nBulletWayCollFunc);
-                g_pGame->GetBulletManagerEnemy ()->ForEachBulletTyped<cOrbBullet>(nBulletWayCollFunc);
+                g_pGame->GetBulletManagerEnemy ()->ForEachBulletTyped<COrbBullet>(nBulletWayCollFunc);
             }
         }
     }
@@ -849,7 +849,7 @@ void cGeluMission::__MoveOwnAfter()
         m_iWayGhost = 0u;
 
         // 
-        g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
         {
             if(!pPlayer->IsRolling())
             {
@@ -1059,7 +1059,7 @@ void cGeluMission::__MoveOwnAfter()
 
 // ****************************************************************
 // 
-void cGeluMission::__UpdateCollisionFang()
+void CGeluMission::__UpdateCollisionFang()
 {
     if(!m_iFangActive) return;
 
@@ -1070,13 +1070,13 @@ void cGeluMission::__UpdateCollisionFang()
     // 
     for(coreUintW i = 0u; i < GELU_FANGS; ++i)
     {
-        cLodObject& oFang = m_aFangRaw[i];
+        CLodObject& oFang = m_aFangRaw[i];
         if(!oFang.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         oFang.SetPosition(coreVector3(oFang.GetPosition().xy(), -0.1f));   // make sure player can be inside pyramid geometry
     }
 
-    g_pGame->ForEachPlayer([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         coreVector2 vNewPos = pPlayer->GetPosition().xy();
 
@@ -1088,7 +1088,7 @@ void cGeluMission::__UpdateCollisionFang()
 
         for(coreUintW j = 0u; j < GELU_FANGS; ++j)
         {
-            const cLodObject& oFang = m_aFangRaw[j];
+            const CLodObject& oFang = m_aFangRaw[j];
             if(!oFang.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
             const coreVector2 vFangPos = oFang.GetPosition().xy();
@@ -1131,7 +1131,7 @@ void cGeluMission::__UpdateCollisionFang()
         coreBool bCrush     = false;
         for(coreUintW j = 0u; j < GELU_FANGS; ++j)
         {
-            const cLodObject& oFang = m_aFangRaw[j];
+            const CLodObject& oFang = m_aFangRaw[j];
             if(!oFang.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
             if(InBetween(pPlayer->GetPosition().xy(), oFang.GetPosition().xy() - vFangRange, oFang.GetPosition().xy() + vFangRange))
@@ -1217,7 +1217,7 @@ void cGeluMission::__UpdateCollisionFang()
 
 // ****************************************************************
 // 
-void cGeluMission::__UpdateCollisionWay()
+void CGeluMission::__UpdateCollisionWay()
 {
     if(!m_iWayActive) return;
 
@@ -1225,7 +1225,7 @@ void cGeluMission::__UpdateCollisionWay()
     m_iTouchStateOld = m_iTouchState;
     m_iTouchState    = 0u;
 
-    g_pGame->ForEachPlayer([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         coreVector2 vNewPos = pPlayer->GetPosition().xy();
 

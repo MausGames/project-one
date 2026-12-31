@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cReplay::cReplay()noexcept
+CReplay::CReplay()noexcept
 : m_Header       {}
 , m_aSnapshot    {}
 , m_aChange      {}
@@ -26,15 +26,15 @@ cReplay::cReplay()noexcept
 , m_eStatus      (SAVE_STATUS_OK)
 {
     // 
-    m_aSnapshot.reserve(0xFFFu / sizeof(sSnapshot));
-    m_aChange  .reserve(0xFFu  / sizeof(sChange));
-    for(coreUintW i = 0u; i < REPLAY_PLAYERS; ++i) m_aaPacket[i].reserve(0xFFFFu / sizeof(sPacket));
+    m_aSnapshot.reserve(0xFFFu / sizeof(SSnapshot));
+    m_aChange  .reserve(0xFFu  / sizeof(SChange));
+    for(coreUintW i = 0u; i < REPLAY_PLAYERS; ++i) m_aaPacket[i].reserve(0xFFFFu / sizeof(SPacket));
 }
 
 
 // ****************************************************************
 // 
-void cReplay::CreateGame()
+void CReplay::CreateGame()
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
     ASSERT(!STATIC_ISVALID(g_pGame) && this->__CanStartPlayback())
@@ -46,7 +46,7 @@ void cReplay::CreateGame()
     g_bOverdrawMode = HAS_BIT(m_Header.iStatus, REPLAY_STATUS_CHEAT_OVERDRAW);
 
     // 
-    sGameOptions oOptions = {};
+    SGameOptions oOptions = {};
     oOptions.iKind        = m_Header.iOptionKind;
     oOptions.iType        = m_Header.iOptionType;
     oOptions.iMode        = m_Header.iOptionMode;
@@ -66,7 +66,7 @@ void cReplay::CreateGame()
 
 // ****************************************************************
 // 
-void cReplay::RecreateGame()
+void CReplay::RecreateGame()
 {
     // 
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -79,7 +79,7 @@ void cReplay::RecreateGame()
 
 // ****************************************************************
 // 
-void cReplay::StartRecording()
+void CReplay::StartRecording()
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
     ASSERT(STATIC_ISVALID(g_pGame) && this->__CanStartRecording())
@@ -192,7 +192,7 @@ void cReplay::StartRecording()
 
 // ****************************************************************
 // 
-void cReplay::StartPlayback()
+void CReplay::StartPlayback()
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
     ASSERT(STATIC_ISVALID(g_pGame) && this->__CanStartPlayback())
@@ -232,7 +232,7 @@ void cReplay::StartPlayback()
 
 // ****************************************************************
 // 
-void cReplay::EndRecording()
+void CReplay::EndRecording()
 {
     ASSERT(m_eMode == REPLAY_MODE_RECORDING)
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -254,7 +254,7 @@ void cReplay::EndRecording()
     // 
     for(coreUintW k = 0u, ke = m_Header.iNumPlayers; k < ke; ++k)
     {
-        const cScoreTable* pTable = g_pGame->GetPlayer(k)->GetScoreTable();
+        const CScoreTable* pTable = g_pGame->GetPlayer(k)->GetScoreTable();
 
         m_Header.aiScoreTotal[k] = pTable->GetScoreTotal();
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) m_Header.aaiScoreMission[k][j] = pTable->GetScoreMission(j);
@@ -263,7 +263,7 @@ void cReplay::EndRecording()
 
     // 
     {
-        const cTimeTable* pTable = g_pGame->GetTimeTable();
+        const CTimeTable* pTable = g_pGame->GetTimeTable();
 
         m_Header.iTimeTotal = TABLE_TIME_TO_UINT(pTable->GetTimeTotal());
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) m_Header.aiTimeMission[j] = TABLE_TIME_TO_UINT(pTable->GetTimeMission(j));
@@ -273,14 +273,14 @@ void cReplay::EndRecording()
     // 
     for(coreUintW k = 0u, ke = m_Header.iNumPlayers; k < ke; ++k)
     {
-        const cScoreTable* pTable = g_pGame->GetPlayer(k)->GetScoreTable();
+        const CScoreTable* pTable = g_pGame->GetPlayer(k)->GetScoreTable();
 
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) for(coreUintW i = 0u, ie = m_Header.iNumSegments; i < ie; ++i) m_Header.aaaiMaxSeriesSegment[k][j][i] = pTable->GetMaxSeriesSegment(j, i);
     }
 
     // 
     {
-        const cTimeTable* pTable = g_pGame->GetTimeTable();
+        const CTimeTable* pTable = g_pGame->GetTimeTable();
 
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) m_Header.aiShiftGoodMission[j] = pTable->GetShiftGoodMission(j);
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) for(coreUintW i = 0u, ie = m_Header.iNumSegments; i < ie; ++i) m_Header.aaiShiftGoodSegment[j][i] = pTable->GetShiftGoodSegment(j, i);
@@ -291,7 +291,7 @@ void cReplay::EndRecording()
     // 
     for(coreUintW l = 0u, le = m_Header.iNumPlayers; l < le; ++l)
     {
-        const cScoreTable* pTable = g_pGame->GetPlayer(l)->GetScoreTable();
+        const CScoreTable* pTable = g_pGame->GetPlayer(l)->GetScoreTable();
 
         for(coreUintW k = 0u, ke = m_Header.iNumRuns; k < ke; ++k)
         {
@@ -306,7 +306,7 @@ void cReplay::EndRecording()
     // 
     for(coreUintW k = 0u, ke = m_Header.iNumPlayers; k < ke; ++k)
     {
-        const cDataTable* pTable = g_pGame->GetPlayer(k)->GetDataTable();
+        const CDataTable* pTable = g_pGame->GetPlayer(k)->GetDataTable();
 
         m_Header.aiDataDamageGiven   [k] = pTable->GetCounterTotal().iDamageGiven;
         m_Header.aiDataDamageTaken   [k] = pTable->GetCounterTotal().iDamageTaken;
@@ -321,7 +321,7 @@ void cReplay::EndRecording()
 
     // 
     {
-        const cDataTable* pTable = g_pGame->GetPlayer(0u)->GetDataTable();
+        const CDataTable* pTable = g_pGame->GetPlayer(0u)->GetDataTable();
 
         m_Header.iMedalArcade = pTable->GetMedalArcade();
         for(coreUintW j = 0u, je = m_Header.iNumMissions; j < je; ++j) m_Header.aiMedalMission[j] = pTable->GetMedalMission(j);
@@ -340,7 +340,7 @@ void cReplay::EndRecording()
 
 // ****************************************************************
 // 
-void cReplay::EndPlayback()
+void CReplay::EndPlayback()
 {
     ASSERT(m_eMode == REPLAY_MODE_PLAYBACK)
     ASSERT(STATIC_ISVALID(g_pGame))
@@ -357,7 +357,7 @@ void cReplay::EndPlayback()
 
 // ****************************************************************
 // 
-void cReplay::Cancel()
+void CReplay::Cancel()
 {
     // 
     if(m_eMode == REPLAY_MODE_RECORDING)
@@ -376,14 +376,14 @@ void cReplay::Cancel()
 
 // ****************************************************************
 // 
-void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
+void CReplay::ApplySnapshot(const coreUint16 iIdentifier)
 {
     if(!STATIC_ISVALID(g_pGame)) return;
 
     if(m_eMode == REPLAY_MODE_RECORDING)
     {
         // 
-        sSnapshot oSnapshot = {};
+        SSnapshot oSnapshot = {};
         oSnapshot.iFrame      = m_iCurFrame;
         oSnapshot.iIdentifier = iIdentifier;
 
@@ -397,7 +397,7 @@ void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
         // 
         for(coreUintW i = 0u; i < REPLAY_PLAYERS; ++i)
         {
-            const sGameInput* pInput = g_pGame->GetPlayer(i)->GetInput();
+            const SGameInput* pInput = g_pGame->GetPlayer(i)->GetInput();
 
             oSnapshot.aiActionPress  [i] = pInput->iActionPress;
             oSnapshot.aiActionRelease[i] = pInput->iActionRelease;
@@ -407,7 +407,7 @@ void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
         // 
         for(coreUintW i = 0u; i < REPLAY_PLAYERS; ++i)
         {
-            const cPlayer* pPlayer = g_pGame->GetPlayer(i);
+            const CPlayer* pPlayer = g_pGame->GetPlayer(i);
 
             oSnapshot.avPlayerPos [i] = pPlayer->GetPosition ().xy();
             oSnapshot.avPlayerDir [i] = pPlayer->GetDirection().xy();
@@ -436,7 +436,7 @@ void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
                 if(!bFound) return;
             }
 
-            const sSnapshot oSnapshot = m_aSnapshot[m_iCurSnapshot];
+            const SSnapshot oSnapshot = m_aSnapshot[m_iCurSnapshot];
 
             // 
             m_iCurFrame = oSnapshot.iFrame;
@@ -459,7 +459,7 @@ void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
             // 
             for(coreUintW i = 0u; i < REPLAY_PLAYERS; ++i)
             {
-                cPlayer* pPlayer = g_pGame->GetPlayer(i);
+                CPlayer* pPlayer = g_pGame->GetPlayer(i);
 
                 pPlayer->SetPosition (coreVector3(oSnapshot.avPlayerPos[i], pPlayer->GetPosition ().z));
                 pPlayer->SetDirection(coreVector3(oSnapshot.avPlayerDir[i], pPlayer->GetDirection().z));
@@ -474,7 +474,7 @@ void cReplay::ApplySnapshot(const coreUint16 iIdentifier)
 
 // ****************************************************************
 // 
-void cReplay::ProcessEnvMission()
+void CReplay::ProcessEnvMission()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -488,7 +488,7 @@ void cReplay::ProcessEnvMission()
 
         if(m_eMode == REPLAY_MODE_RECORDING)
         {
-            const cOutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
+            const COutdoor* pOutdoor = g_pEnvironment->GetBackground()->GetOutdoor();
 
             // 
             m_Header.aiEnvSeed            [iMissionIndex] = pOutdoor ? pOutdoor->GetSeed() : 0u;
@@ -505,7 +505,7 @@ void cReplay::ProcessEnvMission()
 
 // ****************************************************************
 // 
-void cReplay::ProcessEnvSegment()
+void CReplay::ProcessEnvSegment()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -530,7 +530,7 @@ void cReplay::ProcessEnvSegment()
 
 // ****************************************************************
 // 
-void cReplay::Update()
+void CReplay::Update()
 {
 #if defined(_CORE_DEBUG_)
     if(!TIME) return;
@@ -547,13 +547,13 @@ void cReplay::Update()
         const auto nNewPacketFunc = [this](const coreUintW iIndex, const coreUint8 iType, const coreUint8 iValue)
         {
             // 
-            sPacketRaw oPacketRaw = {};
+            SPacketRaw oPacketRaw = {};
             oPacketRaw.iFrame = m_iCurFrame & BITLINE(REPLAY_BITS_FRAME);
             oPacketRaw.iType  = iType;
             oPacketRaw.iValue = iValue;
 
             // 
-            const sPacket oNewPacket = cReplay::__Pack(oPacketRaw);
+            const SPacket oNewPacket = CReplay::__Pack(oPacketRaw);
 
             // 
             m_aaPacket[iIndex].push_back(oNewPacket);
@@ -561,8 +561,8 @@ void cReplay::Update()
 
         for(coreUintW i = 0u, ie = m_Header.iNumPlayers; i < ie; ++i)
         {
-            const sGameInput* pNewInput = g_pGame->GetPlayer(i)->GetInput();
-            const sGameInput* pOldInput = &m_aInput[i];
+            const SGameInput* pNewInput = g_pGame->GetPlayer(i)->GetInput();
+            const SGameInput* pOldInput = &m_aInput[i];
 
             // 
             if(pNewInput->iMoveStep != m_aInput[i].iMoveStep)
@@ -616,7 +616,7 @@ void cReplay::Update()
                 (*piOldValue) = iNewValue;
 
                 // 
-                sChange oChange = {};
+                SChange oChange = {};
                 oChange.iFrame = m_iCurFrame;
                 oChange.iType  = iType;
                 oChange.iValue = iNewValue;
@@ -645,7 +645,7 @@ void cReplay::Update()
     {
         for(coreUintW i = 0u, ie = m_Header.iNumPlayers; i < ie; ++i)
         {
-            sGameInput& oCurInput = m_aInput[i];
+            SGameInput& oCurInput = m_aInput[i];
 
             // 
             oCurInput.iActionPress   = 0u;
@@ -653,7 +653,7 @@ void cReplay::Update()
 
             for(coreUintW j = m_aiCurPacket[i], je = m_aaPacket[i].size(); j < je; ++j)   // multiple package on the same frame
             {
-                const sPacketRaw oPacketRaw = cReplay::__Unpack(m_aaPacket[i][j]);
+                const SPacketRaw oPacketRaw = CReplay::__Unpack(m_aaPacket[i][j]);
                 if(oPacketRaw.iFrame == (m_iCurFrame & BITLINE(REPLAY_BITS_FRAME)))
                 {
                     // 
@@ -713,7 +713,7 @@ void cReplay::Update()
             {
                 if(HAS_BIT(oCurInput.iActionPress, PLAYER_ACTION_CHANGE_SPEED))
                 {
-                    const sGameInput oCopy = oCurInput;
+                    const SGameInput oCopy = oCurInput;
 
                     SET_BIT(oCurInput.iActionHold, PLAYER_ACTION_SHOOT_0,    (HAS_BIT(oCopy.iActionHold, PLAYER_ACTION_RAPID_FIRE) || HAS_BIT(oCopy.iActionPress, PLAYER_ACTION_SHOOT_0))    && !HAS_BIT(oCopy.iActionRelease, PLAYER_ACTION_SHOOT_0))
                     SET_BIT(oCurInput.iActionHold, PLAYER_ACTION_RAPID_FIRE, (HAS_BIT(oCopy.iActionHold, PLAYER_ACTION_SHOOT_0)    || HAS_BIT(oCopy.iActionPress, PLAYER_ACTION_RAPID_FIRE)) && !HAS_BIT(oCopy.iActionRelease, PLAYER_ACTION_RAPID_FIRE))
@@ -732,7 +732,7 @@ void cReplay::Update()
 
         for(coreUintW j = m_iCurChange, je = m_aChange.size(); j < je; ++j)   // multiple package on the same frame
         {
-            const sChange oChange = m_aChange[j];
+            const SChange oChange = m_aChange[j];
             if(oChange.iFrame == m_iCurFrame)
             {
                 // 
@@ -773,7 +773,7 @@ void cReplay::Update()
 
 // ****************************************************************
 // 
-coreBool cReplay::LoadFile(const coreChar* pcPath, const coreBool bOnlyHeader)
+coreBool CReplay::LoadFile(const coreChar* pcPath, const coreBool bOnlyHeader)
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
 
@@ -801,23 +801,23 @@ coreBool cReplay::LoadFile(const coreChar* pcPath, const coreBool bOnlyHeader)
     pHeaderFile->LoadData(true);
 
     // 
-    coreUint32 iHeaderSize = sizeof(sHeader);
+    coreUint32 iHeaderSize = sizeof(SHeader);
     if(coreData::Decompress(pHeaderFile->GetData(), pHeaderFile->GetSize(), r_cast<coreByte*>(&m_Header), &iHeaderSize) != CORE_OK)
     {
-        std::memcpy(&m_Header, pHeaderFile->GetData(), MIN(pHeaderFile->GetSize(), sizeof(sHeader)));
+        std::memcpy(&m_Header, pHeaderFile->GetData(), MIN(pHeaderFile->GetSize(), sizeof(SHeader)));
     }
 
     // 
     WARN_IF((m_Header.iMagic    != REPLAY_FILE_MAGIC)   ||
             (m_Header.iVersion  >  REPLAY_FILE_VERSION) ||
-            (m_Header.iChecksum != cReplay::__GenerateChecksum(m_Header)))
+            (m_Header.iChecksum != CReplay::__GenerateChecksum(m_Header)))
     {
         Core::Log->Warning("Replay (%s) is not a valid replay-file!", pcPath);
         return false;
     }
 
     // 
-    cReplay::__CheckHeader(&m_Header);
+    CReplay::__CheckHeader(&m_Header);
 
     if(!bOnlyHeader)
     {
@@ -840,7 +840,7 @@ coreBool cReplay::LoadFile(const coreChar* pcPath, const coreBool bOnlyHeader)
 
 // ****************************************************************
 // 
-coreBool cReplay::SaveFile(const coreUint8 iSlot)
+coreBool CReplay::SaveFile(const coreUint8 iSlot)
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
 
@@ -857,14 +857,14 @@ coreBool cReplay::SaveFile(const coreUint8 iSlot)
 
     // 
     m_Header.iBodySize = iBodySize;
-    m_Header.iChecksum = cReplay::__GenerateChecksum(m_Header);
+    m_Header.iChecksum = CReplay::__GenerateChecksum(m_Header);
 
     // 
     coreByte* pHeaderData = r_cast<coreByte*>(&m_Header);
 
     // 
     coreArchive oArchive;
-    oArchive.CreateFile("header", pHeaderData, sizeof(sHeader), true)->Compress();
+    oArchive.CreateFile("header", pHeaderData, sizeof(SHeader), true)->Compress();
     oArchive.CreateFile("body",   pBodyData,   iBodySize)            ->Compress();
 
     // 
@@ -893,7 +893,7 @@ coreBool cReplay::SaveFile(const coreUint8 iSlot)
 
 // ****************************************************************
 // 
-coreBool cReplay::LoadData(const coreByte* pData, const coreUint32 iSize)
+coreBool CReplay::LoadData(const coreByte* pData, const coreUint32 iSize)
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
     ASSERT(pData && iSize)
@@ -918,22 +918,22 @@ coreBool cReplay::LoadData(const coreByte* pData, const coreUint32 iSize)
         oScope = pFullData;
     }
     
-    const coreByte*  pBodyData = pFullData + sizeof(sHeader);
-    const coreUint32 iBodySize = iFullSize - sizeof(sHeader);
+    const coreByte*  pBodyData = pFullData + sizeof(SHeader);
+    const coreUint32 iBodySize = iFullSize - sizeof(SHeader);
     
-    std::memcpy(&m_Header, pFullData, sizeof(sHeader));
+    std::memcpy(&m_Header, pFullData, sizeof(SHeader));
 
     // 
     WARN_IF((m_Header.iMagic    != REPLAY_FILE_MAGIC)   ||
             (m_Header.iVersion  >  REPLAY_FILE_VERSION) ||
-            (m_Header.iChecksum != cReplay::__GenerateChecksum(m_Header)))
+            (m_Header.iChecksum != CReplay::__GenerateChecksum(m_Header)))
     {
         Core::Log->Warning("Replay data is not a valid replay-file!");
         return false;
     }
 
     // 
-    cReplay::__CheckHeader(&m_Header);
+    CReplay::__CheckHeader(&m_Header);
 
     // 
     WARN_IF((m_Header.iBodySize != iBodySize) || !this->__SetBodyData(pBodyData, iBodySize))
@@ -952,7 +952,7 @@ coreBool cReplay::LoadData(const coreByte* pData, const coreUint32 iSize)
 
 // ****************************************************************
 // 
-coreBool cReplay::SaveData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
+coreBool CReplay::SaveData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
     ASSERT(ppData && piSize)
@@ -964,15 +964,15 @@ coreBool cReplay::SaveData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 
     // 
     m_Header.iBodySize = iBodySize;
-    m_Header.iChecksum = cReplay::__GenerateChecksum(m_Header);
+    m_Header.iChecksum = CReplay::__GenerateChecksum(m_Header);
 
     // 
-    const coreUint32 iFullSize = sizeof(sHeader) + iBodySize;
+    const coreUint32 iFullSize = sizeof(SHeader) + iBodySize;
     coreByte*        pFullData = new coreByte[iFullSize];
 
     // 
-    std::memcpy(pFullData,                   &m_Header, sizeof(sHeader));
-    std::memcpy(pFullData + sizeof(sHeader), pBodyData, iBodySize);
+    std::memcpy(pFullData,                   &m_Header, sizeof(SHeader));
+    std::memcpy(pFullData + sizeof(SHeader), pBodyData, iBodySize);
 
     // 
     if(coreData::Compress(pFullData, iFullSize, ppData, piSize) != CORE_OK)
@@ -994,7 +994,7 @@ coreBool cReplay::SaveData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 
 // ****************************************************************
 // 
-void cReplay::Clear()
+void CReplay::Clear()
 {
     ASSERT(m_eMode == REPLAY_MODE_DISABLED)
 
@@ -1024,7 +1024,7 @@ void cReplay::Clear()
 
 // ****************************************************************
 // 
-coreBool cReplay::HasData()
+coreBool CReplay::HasData()
 {
     // 
     if(!m_aSnapshot.empty()) return true;
@@ -1042,7 +1042,7 @@ coreBool cReplay::HasData()
 
 // ****************************************************************
 // 
-void cReplay::SetName(const coreChar* pcName)
+void CReplay::SetName(const coreChar* pcName)
 {
     //ASSERT(coreData::StrIsUpper(pcName))
 
@@ -1050,7 +1050,7 @@ void cReplay::SetName(const coreChar* pcName)
     coreData::StrCopy(m_Header.acName, REPLAY_NAME_LENGTH, pcName);
 }
 
-void cReplay::SetNameDefault(const coreUint8 iSlot)
+void CReplay::SetNameDefault(const coreUint8 iSlot)
 {
     // 
     this->SetName(PRINT("REPLAY %u", REPLAY_SLOTSYSTEM ? (iSlot + 1u) : g_pSave->NextReplayFileNum()));
@@ -1059,7 +1059,7 @@ void cReplay::SetNameDefault(const coreUint8 iSlot)
 
 // ****************************************************************
 // 
-void cReplay::LoadInfoList(coreList<sInfo>* OUTPUT paInfoList)
+void CReplay::LoadInfoList(coreList<SInfo>* OUTPUT paInfoList)
 {
     ASSERT(paInfoList)
 
@@ -1074,11 +1074,11 @@ void cReplay::LoadInfoList(coreList<sInfo>* OUTPUT paInfoList)
     FOR_EACH(it, asFile)
     {
         // 
-        cReplay oReplay;
+        CReplay oReplay;
         if(oReplay.LoadFile(it->c_str(), true))
         {
             // 
-            sInfo oInfo;
+            SInfo oInfo;
             oInfo.sPath   = std::move(*it);
             oInfo.iSlot   = 0xFFu;
             oInfo.oHeader = oReplay.m_Header;
@@ -1111,7 +1111,7 @@ void cReplay::LoadInfoList(coreList<sInfo>* OUTPUT paInfoList)
             if(!bFound)
             {
                 // 
-                sInfo oInfo;
+                SInfo oInfo;
                 oInfo.sPath   = pcFilename;
                 oInfo.iSlot   = i;
                 oInfo.oHeader = {};
@@ -1125,19 +1125,19 @@ void cReplay::LoadInfoList(coreList<sInfo>* OUTPUT paInfoList)
         }
 
         // 
-        std::sort(paInfoList->begin(), paInfoList->end(), [](const sInfo& A, const sInfo& B) {return (A.iSlot < B.iSlot);});
+        std::sort(paInfoList->begin(), paInfoList->end(), [](const SInfo& A, const SInfo& B) {return (A.iSlot < B.iSlot);});
     }
     else
     {
         // 
-        std::sort(paInfoList->begin(), paInfoList->end(), [](const sInfo& A, const sInfo& B) {return (A.oHeader.iViewTimestamp > B.oHeader.iViewTimestamp);});
+        std::sort(paInfoList->begin(), paInfoList->end(), [](const SInfo& A, const SInfo& B) {return (A.oHeader.iViewTimestamp > B.oHeader.iViewTimestamp);});
     }
 }
 
 
 // ****************************************************************
 // 
-coreBool cReplay::RenameReplay(const coreChar* pcPath, const coreChar* pcName)
+coreBool CReplay::RenameReplay(const coreChar* pcPath, const coreChar* pcName)
 {
     // 
     if(!coreData::FileExists(pcPath))
@@ -1156,12 +1156,12 @@ coreBool cReplay::RenameReplay(const coreChar* pcPath, const coreChar* pcName)
         return false;
     }
 
-    pHeaderFile->Decompress(sizeof(sHeader));
+    pHeaderFile->Decompress(sizeof(SHeader));
     {
-        sHeader* pHeader = r_cast<sHeader*>(pHeaderFile->EditData());
+        SHeader* pHeader = r_cast<SHeader*>(pHeaderFile->EditData());
 
         coreData::StrCopy(pHeader->acName, REPLAY_NAME_LENGTH, pcName);
-        pHeader->iChecksum = cReplay::__GenerateChecksum(*pHeader);
+        pHeader->iChecksum = CReplay::__GenerateChecksum(*pHeader);
     }
     pHeaderFile->Compress();
 
@@ -1181,16 +1181,16 @@ coreBool cReplay::RenameReplay(const coreChar* pcPath, const coreChar* pcName)
 
 // ****************************************************************
 // 
-coreBool cReplay::__SetBodyData(const coreByte* pData, const coreUint32 iSize)
+coreBool CReplay::__SetBodyData(const coreByte* pData, const coreUint32 iSize)
 {
     coreUint32 iTargetSize = 0u;
 
     // 
-    iTargetSize += sizeof(sSnapshot) * m_Header.iSnapshotCount;
-    iTargetSize += sizeof(sChange)   * m_Header.iChangeCount;
+    iTargetSize += sizeof(SSnapshot) * m_Header.iSnapshotCount;
+    iTargetSize += sizeof(SChange)   * m_Header.iChangeCount;
     for(coreUintW i = 0u, ie = m_Header.iNumPlayers; i < ie; ++i)
     {
-        iTargetSize += sizeof(sPacket) * m_Header.aiPacketCount[i];
+        iTargetSize += sizeof(SPacket) * m_Header.aiPacketCount[i];
     }
 
     // 
@@ -1201,21 +1201,21 @@ coreBool cReplay::__SetBodyData(const coreByte* pData, const coreUint32 iSize)
 
     // 
     m_aSnapshot.resize(m_Header.iSnapshotCount);
-    std::memcpy(m_aSnapshot.data(), pCursor, sizeof(sSnapshot) * m_Header.iSnapshotCount);
-    pCursor += sizeof(sSnapshot) * m_Header.iSnapshotCount;
+    std::memcpy(m_aSnapshot.data(), pCursor, sizeof(SSnapshot) * m_Header.iSnapshotCount);
+    pCursor += sizeof(SSnapshot) * m_Header.iSnapshotCount;
 
     // 
     m_aChange.resize(m_Header.iChangeCount);
-    std::memcpy(m_aChange.data(), pCursor, sizeof(sChange) * m_Header.iChangeCount);
-    pCursor += sizeof(sChange) * m_Header.iChangeCount;
+    std::memcpy(m_aChange.data(), pCursor, sizeof(SChange) * m_Header.iChangeCount);
+    pCursor += sizeof(SChange) * m_Header.iChangeCount;
 
     // 
     for(coreUintW i = 0u, ie = m_Header.iNumPlayers; i < ie; ++i)
     {
         // 
         m_aaPacket[i].resize(m_Header.aiPacketCount[i]);
-        std::memcpy(m_aaPacket[i].data(), pCursor, sizeof(sPacket) * m_Header.aiPacketCount[i]);
-        pCursor += sizeof(sPacket) * m_Header.aiPacketCount[i];
+        std::memcpy(m_aaPacket[i].data(), pCursor, sizeof(SPacket) * m_Header.aiPacketCount[i]);
+        pCursor += sizeof(SPacket) * m_Header.aiPacketCount[i];
 
         // revert delta encoding
         for(coreUintW j = 1u, je = m_aaPacket[i].size(); j < je; ++j)
@@ -1234,18 +1234,18 @@ coreBool cReplay::__SetBodyData(const coreByte* pData, const coreUint32 iSize)
 
 // ****************************************************************
 // 
-coreBool cReplay::__GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
+coreBool CReplay::__GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize)
 {
     ASSERT(ppData && piSize)
 
     coreUint32 iSize = 0u;
 
     // 
-    iSize += sizeof(sSnapshot) * m_aSnapshot.size();
-    iSize += sizeof(sChange)   * m_aChange  .size();
+    iSize += sizeof(SSnapshot) * m_aSnapshot.size();
+    iSize += sizeof(SChange)   * m_aChange  .size();
     for(coreUintW i = 0u; i < m_Header.iNumPlayers; ++i)
     {
-        iSize += sizeof(sPacket) * m_aaPacket[i].size();
+        iSize += sizeof(SPacket) * m_aaPacket[i].size();
     }
 
     // 
@@ -1256,15 +1256,15 @@ coreBool cReplay::__GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piS
     coreByte* pCursor = pData;
 
     // 
-    std::memcpy(pCursor, m_aSnapshot.data(), sizeof(sSnapshot) * m_aSnapshot.size());
-    pCursor += sizeof(sSnapshot) * m_aSnapshot.size();
+    std::memcpy(pCursor, m_aSnapshot.data(), sizeof(SSnapshot) * m_aSnapshot.size());
+    pCursor += sizeof(SSnapshot) * m_aSnapshot.size();
 
     // 
-    std::memcpy(pCursor, m_aChange.data(), sizeof(sChange) * m_aChange.size());
-    pCursor += sizeof(sChange) * m_aChange.size();
+    std::memcpy(pCursor, m_aChange.data(), sizeof(SChange) * m_aChange.size());
+    pCursor += sizeof(SChange) * m_aChange.size();
 
     // 
-    coreList<sPacket> aCopy;
+    coreList<SPacket> aCopy;
     for(coreUintW i = 0u; i < m_Header.iNumPlayers; ++i)
     {
         // apply delta encoding (reduces average compressed file size by 30-50%)
@@ -1277,8 +1277,8 @@ coreBool cReplay::__GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piS
         }
 
         // 
-        std::memcpy(pCursor, aCopy.data(), sizeof(sPacket) * aCopy.size());
-        pCursor += sizeof(sPacket) * aCopy.size();
+        std::memcpy(pCursor, aCopy.data(), sizeof(SPacket) * aCopy.size());
+        pCursor += sizeof(SPacket) * aCopy.size();
     }
 
     ASSERT(pData + iSize == pCursor)
@@ -1293,13 +1293,13 @@ coreBool cReplay::__GetBodyData(coreByte** OUTPUT ppData, coreUint32* OUTPUT piS
 
 // ****************************************************************
 // 
-cReplay::sPacket cReplay::__Pack(const sPacketRaw& oPacket)
+CReplay::SPacket CReplay::__Pack(const SPacketRaw& oPacket)
 {
     ASSERT((oPacket.iFrame <= BITLINE(REPLAY_BITS_FRAME)) && (oPacket.iType <= BITLINE(REPLAY_BITS_TYPE)) && (oPacket.iValue <= BITLINE(REPLAY_BITS_VALUE)))
     STATIC_ASSERT(INPUT_KEYS_ACTION <= BITLINE(REPLAY_BITS_VALUE))
 
     // 
-    sPacket oOutput = {};
+    SPacket oOutput = {};
     oOutput.iData = BITVALUE(REPLAY_BITS_FRAME, 0u,                                   oPacket.iFrame) |
                     BITVALUE(REPLAY_BITS_TYPE,  REPLAY_BITS_FRAME,                    oPacket.iType)  |
                     BITVALUE(REPLAY_BITS_VALUE, REPLAY_BITS_FRAME + REPLAY_BITS_TYPE, oPacket.iValue);
@@ -1307,10 +1307,10 @@ cReplay::sPacket cReplay::__Pack(const sPacketRaw& oPacket)
     return oOutput;
 }
 
-cReplay::sPacketRaw cReplay::__Unpack(const sPacket& oPacket)
+CReplay::SPacketRaw CReplay::__Unpack(const SPacket& oPacket)
 {
     // 
-    sPacketRaw oOutput = {};
+    SPacketRaw oOutput = {};
     oOutput.iFrame = GET_BITVALUE(oPacket.iData, REPLAY_BITS_FRAME, 0u);
     oOutput.iType  = GET_BITVALUE(oPacket.iData, REPLAY_BITS_TYPE,  REPLAY_BITS_FRAME);
     oOutput.iValue = GET_BITVALUE(oPacket.iData, REPLAY_BITS_VALUE, REPLAY_BITS_FRAME + REPLAY_BITS_TYPE);
@@ -1321,7 +1321,7 @@ cReplay::sPacketRaw cReplay::__Unpack(const sPacket& oPacket)
 
 // ****************************************************************
 // 
-void cReplay::__CheckHeader(sHeader* OUTPUT pHeader)
+void CReplay::__CheckHeader(SHeader* OUTPUT pHeader)
 {
     // 
     pHeader->acName[REPLAY_NAME_LENGTH - 1u] = '\0';
@@ -1381,9 +1381,9 @@ void cReplay::__CheckHeader(sHeader* OUTPUT pHeader)
 
 // ****************************************************************
 // 
-coreUint64 cReplay::__GenerateChecksum(const sHeader& oHeader)
+coreUint64 CReplay::__GenerateChecksum(const SHeader& oHeader)
 {
     // 
-    STATIC_ASSERT(offsetof(sHeader, iChecksum) == sizeof(sHeader) - sizeof(sHeader::iChecksum))
-    return coreHashXXH64(r_cast<const coreByte*>(&oHeader), sizeof(sHeader) - sizeof(sHeader::iChecksum));
+    STATIC_ASSERT(offsetof(SHeader, iChecksum) == sizeof(SHeader) - sizeof(SHeader::iChecksum))
+    return coreHashXXH64(r_cast<const coreByte*>(&oHeader), sizeof(SHeader) - sizeof(SHeader::iChecksum));
 }

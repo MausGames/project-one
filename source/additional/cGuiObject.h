@@ -13,19 +13,19 @@
 
 // ****************************************************************
 // generic GUI object class
-template <typename T> class cGuiObjectGen : public T
+template <typename T> class CGuiObjectGen : public T
 {
 public:
-    cGuiObjectGen()noexcept;
-    virtual ~cGuiObjectGen()override = default;
+    CGuiObjectGen()noexcept;
+    virtual ~CGuiObjectGen()override = default;
 
-    DISABLE_COPY(cGuiObjectGen)
+    DISABLE_COPY(CGuiObjectGen)
 };
 
 
 // ****************************************************************
 // 
-template <typename T> cGuiObjectGen<T>::cGuiObjectGen()noexcept
+template <typename T> CGuiObjectGen<T>::CGuiObjectGen()noexcept
 {
     // 
     this->SetStyle(CORE_OBJECT2D_STYLE_VIEWDIR | CORE_OBJECT2D_STYLE_ALTCENTER);
@@ -34,12 +34,12 @@ template <typename T> cGuiObjectGen<T>::cGuiObjectGen()noexcept
 
 // ****************************************************************
 // 
-using cGuiObject    = cGuiObjectGen<coreObject2D>;
-using cGuiLabel     = cGuiObjectGen<coreLabel>;
-using cGuiButton    = cGuiObjectGen<coreButton>;
-using cGuiCheckBox  = cGuiObjectGen<coreCheckBox>;
-using cGuiTextBox   = cGuiObjectGen<coreTextBox>;
-using cGuiSwitchBox = cGuiObjectGen<coreSwitchBoxU8>;
+using UGuiObject    = CGuiObjectGen<coreObject2D>;
+using UGuiLabel     = CGuiObjectGen<coreLabel>;
+using UGuiButton    = CGuiObjectGen<coreButton>;
+using UGuiCheckBox  = CGuiObjectGen<coreCheckBox>;
+using UGuiTextBox   = CGuiObjectGen<coreTextBox>;
+using UGuiSwitchBox = CGuiObjectGen<coreSwitchBoxU8>;
 
 
 #endif // _P1_GUARD_GUIOBJECT_H_

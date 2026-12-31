@@ -23,7 +23,7 @@
 #define MENUNAVIGATOR_INVALID      (0xFFu)                    // 
 #define MENUNAVIGATOR_PROMPTS      (3u)                       // 
 
-enum eMenuType : coreUint8
+enum EMenuType : coreUint8
 {
     MENU_TYPE_DEFAULT      = 0x00u,
     MENU_TYPE_TAB_ROOT     = 0x04u,
@@ -33,28 +33,28 @@ enum eMenuType : coreUint8
     MENU_TYPE_AUTO_CLICK   = 0x10u,
     MENU_TYPE_BIG          = 0x20u
 };
-ENABLE_BITWISE(eMenuType)
+ENABLE_BITWISE(EMenuType)
 
 
 // ****************************************************************
 // 
-class cMenuNavigator final : public cGuiObject
+class CMenuNavigator final : public UGuiObject
 {
 private:
     // 
-    struct sMenuEntry final
+    struct SMenuEntry final
     {
         coreUint8 iMoveUp;      // 
         coreUint8 iMoveLeft;    // 
         coreUint8 iMoveDown;    // 
         coreUint8 iMoveRight;   // 
         coreUint8 iFallback;    // 
-        eMenuType eType;        // 
+        EMenuType eType;        // 
         coreUint8 iSurface;     // 
     };
 
     // 
-    struct sMenuTab final
+    struct SMenuTab final
     {
         coreUint8 iSurface;     // 
         coreUint8 iFallUp;      // 
@@ -65,13 +65,13 @@ private:
     };
 
     // 
-    using uShoulderType = std::function<void()>;
-    using uDynamicType  = std::function<void(coreObject2D*, const coreUint8)>;
+    using UShoulderType = std::function<void()>;
+    using UDynamicType  = std::function<void(coreObject2D*, const coreUint8)>;
 
 
 private:
-    coreMap<coreObject2D*, sMenuEntry> m_aObject;       // 
-    coreMap<coreObject2D*, sMenuTab>   m_aTab;          // 
+    coreMap<coreObject2D*, SMenuEntry> m_aObject;       // 
+    coreMap<coreObject2D*, SMenuTab>   m_aTab;          // 
     coreSet<coreObject2D*>             m_apScroll;      // 
 
     coreObject2D* m_pCurObject;                         // 
@@ -95,19 +95,19 @@ private:
     coreVector2 m_vCurSize;                             // 
     coreBool    m_bShowIcon;                            // 
 
-    cGuiObject m_aCursor[4];                            // 
+    UGuiObject m_aCursor[4];                            // 
 
     coreMenu* m_pMenu;                                  // 
 
-    uShoulderType m_nShoulderLeft;                      // 
-    uShoulderType m_nShoulderRight;                     // 
+    UShoulderType m_nShoulderLeft;                      // 
+    UShoulderType m_nShoulderRight;                     // 
     coreBool      m_bShoulder;                          // 
 
     coreBool m_bIgnoreKeyboard;                         // 
 
-    coreMap<coreObject2D*, uDynamicType> m_anDynamic;   // 
+    coreMap<coreObject2D*, UDynamicType> m_anDynamic;   // 
 
-    cFigure m_aPrompt[MENUNAVIGATOR_PROMPTS];           // 
+    CFigure m_aPrompt[MENUNAVIGATOR_PROMPTS];           // 
 
     coreBool m_bActive;                                 // 
 
@@ -119,9 +119,9 @@ private:
 
 
 public:
-    cMenuNavigator()noexcept;
+    CMenuNavigator()noexcept;
 
-    DISABLE_COPY(cMenuNavigator)
+    DISABLE_COPY(CMenuNavigator)
 
     // 
     void Render()final;
@@ -131,8 +131,8 @@ public:
     void Update();
 
     // 
-    void BindObject (coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, coreObject2D* pFallback, const eMenuType eType, const coreUint8 iSurface = 0u);
-    void BindObject (coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight,                          const eMenuType eType, const coreUint8 iSurface = 0u);
+    void BindObject (coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, coreObject2D* pFallback, const EMenuType eType, const coreUint8 iSurface = 0u);
+    void BindObject (coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight,                          const EMenuType eType, const coreUint8 iSurface = 0u);
     void BindSurface(coreObject2D* pTab, const coreUint8 iSurface, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight);
     void BindScroll (coreObject2D* pScroll);
 

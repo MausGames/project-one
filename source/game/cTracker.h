@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // tracker definitions
-enum eTrackerStatus : coreUint8
+enum ETrackerStatus : coreUint8
 {
     TRACKER_STATUS_DEAD = 0x01u   // completely removed from the game
 };
@@ -21,7 +21,7 @@ enum eTrackerStatus : coreUint8
 
 // ****************************************************************
 // tracker entity class
-class cTracker final : public cShip
+class CTracker final : public IShip
 {
 private:
     coreFlow m_fThrust;       // 
@@ -34,10 +34,10 @@ private:
 
 
 public:
-    cTracker()noexcept;
-    ~cTracker()final;
+    CTracker()noexcept;
+    ~CTracker()final;
 
-    DISABLE_COPY(cTracker)
+    DISABLE_COPY(CTracker)
 
     // render and move the tracker
     void Render      ()final;

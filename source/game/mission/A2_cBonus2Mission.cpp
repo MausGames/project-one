@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cBonus2Mission::cBonus2Mission()noexcept
+CBonus2Mission::CBonus2Mission()noexcept
 {
     // 
     m_apBoss[0] = &m_ProjectOne;

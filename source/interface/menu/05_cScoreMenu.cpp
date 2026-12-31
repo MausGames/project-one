@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cScoreMenu::cScoreMenu()noexcept
+CScoreMenu::CScoreMenu()noexcept
 : coreMenu         (SURFACE_SCORE_MAX, SURFACE_SCORE_DEFAULT)
 , m_iCurIndex      (0u)
 , m_iPageOffset    (0u)
@@ -284,7 +284,7 @@ cScoreMenu::cScoreMenu()noexcept
 
 // ****************************************************************
 // move the score menu
-void cScoreMenu::Move()
+void CScoreMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -305,7 +305,7 @@ void cScoreMenu::Move()
                     if(m_aLine[i].IsClicked() && m_aiFileHandle[i])
                     {
                         // 
-                        g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_DOWNLOAD"), [=, this](const eMsgAnswer eAnswer)
+                        g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_DOWNLOAD"), [=, this](const EMsgAnswer eAnswer)
                         {
                             if(eAnswer == MSGBOX_ANSWER_YES)
                             {
@@ -362,15 +362,15 @@ void cScoreMenu::Move()
             }
 
             // 
-            cMenu::UpdateSwitchBox(&m_FilterMission);
-            cMenu::UpdateSwitchBox(&m_FilterSegment);
-            cMenu::UpdateSwitchBox(&m_FilterPure);
-            cMenu::UpdateSwitchBox(&m_FilterDifficulty);
+            CMenu::UpdateSwitchBox(&m_FilterMission);
+            CMenu::UpdateSwitchBox(&m_FilterSegment);
+            CMenu::UpdateSwitchBox(&m_FilterPure);
+            CMenu::UpdateSwitchBox(&m_FilterDifficulty);
 
             // 
-            for(coreUintW i = 0u; i < MENU_SCORE_FILTERS; ++i) cMenu::UpdateLine(&m_aFilterLine[i], true);
-            for(coreUintW i = 0u; i < MENU_SCORE_ENTRIES; ++i) cMenu::UpdateLine(&m_aLine      [i], false);
-            cMenu::UpdateLine(&m_PlayerLine, false);
+            for(coreUintW i = 0u; i < MENU_SCORE_FILTERS; ++i) CMenu::UpdateLine(&m_aFilterLine[i], true);
+            for(coreUintW i = 0u; i < MENU_SCORE_ENTRIES; ++i) CMenu::UpdateLine(&m_aLine      [i], false);
+            CMenu::UpdateLine(&m_PlayerLine, false);
 
             for(coreUintW i = 0u; i < MENU_SCORE_ENTRIES; ++i)
             {
@@ -414,8 +414,8 @@ void cScoreMenu::Move()
                  if((m_PageSelection.GetUserSwitch() < 0) || bLeft)  {m_bPageChanged = true; if(--m_iPageOffset >= m_iPageMax) m_iPageOffset = m_iPageMax - 1u; this->__UpdateScores(false); g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_MENU_SWITCH_ENABLED);}
             else if((m_PageSelection.GetUserSwitch() > 0) || bRight) {m_bPageChanged = true; if(++m_iPageOffset >= m_iPageMax) m_iPageOffset = 0u;              this->__UpdateScores(false); g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_MENU_SWITCH_ENABLED);}
 
-            cMenu::UpdateButton(m_PageSelection.GetArrow(0u), &m_Navigator, m_PageSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
-            cMenu::UpdateButton(m_PageSelection.GetArrow(1u), &m_Navigator, m_PageSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_PageSelection.GetArrow(0u), &m_Navigator, m_PageSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_PageSelection.GetArrow(1u), &m_Navigator, m_PageSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
         }
         break;
 
@@ -431,11 +431,11 @@ void cScoreMenu::Move()
     }
 
     // 
-    cMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
+    CMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
 
     // 
     //const coreBool bNewWorkUpload = !g_pSave->GetScoreQueue()->empty();
-    const coreBool bNewWorkUpload2 = std::any_of(g_pSave->GetScoreQueue()->begin(), g_pSave->GetScoreQueue()->end(), [this](const cSave::sScorePack* pPack)
+    const coreBool bNewWorkUpload2 = std::any_of(g_pSave->GetScoreQueue()->begin(), g_pSave->GetScoreQueue()->end(), [this](const CSave::SScorePack* pPack)
     {
         if(HAS_BIT(pPack->iType, 0u))
         {
@@ -513,7 +513,7 @@ void cScoreMenu::Move()
 
 // ****************************************************************
 // 
-void cScoreMenu::LoadMissions()
+void CScoreMenu::LoadMissions()
 {
     // 
     m_FilterMission.ClearEntries();
@@ -547,7 +547,7 @@ void cScoreMenu::LoadMissions()
 
 // ****************************************************************
 // 
-void cScoreMenu::LoadSegments(const coreUintW iMissionIndex)
+void CScoreMenu::LoadSegments(const coreUintW iMissionIndex)
 {
     // 
     m_aiCurFilter[m_iCurIndex] = m_FilterSegment.GetNumEntries() ? m_FilterSegment.GetCurValue() : 0u;
@@ -581,7 +581,7 @@ void cScoreMenu::LoadSegments(const coreUintW iMissionIndex)
 
         for(coreUintW i = iMin, ie = MIN(iAdvance, iMax); i < ie; ++i)
         {
-            m_FilterSegment.AddEntry(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, i)), i);
+            m_FilterSegment.AddEntry(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, i)), i);
         }
 
 
@@ -599,7 +599,7 @@ void cScoreMenu::LoadSegments(const coreUintW iMissionIndex)
 
 // ****************************************************************
 // 
-void cScoreMenu::__UpdateScores(const coreBool bPlayer)
+void CScoreMenu::__UpdateScores(const coreBool bPlayer)
 {
     if(!g_bLeaderboards) return;   // for debugging
 
@@ -643,7 +643,7 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
 
         for(coreUintW i = 0u, ie = iRealNum; i < ie; ++i)
         {
-            const sScoreData* pData = GetScoreData(&pScore[i]);
+            const SScoreData* pData = GetScoreData(&pScore[i]);
 
             coreInt32 iShift = 0;
             coreFloat fTime  = 0.0f;
@@ -659,11 +659,11 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
             m_aTime [i].SetText(PRINT("%.1f %+d", fTime, iShift));
             m_aScore[i].SetText(PRINT("%'u",      pScore[i].iValue));
 
-            cScoreMenu::__SetWeaponIcon(&m_aIcon[i], pData->aaiOptionWeapon[0][0]);
+            CScoreMenu::__SetWeaponIcon(&m_aIcon[i], pData->aaiOptionWeapon[0][0]);
 
-                 if(bSegment) cScoreMenu::__SetMedalIcon      (&m_aMedal[i], pData->aaiMedalSegment[0][0], MISSION_SEGMENT_IS_BOSS(iSegmentValue) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE);
-            else if(bMission) cScoreMenu::__SetMedalIcon      (&m_aMedal[i], pData->aaiMedalSegment[0][0], MEDAL_TYPE_MISSION);
-            else              cScoreMenu::__SetMedalIconArcade(&m_aMedal[i], pData->aaiMedalSegment);
+                 if(bSegment) CScoreMenu::__SetMedalIcon      (&m_aMedal[i], pData->aaiMedalSegment[0][0], MISSION_SEGMENT_IS_BOSS(iSegmentValue) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE);
+            else if(bMission) CScoreMenu::__SetMedalIcon      (&m_aMedal[i], pData->aaiMedalSegment[0][0], MEDAL_TYPE_MISSION);
+            else              CScoreMenu::__SetMedalIconArcade(&m_aMedal[i], pData->aaiMedalSegment);
 
             m_aiFileHandle[i] = pScore[i].iFileHandle;
 
@@ -712,7 +712,7 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
 
             if(iNum)
             {
-                const sScoreData* pData = GetScoreData(pScore);
+                const SScoreData* pData = GetScoreData(pScore);
 
                 coreInt32 iShift = 0;
                 coreFloat fTime  = 0.0f;
@@ -728,11 +728,11 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
                 m_PlayerTime .SetText(PRINT("%.1f %+d", fTime, iShift));
                 m_PlayerScore.SetText(PRINT("%'u",      pScore->iValue));
 
-                cScoreMenu::__SetWeaponIcon(&m_PlayerIcon, pData->aaiOptionWeapon[0][0]);
+                CScoreMenu::__SetWeaponIcon(&m_PlayerIcon, pData->aaiOptionWeapon[0][0]);
 
-                     if(bSegment) cScoreMenu::__SetMedalIcon      (&m_PlayerMedal, pData->aaiMedalSegment[0][0], MISSION_SEGMENT_IS_BOSS(iSegmentValue) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE);
-                else if(bMission) cScoreMenu::__SetMedalIcon      (&m_PlayerMedal, pData->aaiMedalSegment[0][0], MEDAL_TYPE_MISSION);
-                else              cScoreMenu::__SetMedalIconArcade(&m_PlayerMedal, pData->aaiMedalSegment);
+                     if(bSegment) CScoreMenu::__SetMedalIcon      (&m_PlayerMedal, pData->aaiMedalSegment[0][0], MISSION_SEGMENT_IS_BOSS(iSegmentValue) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE);
+                else if(bMission) CScoreMenu::__SetMedalIcon      (&m_PlayerMedal, pData->aaiMedalSegment[0][0], MEDAL_TYPE_MISSION);
+                else              CScoreMenu::__SetMedalIconArcade(&m_PlayerMedal, pData->aaiMedalSegment);
 
                 m_PlayerRank .SetEnabled(CORE_OBJECT_ENABLE_ALL);
                 m_PlayerName .SetEnabled(CORE_OBJECT_ENABLE_ALL);
@@ -759,7 +759,7 @@ void cScoreMenu::__UpdateScores(const coreBool bPlayer)
 
 // ****************************************************************
 // 
-void cScoreMenu::__ResetScores()
+void CScoreMenu::__ResetScores()
 {
     // 
     for(coreUintW i = 0u; i < MENU_SCORE_ENTRIES; ++i)
@@ -792,7 +792,7 @@ void cScoreMenu::__ResetScores()
 
 // ****************************************************************
 // 
-void cScoreMenu::__SetWeaponIcon(cGuiObject* OUTPUT pObject, const coreUint8 iWeapon)
+void CScoreMenu::__SetWeaponIcon(UGuiObject* OUTPUT pObject, const coreUint8 iWeapon)
 {
     ASSERT(pObject)
 
@@ -817,16 +817,16 @@ void cScoreMenu::__SetWeaponIcon(cGuiObject* OUTPUT pObject, const coreUint8 iWe
 
 // ****************************************************************
 // 
-void cScoreMenu::__SetMedalIcon(cGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType)
+void CScoreMenu::__SetMedalIcon(UGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType)
 {
     // 
-    cMenu::ApplyMedalTexture(pObject, iMedal, iMedalType, true);
+    CMenu::ApplyMedalTexture(pObject, iMedal, iMedalType, true);
 }
 
 
 // ****************************************************************
 // 
-void cScoreMenu::__SetMedalIconArcade(cGuiObject* OUTPUT pObject, const coreUint8 (&aaiMedal)[SCORE_MISSIONS / 2u][SCORE_SEGMENTS])
+void CScoreMenu::__SetMedalIconArcade(UGuiObject* OUTPUT pObject, const coreUint8 (&aaiMedal)[SCORE_MISSIONS / 2u][SCORE_SEGMENTS])
 {
     coreUint16 iMedalTotal = 0u;
     coreUint8  iMedalCount = 0u;
@@ -852,5 +852,5 @@ void cScoreMenu::__SetMedalIconArcade(cGuiObject* OUTPUT pObject, const coreUint
     const coreUint8 iMedal = iMedalCount ? MIN<coreUint8>((iMedalTotal + MEDAL_MARGIN_ARCADE) / iMedalCount, MEDAL_MAX - 1u) : MEDAL_NONE;   // TODO 1: get rid of template parameter
 
     // 
-    cMenu::ApplyMedalTexture(pObject, iMedal, MEDAL_TYPE_ARCADE, false);
+    CMenu::ApplyMedalTexture(pObject, iMedal, MEDAL_TYPE_ARCADE, false);
 }

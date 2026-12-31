@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cNevoMission::cNevoMission()noexcept
+CNevoMission::CNevoMission()noexcept
 : m_Bomb            (NEVO_BOMBS)
 , m_afBombTime      {}
 , m_iBombGone       (0u)
@@ -52,7 +52,7 @@ cNevoMission::cNevoMission()noexcept
         for(coreUintW i = 0u; i < NEVO_BOMBS_RAWS; ++i)
         {
             // load object resources
-            cLodObject* pBomb = &m_aBombRaw[i];
+            CLodObject* pBomb = &m_aBombRaw[i];
             pBomb->DefineModelHigh("object_bomb_high.md3");
             pBomb->DefineModelLow ("object_bomb_low.md3");
             pBomb->DefineTexture  (0u, "ship_enemy.png");
@@ -249,7 +249,7 @@ cNevoMission::cNevoMission()noexcept
     }
 
     // 
-    cShadow::GetGlobalContainer()->BindList(&m_Bomb);
+    CShadow::GetGlobalContainer()->BindList(&m_Bomb);
     g_pGlow->BindList(&m_Blast);
     g_pGlow->BindList(&m_BlastLine);
     g_pGlow->BindList(&m_Arrow);
@@ -303,10 +303,10 @@ cNevoMission::cNevoMission()noexcept
 
 // ****************************************************************
 // destructor
-cNevoMission::~cNevoMission()
+CNevoMission::~CNevoMission()
 {
     // 
-    cShadow::GetGlobalContainer()->UnbindList(&m_Bomb);
+    CShadow::GetGlobalContainer()->UnbindList(&m_Bomb);
     g_pGlow->UnbindList(&m_Blast);
     g_pGlow->UnbindList(&m_BlastLine);
     g_pGlow->UnbindList(&m_Arrow);
@@ -335,7 +335,7 @@ cNevoMission::~cNevoMission()
 
 // ****************************************************************
 // 
-void cNevoMission::EnableBomb(const coreUintW iIndex, const coreBool bGrow)
+void CNevoMission::EnableBomb(const coreUintW iIndex, const coreBool bGrow)
 {
     ASSERT(iIndex < NEVO_BOMBS)
     coreObject3D& oBomb = m_aBombRaw[iIndex];
@@ -354,7 +354,7 @@ void cNevoMission::EnableBomb(const coreUintW iIndex, const coreBool bGrow)
 
 // ****************************************************************
 // 
-void cNevoMission::DisableBomb(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableBomb(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_BOMBS)
     coreObject3D& oBomb = m_aBombRaw[iIndex];
@@ -376,7 +376,7 @@ void cNevoMission::DisableBomb(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableBlast(const coreUintW iIndex)
+void CNevoMission::EnableBlast(const coreUintW iIndex)
 {
     ASSERT(iIndex < NEVO_BLASTS)
     coreObject3D* pBlast = (*m_Blast    .List())[iIndex];
@@ -401,7 +401,7 @@ void cNevoMission::EnableBlast(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cNevoMission::DisableBlast(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableBlast(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_BLASTS)
     coreObject3D* pBlast = (*m_Blast    .List())[iIndex];
@@ -439,7 +439,7 @@ void cNevoMission::DisableBlast(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cNevoMission::EnableTile(const coreUintW iIndex, const coreUintW iDimension)
+void CNevoMission::EnableTile(const coreUintW iIndex, const coreUintW iDimension)
 {
     ASSERT(iIndex < NEVO_TILES)
     coreObject3D& oTile = m_aTileRaw[iIndex];
@@ -464,7 +464,7 @@ void cNevoMission::EnableTile(const coreUintW iIndex, const coreUintW iDimension
 
 // ****************************************************************
 // 
-void cNevoMission::DisableTile(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableTile(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_TILES)
     coreObject3D& oTile = m_aTileRaw[iIndex];
@@ -486,7 +486,7 @@ void cNevoMission::DisableTile(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableArrow(const coreUintW iIndex, const cShip* pOwner, const coreVector2 vDirection)
+void CNevoMission::EnableArrow(const coreUintW iIndex, const IShip* pOwner, const coreVector2 vDirection)
 {
     ASSERT(iIndex < NEVO_ARROWS)
     coreObject3D& oArrow = m_aArrowRaw[iIndex];
@@ -512,7 +512,7 @@ void cNevoMission::EnableArrow(const coreUintW iIndex, const cShip* pOwner, cons
 
 // ****************************************************************
 // 
-void cNevoMission::DisableArrow(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableArrow(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_ARROWS)
     coreObject3D& oArrow = m_aArrowRaw[iIndex];
@@ -530,7 +530,7 @@ void cNevoMission::DisableArrow(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cNevoMission::EnableBlock(const coreUintW iIndex, const cShip* pOwner, const coreFloat fScale)
+void CNevoMission::EnableBlock(const coreUintW iIndex, const IShip* pOwner, const coreFloat fScale)
 {
 #if defined(_P1_UNUSED_)
 
@@ -562,7 +562,7 @@ void cNevoMission::EnableBlock(const coreUintW iIndex, const cShip* pOwner, cons
 
 // ****************************************************************
 // 
-void cNevoMission::DisableBlock(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableBlock(const coreUintW iIndex, const coreBool bAnimated)
 {
 #if defined(_P1_UNUSED_)
 
@@ -590,7 +590,7 @@ void cNevoMission::DisableBlock(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cNevoMission::EnableScrap(const coreUintW iIndex, const coreVector2 vPosition)
+void CNevoMission::EnableScrap(const coreUintW iIndex, const coreVector2 vPosition)
 {
     ASSERT(iIndex < NEVO_SCRAPS)
     coreObject3D& oScrap = m_aScrap[iIndex];
@@ -610,7 +610,7 @@ void cNevoMission::EnableScrap(const coreUintW iIndex, const coreVector2 vPositi
 
 // ****************************************************************
 // 
-void cNevoMission::DisableScrap(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableScrap(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_SCRAPS)
     coreObject3D& oScrap = m_aScrap[iIndex];
@@ -632,7 +632,7 @@ void cNevoMission::DisableScrap(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cNevoMission::EnableChip(const coreUintW iIndex)
+void CNevoMission::EnableChip(const coreUintW iIndex)
 {
     ASSERT(iIndex < NEVO_CHIPS)
     coreObject3D* pChip = (*m_Chip    .List())[iIndex];
@@ -652,7 +652,7 @@ void cNevoMission::EnableChip(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cNevoMission::DisableChip(const coreUintW iIndex, const coreBool bAnimated)
+void CNevoMission::DisableChip(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < NEVO_CHIPS)
     coreObject3D* pChip = (*m_Chip    .List())[iIndex];
@@ -675,7 +675,7 @@ void cNevoMission::DisableChip(const coreUintW iIndex, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableGuide()
+void CNevoMission::EnableGuide()
 {
     // 
     WARN_IF(m_Guide.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableGuide(false);
@@ -688,7 +688,7 @@ void cNevoMission::EnableGuide()
 
 // ****************************************************************
 // 
-void cNevoMission::DisableGuide(const coreBool bAnimated)
+void CNevoMission::DisableGuide(const coreBool bAnimated)
 {
     // 
     if(!m_Guide.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -704,7 +704,7 @@ void cNevoMission::DisableGuide(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableTrend()
+void CNevoMission::EnableTrend()
 {
     // 
     WARN_IF(m_Trend.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableTrend(false);
@@ -717,7 +717,7 @@ void cNevoMission::EnableTrend()
 
 // ****************************************************************
 // 
-void cNevoMission::DisableTrend(const coreBool bAnimated)
+void CNevoMission::DisableTrend(const coreBool bAnimated)
 {
     // 
     if(!m_Trend.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -733,7 +733,7 @@ void cNevoMission::DisableTrend(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableContainer(const coreVector2 vPosition)
+void CNevoMission::EnableContainer(const coreVector2 vPosition)
 {
 #if defined(_P1_UNUSED_)
 
@@ -748,7 +748,7 @@ void cNevoMission::EnableContainer(const coreVector2 vPosition)
     // 
     m_Container.SetPosition(coreVector3(vPosition, 0.0f));
     m_Container.SetEnabled (CORE_OBJECT_ENABLE_ALL);
-    cShadow::GetGlobalContainer()->BindObject(&m_Container);
+    CShadow::GetGlobalContainer()->BindObject(&m_Container);
 
 #endif
 }
@@ -756,7 +756,7 @@ void cNevoMission::EnableContainer(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-void cNevoMission::DisableContainer(const coreBool bAnimated)
+void CNevoMission::DisableContainer(const coreBool bAnimated)
 {
 #if defined(_P1_UNUSED_)
 
@@ -766,7 +766,7 @@ void cNevoMission::DisableContainer(const coreBool bAnimated)
 
     // 
     m_Container.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
-    cShadow::GetGlobalContainer()->UnbindObject(&m_Container);
+    CShadow::GetGlobalContainer()->UnbindObject(&m_Container);
 
     // 
     if(bAnimated) g_pSpecialEffects->MacroExplosionPhysicalDarkBig(m_Container.GetPosition());
@@ -777,7 +777,7 @@ void cNevoMission::DisableContainer(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::EnableRanges()
+void CNevoMission::EnableRanges()
 {
     // 
     WARN_IF(m_aStoryRange[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableRanges(false);
@@ -792,7 +792,7 @@ void cNevoMission::EnableRanges()
 
 // ****************************************************************
 // 
-void cNevoMission::DisableRanges(const coreBool bAnimated)
+void CNevoMission::DisableRanges(const coreBool bAnimated)
 {
     // 
     if(!m_aStoryRange[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -807,7 +807,7 @@ void cNevoMission::DisableRanges(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNevoMission::SetTileStyle(const coreUintW iIndex, const coreUint8 iStyle)
+void CNevoMission::SetTileStyle(const coreUintW iIndex, const coreUint8 iStyle)
 {
     ASSERT(iIndex < NEVO_TILES)
     coreObject3D& oTile = m_aTileRaw[iIndex];
@@ -839,7 +839,7 @@ void cNevoMission::SetTileStyle(const coreUintW iIndex, const coreUint8 iStyle)
 
 // ****************************************************************
 // 
-void cNevoMission::__RenderOwnBottom()
+void CNevoMission::__RenderOwnBottom()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -855,7 +855,7 @@ void cNevoMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cNevoMission::__RenderOwnUnder()
+void CNevoMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -870,7 +870,7 @@ void cNevoMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cNevoMission::__RenderOwnOver()
+void CNevoMission::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -903,7 +903,7 @@ void cNevoMission::__RenderOwnOver()
     glEnable(GL_DEPTH_TEST);
 
     // 
-    if(m_Bomb.GetNumEnabled()) cLodObject::RenderHighList(&m_Bomb);
+    if(m_Bomb.GetNumEnabled()) CLodObject::RenderHighList(&m_Bomb);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->ApplyList(&m_Bomb);
 
     // 
@@ -921,7 +921,7 @@ void cNevoMission::__RenderOwnOver()
                else DEPTH_PUSH_SHIP
 
     // 
-    cLodObject::RenderHighObject(&m_Container);
+    CLodObject::RenderHighObject(&m_Container);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->ApplyObject(&m_Container);
 
 #endif
@@ -930,7 +930,7 @@ void cNevoMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cNevoMission::__RenderOwnTop()
+void CNevoMission::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -946,7 +946,7 @@ void cNevoMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cNevoMission::__MoveOwnAfter()
+void CNevoMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -1074,7 +1074,7 @@ void cNevoMission::__MoveOwnAfter()
 
     // (# badge and achievement depend on this) 
     m_iArrowActive = 0u;
-    g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
     {
         m_iArrowActive |= BIT(PackDirection(pPlayer->GetDirection().xy()));
     });
@@ -1086,7 +1086,7 @@ void cNevoMission::__MoveOwnAfter()
         if(!oArrow.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cShip* pOwner = m_apArrowOwner[i];
+        const IShip* pOwner = m_apArrowOwner[i];
         if(pOwner)
         {
             const coreVector2 vDir = UnpackDirection(m_aiArrowDir[i]);
@@ -1128,7 +1128,7 @@ void cNevoMission::__MoveOwnAfter()
         if(!pBlock->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cShip* pOwner = m_apBlockOwner[i];
+        const IShip* pOwner = m_apBlockOwner[i];
         if(pOwner)
         {
             
@@ -1166,7 +1166,7 @@ void cNevoMission::__MoveOwnAfter()
     m_BlockWave.MoveNormal();
 
     // 
-    cPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_NEVO_BLOCK, [](cPlayer* OUTPUT pPlayer, const coreObject3D* pBlock, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_NEVO_BLOCK, [](CPlayer* OUTPUT pPlayer, const coreObject3D* pBlock, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(!bFirstHit) return;
 
@@ -1273,7 +1273,7 @@ void cNevoMission::__MoveOwnAfter()
         m_Container.Move();
 
         // 
-        cPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, &m_Container, [](cPlayer* OUTPUT pPlayer, const coreObject3D* pContainer, const coreVector3 vIntersection, const coreBool bFirstHit)
+        CPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, &m_Container, [](CPlayer* OUTPUT pPlayer, const coreObject3D* pContainer, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             if(!bFirstHit) return;
 
@@ -1287,7 +1287,7 @@ void cNevoMission::__MoveOwnAfter()
         });
 
         // 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_Container, [](cBullet* OUTPUT pBullet, const coreObject3D* pContainer, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &m_Container, [](IBullet* OUTPUT pBullet, const coreObject3D* pContainer, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             if(!bFirstHit) return;
 
@@ -1318,9 +1318,9 @@ void cNevoMission::__MoveOwnAfter()
     }
 
     // 
-    if(g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<cGrowBullet>())
+    if(g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<CGrowBullet>())
     {
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([](cGrowBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([](CGrowBullet* OUTPUT pBullet)
         {
             const coreFloat fScale   = (pBullet->GetDamage() == 1) ? 5.0f : 1.0f;
             const coreFloat fNewSize = MIN(pBullet->GetSize().x + (7.0f * TIME * fScale), 15.0f * fScale);
@@ -1328,7 +1328,7 @@ void cNevoMission::__MoveOwnAfter()
             pBullet->SetSize(coreVector3(1.0f,1.0f,1.0f) * fNewSize);
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([](cGrowBullet* OUTPUT pBullet1)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([](CGrowBullet* OUTPUT pBullet1)
         {
             if(pBullet1->GetDamage() == 2) return;
             if(coreMath::IsNear(pBullet1->GetSpeed(), 0.1f)) return;
@@ -1342,7 +1342,7 @@ void cNevoMission::__MoveOwnAfter()
                 return;
             }
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([&](const cGrowBullet* pBullet2)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([&](const CGrowBullet* pBullet2)
             {
                 if(pBullet1 == pBullet2) return;
 
@@ -1362,14 +1362,14 @@ void cNevoMission::__MoveOwnAfter()
             });
         });
 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](cBullet* OUTPUT pBulletPlayer, cBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](IBullet* OUTPUT pBulletPlayer, IBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
-            if(pBulletEnemy->GetID() != cGrowBullet::ID) return;
+            if(pBulletEnemy->GetID() != CGrowBullet::ID) return;
             if(!bFirstHit || !g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
 
             // TODO 1: [TESLA]
             const coreBool  bBadge   = (pBulletEnemy->GetDamage() >  5);
-            const coreBool  bSpecial = (pBulletEnemy->GetDamage() == 1) && (pBulletPlayer->GetID() == cPulseBullet::ID);
+            const coreBool  bSpecial = (pBulletEnemy->GetDamage() == 1) && (pBulletPlayer->GetID() == CPulseBullet::ID);
             const coreFloat fPower   = I_TO_F(pBulletPlayer->GetDamage()) * RCP(I_TO_F(g_pGame->GetNumPlayers())) * (bBadge ? 0.5f : 1.0f) * (bSpecial ? 1.3f : 1.0f);
 
             pBulletEnemy->SetSize(coreVector3(1.0f,1.0f,1.0f) * (pBulletEnemy->GetSize().x * POW(0.9f, fPower)));
@@ -1379,7 +1379,7 @@ void cNevoMission::__MoveOwnAfter()
                 pBulletEnemy->SetDamage(pBulletEnemy->GetDamage() + pBulletPlayer->GetDamage());
                 g_pGame->PlayHitSound(vIntersection);
 
-                d_cast<cPlayer*>(pBulletPlayer->GetOwner())->GetScoreTable()->RefreshCooldown();
+                d_cast<CPlayer*>(pBulletPlayer->GetOwner())->GetScoreTable()->RefreshCooldown();
             }
 
             pBulletPlayer->Deactivate(true, vIntersection.xy());

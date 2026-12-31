@@ -8,16 +8,16 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreVector2   cMenuNavigator::s_vMouseMove    = coreVector2(0.0f,0.0f);
-coreBool      cMenuNavigator::s_bKeyboard     = false;
-coreBool      cMenuNavigator::s_bJoystick     = false;
-coreUint8     cMenuNavigator::s_iJoystickType = SDL_GAMEPAD_TYPE_UNKNOWN;
-coreObject2D* cMenuNavigator::s_pCurFocus     = NULL;
+coreVector2   CMenuNavigator::s_vMouseMove    = coreVector2(0.0f,0.0f);
+coreBool      CMenuNavigator::s_bKeyboard     = false;
+coreBool      CMenuNavigator::s_bJoystick     = false;
+coreUint8     CMenuNavigator::s_iJoystickType = SDL_GAMEPAD_TYPE_UNKNOWN;
+coreObject2D* CMenuNavigator::s_pCurFocus     = NULL;
 
 
 // ****************************************************************
 // constructor
-cMenuNavigator::cMenuNavigator()noexcept
+CMenuNavigator::CMenuNavigator()noexcept
 : m_pCurObject      (NULL)
 , m_iStore          (MENUNAVIGATOR_INVALID)
 , m_iFirst          (MENUNAVIGATOR_INVALID)
@@ -67,7 +67,7 @@ cMenuNavigator::cMenuNavigator()noexcept
 
 // ****************************************************************
 // 
-void cMenuNavigator::Render()
+void CMenuNavigator::Render()
 {
     // 
     if(m_pCurObject)
@@ -79,7 +79,7 @@ void cMenuNavigator::Render()
         }
 
         // 
-        if(m_bShowIcon) this->cGuiObject::Render();
+        if(m_bShowIcon) this->UGuiObject::Render();
     }
 
     if(s_bJoystick || DEFINED(_CORE_SWITCH_))
@@ -110,7 +110,7 @@ void cMenuNavigator::Render()
 
 // ****************************************************************
 // 
-void cMenuNavigator::Move()
+void CMenuNavigator::Move()
 {
     m_fGrabTime.UpdateClamp01(NEG(m_bGrabbed) * 20.0f);
 
@@ -257,7 +257,7 @@ void cMenuNavigator::Move()
     }
 
     // 
-    this->cGuiObject::Move();
+    this->UGuiObject::Move();
 
     if(!this->GetAlpha() && m_bPressed)    // when exiting the pause menu
     {
@@ -269,7 +269,7 @@ void cMenuNavigator::Move()
 
 // ****************************************************************
 // 
-void cMenuNavigator::Update()
+void CMenuNavigator::Update()
 {
     if(!TIME) return;
 
@@ -358,15 +358,15 @@ void cMenuNavigator::Update()
 
                     coreObject2D* pCurTab = m_aTab.get_keylist()[iCurTab];
 
-                    const sMenuTab& oTab = m_aTab.at(pCurTab);
-                    cMenu::ChangeTab(m_pMenu, oTab.iSurface);
+                    const SMenuTab& oTab = m_aTab.at(pCurTab);
+                    CMenu::ChangeTab(m_pMenu, oTab.iSurface);
 
                     if(HAS_FLAG(m_aObject.at(m_pCurObject).eType, MENU_TYPE_TAB_NODE))
                     {
                         if(m_pCurObject) m_aTab.at(pOldTab).iLastEntry = this->__ToIndex(m_pCurObject);
                         m_pCurObject = this->__ToObject((oTab.iLastEntry != MENUNAVIGATOR_INVALID) ? oTab.iLastEntry : oTab.iFallDown);
 
-                        for(coreUintW j = 0u, je = m_aObject.size(); (j < je) && m_pCurObject && !cMenuNavigator::IsValid(m_pCurObject); ++j)
+                        for(coreUintW j = 0u, je = m_aObject.size(); (j < je) && m_pCurObject && !CMenuNavigator::IsValid(m_pCurObject); ++j)
                         {
                             const coreUint8 iFallback = m_aObject.at(m_pCurObject).iMoveDown;
                             if(!iFallback) break;
@@ -381,9 +381,9 @@ void cMenuNavigator::Update()
                 }
             }
 
-            const sMenuEntry& oEntry = m_aObject.at(m_pCurObject);
+            const SMenuEntry& oEntry = m_aObject.at(m_pCurObject);
 
-            if(m_pCurObject && cMenuNavigator::IsValid(m_pCurObject))   // TODO 1: for everything in the loop ?
+            if(m_pCurObject && CMenuNavigator::IsValid(m_pCurObject))   // TODO 1: for everything in the loop ?
             {
                 if(HAS_FLAG(oEntry.eType, MENU_TYPE_SWITCH_PRESS))
                 {
@@ -456,14 +456,14 @@ void cMenuNavigator::Update()
                     }
                 }
 
-                for(coreUintW j = 0u, je = m_aObject.size(); (j < je) && pNewObject && !cMenuNavigator::IsValid(pNewObject); ++j)
+                for(coreUintW j = 0u, je = m_aObject.size(); (j < je) && pNewObject && !CMenuNavigator::IsValid(pNewObject); ++j)
                 {
                     coreObject2D* A;
 
                     A = this->__ToObject(m_aObject.at(pNewObject).iFallback);
                     if(A && (A != m_pCurObject))
                     {
-                        for(coreUintW k = 0u, ke = m_aObject.size(); (k < ke) && A && !cMenuNavigator::IsValid(A); ++k)
+                        for(coreUintW k = 0u, ke = m_aObject.size(); (k < ke) && A && !CMenuNavigator::IsValid(A); ++k)
                         {
                             A = this->__ToObject(m_aObject.at(A).iFallback);
                         }
@@ -489,8 +489,8 @@ void cMenuNavigator::Update()
                 {
                     FOR_EACH(it, m_apScroll)
                     {
-                        const cScrollBox* pScroll = d_cast<cScrollBox*>(*it);
-                        if(pScroll->IsFocused() && cMenuNavigator::IsValid(pScroll))
+                        const CScrollBox* pScroll = d_cast<CScrollBox*>(*it);
+                        if(pScroll->IsFocused() && CMenuNavigator::IsValid(pScroll))
                         {
                             if(pScroll->ContainsObject(m_pCurObject) && !pScroll->ContainsObject(pNewObject))
                             {
@@ -501,7 +501,7 @@ void cMenuNavigator::Update()
                     }
                 }
 
-                if(pNewObject && cMenuNavigator::IsValid(pNewObject))
+                if(pNewObject && CMenuNavigator::IsValid(pNewObject))
                 {
                     m_pCurObject = pNewObject;
 
@@ -547,7 +547,7 @@ void cMenuNavigator::Update()
 
     if(!s_bKeyboard && !s_bJoystick) m_iLock = 0xFF;
 
-    if(m_pCurObject && cMenuNavigator::IsValid(m_pCurObject))
+    if(m_pCurObject && CMenuNavigator::IsValid(m_pCurObject))
     {
         const coreVector2 vPosition   = GetTranslation(*m_pCurObject);
         const coreVector2 vResolution = Core::System->GetResolution();
@@ -580,7 +580,7 @@ void cMenuNavigator::Update()
 
 // ****************************************************************
 // 
-void cMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, coreObject2D* pFallback, const eMenuType eType, const coreUint8 iSurface)
+void CMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, coreObject2D* pFallback, const EMenuType eType, const coreUint8 iSurface)
 {
     // 
     if(!m_aObject.count(pUp))       m_aObject.emplace(pUp);
@@ -591,7 +591,7 @@ void cMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreOb
     ASSERT(m_aObject.size() <= 0xFFu)
 
     // 
-    sMenuEntry oEntry;
+    SMenuEntry oEntry;
     oEntry.iMoveUp    = this->__ToIndex(pUp);
     oEntry.iMoveLeft  = this->__ToIndex(pLeft);
     oEntry.iMoveDown  = this->__ToIndex(pDown);
@@ -614,7 +614,7 @@ void cMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreOb
 }
 
 
-void cMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, const eMenuType eType, const coreUint8 iSurface)
+void CMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight, const EMenuType eType, const coreUint8 iSurface)
 {
     this->BindObject(pObject, pUp, pLeft, pDown, pRight, NULL, eType, iSurface);
 }
@@ -622,11 +622,11 @@ void cMenuNavigator::BindObject(coreObject2D* pObject, coreObject2D* pUp, coreOb
 
 // ****************************************************************
 // 
-void cMenuNavigator::BindSurface(coreObject2D* pTab, const coreUint8 iSurface, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight)
+void CMenuNavigator::BindSurface(coreObject2D* pTab, const coreUint8 iSurface, coreObject2D* pUp, coreObject2D* pLeft, coreObject2D* pDown, coreObject2D* pRight)
 {
     ASSERT(m_aTab.count(pTab))
 
-    sMenuTab oTab;
+    SMenuTab oTab;
     oTab.iSurface   = iSurface;
     oTab.iFallUp    = this->__ToIndex(pUp);
     oTab.iFallLeft  = this->__ToIndex(pLeft);
@@ -640,7 +640,7 @@ void cMenuNavigator::BindSurface(coreObject2D* pTab, const coreUint8 iSurface, c
 
 // ****************************************************************
 // 
-void cMenuNavigator::BindScroll(coreObject2D* pScroll)
+void CMenuNavigator::BindScroll(coreObject2D* pScroll)
 {
     m_apScroll.insert(pScroll);
 }
@@ -648,12 +648,12 @@ void cMenuNavigator::BindScroll(coreObject2D* pScroll)
 
 // ****************************************************************
 // 
-const coreObject2D* cMenuNavigator::GetCurScroll()const
+const coreObject2D* CMenuNavigator::GetCurScroll()const
 {
     FOR_EACH(it, m_apScroll)
     {
-        const cScrollBox* pScroll = d_cast<cScrollBox*>(*it);
-        if(pScroll->IsFocused() && cMenuNavigator::IsValid(pScroll) && pScroll->ContainsObject(m_pCurObject))
+        const CScrollBox* pScroll = d_cast<CScrollBox*>(*it);
+        if(pScroll->IsFocused() && CMenuNavigator::IsValid(pScroll) && pScroll->ContainsObject(m_pCurObject))
         {
             return pScroll;
         }
@@ -664,7 +664,7 @@ const coreObject2D* cMenuNavigator::GetCurScroll()const
 
 // ****************************************************************
 // 
-void cMenuNavigator::GlobalInit()
+void CMenuNavigator::GlobalInit()
 {
     if(Core::Input->GetJoystickNum())
     {
@@ -676,7 +676,7 @@ void cMenuNavigator::GlobalInit()
 
 // ****************************************************************
 // 
-void cMenuNavigator::GlobalUpdate()
+void CMenuNavigator::GlobalUpdate()
 {
     if(s_bKeyboard || s_bJoystick)
     {

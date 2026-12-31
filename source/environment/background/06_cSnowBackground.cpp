@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cSnowBackground::cSnowBackground()noexcept
-: cBackground (false)
+CSnowBackground::CSnowBackground()noexcept
+: IBackground (false)
 , m_vSnowMove (coreVector2(0.0f,0.0f))
 , m_fSnowWave (0.0f)
 , m_iToken    (CORE_THREAD_TOKEN_INVALID)
@@ -23,7 +23,7 @@ cSnowBackground::cSnowBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("snow", "snow", OUTDOOR_ALGORITHM_SNOW, 4.0f, false);
+    m_pOutdoor = new COutdoor("snow", "snow", OUTDOOR_ALGORITHM_SNOW, 4.0f, false);
 
     // 
     pList1 = new coreBatchList(SNOW_PLANT_RESERVE);
@@ -47,7 +47,7 @@ cSnowBackground::cSnowBackground()noexcept
                 // test for valid values
                 if((fHeight > -15.0f) && ((vPosition.x > 0.0f) == (F_TO_SI(vPosition.y+160.0f) % 40 < 20)))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(9.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(9.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -70,7 +70,7 @@ cSnowBackground::cSnowBackground()noexcept
         this->_StoreHeight(pList1, 0.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SNOW_PLANT_RESERVE);
+        IBackground::_FillInfinite(pList1, SNOW_PLANT_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -99,8 +99,8 @@ cSnowBackground::cSnowBackground()noexcept
                 // test for valid values
                 if(fHeight > -15.0f)
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(6.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(8.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(6.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(8.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -124,7 +124,7 @@ cSnowBackground::cSnowBackground()noexcept
         this->_StoreHeight(pList1, -2.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SNOW_STING_1_RESERVE);
+        IBackground::_FillInfinite(pList1, SNOW_STING_1_RESERVE);
         m_apGroundObjectList.push_front(pList1);   // # front
 
         // 
@@ -153,7 +153,7 @@ cSnowBackground::cSnowBackground()noexcept
                 // test for valid values
                 if(fHeight < -24.0f)
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(6.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(6.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -177,7 +177,7 @@ cSnowBackground::cSnowBackground()noexcept
         this->_StoreHeight(pList1, -2.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SNOW_STING_2_RESERVE);
+        IBackground::_FillInfinite(pList1, SNOW_STING_2_RESERVE);
         m_apGroundObjectList.push_front(pList1);   // # front
 
         // 
@@ -216,8 +216,8 @@ cSnowBackground::cSnowBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, SNOW_CLOUD_1_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, SNOW_CLOUD_1_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == SNOW_CLOUD_1_RESERVE)
@@ -255,8 +255,8 @@ cSnowBackground::cSnowBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, SNOW_CLOUD_2_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, SNOW_CLOUD_2_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == SNOW_CLOUD_2_RESERVE)
@@ -276,7 +276,7 @@ cSnowBackground::cSnowBackground()noexcept
 
 // ****************************************************************
 // destructor
-cSnowBackground::~cSnowBackground()
+CSnowBackground::~CSnowBackground()
 {
     // 
     this->__ExitOwn();
@@ -285,10 +285,10 @@ cSnowBackground::~cSnowBackground()
 
 // ****************************************************************
 // 
-void cSnowBackground::__InitOwn()
+void CSnowBackground::__InitOwn()
 {
     // 
-    m_pWater = new cIceWater("environment_clouds_blue.png");
+    m_pWater = new CIceWater("environment_clouds_blue.png");
 
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_snow.wav");
@@ -304,7 +304,7 @@ void cSnowBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cSnowBackground::__ExitOwn()
+void CSnowBackground::__ExitOwn()
 {
     // 
     SAFE_DELETE(m_pWater)
@@ -323,7 +323,7 @@ void cSnowBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cSnowBackground::__RenderOwnAfter()
+void CSnowBackground::__RenderOwnAfter()
 {
     // enable the shader-program
     if(!m_Snow.GetProgram().IsUsable()) return;
@@ -350,7 +350,7 @@ void cSnowBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // move the snow background
-void cSnowBackground::__MoveOwn()
+void CSnowBackground::__MoveOwn()
 {
     // 
     const coreVector2 vEnvMove   = coreVector2(0.0f,1.0f) * (-0.35f * g_pEnvironment->GetSpeed());

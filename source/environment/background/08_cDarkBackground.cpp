@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cDarkBackground::cDarkBackground()noexcept
-: cBackground       (false)
+CDarkBackground::CDarkBackground()noexcept
+: IBackground       (false)
 , m_Block           (DARK_BLOCKS)
 , m_afStartHeight   {}
 , m_fFlyOffset      (0.0f)
@@ -20,8 +20,8 @@ cDarkBackground::cDarkBackground()noexcept
 , m_fAppear         (0.0f)
 , m_fDissolve       (-1.0f)
 , m_afFade          {}
-, m_vColor          (cDarkBackground::Color)
-, m_vColor2         (cDarkBackground::Color2)
+, m_vColor          (CDarkBackground::Color)
+, m_vColor2         (CDarkBackground::Color2)
 , m_iToken          (CORE_THREAD_TOKEN_INVALID)
 , m_fLightningFlash (0.0f)
 {
@@ -29,7 +29,7 @@ cDarkBackground::cDarkBackground()noexcept
     this->__InitOwn();
 
     // 
-    m_pOutdoor = new cOutdoor();
+    m_pOutdoor = new COutdoor();
     m_pOutdoor->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
 
     // 
@@ -84,7 +84,7 @@ cDarkBackground::cDarkBackground()noexcept
 
 // ****************************************************************
 // destructor
-cDarkBackground::~cDarkBackground()
+CDarkBackground::~CDarkBackground()
 {
     // 
     m_pOutdoor->GetShadowMap()->UnbindList(&m_Block);
@@ -96,7 +96,7 @@ cDarkBackground::~cDarkBackground()
 
 // ****************************************************************
 // 
-void cDarkBackground::Appear()
+void CDarkBackground::Appear()
 {
     m_fAppear = 1.3f + 1.2f;
 }
@@ -104,7 +104,7 @@ void cDarkBackground::Appear()
 
 // ****************************************************************
 // 
-void cDarkBackground::Dissolve()
+void CDarkBackground::Dissolve()
 {
     ASSERT(coreMath::IsNear(g_pEnvironment->GetSpeed(), 0.0f))
     m_fDissolve = 2.0f;
@@ -113,7 +113,7 @@ void cDarkBackground::Dissolve()
 
 // ****************************************************************
 // 
-void cDarkBackground::__InitOwn()
+void CDarkBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_dark.wav");
@@ -129,7 +129,7 @@ void cDarkBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cDarkBackground::__ExitOwn()
+void CDarkBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -145,7 +145,7 @@ void cDarkBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cDarkBackground::__RenderOwnBefore()
+void CDarkBackground::__RenderOwnBefore()
 {
     if(!this->IsDissolved())
     {
@@ -161,7 +161,7 @@ void cDarkBackground::__RenderOwnBefore()
 
 // ****************************************************************
 // 
-void cDarkBackground::__RenderOwnAfter()
+void CDarkBackground::__RenderOwnAfter()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -177,7 +177,7 @@ void cDarkBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // 
-void cDarkBackground::__MoveOwn()
+void CDarkBackground::__MoveOwn()
 {
     // 
     m_fFlyOffset.Update(g_pEnvironment->GetSpeed() * DARK_SPEED);
@@ -282,7 +282,7 @@ void cDarkBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cDarkBackground::__UpdateOwn()
+void CDarkBackground::__UpdateOwn()
 {
     // 
     if(m_Headlight.GetAlpha()) m_Headlight.UpdateDefault(1u);
@@ -291,7 +291,7 @@ void cDarkBackground::__UpdateOwn()
 
 // ****************************************************************
 // 
-void cDarkBackground::__UpdateLightning()
+void CDarkBackground::__UpdateLightning()
 {
     // 
     m_Lightning.SetColor3 (g_CurConfig.Graphics.iFlash ? coreVector3(1.0f,1.0f,1.0f) : COLOR_MENU_BLACK);
@@ -303,7 +303,7 @@ void cDarkBackground::__UpdateLightning()
 
 // ****************************************************************
 // 
-coreVector2 cDarkBackground::__GetCameraPos()
+coreVector2 CDarkBackground::__GetCameraPos()
 {
     // 
     return g_pEnvironment->GetCameraPos().xy();

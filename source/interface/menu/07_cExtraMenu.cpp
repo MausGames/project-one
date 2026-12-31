@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cExtraMenu::cExtraMenu()noexcept
+CExtraMenu::CExtraMenu()noexcept
 : coreMenu         (SURFACE_EXTRA_MAX, SURFACE_EXTRA_TROPHY)
 , m_iCurIndex      (0u)
 , m_Stats          {}
@@ -397,11 +397,11 @@ cExtraMenu::cExtraMenu()noexcept
 
 // ****************************************************************
 // move the extra menu
-void cExtraMenu::Move()
+void CExtraMenu::Move()
 {
-    cArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
-    cCreditRoll*  pCreditRoll  = g_pMenu->GetCreditRoll ();
-    cMusicBox*    pMusicBox    = g_pMenu->GetMusicBox   ();
+    CArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
+    CCreditRoll*  pCreditRoll  = g_pMenu->GetCreditRoll ();
+    CMusicBox*    pMusicBox    = g_pMenu->GetMusicBox   ();
 
     // 
     if(this->GetCurSurface() < SURFACE_EXTRA_PASSWORD) m_Navigator.Update();
@@ -411,9 +411,9 @@ void cExtraMenu::Move()
     m_iStatus = MAX(m_iStatus - 100, 0);
 
     // 
-         if(m_TrophyTab.IsClicked()) cMenu::ChangeTab(this, SURFACE_EXTRA_TROPHY);
-    else if(m_StatsTab .IsClicked()) cMenu::ChangeTab(this, SURFACE_EXTRA_STATS);
-    else if(m_OtherTab .IsClicked()) cMenu::ChangeTab(this, SURFACE_EXTRA_OTHER);
+         if(m_TrophyTab.IsClicked()) CMenu::ChangeTab(this, SURFACE_EXTRA_TROPHY);
+    else if(m_StatsTab .IsClicked()) CMenu::ChangeTab(this, SURFACE_EXTRA_STATS);
+    else if(m_OtherTab .IsClicked()) CMenu::ChangeTab(this, SURFACE_EXTRA_OTHER);
 
     // 
     switch(this->GetCurSurface())
@@ -448,10 +448,10 @@ void cExtraMenu::Move()
                 const coreBool bFocused = (m_aTrophyLine[i].IsFocused() || m_aTrophyArrow[i].IsFocused());
 
                 // 
-                cMenu::UpdateLine(&m_aTrophyLine[i], false, coreVector3(1.0f,1.0f,1.0f), MENU_UPDATE_NO_SOUND | MENU_UPDATE_STATIC);//cMenuNavigator::IsUsingAny());
+                CMenu::UpdateLine(&m_aTrophyLine[i], false, coreVector3(1.0f,1.0f,1.0f), MENU_UPDATE_NO_SOUND | MENU_UPDATE_STATIC);//cMenuNavigator::IsUsingAny());
 
                 // 
-                cMenu::UpdateButton(&m_aTrophyArrow[i], this, bFocused, m_aTrophyTile[i].GetColor3(), MENU_UPDATE_NO_SOUND);
+                CMenu::UpdateButton(&m_aTrophyArrow[i], this, bFocused, m_aTrophyTile[i].GetColor3(), MENU_UPDATE_NO_SOUND);
 
                 // 
                 m_aTrophyTile[i].SetSize(coreVector2(0.05f,0.05f) * 1.4f * (bFocused ? 1.1f : 1.0f));
@@ -477,14 +477,14 @@ void cExtraMenu::Move()
                 this->__UpdateStats();
 
             // 
-            cMenu::UpdateSwitchBox(&m_FilterMission);
-            cMenu::UpdateSwitchBox(&m_FilterSegment);
-            cMenu::UpdateSwitchBox(&m_FilterType);
-            cMenu::UpdateSwitchBox(&m_FilterDifficulty);
+            CMenu::UpdateSwitchBox(&m_FilterMission);
+            CMenu::UpdateSwitchBox(&m_FilterSegment);
+            CMenu::UpdateSwitchBox(&m_FilterType);
+            CMenu::UpdateSwitchBox(&m_FilterDifficulty);
 
             // 
-            for(coreUintW i = 0u; i < MENU_EXTRA_FILTERS; ++i) cMenu::UpdateLine(&m_aFilterLine[i], true);
-            for(coreUintW i = 0u; i < MENU_EXTRA_STATS;   ++i) cMenu::UpdateLine(&m_aStatsLine [i], false);
+            for(coreUintW i = 0u; i < MENU_EXTRA_FILTERS; ++i) CMenu::UpdateLine(&m_aFilterLine[i], true);
+            for(coreUintW i = 0u; i < MENU_EXTRA_STATS;   ++i) CMenu::UpdateLine(&m_aStatsLine [i], false);
 
             // 
             const coreBool bValidMission = (m_FilterMission.GetCurValue() < ARRAY_SIZE(g_aMissionData));
@@ -553,15 +553,15 @@ void cExtraMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_Password, &m_Navigator, m_Password.IsFocused());
-            cMenu::UpdateButton(&m_Credits,  &m_Navigator, m_Credits .IsFocused());
-            cMenu::UpdateButton(&m_Music,    &m_Navigator, m_Music   .IsFocused());
+            CMenu::UpdateButton(&m_Password, &m_Navigator, m_Password.IsFocused());
+            CMenu::UpdateButton(&m_Credits,  &m_Navigator, m_Credits .IsFocused());
+            CMenu::UpdateButton(&m_Music,    &m_Navigator, m_Music   .IsFocused());
 
             // 
-            cMenu::UpdateSwitchBox(&m_Style);
+            CMenu::UpdateSwitchBox(&m_Style);
 
             // 
-            for(coreUintW i = 0u; i < MENU_EXTRA_OTHERS; ++i) cMenu::UpdateLine(&m_aOtherLine[i], true, g_pMenu->GetButtonColor(), (cMenuNavigator::IsUsingAny() && (i != 3u)) ? MENU_UPDATE_NO_SOUND : MENU_UPDATE_DEFAULT);
+            for(coreUintW i = 0u; i < MENU_EXTRA_OTHERS; ++i) CMenu::UpdateLine(&m_aOtherLine[i], true, g_pMenu->GetButtonColor(), (CMenuNavigator::IsUsingAny() && (i != 3u)) ? MENU_UPDATE_NO_SOUND : MENU_UPDATE_DEFAULT);
 
             // 
             switch(m_Style.GetCurValue())
@@ -655,18 +655,18 @@ void cExtraMenu::Move()
     }
 
     // 
-    cMenu::UpdateTab(&m_TrophyTab, (this->GetCurSurface() == SURFACE_EXTRA_TROPHY), m_TrophyTab.IsFocused());
-    cMenu::UpdateTab(&m_StatsTab,  (this->GetCurSurface() == SURFACE_EXTRA_STATS),  m_StatsTab .IsFocused());
-    cMenu::UpdateTab(&m_OtherTab,  (this->GetCurSurface() >= SURFACE_EXTRA_OTHER),  m_OtherTab .IsFocused());   // # all
+    CMenu::UpdateTab(&m_TrophyTab, (this->GetCurSurface() == SURFACE_EXTRA_TROPHY), m_TrophyTab.IsFocused());
+    CMenu::UpdateTab(&m_StatsTab,  (this->GetCurSurface() == SURFACE_EXTRA_STATS),  m_StatsTab .IsFocused());
+    CMenu::UpdateTab(&m_OtherTab,  (this->GetCurSurface() >= SURFACE_EXTRA_OTHER),  m_OtherTab .IsFocused());   // # all
 
     // 
-    cMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
+    CMenu::UpdateButton(&m_BackButton, &m_Navigator, m_BackButton.IsFocused());
 }
 
 
 // ****************************************************************
 // 
-void cExtraMenu::LoadTrophies()
+void CExtraMenu::LoadTrophies()
 {
     const auto& oProgress = g_pSave->GetHeader().oProgress;
 
@@ -700,7 +700,7 @@ void cExtraMenu::LoadTrophies()
             if(bAchieved) iAchieved += 1u;
             
             m_aTrophyName[i].SetColor3(bAchieved ? g_aMissionData[iMissionIndex].vColor : (COLOR_MENU_WHITE * MENU_LIGHT_IDLE));
-            m_aTrophyName[i].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
+            m_aTrophyName[i].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
     
             m_aTrophyCheck[i].SetEnabled(bAchieved ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
             m_aTrophyCheck[i].SetColor3(bAchieved ? g_aMissionData[iMissionIndex].vColor : COLOR_MENU_WHITE);
@@ -790,7 +790,7 @@ void cExtraMenu::LoadTrophies()
 
 // ****************************************************************
 // 
-void cExtraMenu::LoadMissions()
+void CExtraMenu::LoadMissions()
 {
     // 
     m_FilterMission.ClearEntries();
@@ -857,7 +857,7 @@ void cExtraMenu::LoadMissions()
 
 // ****************************************************************
 // 
-void cExtraMenu::LoadSegments(const coreUintW iMissionIndex)
+void CExtraMenu::LoadSegments(const coreUintW iMissionIndex)
 {
     // 
     m_aiCurFilter[m_iCurIndex] = m_FilterSegment.GetNumEntries() ? m_FilterSegment.GetCurValue() : 0u;
@@ -908,7 +908,7 @@ void cExtraMenu::LoadSegments(const coreUintW iMissionIndex)
 
         for(coreUintW i = iMin, ie = MIN(iAdvance, iMax); i < ie; ++i)
         {
-            m_FilterSegment.AddEntry(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, i)), i);
+            m_FilterSegment.AddEntry(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, i)), i);
         }
 
         m_FilterSegment   .SetOverride(0);
@@ -928,13 +928,13 @@ void cExtraMenu::LoadSegments(const coreUintW iMissionIndex)
 
 // ****************************************************************
 // 
-void cExtraMenu::SetSelectedTrophy(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+void CExtraMenu::SetSelectedTrophy(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
     m_iTrophyMission = MIN(iMissionIndex, MISSION_ATER - 1u);
     m_iTrophySegment = MIN(iSegmentIndex, 6u);
     
-    cGuiObject& oLine = m_aTrophyLine[m_iTrophyMission * 6u + m_iTrophySegment];
+    UGuiObject& oLine = m_aTrophyLine[m_iTrophyMission * 6u + m_iTrophySegment];
 
     // 
     m_Navigator.ForceCurrent(&oLine);
@@ -944,7 +944,7 @@ void cExtraMenu::SetSelectedTrophy(const coreUintW iMissionIndex, const coreUint
 
 // ****************************************************************
 // 
-void cExtraMenu::GetSelectedTrophy(coreUintW* OUTPUT piMissionIndex, coreUintW* OUTPUT piSegmentIndex)const
+void CExtraMenu::GetSelectedTrophy(coreUintW* OUTPUT piMissionIndex, coreUintW* OUTPUT piSegmentIndex)const
 {
     ASSERT(piMissionIndex && piSegmentIndex)
 
@@ -956,7 +956,7 @@ void cExtraMenu::GetSelectedTrophy(coreUintW* OUTPUT piMissionIndex, coreUintW* 
 
 // ****************************************************************
 // 
-void cExtraMenu::__UpdateStats()
+void CExtraMenu::__UpdateStats()
 {
     coreUintW iIndex = 0u;
 
@@ -1114,7 +1114,7 @@ void cExtraMenu::__UpdateStats()
 
 // ****************************************************************
 // 
-const cSave::sLocalStats& cExtraMenu::__PrepareStats(const coreUint8 iTypeValue, const coreUint8 iModeValue, const coreUint8 iDifficultyValue, const coreUint8 iMissionValue, const coreUint8 iSegmentValue)
+const CSave::SLocalStats& CExtraMenu::__PrepareStats(const coreUint8 iTypeValue, const coreUint8 iModeValue, const coreUint8 iDifficultyValue, const coreUint8 iMissionValue, const coreUint8 iSegmentValue)
 {
     // 
     std::memset(&m_Stats, 0, sizeof(m_Stats));
@@ -1132,7 +1132,7 @@ const cSave::sLocalStats& cExtraMenu::__PrepareStats(const coreUint8 iTypeValue,
             {
                 if((iDifficultyValue != k) && (iDifficultyValue < SAVE_DIFFICULTIES)) continue;
 
-                const cSave::sLocalStats* A;
+                const CSave::SLocalStats* A;
                      if(iMissionValue >= SAVE_MISSIONS) A = &g_pSave->GetHeader().aaaLocalStatsArcade   [i][j][k];
                 else if(iSegmentValue >= SAVE_SEGMENTS) A = &g_pSave->GetHeader().aaaaLocalStatsMission [i][j][k][iMissionValue];
                 else                                    A = &g_pSave->GetHeader().aaaaaLocalStatsSegment[i][j][k][iMissionValue][iSegmentValue];

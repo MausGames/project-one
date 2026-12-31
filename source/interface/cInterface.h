@@ -56,24 +56,24 @@
 
 // ****************************************************************
 // interface class
-class cInterface final : public coreTranslate
+class CInterface final : public coreTranslate
 {
 private:
     // player view structure
-    struct sPlayerView final
+    struct SPlayerView final
     {
-        cGuiObject aLife[INTERFACE_LIVES];   // player lives
-        cGuiObject aShieldBar[3];            // player shield bar (0 = background, 1 = foreground, 2 = empty)
-        cGuiLabel  oShieldValue;             // player shield value
+        UGuiObject aLife[INTERFACE_LIVES];   // player lives
+        UGuiObject aShieldBar[3];            // player shield bar (0 = background, 1 = foreground, 2 = empty)
+        UGuiLabel  oShieldValue;             // player shield value
         coreFlow   fShieldBump;              // 
         coreInt32  iShieldOld;               // 
-        cGuiLabel  oScore;                   // 
-        cGuiObject oCooldownBar;             // cooldown bar
-        cGuiLabel  oComboValue;              // combo label
-        cGuiLabel  oChainValue;              // chain value
-        cGuiLabel  oImmune;                  // 
+        UGuiLabel  oScore;                   // 
+        UGuiObject oCooldownBar;             // cooldown bar
+        UGuiLabel  oComboValue;              // combo label
+        UGuiLabel  oChainValue;              // chain value
+        UGuiLabel  oImmune;                  // 
         coreFlow   fImmuneTime;              // 
-        cGuiLabel  oSpeed;                   // 
+        UGuiLabel  oSpeed;                   // 
         coreFlow   fSpeedTime;               // 
         coreFlow   fSpin;                    // 
         coreFlow   fSpin2;                   // 
@@ -83,79 +83,79 @@ private:
 
 
 private:
-    sPlayerView m_aView[INTERFACE_VIEWS];           // player views
+    SPlayerView m_aView[INTERFACE_VIEWS];           // player views
     coreUint8   m_iNumViews;                        // number of constructed player views
 
-    cGuiObject m_aBossHealthBar[3];                 // boss health bar (0 = background, 1 = foreground, 2 = empty)
-    cGuiLabel  m_BossHealthValue;                   // boss health value
-    cGuiLabel  m_aBossTime[3];                      // boss time (0 = seconds, 1 = deci-seconds, 2 = shift)
-    cGuiObject m_aaBossMarker[INTERFACE_MARKERS][2];   //            
+    UGuiObject m_aBossHealthBar[3];                 // boss health bar (0 = background, 1 = foreground, 2 = empty)
+    UGuiLabel  m_BossHealthValue;                   // boss health value
+    UGuiLabel  m_aBossTime[3];                      // boss time (0 = seconds, 1 = deci-seconds, 2 = shift)
+    UGuiObject m_aaBossMarker[INTERFACE_MARKERS][2];   //            
     coreFlow   m_fBossSpin;                         // 
 
-    cGuiLabel m_aWaveTime[3];                       // wave time (0 = seconds, 1 = deci-seconds, 2 = shift)
+    UGuiLabel m_aWaveTime[3];                       // wave time (0 = seconds, 1 = deci-seconds, 2 = shift)
 
-    cGuiLabel  m_SegmentName;                       // segment name
-    cGuiLabel  m_SegmentBest;                       // 
+    UGuiLabel  m_SegmentName;                       // segment name
+    UGuiLabel  m_SegmentBest;                       // 
     coreString m_sSegmentString;                    // 
     coreBool   m_bSegmentSmall;                     // 
 
-    cGuiObject m_aTurfBar[3];                       // 
-    cGuiLabel  m_TurfValue;                         // 
+    UGuiObject m_aTurfBar[3];                       // 
+    UGuiLabel  m_TurfValue;                         // 
 
-    cGuiObject m_GoalMedal;                         // 
-    cGuiLabel  m_GoalTime;                          // 
+    UGuiObject m_GoalMedal;                         // 
+    UGuiLabel  m_GoalTime;                          // 
     coreFlow   m_fGoalBump;                         // 
     coreUint8  m_iGoalOld;                          // 
 
-    cGuiObject m_MissMedal;                         // 
-    cGuiLabel  m_MissTime;                          // 
+    UGuiObject m_MissMedal;                         // 
+    UGuiLabel  m_MissTime;                          // 
 
-    cGuiObject m_aHelper     [INTERFACE_HELPERS];   // 
-    cGuiObject m_aHelperWave [INTERFACE_HELPERS];   // 
+    UGuiObject m_aHelper     [INTERFACE_HELPERS];   // 
+    UGuiObject m_aHelperWave [INTERFACE_HELPERS];   // 
     coreFlow   m_afHelperBump[INTERFACE_HELPERS];   // 
     coreUint8  m_iHelperState;                      // 
 
-    cGuiObject m_aBadge     [INTERFACE_BADGES];     // 
-    cGuiObject m_aBadgeWave [INTERFACE_BADGES];     // 
+    UGuiObject m_aBadge     [INTERFACE_BADGES];     // 
+    UGuiObject m_aBadgeWave [INTERFACE_BADGES];     // 
     coreFlow   m_afBadgeBump[INTERFACE_BADGES];     // 
     coreUint8  m_iBadgeState;                       // 
 
-    cGuiLabel  m_Trophy;                            // 
-    cGuiLabel  m_TrophyMark;                        // 
-    cGuiObject m_TrophyWave;                        // 
+    UGuiLabel  m_Trophy;                            // 
+    UGuiLabel  m_TrophyMark;                        // 
+    UGuiObject m_TrophyWave;                        // 
     coreFlow   m_fTrophyBump;                       // 
     coreBool   m_bTrophyState;                      // 
 
-    cGuiObject m_BannerBar;                         // banner background
-    cGuiObject m_BannerShadow;                      // 
-    cGuiObject m_aBannerIcon[2];                    // 
-    cGuiLabel  m_aBannerText[4];                    // banner labels
-    cGuiLabel  m_BannerExtra;                       // 
-    cGuiObject m_aBannerLogo[2];                    // 
+    UGuiObject m_BannerBar;                         // banner background
+    UGuiObject m_BannerShadow;                      // 
+    UGuiObject m_aBannerIcon[2];                    // 
+    UGuiLabel  m_aBannerText[4];                    // banner labels
+    UGuiLabel  m_BannerExtra;                       // 
+    UGuiObject m_aBannerLogo[2];                    // 
     coreFloat  m_fBannerStart;                      // animation start time
     coreFloat  m_fBannerDuration;                   // 
     coreFloat  m_fBannerSpeed;                      // 
     coreUint8  m_iBannerType;                       // animation type (boss, mission, wave, score, alert)
     coreBool   m_bBannerEigengrau;                  // 
 
-    cGuiLabel m_aStoryText[2];                      // 
+    UGuiLabel m_aStoryText[2];                      // 
     coreFloat m_fStoryStart;                        // 
     coreFloat m_fStoryDuration;                     // 
     coreFloat m_fStorySpeed;                        // 
 
-    cGuiLabel m_aDialogText[INTERFACE_DIALOGS];     // 
+    UGuiLabel m_aDialogText[INTERFACE_DIALOGS];     // 
 
-    cGuiLabel m_ReplayWatermark;                    // 
+    UGuiLabel m_ReplayWatermark;                    // 
 
-    cGuiObject m_aFragment[INTERFACE_FRAGMENTS];    // 
-    cGuiObject m_aFragmentTable[2];                 // 
-    cGuiObject m_FragmentShadow;                    // 
+    UGuiObject m_aFragment[INTERFACE_FRAGMENTS];    // 
+    UGuiObject m_aFragmentTable[2];                 // 
+    UGuiObject m_FragmentShadow;                    // 
     coreFloat  m_fFragmentStart;                    // 
     coreFloat  m_fFragmentDuration;                 // 
     coreUint8  m_iFragmentNew;                      // 
     coreUint8  m_iFragmentState;                    // 
 
-    cGuiObject m_Medal;                             // 
+    UGuiObject m_Medal;                             // 
 
     coreSoundPtr m_pAlertSound;                     // 
     coreFloat    m_fAlertStart;                     // 
@@ -184,10 +184,10 @@ private:
 
 
 public:
-    explicit cInterface(const coreUint8 iNumViews)noexcept;
-    ~cInterface();
+    explicit CInterface(const coreUint8 iNumViews)noexcept;
+    ~CInterface();
 
-    DISABLE_COPY(cInterface)
+    DISABLE_COPY(CInterface)
 
     // render and move the interface
     void Render();
@@ -195,9 +195,9 @@ public:
 
     // control banner animation
     void ShowMission(const coreChar*  pcMain, const coreChar* pcSub, const coreChar* pcExtra);
-    void ShowMission(const cMission*  pMission);
+    void ShowMission(const IMission*  pMission);
     void ShowBoss   (const coreChar*  pcMain, const coreChar* pcSub, const coreChar* pcExtra);
-    void ShowBoss   (const cBoss*     pBoss, const coreBool bSilent = false);
+    void ShowBoss   (const IBoss*     pBoss, const coreBool bSilent = false);
     void ShowWave   (const coreChar*  pcName);
     void ShowScore  (const coreChar*  pcMain, const coreChar* pcSub, const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss);
     void ShowScore  (const coreUint32 iScore,                        const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss);
@@ -243,7 +243,7 @@ public:
     inline void SetBossChange   (const coreBool  bBossChange) {m_bBossChange    = bBossChange;}
 
     // 
-    inline cGuiLabel* GetDialogText(const coreUintW iIndex) {ASSERT(iIndex < INTERFACE_DIALOGS) return &m_aDialogText[iIndex];}
+    inline UGuiLabel* GetDialogText(const coreUintW iIndex) {ASSERT(iIndex < INTERFACE_DIALOGS) return &m_aDialogText[iIndex];}
     
     inline const coreUint8& GetFakeEnd()const {return m_iFakeEnd;}
 

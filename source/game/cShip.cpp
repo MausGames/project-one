@@ -8,12 +8,12 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-cRotaCache cShip::s_RotaCache = cRotaCache();
+CRotaCache IShip::s_RotaCache = CRotaCache();
 
 
 // ****************************************************************
 // constructor
-cShip::cShip()noexcept
+IShip::IShip()noexcept
 : m_iMaxHealth (0)
 , m_iCurHealth (0)
 , m_iPreHealth (0)
@@ -28,7 +28,7 @@ cShip::cShip()noexcept
 
 // ****************************************************************
 // 
-void cShip::SetBaseColor(const coreVector3 vColor, const coreBool bInverted, const coreBool bIgnored, const coreBool bWhite)
+void IShip::SetBaseColor(const coreVector3 vColor, const coreBool bInverted, const coreBool bIgnored, const coreBool bWhite)
 {
     // 
     m_iBaseColor = coreVector4(vColor, 0.0f).PackUnorm4x8();
@@ -44,7 +44,7 @@ void cShip::SetBaseColor(const coreVector3 vColor, const coreBool bInverted, con
 
 // ****************************************************************
 // 
-coreBool cShip::DefaultMovePath(const coreSpline2* pRawPath, const coreVector2 vFactor, const coreVector2 vRawOffset, const coreFloat fDistance)
+coreBool IShip::DefaultMovePath(const coreSpline2* pRawPath, const coreVector2 vFactor, const coreVector2 vRawOffset, const coreFloat fDistance)
 {
     if(g_bOverdrawMode && (fDistance < 0.0f))
     {
@@ -68,7 +68,7 @@ coreBool cShip::DefaultMovePath(const coreSpline2* pRawPath, const coreVector2 v
 
 // ****************************************************************
 // 
-coreBool cShip::DefaultMoveTarget(const coreVector2 vTarget, const coreFloat fSpeedMove, const coreFloat fSpeedTurn)
+coreBool IShip::DefaultMoveTarget(const coreVector2 vTarget, const coreFloat fSpeedMove, const coreFloat fSpeedTurn)
 {
     ASSERT((fSpeedMove >= 0.0f) && (fSpeedTurn >= 0.0f))
 
@@ -92,7 +92,7 @@ coreBool cShip::DefaultMoveTarget(const coreVector2 vTarget, const coreFloat fSp
 
 // ****************************************************************
 // 
-coreBool cShip::DefaultMoveSmooth(const coreVector2 vRawPosition, const coreFloat fSpeedMove, const coreFloat fDistThreshold)
+coreBool IShip::DefaultMoveSmooth(const coreVector2 vRawPosition, const coreFloat fSpeedMove, const coreFloat fDistThreshold)
 {
     ASSERT((fSpeedMove >= 0.0f) && (fDistThreshold >= 0.0f))
 
@@ -115,7 +115,7 @@ coreBool cShip::DefaultMoveSmooth(const coreVector2 vRawPosition, const coreFloa
 
 // ****************************************************************
 // 
-void cShip::DefaultMoveForward(const coreVector2 vDirection, const coreFloat fSpeedMove)
+void IShip::DefaultMoveForward(const coreVector2 vDirection, const coreFloat fSpeedMove)
 {
     // 
     const coreVector2 vPosition = this->GetPosition().xy() + vDirection * (fSpeedMove * TIME);
@@ -128,7 +128,7 @@ void cShip::DefaultMoveForward(const coreVector2 vDirection, const coreFloat fSp
 
 // ****************************************************************
 // 
-void cShip::DefaultMoveLerp(const coreVector2 vFromRawPos, const coreVector2 vToRawPos, const coreFloat fTime)
+void IShip::DefaultMoveLerp(const coreVector2 vFromRawPos, const coreVector2 vToRawPos, const coreFloat fTime)
 {
     // 
     this->SetPosition(coreVector3(LERP(vFromRawPos, vToRawPos, fTime) * FOREGROUND_AREA, 0.0f));
@@ -137,7 +137,7 @@ void cShip::DefaultMoveLerp(const coreVector2 vFromRawPos, const coreVector2 vTo
 
 // ****************************************************************
 // 
-void cShip::DefaultRotate(const coreFloat fAngle)
+void IShip::DefaultRotate(const coreFloat fAngle)
 {
     // rotate around z-axis
     const coreVector2 vDir = s_RotaCache.Direction(fAngle);
@@ -147,7 +147,7 @@ void cShip::DefaultRotate(const coreFloat fAngle)
 
 // ****************************************************************
 // 
-coreBool cShip::DefaultRotateSmooth(const coreVector2 vDirection, const coreFloat fSpeedTurn, const coreFloat fDistThreshold)
+coreBool IShip::DefaultRotateSmooth(const coreVector2 vDirection, const coreFloat fSpeedTurn, const coreFloat fDistThreshold)
 {
     ASSERT(vDirection.IsNormalized() && (fSpeedTurn >= 0.0f) && (fDistThreshold >= 0.0f))
 
@@ -170,7 +170,7 @@ coreBool cShip::DefaultRotateSmooth(const coreVector2 vDirection, const coreFloa
 
 // ****************************************************************
 // 
-void cShip::DefaultRotateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
+void IShip::DefaultRotateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
     // rotate around z-axis
     this->DefaultRotate(LERP(fFromAngle, fToAngle, fTime));
@@ -179,7 +179,7 @@ void cShip::DefaultRotateLerp(const coreFloat fFromAngle, const coreFloat fToAng
 
 // ****************************************************************
 // 
-void cShip::DefaultOrientate(const coreFloat fAngle)
+void IShip::DefaultOrientate(const coreFloat fAngle)
 {
     // rotate around flat direction axis
     const coreVector2 vDir = this->GetDirection().xy();
@@ -190,7 +190,7 @@ void cShip::DefaultOrientate(const coreFloat fAngle)
 
 // ****************************************************************
 // 
-void cShip::DefaultOrientateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
+void IShip::DefaultOrientateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
     // rotate around flat direction axis
     this->DefaultOrientate(LERP(fFromAngle, fToAngle, fTime));
@@ -199,7 +199,7 @@ void cShip::DefaultOrientateLerp(const coreFloat fFromAngle, const coreFloat fTo
 
 // ****************************************************************
 // 
-void cShip::DefaultAxiate(const coreFloat fAngle, const coreVector3 vBaseOri)
+void IShip::DefaultAxiate(const coreFloat fAngle, const coreVector3 vBaseOri)
 {
     // rotate around any direction axis
     const coreVector3 vDir  = this->GetDirection();
@@ -211,7 +211,7 @@ void cShip::DefaultAxiate(const coreFloat fAngle, const coreVector3 vBaseOri)
 
 // ****************************************************************
 // 
-void cShip::DefaultAxiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
+void IShip::DefaultAxiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
     // rotate around any direction axis
     this->DefaultAxiate(LERP(fFromAngle, fToAngle, fTime));
@@ -220,7 +220,7 @@ void cShip::DefaultAxiateLerp(const coreFloat fFromAngle, const coreFloat fToAng
 
 // ****************************************************************
 // 
-void cShip::DefaultMultiate(const coreFloat fAngle)
+void IShip::DefaultMultiate(const coreFloat fAngle)
 {
     // rotate around a rotating direction axis
     const coreVector2 vDir = s_RotaCache.Direction(fAngle);
@@ -231,7 +231,7 @@ void cShip::DefaultMultiate(const coreFloat fAngle)
 
 // ****************************************************************
 // 
-void cShip::DefaultMultiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
+void IShip::DefaultMultiateLerp(const coreFloat fFromAngle, const coreFloat fToAngle, const coreFloat fTime)
 {
     // rotate around a rotating direction axis
     this->DefaultMultiate(LERP(fFromAngle, fToAngle, fTime));
@@ -240,7 +240,7 @@ void cShip::DefaultMultiateLerp(const coreFloat fFromAngle, const coreFloat fToA
 
 // ****************************************************************
 // 
-coreInt32 cShip::_TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact)
+coreInt32 IShip::_TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact)
 {
     // 
     const coreInt32 iHealthDamage = CLAMP(iDamage, m_iCurHealth - m_iMaxHealth, m_iCurHealth);
@@ -256,7 +256,7 @@ coreInt32 cShip::_TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, 
 
 // ****************************************************************
 // add ship to the game
-void cShip::_Resurrect()
+void IShip::_Resurrect()
 {
     ASSERT(m_iMaxHealth > 0)
 
@@ -273,7 +273,7 @@ void cShip::_Resurrect()
 
 // ****************************************************************
 // remove ship from the game
-void cShip::_Kill(const coreBool bAnimated)
+void IShip::_Kill(const coreBool bAnimated)
 {
     // 
     this->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
@@ -282,7 +282,7 @@ void cShip::_Kill(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cShip::_EnableBlink(const coreProgramPtr& pProgram)const
+void IShip::_EnableBlink(const coreProgramPtr& pProgram)const
 {
     if(!pProgram.IsUsable()) return;
     if(!pProgram->Enable()) return;
@@ -291,7 +291,7 @@ void cShip::_EnableBlink(const coreProgramPtr& pProgram)const
     pProgram->SendUniform("u_v1Blink", this->GetBlink());
 }
 
-void cShip::_EnableBlink()const
+void IShip::_EnableBlink()const
 {
     // 
     this->_EnableBlink(this->GetProgram());
@@ -300,7 +300,7 @@ void cShip::_EnableBlink()const
 
 // ****************************************************************
 // 
-void cShip::_UpdateAlwaysBefore()
+void IShip::_UpdateAlwaysBefore()
 {
     // 
     m_vOldPos = this->GetPosition().xy();   // old frozen
@@ -309,7 +309,7 @@ void cShip::_UpdateAlwaysBefore()
 
 // ****************************************************************
 // 
-void cShip::_UpdateAlwaysAfter()
+void IShip::_UpdateAlwaysAfter()
 {
     // 
     m_iPreHealth = m_iCurHealth;

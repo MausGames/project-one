@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cUrticaBoss::cUrticaBoss()noexcept
+CUrticaBoss::CUrticaBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cUrticaBoss::cUrticaBoss()noexcept
 
 // ****************************************************************
 // destructor
-cUrticaBoss::~cUrticaBoss()
+CUrticaBoss::~CUrticaBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cUrticaBoss::~cUrticaBoss()
 
 // ****************************************************************
 // 
-void cUrticaBoss::__MoveOwn()
+void CUrticaBoss::__MoveOwn()
 {
 
 }

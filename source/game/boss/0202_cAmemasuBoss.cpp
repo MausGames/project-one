@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cAmemasuBoss::cAmemasuBoss()noexcept
+CAmemasuBoss::CAmemasuBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cAmemasuBoss::cAmemasuBoss()noexcept
 
 // ****************************************************************
 // destructor
-cAmemasuBoss::~cAmemasuBoss()
+CAmemasuBoss::~CAmemasuBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cAmemasuBoss::~cAmemasuBoss()
 
 // ****************************************************************
 // 
-void cAmemasuBoss::__MoveOwn()
+void CAmemasuBoss::__MoveOwn()
 {
 
 }

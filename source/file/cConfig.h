@@ -117,7 +117,7 @@ STATIC_ASSERT(INPUT_SETS_KEYBOARD == 2u)
 
 // ****************************************************************
 // configuration variables
-struct sConfig final
+struct SConfig final
 {
     struct
     {
@@ -174,7 +174,7 @@ struct sConfig final
         coreUint8  iCombatText;      // 
         coreUint8  iBackRotation;    // 
         coreUint8  iBackSpeed;       // 
-        coreUint16 iUpdateFreq;      //   TODO 1: cannot be handled by switchbox8 (make sure to handle cMenu::UpdateSwitchBox)
+        coreUint16 iUpdateFreq;      //   TODO 1: cannot be handled by switchbox8 (make sure to handle CMenu::UpdateSwitchBox)
         coreUint8  iPureMode;        // 
         coreUint8  iLeaderboard;     // 
         coreUint16 iVersion;         //   TODO 1: cannot be handled by switchbox8
@@ -190,7 +190,7 @@ struct sConfig final
     Legacy;
 };
 
-struct sGameInput final
+struct SGameInput final
 {
     coreVector2 vMove;            // movement input
     coreUint8   iMoveStep;        // step-value of the movement input (for replay)
@@ -199,7 +199,7 @@ struct sGameInput final
     coreUint16  iActionHold;      // action hold
 };
 
-struct sMenuInput final
+struct SMenuInput final
 {
     coreUint8 iMove;         // 
     coreBool  bAccept;       // 
@@ -210,12 +210,12 @@ struct sMenuInput final
     coreBool  bScreenshot;   // 
 };
 
-extern sConfig    g_CurConfig;                 // current and active configuration structure
-extern sConfig    g_OldConfig;                 // handle for old values
-extern sGameInput g_aGameInput[INPUT_TYPES];   // mapped game input values (ready for direct use)
-extern sGameInput g_TotalInput;                // combination of all mapped game input values from all available input sets
+extern SConfig    g_CurConfig;                 // current and active configuration structure
+extern SConfig    g_OldConfig;                 // handle for old values
+extern SGameInput g_aGameInput[INPUT_TYPES];   // mapped game input values (ready for direct use)
+extern SGameInput g_TotalInput;                // combination of all mapped game input values from all available input sets
 extern coreUint8  g_iTotalType;                // 
-extern sMenuInput g_MenuInput;                 // 
+extern SMenuInput g_MenuInput;                 // 
 
 
 // ****************************************************************

@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cOrlacBoss::cOrlacBoss()noexcept
+COrlacBoss::COrlacBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cOrlacBoss::cOrlacBoss()noexcept
 
 // ****************************************************************
 // destructor
-cOrlacBoss::~cOrlacBoss()
+COrlacBoss::~COrlacBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cOrlacBoss::~cOrlacBoss()
 
 // ****************************************************************
 // 
-void cOrlacBoss::__MoveOwn()
+void COrlacBoss::__MoveOwn()
 {
 
 }

@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cPhalarisBoss::cPhalarisBoss()noexcept
+CPhalarisBoss::CPhalarisBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cPhalarisBoss::cPhalarisBoss()noexcept
 
 // ****************************************************************
 // destructor
-cPhalarisBoss::~cPhalarisBoss()
+CPhalarisBoss::~CPhalarisBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cPhalarisBoss::~cPhalarisBoss()
 
 // ****************************************************************
 // 
-void cPhalarisBoss::__MoveOwn()
+void CPhalarisBoss::__MoveOwn()
 {
 
 }

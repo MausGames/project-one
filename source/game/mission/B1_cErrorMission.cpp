@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cErrorMission::cErrorMission()noexcept
+CErrorMission::CErrorMission()noexcept
 {
     // 
     m_apBoss[0] = &m_ProjectOne;

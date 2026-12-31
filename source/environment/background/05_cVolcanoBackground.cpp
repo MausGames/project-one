@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cVolcanoBackground::cVolcanoBackground()noexcept
-: cBackground  (false)
+CVolcanoBackground::CVolcanoBackground()noexcept
+: IBackground  (false)
 , m_Smoke      (256u)
 , m_fSparkTime (Core::Rand->Float(10.0f))
 , m_iToken     (CORE_THREAD_TOKEN_INVALID)
@@ -24,7 +24,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("rock", "lava", OUTDOOR_ALGORITHM_VOLCANO, 4.0f, false);
+    m_pOutdoor = new COutdoor("rock", "lava", OUTDOOR_ALGORITHM_VOLCANO, 4.0f, false);
     m_pOutdoor->LoadProgram(true);
 
     // allocate smoke list
@@ -45,7 +45,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
             // test for valid values
             if((fHeight < -21.0f) && (F_TO_SI(vPosition.y+160.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(35.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(35.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -64,7 +64,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         this->_StoreHeight(pList1, 0.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, VOLCANO_SMOKE_RESERVE);
+        IBackground::_FillInfinite(pList1, VOLCANO_SMOKE_RESERVE);
         m_apGroundObjectList.push_back(pList1);
     }
 
@@ -93,7 +93,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
             // test for valid values
             if((fHeight1 > -15.0f) && (fHeight2 > -15.0f) && (fHeight3 > -15.0f) && (fHeight4 > -15.0f))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(22.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(22.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -114,7 +114,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         this->_StoreHeight(pList1, -2.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, VOLCANO_PYRAMID_RESERVE);
+        IBackground::_FillInfinite(pList1, VOLCANO_PYRAMID_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -145,10 +145,10 @@ cVolcanoBackground::cVolcanoBackground()noexcept
                 // test for valid values
                 if((fHeight > -18.0f) && (fHeight < -15.0f) && (F_TO_SI(vPosition.y+160.0f) % 80 < 40))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(7.0f))  &&
-                       !cBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(7.0f))  &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(15.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(7.0f))  &&
+                       !IBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(7.0f))  &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(15.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(15.0f)))
                     {
                         // determine object type
                         const coreBool bType = Core::Rand->Bool(0.7f);
@@ -177,10 +177,10 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         this->_StoreHeight(pList2,  0.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, VOLCANO_PLANT_1_RESERVE);
+        IBackground::_FillInfinite(pList1, VOLCANO_PLANT_1_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, VOLCANO_PLANT_2_RESERVE);
+        IBackground::_FillInfinite(pList2, VOLCANO_PLANT_2_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
         // 
@@ -207,7 +207,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
                 const coreFloat   fHeight   = Core::Rand->Float(10.0f, 50.0f);
 
                 // test for valid values
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((i % 2u) ? 2.0f : 15.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((i % 2u) ? 2.0f : 15.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -238,7 +238,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         ASSERT(coreMath::IsAligned(m_iSparkNum, 2u))
 
         // post-process list and add to the air
-        cBackground::_FillInfinite(pList1, VOLCANO_SPARK_RESERVE);
+        IBackground::_FillInfinite(pList1, VOLCANO_SPARK_RESERVE);
         m_apAirObjectList.push_back(pList1);
     }
 
@@ -274,8 +274,8 @@ cVolcanoBackground::cVolcanoBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, VOLCANO_CLOUD_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, VOLCANO_CLOUD_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == VOLCANO_CLOUD_RESERVE)
@@ -296,7 +296,7 @@ cVolcanoBackground::cVolcanoBackground()noexcept
 
 // ****************************************************************
 // destructor
-cVolcanoBackground::~cVolcanoBackground()
+CVolcanoBackground::~CVolcanoBackground()
 {
     // 
     this->__ExitOwn();
@@ -305,7 +305,7 @@ cVolcanoBackground::~cVolcanoBackground()
 
 // ****************************************************************
 // 
-void cVolcanoBackground::__InitOwn()
+void CVolcanoBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_volcano.wav");
@@ -321,7 +321,7 @@ void cVolcanoBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cVolcanoBackground::__ExitOwn()
+void CVolcanoBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -337,7 +337,7 @@ void cVolcanoBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cVolcanoBackground::__RenderOwnBefore()
+void CVolcanoBackground::__RenderOwnBefore()
 {
     glDisable(GL_BLEND);
     {
@@ -359,7 +359,7 @@ void cVolcanoBackground::__RenderOwnBefore()
 
 // ****************************************************************
 // 
-void cVolcanoBackground::__MoveOwn()
+void CVolcanoBackground::__MoveOwn()
 {
     // 
     m_Lava.SetFlyOffset(g_pEnvironment->GetFlyOffset());

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cPlayer::cPlayer()noexcept
+CPlayer::CPlayer()noexcept
 : m_apWeapon        {}
 , m_pInput          (&g_TotalInput)
 , m_vArea           (PLAYER_AREA_DEFAULT)
@@ -77,7 +77,7 @@ cPlayer::cPlayer()noexcept
     // load first weapons
     for(coreUintW i = 0u; i < PLAYER_EQUIP_WEAPONS; ++i)
     {
-        m_apWeapon[i] = new cNoWeapon();
+        m_apWeapon[i] = new CNoWeapon();
         m_apWeapon[i]->SetOwner(this);
     }
 
@@ -159,7 +159,7 @@ cPlayer::cPlayer()noexcept
 
 // ****************************************************************
 // destructor
-cPlayer::~cPlayer()
+CPlayer::~CPlayer()
 {
     // remove player from the game
     this->Kill(false);
@@ -172,7 +172,7 @@ cPlayer::~cPlayer()
 
 // ****************************************************************
 // configure the player
-void cPlayer::Configure(const coreUintW iShipType)
+void CPlayer::Configure(const coreUintW iShipType)
 {
     // select appearance type
     coreHashString sModelHigh;
@@ -213,7 +213,7 @@ void cPlayer::Configure(const coreUintW iShipType)
 
 // ****************************************************************
 // 
-void cPlayer::EquipShield(const coreInt32 iShield)
+void CPlayer::EquipShield(const coreInt32 iShield)
 {
     if(iShield)
     {
@@ -237,7 +237,7 @@ void cPlayer::EquipShield(const coreInt32 iShield)
 
 // ****************************************************************
 // equip new main weapon
-void cPlayer::EquipWeapon(const coreUintW iIndex, const coreInt32 iID)
+void CPlayer::EquipWeapon(const coreUintW iIndex, const coreInt32 iID)
 {
     ASSERT(iIndex < PLAYER_EQUIP_WEAPONS)
     if(m_apWeapon[iIndex] && (m_apWeapon[iIndex]->GetID() == iID)) return;
@@ -249,14 +249,14 @@ void cPlayer::EquipWeapon(const coreUintW iIndex, const coreInt32 iID)
     switch(iID)
     {
     default: UNREACHABLE
-    case cNoWeapon   ::ID: m_apWeapon[iIndex] = new cNoWeapon   (); break;
-    case cRayWeapon  ::ID: m_apWeapon[iIndex] = new cRayWeapon  (); break;
-    case cPulseWeapon::ID: m_apWeapon[iIndex] = new cPulseWeapon(); break;
-    case cWaveWeapon ::ID: m_apWeapon[iIndex] = new cWaveWeapon (); break;
-    case cTeslaWeapon::ID: m_apWeapon[iIndex] = new cTeslaWeapon(); break;
-    case cAntiWeapon ::ID: m_apWeapon[iIndex] = new cAntiWeapon (); break;
-    case cEnemyWeapon::ID: m_apWeapon[iIndex] = new cEnemyWeapon(); break;
-    case cFinalWeapon::ID: m_apWeapon[iIndex] = new cFinalWeapon(); break;
+    case CNoWeapon   ::ID: m_apWeapon[iIndex] = new CNoWeapon   (); break;
+    case CRayWeapon  ::ID: m_apWeapon[iIndex] = new CRayWeapon  (); break;
+    case CPulseWeapon::ID: m_apWeapon[iIndex] = new CPulseWeapon(); break;
+    case CWaveWeapon ::ID: m_apWeapon[iIndex] = new CWaveWeapon (); break;
+    case CTeslaWeapon::ID: m_apWeapon[iIndex] = new CTeslaWeapon(); break;
+    case CAntiWeapon ::ID: m_apWeapon[iIndex] = new CAntiWeapon (); break;
+    case CEnemyWeapon::ID: m_apWeapon[iIndex] = new CEnemyWeapon(); break;
+    case CFinalWeapon::ID: m_apWeapon[iIndex] = new CFinalWeapon(); break;
     }
 
     // 
@@ -273,7 +273,7 @@ void cPlayer::EquipWeapon(const coreUintW iIndex, const coreInt32 iID)
     for(coreUintW i = 0u; i < PLAYER_EQUIP_WEAPONS; ++i)
         for(coreUintW j = i+1u; j < PLAYER_EQUIP_WEAPONS; ++j)
             ASSERT((m_apWeapon[i]->GetID() != m_apWeapon[j]->GetID()) ||
-                   (m_apWeapon[i]->GetID() == cNoWeapon::ID))
+                   (m_apWeapon[i]->GetID() == CNoWeapon::ID))
 
 #endif
 }
@@ -281,7 +281,7 @@ void cPlayer::EquipWeapon(const coreUintW iIndex, const coreInt32 iID)
 
 // ****************************************************************
 // 
-void cPlayer::EquipSupport(const coreUintW iIndex, const coreInt32 iID)
+void CPlayer::EquipSupport(const coreUintW iIndex, const coreInt32 iID)
 {
     ASSERT(iIndex < PLAYER_EQUIP_SUPPORTS)
 
@@ -296,18 +296,18 @@ void cPlayer::EquipSupport(const coreUintW iIndex, const coreInt32 iID)
 
 // ****************************************************************
 // render the player
-void cPlayer::Render()
+void CPlayer::Render()
 {
     if(HAS_FLAG(m_iStatus, PLAYER_STATUS_TOP)) return;
 
     if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_DEAD))
     {
         // 
-        cLodObject::RenderHighObject(this);
+        CLodObject::RenderHighObject(this);
     }
 }
 
-void cPlayer::RenderBefore()
+void CPlayer::RenderBefore()
 {
     if(HAS_FLAG(m_iStatus, PLAYER_STATUS_TOP)) return;
 
@@ -331,7 +331,7 @@ void cPlayer::RenderBefore()
     }
 }
 
-void cPlayer::RenderMiddle()
+void CPlayer::RenderMiddle()
 {
     if(HAS_FLAG(m_iStatus, PLAYER_STATUS_TOP)) return;
 
@@ -354,7 +354,7 @@ void cPlayer::RenderMiddle()
     }
 }
 
-void cPlayer::RenderAfter()
+void CPlayer::RenderAfter()
 {
     if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_DEAD))
     {
@@ -390,7 +390,7 @@ void cPlayer::RenderAfter()
 
 // ****************************************************************
 // move the player
-void cPlayer::Move()
+void CPlayer::Move()
 {
     // 
     if(!SPECIAL_FROZEN) this->_UpdateAlwaysBefore();
@@ -926,7 +926,7 @@ void cPlayer::Move()
 
 // ****************************************************************
 // reduce current health
-coreInt32 cPlayer::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact)
+coreInt32 CPlayer::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement, const coreVector2 vImpact)
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1039,7 +1039,7 @@ coreInt32 cPlayer::TakeDamage(const coreInt32 iDamage, const coreUint8 iElement,
 
 // ****************************************************************
 // 
-void cPlayer::HealHealth(const coreUint8 iHealth)
+void CPlayer::HealHealth(const coreUint8 iHealth)
 {
     // 
     m_iCurHealth = MIN(m_iCurHealth + iHealth, m_iMaxHealth);
@@ -1048,7 +1048,7 @@ void cPlayer::HealHealth(const coreUint8 iHealth)
 
 // ****************************************************************
 // 
-void cPlayer::HealShield(const coreUint8 iShield)
+void CPlayer::HealShield(const coreUint8 iShield)
 {
     ASSERT(HAS_FLAG(m_iStatus, PLAYER_STATUS_SHIELDED))
 
@@ -1059,7 +1059,7 @@ void cPlayer::HealShield(const coreUint8 iShield)
 
 // ****************************************************************
 // add player to the game
-void cPlayer::Resurrect()
+void CPlayer::Resurrect()
 {
     // resurrect player
     if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_DEAD)) return;
@@ -1073,7 +1073,7 @@ void cPlayer::Resurrect()
     m_vOldDir = this->GetDirection().xy();
 
     // add ship to global shadow and outline
-    cShadow::GetGlobalContainer()->BindObject(this);
+    CShadow::GetGlobalContainer()->BindObject(this);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->BindObject(this);
 
     // enable collision
@@ -1090,7 +1090,7 @@ void cPlayer::Resurrect()
 
 // ****************************************************************
 // remove player from the game
-void cPlayer::Kill(const coreBool bAnimated)
+void CPlayer::Kill(const coreBool bAnimated)
 {
     // kill player
     if(HAS_FLAG(m_iStatus, PLAYER_STATUS_DEAD)) return;
@@ -1153,7 +1153,7 @@ void cPlayer::Kill(const coreBool bAnimated)
     }
 
     // remove ship from global shadow and outline
-    cShadow::GetGlobalContainer()->UnbindObject(this);
+    CShadow::GetGlobalContainer()->UnbindObject(this);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->UnbindObject(this);
 
     // disable collision
@@ -1166,7 +1166,7 @@ void cPlayer::Kill(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cPlayer::ShowArrow(const coreUint8 iType)
+void CPlayer::ShowArrow(const coreUint8 iType)
 {
     if(this->HasStatus(PLAYER_STATUS_DEAD)) return;
 
@@ -1178,7 +1178,7 @@ void cPlayer::ShowArrow(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cPlayer::ShowCircle()
+void CPlayer::ShowCircle()
 {
     if(this->HasStatus(PLAYER_STATUS_DEAD)) return;
 
@@ -1190,7 +1190,7 @@ void cPlayer::ShowCircle()
 
 // ****************************************************************
 // 
-void cPlayer::ShowFlash(const coreUint8 iType)
+void CPlayer::ShowFlash(const coreUint8 iType)
 {
     if(this->HasStatus(PLAYER_STATUS_DEAD)) return;
 
@@ -1208,7 +1208,7 @@ void cPlayer::ShowFlash(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cPlayer::StartRolling(const coreVector2 vDirection)
+void CPlayer::StartRolling(const coreVector2 vDirection)
 {
     //ASSERT(!this->HasStatus(PLAYER_STATUS_DEAD))
     //WARN_IF(this->IsRolling()) return;
@@ -1232,7 +1232,7 @@ void cPlayer::StartRolling(const coreVector2 vDirection)
     }
 }
 
-void cPlayer::StartRolling()
+void CPlayer::StartRolling()
 {
     // 
     this->StartRolling(m_pInput->vMove);
@@ -1241,7 +1241,7 @@ void cPlayer::StartRolling()
 
 // ****************************************************************
 // 
-void cPlayer::EndRolling()
+void CPlayer::EndRolling()
 {
     if(!this->IsRolling2()) return;
 
@@ -1256,7 +1256,7 @@ void cPlayer::EndRolling()
 
 // ****************************************************************
 // 
-void cPlayer::StartFeeling(const coreFloat fTime, const coreUint8 iType)
+void CPlayer::StartFeeling(const coreFloat fTime, const coreUint8 iType)
 {
     ASSERT(!this->HasStatus(PLAYER_STATUS_DEAD))
 
@@ -1281,7 +1281,7 @@ void cPlayer::StartFeeling(const coreFloat fTime, const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cPlayer::EndFeeling()
+void CPlayer::EndFeeling()
 {
     if(!this->IsFeeling()) return;
 
@@ -1296,7 +1296,7 @@ void cPlayer::EndFeeling()
 
 // ****************************************************************
 // 
-void cPlayer::StartIgnoring(const coreUint8 iType)
+void CPlayer::StartIgnoring(const coreUint8 iType)
 {
     ASSERT(!this->HasStatus(PLAYER_STATUS_DEAD))
     WARN_IF(this->IsIgnoring()) return;
@@ -1318,7 +1318,7 @@ void cPlayer::StartIgnoring(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cPlayer::EndIgnoring()
+void CPlayer::EndIgnoring()
 {
     if(!this->IsIgnoring()) return;
 
@@ -1333,7 +1333,7 @@ void cPlayer::EndIgnoring()
 
 // ****************************************************************
 // 
-void cPlayer::TurnIntoEnemy()
+void CPlayer::TurnIntoEnemy()
 {
     ASSERT(!this->IsEnemyLook())
 
@@ -1344,7 +1344,7 @@ void cPlayer::TurnIntoEnemy()
 
     // 
     SAFE_DELETE(m_apWeapon[0])
-    m_apWeapon[0] = new cEnemyWeapon();
+    m_apWeapon[0] = new CEnemyWeapon();
     m_apWeapon[0]->SetOwner(this);
 
     // 
@@ -1358,7 +1358,7 @@ void cPlayer::TurnIntoEnemy()
 
 // ****************************************************************
 // 
-void cPlayer::TurnIntoPlayer()
+void CPlayer::TurnIntoPlayer()
 {
     ASSERT(this->IsEnemyLook())
 
@@ -1380,7 +1380,7 @@ void cPlayer::TurnIntoPlayer()
 
 // ****************************************************************
 // 
-void cPlayer::EnableRange()
+void CPlayer::EnableRange()
 {
     WARN_IF(m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableRange();
 
@@ -1395,7 +1395,7 @@ void cPlayer::EnableRange()
 
 // ****************************************************************
 // 
-void cPlayer::DisableRange()
+void CPlayer::DisableRange()
 {
     if(!m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1407,7 +1407,7 @@ void cPlayer::DisableRange()
 
 // ****************************************************************
 // 
-void cPlayer::EnableArrow()
+void CPlayer::EnableArrow()
 {
     WARN_IF(m_Arrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableArrow();
 
@@ -1422,7 +1422,7 @@ void cPlayer::EnableArrow()
 
 // ****************************************************************
 // 
-void cPlayer::DisableArrow()
+void CPlayer::DisableArrow()
 {
     if(!m_Arrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1434,7 +1434,7 @@ void cPlayer::DisableArrow()
 
 // ****************************************************************
 // 
-void cPlayer::EnableWind(const coreVector2 vDirection)
+void CPlayer::EnableWind(const coreVector2 vDirection)
 {
     WARN_IF(m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableWind();
 
@@ -1454,7 +1454,7 @@ void cPlayer::EnableWind(const coreVector2 vDirection)
 
 // ****************************************************************
 // 
-void cPlayer::DisableWind()
+void CPlayer::DisableWind()
 {
     if(!m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1466,7 +1466,7 @@ void cPlayer::DisableWind()
 
 // ****************************************************************
 // 
-void cPlayer::EnableBubble()
+void CPlayer::EnableBubble()
 {
     WARN_IF(m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableBubble();
 
@@ -1481,7 +1481,7 @@ void cPlayer::EnableBubble()
 
 // ****************************************************************
 // 
-void cPlayer::DisableBubble()
+void CPlayer::DisableBubble()
 {
     if(!m_Bubble.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1493,7 +1493,7 @@ void cPlayer::DisableBubble()
 
 // ****************************************************************
 // 
-void cPlayer::EnableShield()
+void CPlayer::EnableShield()
 {
     WARN_IF(m_aShield[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableShield();
 
@@ -1511,7 +1511,7 @@ void cPlayer::EnableShield()
 
 // ****************************************************************
 // 
-void cPlayer::DisableShield()
+void CPlayer::DisableShield()
 {
     if(!m_aShield[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1526,7 +1526,7 @@ void cPlayer::DisableShield()
 
 // ****************************************************************
 // 
-void cPlayer::EnableCircle()
+void CPlayer::EnableCircle()
 {
     WARN_IF(m_Circle.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableCircle();
 
@@ -1541,7 +1541,7 @@ void cPlayer::EnableCircle()
 
 // ****************************************************************
 // 
-void cPlayer::DisableCircle()
+void CPlayer::DisableCircle()
 {
     if(!m_Circle.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1553,7 +1553,7 @@ void cPlayer::DisableCircle()
 
 // ****************************************************************
 // 
-void cPlayer::EnableFlash()
+void CPlayer::EnableFlash()
 {
     WARN_IF(m_Flash.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableFlash();
 
@@ -1568,7 +1568,7 @@ void cPlayer::EnableFlash()
 
 // ****************************************************************
 // 
-void cPlayer::DisableFlash()
+void CPlayer::DisableFlash()
 {
     if(!m_Flash.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1580,7 +1580,7 @@ void cPlayer::DisableFlash()
 
 // ****************************************************************
 // 
-void cPlayer::EnableExhaust()
+void CPlayer::EnableExhaust()
 {
     WARN_IF(m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableExhaust();
 
@@ -1592,7 +1592,7 @@ void cPlayer::EnableExhaust()
 
 // ****************************************************************
 // 
-void cPlayer::DisableExhaust()
+void CPlayer::DisableExhaust()
 {
     if(!m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -1604,7 +1604,7 @@ void cPlayer::DisableExhaust()
 
 // ****************************************************************
 // 
-void cPlayer::OverrideColor(const coreVector3 vEnergyColor, const coreVector3 vMenuColor, const coreVector3 vLedColor)
+void CPlayer::OverrideColor(const coreVector3 vEnergyColor, const coreVector3 vMenuColor, const coreVector3 vLedColor)
 {
     m_Range     .SetColor3(vEnergyColor);
     m_Arrow     .SetColor3(vEnergyColor * (0.9f/1.1f));
@@ -1622,7 +1622,7 @@ void cPlayer::OverrideColor(const coreVector3 vEnergyColor, const coreVector3 vM
 
 // ****************************************************************
 // 
-coreBool cPlayer::TestCollisionPrecise(const coreObject3D* pObject, coreVector3* OUTPUT pvIntersection, coreBool* OUTPUT pbFirstHit)
+coreBool CPlayer::TestCollisionPrecise(const coreObject3D* pObject, coreVector3* OUTPUT pvIntersection, coreBool* OUTPUT pbFirstHit)
 {
     ASSERT(pObject && pvIntersection && pbFirstHit)
 
@@ -1682,12 +1682,12 @@ coreBool cPlayer::TestCollisionPrecise(const coreObject3D* pObject, coreVector3*
 
 // ****************************************************************
 // 
-coreBool cPlayer::TestCollisionPrecise(const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, coreFloat* OUTPUT pfHitDistance, coreUint8* OUTPUT piHitCount, coreBool* OUTPUT pbFirstHit)
+coreBool CPlayer::TestCollisionPrecise(const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef, coreFloat* OUTPUT pfHitDistance, coreUint8* OUTPUT piHitCount, coreBool* OUTPUT pbFirstHit)
 {
     ASSERT(vRayDir.IsNormalized() && pRef && pfHitDistance && piHitCount && pbFirstHit)
 
     // 
-    const sRayData oOldRay = this->__NewRayData(vRayPos, vRayDir, pRef);
+    const SRayData oOldRay = this->__NewRayData(vRayPos, vRayDir, pRef);
 
     // 
     const coreVector2 vDiff    = this->GetPosition().xy() - vRayPos;
@@ -1713,7 +1713,7 @@ coreBool cPlayer::TestCollisionPrecise(const coreVector2 vRayPos, const coreVect
 
 // ****************************************************************
 // 
-coreVector2 cPlayer::CalcMove()const
+coreVector2 CPlayer::CalcMove()const
 {
     if(!HAS_FLAG(m_iStatus, PLAYER_STATUS_NO_INPUT_MOVE))
     {
@@ -1733,7 +1733,7 @@ coreVector2 cPlayer::CalcMove()const
 
 // ****************************************************************
 // 
-coreFloat cPlayer::CalcMoveSpeed()const
+coreFloat CPlayer::CalcMoveSpeed()const
 {
     // 
     const coreFloat fModifier = (HAS_BIT(m_pInput->iActionHold, PLAYER_ACTION_SHOOT_0) && !m_fBoost) ? 20.0f : 50.0f;
@@ -1743,7 +1743,7 @@ coreFloat cPlayer::CalcMoveSpeed()const
 
 // ****************************************************************
 // 
-void cPlayer::SetPosition(const coreVector3 vPosition)
+void CPlayer::SetPosition(const coreVector3 vPosition)
 {
     const coreVector3 vMove = vPosition - this->GetPosition();
     
@@ -1765,7 +1765,7 @@ void cPlayer::SetPosition(const coreVector3 vPosition)
             m_apWeapon[i]->Move();
     });
     
-    const auto nBulletUpdateFunc = [&](cBullet* OUTPUT pBullet)
+    const auto nBulletUpdateFunc = [&](IBullet* OUTPUT pBullet)
     {
         if((pBullet->GetOwner() == this) && pBullet->HasStatus(BULLET_STATUS_FRESH))
         {
@@ -1775,7 +1775,7 @@ void cPlayer::SetPosition(const coreVector3 vPosition)
     g_pGame->GetBulletManagerPlayer()->ForEachBullet(nBulletUpdateFunc);   // only once because ForEachBullet was using Core::Manager::Object->GetObjectList
 }
 
-void cPlayer::SetDirection(const coreVector3 vDirection)
+void CPlayer::SetDirection(const coreVector3 vDirection)
 {
     this->coreObject3D::SetDirection(vDirection);
 
@@ -1795,7 +1795,7 @@ void cPlayer::SetDirection(const coreVector3 vDirection)
 
 // ****************************************************************
 // 
-coreBool cPlayer::__NewCollision(const coreObject3D* pObject)
+coreBool CPlayer::__NewCollision(const coreObject3D* pObject)
 {
     // find existing collision
     if(m_aiCollision.count(pObject))
@@ -1813,10 +1813,10 @@ coreBool cPlayer::__NewCollision(const coreObject3D* pObject)
 
 // ****************************************************************
 // 
-cPlayer::sRayData cPlayer::__NewRayData(const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef)
+CPlayer::SRayData CPlayer::__NewRayData(const coreVector2 vRayPos, const coreVector2 vRayDir, const coreObject3D* pRef)
 {
     // 
-    sRayData oData;
+    SRayData oData;
     oData.iFrame     = g_pGame->GetTimeTable()->GetTimeMonoRaw();
     oData.vPosition  = vRayPos;
     oData.vDirection = vRayDir;
@@ -1824,7 +1824,7 @@ cPlayer::sRayData cPlayer::__NewRayData(const coreVector2 vRayPos, const coreVec
     // 
     if(m_aRayData.count(pRef))
     {
-        const sRayData oOldData = m_aRayData.at(pRef);
+        const SRayData oOldData = m_aRayData.at(pRef);
 
         // 
         m_aRayData.at(pRef) = oData;
@@ -1839,7 +1839,7 @@ cPlayer::sRayData cPlayer::__NewRayData(const coreVector2 vRayPos, const coreVec
 
 // ****************************************************************
 // 
-void cPlayer::__UpdateCollisions()
+void CPlayer::__UpdateCollisions()
 {
     const coreUint32 iCurFrame = g_pGame->GetTimeTable()->GetTimeMonoRaw() - 1u;
 
@@ -1863,7 +1863,7 @@ void cPlayer::__UpdateCollisions()
 
 // ****************************************************************
 // 
-coreBool cPlayer::__CheckPlayerTest(const ePlayerTest eTest)const
+coreBool CPlayer::__CheckPlayerTest(const EPlayerTest eTest)const
 {
     if(this->IsRolling ()) return HAS_FLAG(eTest, PLAYER_TEST_ROLL);
     if(this->IsFeeling ()) return HAS_FLAG(eTest, PLAYER_TEST_FEEL);

@@ -20,21 +20,21 @@
 
 // ****************************************************************
 // windscreen class
-class cWindscreen final
+class CWindscreen final
 {
 private:
     coreMapStr<coreBatchList*> m_apAddList;   // temporary additional objects
 
-    cInk m_Ink;                               // 
+    CInk m_Ink;                               // 
 
     coreBool m_bActive;                       // 
 
 
 public:
-    cWindscreen()noexcept;
-    ~cWindscreen();
+    CWindscreen()noexcept;
+    ~CWindscreen();
 
-    DISABLE_COPY(cWindscreen)
+    DISABLE_COPY(CWindscreen)
 
     // render and move the windscreen
     void Render();
@@ -45,7 +45,7 @@ public:
     void ClearAdds(const coreBool bAnimated);
 
     // 
-    inline cInk* GetInk() {return &m_Ink;}
+    inline CInk* GetInk() {return &m_Ink;}
 
     // 
     inline const coreBool& IsActive()const {return m_bActive;}

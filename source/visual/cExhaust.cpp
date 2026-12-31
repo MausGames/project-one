@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cExhaustManager::cExhaustManager()noexcept
+CExhaustManager::CExhaustManager()noexcept
 : m_fAnimation (0.0f)
 {
     // 
@@ -48,7 +48,7 @@ cExhaustManager::cExhaustManager()noexcept
 
 // ****************************************************************
 // destructor
-cExhaustManager::~cExhaustManager()
+CExhaustManager::~CExhaustManager()
 {
     // 
     ASSERT(m_aData.empty())
@@ -64,7 +64,7 @@ cExhaustManager::~cExhaustManager()
 
 // ****************************************************************
 // 
-void cExhaustManager::Render()
+void CExhaustManager::Render()
 {
     // 
     for(coreUintW i = 0u; i < EXHAUST_BASES; ++i)
@@ -76,7 +76,7 @@ void cExhaustManager::Render()
 
 // ****************************************************************
 // 
-void cExhaustManager::Move()
+void CExhaustManager::Move()
 {
     constexpr coreFloat fStrength = 0.07f;
 
@@ -86,7 +86,7 @@ void cExhaustManager::Move()
     // 
     FOR_EACH(it, m_aData)
     {
-        const cEnemy*        pEnemy  = it->pEnemy;
+        const IEnemy*        pEnemy  = it->pEnemy;
         coreObject3D* OUTPUT pObject = it->pObject;
         ASSERT(pEnemy != pObject)
 
@@ -251,7 +251,7 @@ void cExhaustManager::Move()
 
 // ****************************************************************
 // 
-void cExhaustManager::BindEnemy(cEnemy* pEnemy, const eExhaustType eType)
+void CExhaustManager::BindEnemy(IEnemy* pEnemy, const EExhaustType eType)
 {
     for(coreUintW i = 0u, ie = (eType == EXHAUST_TYPE_WARRIOR) ? 2u : 1u; i < ie; ++i)
     {
@@ -277,7 +277,7 @@ void cExhaustManager::BindEnemy(cEnemy* pEnemy, const eExhaustType eType)
         m_aRenderList[iBase].BindObject(pObject);
 
         // 
-        sExhaustData oData;
+        SExhaustData oData;
         oData.pEnemy   = pEnemy;
         oData.pObject  = pObject;
         oData.eType    = eType;
@@ -292,7 +292,7 @@ void cExhaustManager::BindEnemy(cEnemy* pEnemy, const eExhaustType eType)
 
 // ****************************************************************
 // 
-void cExhaustManager::UnbindEnemy(cEnemy* pEnemy, const eExhaustType eType)
+void CExhaustManager::UnbindEnemy(IEnemy* pEnemy, const EExhaustType eType)
 {
     // 
     coreUintW iNum = (eType == EXHAUST_TYPE_WARRIOR) ? 2u : 1u;

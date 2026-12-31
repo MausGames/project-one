@@ -17,7 +17,7 @@
 // 
 #define SNOW_SIZE (64u)   // 
 
-enum eSnowType : coreUint8
+enum ESnowType : coreUint8
 {
     SNOW_TYPE_REMOVE = 0u,   // 
     SNOW_TYPE_ADD    = 1u,   // 
@@ -27,7 +27,7 @@ enum eSnowType : coreUint8
 
 // ****************************************************************
 // 
-class cSnow : public coreFullscreen, public coreResourceRelation
+class CSnow : public coreFullscreen, public coreResourceRelation
 {
 protected:
     coreUint8*     m_piSnowData;   // 
@@ -39,10 +39,10 @@ protected:
 
 
 public:
-    cSnow()noexcept;
-    virtual ~cSnow()override;
+    CSnow()noexcept;
+    virtual ~CSnow()override;
 
-    DISABLE_COPY(cSnow)
+    DISABLE_COPY(CSnow)
 
     // 
     virtual void Render()override;
@@ -53,10 +53,10 @@ public:
     void Disable(const coreFloat fDelay);
 
     // 
-    coreUintW DrawPoint(const coreVector2 vPosition, const coreFloat fSize, const eSnowType eType);
-    coreUintW DrawLine (const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const eSnowType eType);
-    coreUintW DrawRay  (const coreVector2 vPosition, const coreVector2 vDirection, const eSnowType eType);
-    void      DrawAll  (const eSnowType eType);
+    coreUintW DrawPoint(const coreVector2 vPosition, const coreFloat fSize, const ESnowType eType);
+    coreUintW DrawLine (const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const ESnowType eType);
+    coreUintW DrawRay  (const coreVector2 vPosition, const coreVector2 vDirection, const ESnowType eType);
+    void      DrawAll  (const ESnowType eType);
 
     // 
     coreBool TestCollision(const coreVector2 vPosition)const;

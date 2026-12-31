@@ -34,12 +34,12 @@
 
 // ****************************************************************
 // environment class
-class cEnvironment final : public coreResourceRelation
+class CEnvironment final : public coreResourceRelation
 {
 private:
-    cBackground* m_pBackground;                          // current background instance (should never be NULL)
-    cBackground* m_pOldBackground;                       // previous background instance (may be NULL)
-    cBackground* m_pTempBackground;                      // 
+    IBackground* m_pBackground;                          // current background instance (should never be NULL)
+    IBackground* m_pOldBackground;                       // previous background instance (may be NULL)
+    IBackground* m_pTempBackground;                      // 
     coreInt32    m_iLastID;                              // 
 
     coreFrameBuffer m_FrameBuffer;                       // environment frame buffer used for transition mixing
@@ -67,10 +67,10 @@ private:
 
 
 public:
-    cEnvironment()noexcept;
-    ~cEnvironment()final;
+    CEnvironment()noexcept;
+    ~CEnvironment()final;
 
-    DISABLE_COPY(cEnvironment)
+    DISABLE_COPY(CEnvironment)
 
     // render and move the environment
     void Render();
@@ -79,15 +79,15 @@ public:
     // control active background
     void InitBackground();
     void ChangeBackground(const coreInt32 iID, const coreUintW iTransitionType, const coreFloat fTransitionSpeed, const coreVector2 vTransitionDir = coreVector2(0.0f,-1.0f));
-    inline cBackground*     GetBackground   ()const {ASSERT(m_pBackground) return m_pBackground;}
-    inline cBackground*     GetOldBackground()const {return m_pOldBackground;}
+    inline IBackground*     GetBackground   ()const {ASSERT(m_pBackground) return m_pBackground;}
+    inline IBackground*     GetOldBackground()const {return m_pOldBackground;}
     inline const coreInt32& GetLastID       ()const {return m_iLastID;}
     
     
     inline void UpdateTransitionSpeed(const coreFloat fTransitionSpeed) {m_TransitionTime.SetSpeed(ENVIRONMENT_TRANSITION_FACTOR * fTransitionSpeed);}
 
     // 
-    coreFloat RetrieveTransitionBlend(const cBackground* pBackground)const;
+    coreFloat RetrieveTransitionBlend(const IBackground* pBackground)const;
 
     // retrieve safe geometric value
     coreFloat   RetrieveSafeHeight   (const coreVector2 vPosition,                                     const coreFloat fFallbackHeight = WATER_HEIGHT)const;

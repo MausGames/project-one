@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cSeaBackground::cSeaBackground()noexcept
-: cBackground       (false)
+CSeaBackground::CSeaBackground()noexcept
+: IBackground       (false)
 , m_fWaveTime       (0.0f)
 , m_fAlgaeTime      (0.0f)
 , m_fOverdriveTime  (0.0f)
@@ -28,7 +28,7 @@ cSeaBackground::cSeaBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("dust", "earth", OUTDOOR_ALGORITHM_SEA, 4.0f, false);
+    m_pOutdoor = new COutdoor("dust", "earth", OUTDOOR_ALGORITHM_SEA, 4.0f, false);
 
     // 
     pList1 = new coreBatchList(SEA_CORAL_1_RESERVE);
@@ -58,9 +58,9 @@ cSeaBackground::cSeaBackground()noexcept
                 // determine object type
                 const coreUint8 iType = Core::Rand->Bool() ? 0u : (Core::Rand->Bool(0.75f) ? 1u : 2u);
 
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((iType == 2u) ? 6.0f : 4.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList2, vPosition, POW2((iType == 2u) ? 6.0f : 4.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList3, vPosition, POW2(6.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((iType == 2u) ? 6.0f : 4.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList2, vPosition, POW2((iType == 2u) ? 6.0f : 4.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList3, vPosition, POW2(6.0f)))
                 {
                     // 
                     const coreVector3 vOrientation = m_pOutdoor->RetrieveBackNormal(vPosition);
@@ -91,13 +91,13 @@ cSeaBackground::cSeaBackground()noexcept
         this->_StoreHeight(pList3, 1.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SEA_CORAL_1_RESERVE);
+        IBackground::_FillInfinite(pList1, SEA_CORAL_1_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, SEA_CORAL_2_RESERVE);
+        IBackground::_FillInfinite(pList2, SEA_CORAL_2_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
-        cBackground::_FillInfinite(pList3, SEA_CORAL_3_RESERVE);
+        IBackground::_FillInfinite(pList3, SEA_CORAL_3_RESERVE);
         m_apGroundObjectList.push_back(pList3);
 
         // 
@@ -128,10 +128,10 @@ cSeaBackground::cSeaBackground()noexcept
                 // test for valid values
                 if((fHeight > -23.0f) && (fHeight < -18.0f))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(2.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(4.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(4.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(4.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(2.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(4.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(4.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(4.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -153,7 +153,7 @@ cSeaBackground::cSeaBackground()noexcept
         this->_StoreHeight(pList1, -1.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SEA_WEED_RESERVE);
+        IBackground::_FillInfinite(pList1, SEA_WEED_RESERVE);
         m_apGroundObjectList.push_front(pList1);   // # front
 
         // bind list to shadow map
@@ -182,12 +182,12 @@ cSeaBackground::cSeaBackground()noexcept
             // test for valid values
             if((fHeight < -22.0f) && (F_TO_SI(vPosition.y+160.0f) % 80 < 40))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(6.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(6.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(4.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(4.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(4.0f)) &&
-                   !cBackground::_CheckIntersection     (m_apGroundObjectList[3], vPosition, POW2(4.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(6.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(6.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(4.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(4.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(4.0f)) &&
+                   !IBackground::_CheckIntersection     (m_apGroundObjectList[3], vPosition, POW2(4.0f)))
                 {
 
                     // 
@@ -221,10 +221,10 @@ cSeaBackground::cSeaBackground()noexcept
         this->_StoreNormalList(pList2);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, SEA_ANIMAL_1_RESERVE);
+        IBackground::_FillInfinite(pList1, SEA_ANIMAL_1_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, SEA_ANIMAL_2_RESERVE);
+        IBackground::_FillInfinite(pList2, SEA_ANIMAL_2_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
         // 
@@ -251,7 +251,7 @@ cSeaBackground::cSeaBackground()noexcept
                 const coreFloat   fHeight   = Core::Rand->Float(10.0f, 50.0f);
 
                 // test for valid values
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((i % 2u) ? 2.0f : 15.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2((i % 2u) ? 2.0f : 15.0f)))
                 {
                     // create object
                     coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -281,7 +281,7 @@ cSeaBackground::cSeaBackground()noexcept
         ASSERT(coreMath::IsAligned(m_iAlgaeNum, 2u))
 
         // post-process list and add to the ground (# for distortion)
-        cBackground::_FillInfinite(pList1, SEA_ALGAE_RESERVE);
+        IBackground::_FillInfinite(pList1, SEA_ALGAE_RESERVE);
         m_apDecalObjectList.push_back(pList1);
     }
 
@@ -293,7 +293,7 @@ cSeaBackground::cSeaBackground()noexcept
 
 // ****************************************************************
 // destructor
-cSeaBackground::~cSeaBackground()
+CSeaBackground::~CSeaBackground()
 {
     // 
     this->__ExitOwn();
@@ -302,10 +302,10 @@ cSeaBackground::~cSeaBackground()
 
 // ****************************************************************
 // 
-void cSeaBackground::__InitOwn()
+void CSeaBackground::__InitOwn()
 {
     // create underwater-surface object
-    m_pWater = new cUnderWater();
+    m_pWater = new CUnderWater();
 
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_sea.wav");
@@ -321,7 +321,7 @@ void cSeaBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cSeaBackground::__ExitOwn()
+void CSeaBackground::__ExitOwn()
 {
     // 
     SAFE_DELETE(m_pWater)
@@ -340,7 +340,7 @@ void cSeaBackground::__ExitOwn()
 
 // ****************************************************************
 // move the sea background
-void cSeaBackground::__MoveOwn()
+void CSeaBackground::__MoveOwn()
 {
     // 
     m_fAlgaeTime.Update(0.25f * MAX(ABS(g_pEnvironment->GetSpeed()), 2.0f));
@@ -422,7 +422,7 @@ void cSeaBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cSeaBackground::__UpdateOwn()
+void CSeaBackground::__UpdateOwn()
 {
     const coreBatchList*  pGround  = m_apGroundObjectList[0];
     const coreProgramPtr& pProgram = pGround->IsInstanced() ? pGround->GetProgram() : pGround->List()->front()->GetProgram();
@@ -435,13 +435,13 @@ void cSeaBackground::__UpdateOwn()
     pProgram->SendUniform("u_v1Time", m_fWaveTime);
 
     // 
-    cShadow::EnableShadowRead(pGround->IsInstanced() ? SHADOW_HANDLE_OBJECT_WAVE_INST : SHADOW_HANDLE_OBJECT_WAVE);
+    CShadow::EnableShadowRead(pGround->IsInstanced() ? SHADOW_HANDLE_OBJECT_WAVE_INST : SHADOW_HANDLE_OBJECT_WAVE);
 }
 
 
 // ****************************************************************
 // 
-void cSeaBackground::__CreateOverdrive(const coreVector3 vIntersect)
+void CSeaBackground::__CreateOverdrive(const coreVector3 vIntersect)
 {
     const coreUintW i = (m_vOverdriveCount++);
     

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cWater::cWater(const coreHashString& sSkyTexture)noexcept
+CWater::CWater(const coreHashString& sSkyTexture)noexcept
 : m_fAnimation (0.0f)
 , m_fFlyOffset (0.0f)
 {
@@ -68,7 +68,7 @@ cWater::cWater(const coreHashString& sSkyTexture)noexcept
 
 // ****************************************************************
 // destructor
-cWater::~cWater()
+CWater::~CWater()
 {
     // explicitly undefine to detach textures
     this->Undefine();
@@ -77,7 +77,7 @@ cWater::~cWater()
 
 // ****************************************************************
 // render the water-surface
-void cWater::Render(coreFrameBuffer* pBackground)
+void CWater::Render(coreFrameBuffer* pBackground)
 {
     if(!this->GetProgram().IsUsable()) return;
 
@@ -106,7 +106,7 @@ void cWater::Render(coreFrameBuffer* pBackground)
 
 // ****************************************************************
 // move the water-surface
-void cWater::Move()
+void CWater::Move()
 {
     // update animation value
     m_fAnimation.UpdateMod(0.008f, 100.0f);
@@ -124,7 +124,7 @@ void cWater::Move()
 
 // ****************************************************************
 // update water reflection map
-void cWater::UpdateReflection()
+void CWater::UpdateReflection()
 {
     if(!m_Reflection.GetIdentifier()) return;
 
@@ -164,7 +164,7 @@ void cWater::UpdateReflection()
         if(g_CurConfig.Graphics.iReflection && (STATIC_ISVALID(g_pGame) || g_pSpecialEffects->IsActive()) && !g_bOverdrawMode)
         {
             // 
-            cLodObject::AllowHigh(false);
+            CLodObject::AllowHigh(false);
 
             glCullFace(GL_FRONT);
             {
@@ -189,7 +189,7 @@ void cWater::UpdateReflection()
             glEnable(GL_DEPTH_TEST);
 
             // 
-            cLodObject::AllowHigh(true);
+            CLodObject::AllowHigh(true);
         }
     }
 
@@ -205,7 +205,7 @@ void cWater::UpdateReflection()
 
 // ****************************************************************
 // update water depth map
-void cWater::UpdateDepth(cOutdoor* pOutdoor, const coreList<coreBatchList*>& apObjectList)
+void CWater::UpdateDepth(COutdoor* pOutdoor, const coreList<coreBatchList*>& apObjectList)
 {
     if(!m_Depth.GetIdentifier()) return;
 
@@ -231,7 +231,7 @@ void cWater::UpdateDepth(cOutdoor* pOutdoor, const coreList<coreBatchList*>& apO
 
 
 
-void cWater::Reshape()
+void CWater::Reshape()
 {
     const coreVector2 vWaterResolution = g_vGameResolution * WATER_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR;
 
@@ -265,8 +265,8 @@ void cWater::Reshape()
 
 // ****************************************************************
 // constructor
-cUnderWater::cUnderWater()noexcept
-: cWater (NULL)
+CUnderWater::CUnderWater()noexcept
+: CWater (NULL)
 {
     // 
     this->DefineProgram("environment_under_program");
@@ -275,8 +275,8 @@ cUnderWater::cUnderWater()noexcept
 
 // ****************************************************************
 // constructor
-cIceWater::cIceWater(const coreHashString& sSkyTexture)noexcept
-: cWater (sSkyTexture)
+CIceWater::CIceWater(const coreHashString& sSkyTexture)noexcept
+: CWater (sSkyTexture)
 {
     // 
     m_Ice = (*s_cast<coreObject3D*>(this));
@@ -289,7 +289,7 @@ cIceWater::cIceWater(const coreHashString& sSkyTexture)noexcept
 
 // ****************************************************************
 // 
-void cIceWater::__RenderOwn()
+void CIceWater::__RenderOwn()
 {
     if(!m_Ice.GetProgram().IsUsable()) return;
     if(!m_Ice.GetProgram()->Enable())  return;
@@ -304,7 +304,7 @@ void cIceWater::__RenderOwn()
 
 // ****************************************************************
 // 
-void cIceWater::__MoveOwn()
+void CIceWater::__MoveOwn()
 {
     // 
     m_Ice.SetPosition(coreVector3(0.0f, m_fFlyOffset * OUTDOOR_DETAIL, WATER_HEIGHT));
@@ -314,8 +314,8 @@ void cIceWater::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cRainWater::cRainWater(const coreHashString& sSkyTexture)noexcept
-: cWater       (sSkyTexture)
+CRainWater::CRainWater(const coreHashString& sSkyTexture)noexcept
+: CWater       (sSkyTexture)
 , m_DropList   (RAIN_DROPS)
 , m_iCurDrop   (0u)
 , m_fFallDelay (0.0f)
@@ -359,7 +359,7 @@ cRainWater::cRainWater(const coreHashString& sSkyTexture)noexcept
 
 // ****************************************************************
 // destructor
-cRainWater::~cRainWater()
+CRainWater::~CRainWater()
 {
     // explicitly undefine to detach textures
     this->Undefine();
@@ -367,9 +367,9 @@ cRainWater::~cRainWater()
 
 
 
-void cRainWater::Reshape()
+void CRainWater::Reshape()
 {
-    this->cWater::Reshape();
+    this->CWater::Reshape();
 
     // 
     m_WaveMap.Delete();
@@ -386,7 +386,7 @@ void cRainWater::Reshape()
 
 // ****************************************************************
 // 
-void cRainWater::__UpdateOwn()
+void CRainWater::__UpdateOwn()
 {
     // 
     const coreFloat fMapSize = m_WaveMap.GetResolution().x;
@@ -456,7 +456,7 @@ void cRainWater::__UpdateOwn()
 
 // ****************************************************************
 // constructor
-cLava::cLava()noexcept
+CLava::CLava()noexcept
 : m_fAnimation (0.0f)
 , m_fFlyOffset (0.0f)
 {
@@ -474,7 +474,7 @@ cLava::cLava()noexcept
 
 // ****************************************************************
 // render the lava-surface
-void cLava::Render()
+void CLava::Render()
 {
     if(!this->GetProgram().IsUsable()) return;
     if(!this->GetProgram()->Enable())  return;
@@ -490,7 +490,7 @@ void cLava::Render()
 
 // ****************************************************************
 // move the lava-surface
-void cLava::Move()
+void CLava::Move()
 {
     // update animation value
     m_fAnimation.UpdateMod(0.008f, 100.0f);

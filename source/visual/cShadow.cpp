@@ -8,17 +8,17 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-cBindContainer cShadow::s_GlobalContainer          = {};
-coreProgramPtr cShadow::s_pProgramSingle           = NULL;
-coreProgramPtr cShadow::s_pProgramInstanced        = NULL;
-coreProgramPtr cShadow::s_apHandle[SHADOW_HANDLES] = {};
-coreMatrix4    cShadow::s_amDrawShadowMatrix[2]    = {coreMatrix4::Identity(), coreMatrix4::Identity()};
-coreMatrix4    cShadow::s_mReadShadowMatrix        =  coreMatrix4::Identity();
+CBindContainer CShadow::s_GlobalContainer          = {};
+coreProgramPtr CShadow::s_pProgramSingle           = NULL;
+coreProgramPtr CShadow::s_pProgramInstanced        = NULL;
+coreProgramPtr CShadow::s_apHandle[SHADOW_HANDLES] = {};
+coreMatrix4    CShadow::s_amDrawShadowMatrix[2]    = {coreMatrix4::Identity(), coreMatrix4::Identity()};
+coreMatrix4    CShadow::s_mReadShadowMatrix        =  coreMatrix4::Identity();
 
 
 // ****************************************************************
 // constructor
-cShadow::cShadow()noexcept
+CShadow::CShadow()noexcept
 : m_iLevel (0xFFu)
 {
     // create shadow map
@@ -28,7 +28,7 @@ cShadow::cShadow()noexcept
 
 // ****************************************************************
 // update the shadow map
-void cShadow::Update()
+void CShadow::Update()
 {
     if(!m_iLevel) return;
 
@@ -41,8 +41,8 @@ void cShadow::Update()
             glColorMask(false, false, false, false);
             {
                 // render all shadow-casting objects (from the background)
-                cShadow::RenderInstanced(s_amDrawShadowMatrix[0], this->GetListSet());
-                cShadow::RenderSingle   (s_amDrawShadowMatrix[0], this->GetListSet(), this->GetObjectSet());
+                CShadow::RenderInstanced(s_amDrawShadowMatrix[0], this->GetListSet());
+                CShadow::RenderSingle   (s_amDrawShadowMatrix[0], this->GetListSet(), this->GetObjectSet());
             }
             glColorMask(true, true, true, true);
 
@@ -51,8 +51,8 @@ void cShadow::Update()
                 glDisable(GL_DEPTH_TEST);
                 {
                     // render all shadow-casting objects (from the foreground)
-                    cShadow::RenderSingle   (s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet(), s_GlobalContainer.GetObjectSet());
-                    cShadow::RenderInstanced(s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet());
+                    CShadow::RenderSingle   (s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet(), s_GlobalContainer.GetObjectSet());
+                    CShadow::RenderInstanced(s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet());
 
                     // reduce current view frustum
                     Core::Graphics->SetView(m_FrameBuffer.GetResolution() * SHADOW_TEST_FACTOR, m_FrameBuffer.GetFOV(), m_FrameBuffer.GetNearClip(), m_FrameBuffer.GetFarClip(), 0.0f);
@@ -61,8 +61,8 @@ void cShadow::Update()
                     Core::Graphics->StartConservativeRaster();
                     {
                         // render low-resolution test area (for improved shading performance)
-                        cShadow::RenderInstanced(s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet());
-                        cShadow::RenderSingle   (s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet(), s_GlobalContainer.GetObjectSet());
+                        CShadow::RenderInstanced(s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet());
+                        CShadow::RenderSingle   (s_amDrawShadowMatrix[1], s_GlobalContainer.GetListSet(), s_GlobalContainer.GetObjectSet());
                     }
                     Core::Graphics->EndConservativeRaster();
                 }
@@ -80,13 +80,13 @@ void cShadow::Update()
 
 // ****************************************************************
 // adjust to current configuration
-void cShadow::Reconfigure()
+void CShadow::Reconfigure()
 {
     if(m_iLevel == g_CurConfig.Graphics.iShadow) return;
     m_iLevel = g_CurConfig.Graphics.iShadow;
 
     // 
-    if(!cShadow::IsSupported()) m_iLevel = 0u;
+    if(!CShadow::IsSupported()) m_iLevel = 0u;
 
     // delete old shadow map
     m_FrameBuffer.Delete();
@@ -113,7 +113,7 @@ void cShadow::Reconfigure()
 
 // ****************************************************************
 // init the shadow map class
-void cShadow::GlobalInit()
+void CShadow::GlobalInit()
 {
     // load shader-programs for shadow-casting objects
     s_pProgramSingle    = Core::Manager::Resource->Get("effect_shadow_program");
@@ -130,13 +130,13 @@ void cShadow::GlobalInit()
     s_apHandle[SHADOW_HANDLE_OBJECT_WAVE_INST]   = Core::Manager::Resource->Get("object_wave_inst_program");
 
     // adjust shader-programs
-    cShadow::Recompile();
+    CShadow::Recompile();
 }
 
 
 // ****************************************************************
 // exit the shadow map class
-void cShadow::GlobalExit()
+void CShadow::GlobalExit()
 {
     // unload all shader-programs
     s_pProgramSingle    = NULL;
@@ -147,9 +147,9 @@ void cShadow::GlobalExit()
 
 // ****************************************************************
 // update the shadow map class
-void cShadow::GlobalUpdate()
+void CShadow::GlobalUpdate()
 {
-    if(!g_CurConfig.Graphics.iShadow || !cShadow::IsSupported()) return;
+    if(!g_CurConfig.Graphics.iShadow || !CShadow::IsSupported()) return;
 
     // create orthographic projection
     constexpr coreMatrix4 mOrtho = coreMatrix4::Ortho(-SHADOW_RANGE_X,   SHADOW_RANGE_X,
@@ -190,12 +190,12 @@ void cShadow::GlobalUpdate()
 
 // ****************************************************************
 // recompile shader-programs for shadow-receiving objects
-void cShadow::Recompile()
+void CShadow::Recompile()
 {
     for(coreUintW i = 0u; i < SHADOW_HANDLES; ++i)
     {
         coreProgramPtr& pHandle  = s_apHandle[i];
-        const coreChar* pcConfig = PRINT("%s%s%s%s%s", PRINT(SHADER_SHADOW(%u), cShadow::IsSupported() ? g_CurConfig.Graphics.iShadow : 0u),
+        const coreChar* pcConfig = PRINT("%s%s%s%s%s", PRINT(SHADER_SHADOW(%u), CShadow::IsSupported() ? g_CurConfig.Graphics.iShadow : 0u),
                                                        (i == SHADOW_HANDLE_OBJECT_INST   || i == SHADOW_HANDLE_OBJECT_WAVE_INST)   ? CORE_SHADER_OPTION_INSTANCING : "",
                                                        (i == SHADOW_HANDLE_OBJECT_WAVE   || i == SHADOW_HANDLE_OBJECT_WAVE_INST)   ? SHADER_WAVE                   : "",
                                                        (i == SHADOW_HANDLE_OUTDOOR_GLOW  || i == SHADOW_HANDLE_OUTDOOR_LIGHT_GLOW) ? SHADER_GLOW                   : "",
@@ -225,13 +225,13 @@ void cShadow::Recompile()
 
 // ****************************************************************
 // render single shadow-casting objects
-void cShadow::RenderSingle(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList, const coreList<coreObject3D*>& apObject)
+void CShadow::RenderSingle(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList, const coreList<coreObject3D*>& apObject)
 {
     // only enable and update without instancing
     if(!apObject.empty() || std::any_of(apList.begin(), apList.end(), [](const coreBatchList* pList) {return !pList->IsInstanced();}))
     {
         // send draw shadow matrix to single shader-program
-        cShadow::__SendTransform(s_pProgramSingle, mTransform);
+        CShadow::__SendTransform(s_pProgramSingle, mTransform);
 
         // render single objects
         FOR_EACH(it, apObject) (*it)->Render(s_pProgramSingle);
@@ -239,23 +239,23 @@ void cShadow::RenderSingle(const coreMatrix4& mTransform, const coreList<coreBat
     }
 }
 
-void cShadow::RenderSingle(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList)
+void CShadow::RenderSingle(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList)
 {
     // 
     const coreList<coreObject3D*> apEmpty;
-    cShadow::RenderSingle(mTransform, apList, apEmpty);
+    CShadow::RenderSingle(mTransform, apList, apEmpty);
 }
 
 
 // ****************************************************************
 // render lists with shadow-casting objects
-void cShadow::RenderInstanced(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList)
+void CShadow::RenderInstanced(const coreMatrix4& mTransform, const coreList<coreBatchList*>& apList)
 {
     // only enable and update on instancing
     if(std::any_of(apList.begin(), apList.end(), [](const coreBatchList* pList) {return pList->IsInstanced();}))
     {
         // send draw shadow matrix to instanced shader-program
-        cShadow::__SendTransform(s_pProgramInstanced, mTransform);
+        CShadow::__SendTransform(s_pProgramInstanced, mTransform);
 
         // render lists with objects
         FOR_EACH(it, apList) {if((*it)->IsInstanced()) (*it)->Render(s_pProgramInstanced, NULL);}
@@ -265,18 +265,18 @@ void cShadow::RenderInstanced(const coreMatrix4& mTransform, const coreList<core
 
 // ****************************************************************
 // enable shader-program and apply read shadow matrix
-void cShadow::EnableShadowRead(const coreUintW iHandleIndex)
+void CShadow::EnableShadowRead(const coreUintW iHandleIndex)
 {
-    if(!g_CurConfig.Graphics.iShadow || !cShadow::IsSupported()) return;
+    if(!g_CurConfig.Graphics.iShadow || !CShadow::IsSupported()) return;
 
     ASSERT(iHandleIndex < ARRAY_SIZE(s_apHandle))
-    cShadow::__SendTransform(s_apHandle[iHandleIndex], s_mReadShadowMatrix);
+    CShadow::__SendTransform(s_apHandle[iHandleIndex], s_mReadShadowMatrix);
 }
 
 
 // ****************************************************************
 // reset with the resource manager
-void cShadow::__Reset(const coreResourceReset eInit)
+void CShadow::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_iLevel = 0xFFu; this->Reconfigure();}
          else {m_FrameBuffer.Delete();}
@@ -285,7 +285,7 @@ void cShadow::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // send transformation matrix to shader-program
-void cShadow::__SendTransform(const coreProgramPtr& pProgram, const coreMatrix4& mTransform)
+void CShadow::__SendTransform(const coreProgramPtr& pProgram, const coreMatrix4& mTransform)
 {
     if(!pProgram.IsUsable()) return;
     if(!pProgram->Enable())  return;

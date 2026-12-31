@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cSarosBoss::cSarosBoss()noexcept
+CSarosBoss::CSarosBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cSarosBoss::cSarosBoss()noexcept
 
 // ****************************************************************
 // destructor
-cSarosBoss::~cSarosBoss()
+CSarosBoss::~CSarosBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cSarosBoss::~cSarosBoss()
 
 // ****************************************************************
 // 
-void cSarosBoss::__MoveOwn()
+void CSarosBoss::__MoveOwn()
 {
 
 }

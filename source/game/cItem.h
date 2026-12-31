@@ -15,7 +15,7 @@
 
 // ****************************************************************
 // item definitions
-enum eItemStatus : coreUint8
+enum EItemStatus : coreUint8
 {
     ITEM_STATUS_ACTIVE    = 0x01u,   // 
     ITEM_STATUS_COLLECTED = 0x02u,   // 
@@ -26,22 +26,22 @@ enum eItemStatus : coreUint8
 
 // ****************************************************************
 // item interface
-class INTERFACE cItem : public coreObject3D
+class INTERFACE IItem : public coreObject3D
 {
 protected:
     coreFlow m_fLifeTime;    // 
 
 
 public:
-    cItem()noexcept;
-    virtual ~cItem()override = default;
+    IItem()noexcept;
+    virtual ~IItem()override = default;
 
-    FRIEND_CLASS(cItemManager)
-    DISABLE_COPY(cItem)
+    FRIEND_CLASS(CItemManager)
+    DISABLE_COPY(IItem)
     ENABLE_ID
 
     // 
-    void Collect(cPlayer* OUTPUT pPlayer);
+    void Collect(CPlayer* OUTPUT pPlayer);
     void Lose   ();
     void Destroy(const coreBool bAnimated);
 
@@ -51,7 +51,7 @@ public:
 
 private:
     // own routines for derived classes
-    virtual void __CollectOwn(cPlayer* OUTPUT pPlayer)  {}
+    virtual void __CollectOwn(CPlayer* OUTPUT pPlayer)  {}
     virtual void __LoseOwn   ()                         {}
     virtual void __DestroyOwn(const coreBool bAnimated) {}
 };
@@ -59,17 +59,17 @@ private:
 
 // ****************************************************************
 // item manager class
-class cItemManager final
+class CItemManager final
 {
 private:
-    coreList<cItem*> m_apItemList;   // 
+    coreList<IItem*> m_apItemList;   // 
 
 
 public:
-    cItemManager() = default;
-    ~cItemManager();
+    CItemManager() = default;
+    ~CItemManager();
 
-    DISABLE_COPY(cItemManager)
+    DISABLE_COPY(CItemManager)
 
     // render and move the item manager
     void Render();
@@ -84,7 +84,7 @@ public:
     void LoseItems();
 
     // 
-    inline cItem* GetItem(const coreUintW iIndex)const {ASSERT(iIndex < m_apItemList.size()) return m_apItemList[iIndex];}
+    inline IItem* GetItem(const coreUintW iIndex)const {ASSERT(iIndex < m_apItemList.size()) return m_apItemList[iIndex];}
 
     // 
     inline coreUintW GetNumItems      ()const {return m_apItemList.size();}
@@ -99,13 +99,13 @@ private:
 
 // ****************************************************************
 // fragment item class
-class cFragmentItem final : public cItem
+class CFragmentItem final : public IItem
 {
 private:
     coreObject3D m_aHull[2];           // 
     coreObject3D m_aaElectron[3][2];   // 
 
-    cPlayer*  m_pTarget;               // 
+    CPlayer*  m_pTarget;               // 
 
     coreUint8 m_iType;                 // TODO 1: The class 'cFragmentItem' defines member variable with name 'm_iType' also defined in its parent class 'coreObject3D'.   
     coreUint8 m_iMissionIndex;         // 
@@ -116,9 +116,9 @@ private:
 
 
 public:
-    cFragmentItem(const coreUint8 iType, const coreUint8 iMissionIndex, const coreUint8 iBossIndex)noexcept;
+    CFragmentItem(const coreUint8 iType, const coreUint8 iMissionIndex, const coreUint8 iBossIndex)noexcept;
 
-    DISABLE_COPY(cFragmentItem)
+    DISABLE_COPY(CFragmentItem)
     ASSIGN_ID(1, "Fragment")
 
     // 
@@ -128,7 +128,7 @@ public:
 
 private:
     // execute own routines
-    void __CollectOwn(cPlayer* OUTPUT pPlayer)final;
+    void __CollectOwn(CPlayer* OUTPUT pPlayer)final;
     void __LoseOwn   ()final;
     void __DestroyOwn(const coreBool bAnimated)final;
 };
@@ -136,7 +136,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename T, typename... A> RETURN_RESTRICT T* cItemManager::AddItem(const coreVector2 vPosition, A&&... vArgs)
+template <typename T, typename... A> RETURN_RESTRICT T* CItemManager::AddItem(const coreVector2 vPosition, A&&... vArgs)
 {
     // 
     const coreVector2 vClampPos = coreVector2(CLAMP(vPosition.x, -FOREGROUND_AREA.x, FOREGROUND_AREA.x),
@@ -148,17 +148,17 @@ template <typename T, typename... A> RETURN_RESTRICT T* cItemManager::AddItem(co
     pNewItem->ChangeType (TYPE_ITEM);
 
     // 
-    const auto it = std::find_if(m_apItemList.begin(), m_apItemList.end(), [](const cItem* pItem) {return (pItem->GetID() == T::ID);});
-    const auto et = std::find_if(it,                   m_apItemList.end(), [](const cItem* pItem) {return (pItem->GetID() != T::ID);});
+    const auto it = std::find_if(m_apItemList.begin(), m_apItemList.end(), [](const IItem* pItem) {return (pItem->GetID() == T::ID);});
+    const auto et = std::find_if(it,                   m_apItemList.end(), [](const IItem* pItem) {return (pItem->GetID() != T::ID);});
     m_apItemList.insert(et, pNewItem);
 
     return pNewItem;
 }
 
-template <typename T, typename... A> RETURN_RESTRICT T* cItemManager::AddItem(const coreVector3 vPosition, A&&... vArgs)
+template <typename T, typename... A> RETURN_RESTRICT T* CItemManager::AddItem(const coreVector3 vPosition, A&&... vArgs)
 {
     // 
-    return this->AddItem<T, A...>(cItemManager::__Project3D(vPosition), std::forward<A>(vArgs)...);
+    return this->AddItem<T, A...>(CItemManager::__Project3D(vPosition), std::forward<A>(vArgs)...);
 }
 
 

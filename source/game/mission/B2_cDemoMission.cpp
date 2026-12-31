@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cDemoMission::cDemoMission()noexcept
+CDemoMission::CDemoMission()noexcept
 {
     // 
     m_apBoss[0] = &m_ProjectOne;
@@ -20,6 +20,6 @@ cDemoMission::cDemoMission()noexcept
 
 // ****************************************************************
 // destructor
-cDemoMission::~cDemoMission()
+CDemoMission::~CDemoMission()
 {
 }

@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cDesertBackground::cDesertBackground()noexcept
-: cBackground  (false)
+CDesertBackground::CDesertBackground()noexcept
+: IBackground  (false)
 , m_vSandMove  (coreVector2(0.0f,-1.0f))
 , m_fSandWave  (0.0f)
 
@@ -29,7 +29,7 @@ cDesertBackground::cDesertBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("dust", "crack", OUTDOOR_ALGORITHM_DESERT, 4.0f, false);
+    m_pOutdoor = new COutdoor("dust", "crack", OUTDOOR_ALGORITHM_DESERT, 4.0f, false);
 
     // 
     pList1 = new coreBatchList(DESERT_PILLAR_RESERVE);
@@ -56,8 +56,8 @@ cDesertBackground::cDesertBackground()noexcept
             // test for valid values
             if((fHeight > -22.0f) && (fHeight < -18.0f) && (vNormal.z < 0.9f))
             {
-                if(!cBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(12.0f)) &&
-                   !cBackground::_CheckIntersectionQuick(pList2, vPosition, POW2(12.0f)))
+                if(!IBackground::_CheckIntersectionQuick(pList1, vPosition, POW2(12.0f)) &&
+                   !IBackground::_CheckIntersectionQuick(pList2, vPosition, POW2(12.0f)))
                 {
                     // determine object type
                     const coreBool bType = Core::Rand->Bool(0.5f);
@@ -88,10 +88,10 @@ cDesertBackground::cDesertBackground()noexcept
         this->_StoreHeight(pList2, -0.5f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, DESERT_PILLAR_RESERVE);
+        IBackground::_FillInfinite(pList1, DESERT_PILLAR_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, DESERT_PILLAR_RESERVE);
+        IBackground::_FillInfinite(pList2, DESERT_PILLAR_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
         // 
@@ -125,10 +125,10 @@ cDesertBackground::cDesertBackground()noexcept
                 // test for valid values
                 if((fHeight > -23.0f) && (fHeight < -18.0f) && (F_TO_SI(vPosition.y+176.0f) % 80 < 60))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(5.0f))  &&
-                       !cBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(5.0f))  &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(10.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(10.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(5.0f))  &&
+                       !IBackground::_CheckIntersectionQuick(pList2,                  vPosition, POW2(5.0f))  &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(10.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(10.0f)))
                     {
                         // determine object type
                         const coreBool bType = Core::Rand->Bool();
@@ -160,10 +160,10 @@ cDesertBackground::cDesertBackground()noexcept
         this->_StoreHeight(pList2, 0.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, DESERT_STONE_RESERVE);
+        IBackground::_FillInfinite(pList1, DESERT_STONE_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
-        cBackground::_FillInfinite(pList2, DESERT_STONE_RESERVE);
+        IBackground::_FillInfinite(pList2, DESERT_STONE_RESERVE);
         m_apGroundObjectList.push_back(pList2);
 
         // 
@@ -193,11 +193,11 @@ cDesertBackground::cDesertBackground()noexcept
                 // test for valid values
                 if((fHeight > -18.0f) && ((vPosition.x > 0.0f) == (F_TO_SI(vPosition.y+160.0f) % 40 < 20)))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(7.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(9.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(9.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(9.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[3], vPosition, POW2(9.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(7.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[0], vPosition, POW2(9.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[1], vPosition, POW2(9.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[2], vPosition, POW2(9.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[3], vPosition, POW2(9.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -220,7 +220,7 @@ cDesertBackground::cDesertBackground()noexcept
         this->_StoreHeight(pList1, 0.3f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, DESERT_PLANT_RESERVE);
+        IBackground::_FillInfinite(pList1, DESERT_PLANT_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -249,8 +249,8 @@ cDesertBackground::cDesertBackground()noexcept
                 // test for valid values
                 if((fHeight > -17.0f))
                 {
-                    if(!cBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(9.0f)) &&
-                       !cBackground::_CheckIntersection     (m_apGroundObjectList[4], vPosition, POW2(12.0f)))
+                    if(!IBackground::_CheckIntersectionQuick(pList1,                  vPosition, POW2(9.0f)) &&
+                       !IBackground::_CheckIntersection     (m_apGroundObjectList[4], vPosition, POW2(12.0f)))
                     {
                         // create object
                         coreObject3D* pObject = POOLED_NEW(s_MemoryPool, coreObject3D, oBase);
@@ -273,7 +273,7 @@ cDesertBackground::cDesertBackground()noexcept
         this->_StoreHeight(pList1, -4.0f);
 
         // post-process list and add to the ground
-        cBackground::_FillInfinite(pList1, DESERT_CACTUS_RESERVE);
+        IBackground::_FillInfinite(pList1, DESERT_CACTUS_RESERVE);
         m_apGroundObjectList.push_back(pList1);
 
         // 
@@ -301,7 +301,7 @@ cDesertBackground::cDesertBackground()noexcept
 
 // ****************************************************************
 // destructor
-cDesertBackground::~cDesertBackground()
+CDesertBackground::~CDesertBackground()
 {
     // 
     this->__ExitOwn();
@@ -310,7 +310,7 @@ cDesertBackground::~cDesertBackground()
 
 // ****************************************************************
 // 
-void cDesertBackground::__InitOwn()
+void CDesertBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_desert.wav");
@@ -326,7 +326,7 @@ void cDesertBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cDesertBackground::__ExitOwn()
+void CDesertBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -342,7 +342,7 @@ void cDesertBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cDesertBackground::__RenderOwnAfter()
+void CDesertBackground::__RenderOwnAfter()
 {
     // 
     if(m_Veil.IsEnabled(CORE_OBJECT_ENABLE_RENDER))
@@ -382,7 +382,7 @@ void cDesertBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // move the desert background
-void cDesertBackground::__MoveOwn()
+void CDesertBackground::__MoveOwn()
 {
     // 
     const coreVector2 vEnvMove   = coreVector2(0.0f,1.0f) * (-0.35f * g_pEnvironment->GetSpeed());
@@ -454,7 +454,7 @@ void cDesertBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cDesertBackground::__CreateTrail(const coreUintW iIndex, const coreVector3 vIntersect)
+void CDesertBackground::__CreateTrail(const coreUintW iIndex, const coreVector3 vIntersect)
 {
     ASSERT(iIndex < ARRAY_SIZE(m_avTrailHit))
 

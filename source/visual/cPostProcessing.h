@@ -35,7 +35,7 @@
 
 // ****************************************************************
 // post-processing class
-class cPostProcessing final : public coreObject2D, public coreResourceRelation
+class CPostProcessing final : public coreObject2D, public coreResourceRelation
 {
 private:
     coreProgramPtr m_pProgramSimple;            // 
@@ -80,9 +80,9 @@ private:
 
 
 public:
-    cPostProcessing()noexcept;
+    CPostProcessing()noexcept;
 
-    DISABLE_COPY(cPostProcessing)
+    DISABLE_COPY(CPostProcessing)
 
     // render and move post-processing
     void Render()final;

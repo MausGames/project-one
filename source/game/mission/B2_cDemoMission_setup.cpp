@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Demo mission
-void cDemoMission::__SetupOwn()
+void CDemoMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -24,7 +24,7 @@ void cDemoMission::__SetupOwn()
     // 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
         g_pEnvironment->SetTargetSpeedNow(4.0f);
 
         g_pGame->StartIntro();

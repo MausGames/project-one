@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cCreditRoll::cCreditRoll()noexcept
+CCreditRoll::CCreditRoll()noexcept
 : m_fOffset    (0.0f)
 , m_fMaxOffset (0.0f)
 , m_eType      (CREDIT_TYPE_MENU)
@@ -64,7 +64,7 @@ cCreditRoll::cCreditRoll()noexcept
     }
 
     // 
-    const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+    const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
 
     // 
     coreMapStr<coreString> asFont;
@@ -110,7 +110,7 @@ cCreditRoll::cCreditRoll()noexcept
 
     // 
     iOffset += 1u;
-    const auto nInitFunc = [&](cGuiLabel* OUTPUT pHeader, cGuiLabel* OUTPUT pEntry, const coreHashString& sKey, const coreChar* const* ppcText, const coreUintW iNum)
+    const auto nInitFunc = [&](UGuiLabel* OUTPUT pHeader, UGuiLabel* OUTPUT pEntry, const coreHashString& sKey, const coreChar* const* ppcText, const coreUintW iNum)
     {
         iOffset += 3u;
         const coreFloat fHeight = I_TO_F(iOffset) * -0.05f - fWait;
@@ -169,7 +169,7 @@ cCreditRoll::cCreditRoll()noexcept
 
 // ****************************************************************
 // render the credit roll
-void cCreditRoll::Render()
+void CCreditRoll::Render()
 {
     // 
     m_ViewBox.Render();
@@ -182,7 +182,7 @@ void cCreditRoll::Render()
 
 // ****************************************************************
 // move the credit roll
-void cCreditRoll::Move()
+void CCreditRoll::Move()
 {
     // 
     const coreVector3 vColor = g_pMenu->GetHighlightColor();
@@ -210,7 +210,7 @@ void cCreditRoll::Move()
     {
         pObject->SetEnabled((ABS(pObject->GetPosition().y) < fRange) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
     };
-    const auto nCullListFunc = [&](cGuiLabel* OUTPUT pLabel, const coreFloat fRange, const coreUintW iNum)
+    const auto nCullListFunc = [&](UGuiLabel* OUTPUT pLabel, const coreFloat fRange, const coreUintW iNum)
     {
         for(coreUintW i = 0u; i < iNum; ++i) nCullFunc(&pLabel[i], fRange);
     };
@@ -248,16 +248,16 @@ void cCreditRoll::Move()
         {
             constexpr coreInt32 aiBackground[] =
             {
-                cNoBackground     ::ID,
-                cCloudBackground  ::ID,
-                cGrassBackground  ::ID,
-                cSeaBackground    ::ID,
-                cDesertBackground ::ID,
-                cSpaceBackground  ::ID,
-                cVolcanoBackground::ID,
-                cSnowBackground   ::ID,
-                cMossBackground   ::ID,
-                cDarkBackground   ::ID
+                CNoBackground     ::ID,
+                CCloudBackground  ::ID,
+                CGrassBackground  ::ID,
+                CSeaBackground    ::ID,
+                CDesertBackground ::ID,
+                CSpaceBackground  ::ID,
+                CVolcanoBackground::ID,
+                CSnowBackground   ::ID,
+                CMossBackground   ::ID,
+                CDarkBackground   ::ID
             };
 
             const coreUintW iNewIndex = MIN(F_TO_UI(fFactor1 * I_TO_F(ARRAY_SIZE(aiBackground))), ARRAY_SIZE(aiBackground) - 1u);
@@ -308,14 +308,14 @@ void cCreditRoll::Move()
 
 // ****************************************************************
 // 
-void cCreditRoll::Start(const eCreditType eType)
+void CCreditRoll::Start(const ECreditType eType)
 {
     // 
-    const auto nSetRectifyFunc = [&](cGuiLabel* OUTPUT pLabel)
+    const auto nSetRectifyFunc = [&](UGuiLabel* OUTPUT pLabel)
     {
         pLabel->SetRectifyY(false);
     };
-    const auto nSetRectifyListFunc = [&](cGuiLabel* OUTPUT pLabel, const coreUintW iNum)
+    const auto nSetRectifyListFunc = [&](UGuiLabel* OUTPUT pLabel, const coreUintW iNum)
     {
         for(coreUintW i = 0u; i < iNum; ++i) nSetRectifyFunc(&pLabel[i]);
     };
@@ -383,6 +383,6 @@ void cCreditRoll::Start(const eCreditType eType)
 
 // ****************************************************************
 // 
-void cCreditRoll::End()
+void CCreditRoll::End()
 {
 }

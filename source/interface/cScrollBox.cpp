@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cScrollBox::cScrollBox()noexcept
+CScrollBox::CScrollBox()noexcept
 : m_fCurOffset (0.0f)
 , m_fMaxOffset (0.0f)
 , m_bDrag      (false)
@@ -42,7 +42,7 @@ cScrollBox::cScrollBox()noexcept
 
 // ****************************************************************
 // 
-void cScrollBox::Render()
+void CScrollBox::Render()
 {
     // 
     const coreBool bOverflow = (m_fMaxOffset > 0.0f);
@@ -69,7 +69,7 @@ void cScrollBox::Render()
 
 // ****************************************************************
 // 
-void cScrollBox::Move()
+void CScrollBox::Move()
 {
     ASSERT(this->GetSize().y > m_aArrow[0].GetSize().y + m_aArrow[1].GetSize().y + m_Cursor.GetSize().y)
 
@@ -91,7 +91,7 @@ void cScrollBox::Move()
             m_aArrow[i].Move();
 
             // 
-            cMenu::UpdateButton(&m_aArrow[i], this, m_aArrow[i].IsFocused());
+            CMenu::UpdateButton(&m_aArrow[i], this, m_aArrow[i].IsFocused());
         }
 
         // 
@@ -157,10 +157,10 @@ void cScrollBox::Move()
         m_fCurOffset = CLAMP(m_fCurOffset - fWheel*0.05f - fDrag, 0.0f, m_fMaxOffset);
 
         // 
-        if(cMenuNavigator::IsUsingAny())
+        if(CMenuNavigator::IsUsingAny())
         {
-            coreObject2D* pFocus = cMenuNavigator::GetCurFocus();
-            if(this->ContainsObject(pFocus) && cMenuNavigator::IsValid(pFocus))
+            coreObject2D* pFocus = CMenuNavigator::GetCurFocus();
+            if(this->ContainsObject(pFocus) && CMenuNavigator::IsValid(pFocus))
             {
                 this->ScrollToObject(pFocus, false);
             }
@@ -178,14 +178,14 @@ void cScrollBox::Move()
         if(fAbsDiff > 0.7f) this->SetOffset(coreVector2(0.0f, m_fCurOffset));
 
         // 
-        this->SetOffset(coreVector2(0.0f, fDrag ? m_fCurOffset : (this->GetOffset().y + (m_fCurOffset - this->GetOffset().y) * ((cMenuNavigator::IsUsingAny() ? 4.0f : 10.0f) * m_fSpeed * fBoost * TIME))));
+        this->SetOffset(coreVector2(0.0f, fDrag ? m_fCurOffset : (this->GetOffset().y + (m_fCurOffset - this->GetOffset().y) * ((CMenuNavigator::IsUsingAny() ? 4.0f : 10.0f) * m_fSpeed * fBoost * TIME))));
 
         // 
         m_Cursor.SetPosition(coreVector2(m_aArrow[0].GetPosition().x, LERP(fPosUp, fPosDown, this->GetOffset().y / m_fMaxOffset)));
         m_Cursor.Move();
 
         // 
-        cMenu::UpdateButton(&m_Cursor, this, m_Cursor.IsFocused(), MENU_UPDATE_NO_GROW);
+        CMenu::UpdateButton(&m_Cursor, this, m_Cursor.IsFocused(), MENU_UPDATE_NO_GROW);
 
         // 
         if(bMouseWheel && (fOldOffset != m_fCurOffset)) g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_MENU_SCROLL);
@@ -204,7 +204,7 @@ void cScrollBox::Move()
 
 // ****************************************************************
 // 
-void cScrollBox::ScrollToObject(const coreObject2D* pObject, const coreBool bNow)
+void CScrollBox::ScrollToObject(const coreObject2D* pObject, const coreBool bNow)
 {
     // 
     const coreVector2 vDiff  = pObject->GetPosition() - this->GetPosition();

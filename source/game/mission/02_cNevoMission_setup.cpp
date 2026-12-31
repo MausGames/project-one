@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Nevo mission
-void cNevoMission::__SetupOwn()
+void CNevoMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cNevoMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cSeaBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CSeaBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -99,7 +99,7 @@ void cNevoMission::__SetupOwn()
     {
         constexpr coreFloat fRange = 1.25f;
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 49u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 49u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -108,7 +108,7 @@ void cNevoMission::__SetupOwn()
                 pEnemy->AddStatus(ENEMY_STATUS_TOP | ENEMY_STATUS_DAMAGING);
             });
 
-            const auto nSetFunc = [](cEnemy* OUTPUT pEnemy, const coreVector2 vPosition, const coreVector2 vDirection)
+            const auto nSetFunc = [](IEnemy* OUTPUT pEnemy, const coreVector2 vPosition, const coreVector2 vDirection)
             {
                 pEnemy->SetPosition (coreVector3(vPosition * FOREGROUND_AREA, 0.0f));
                 pEnemy->SetDirection(coreVector3(vDirection.Normalized(),     0.0f));
@@ -210,11 +210,11 @@ void cNevoMission::__SetupOwn()
 
         if(STAGE_BEGINNING)
         {
-            constexpr coreUint8 aiNewOrder[] = {cTriangleBullet::ID, cQuadBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CTriangleBullet::ID, CQuadBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_CYAN);
 
         if((m_iStageSub == 6u) && STAGE_BEGINNING2)
         {
@@ -232,7 +232,7 @@ void cNevoMission::__SetupOwn()
 
         const auto nCreatScrapFunc = [&](const coreUintW iIndex, const coreVector2 vPosition)
         {
-            cEnemy* pDummy = pSquad1->GetEnemy(0u);
+            IEnemy* pDummy = pSquad1->GetEnemy(0u);
 
             this->EnableScrap(iIndex, vPosition);
 
@@ -243,7 +243,7 @@ void cNevoMission::__SetupOwn()
                 const coreVector2 vPos = vPosition + coreVector2(I_TO_F(i % 4u) - 1.5f, I_TO_F(i / 4u) - 1.5f) * 4.0f;
                 const coreVector2 vDir = coreVector2(0.0f,1.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.0f, pDummy, vPos, vDir)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.0f, pDummy, vPos, vDir)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
         };
 
@@ -274,12 +274,12 @@ void cNevoMission::__SetupOwn()
                 }
 
                 // # delay by one frame
-                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &oScrap, [&](const cBullet* pBullet, const coreObject3D* pScrap, const coreVector3 vIntersection, const coreBool bFirstHit)
+                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &oScrap, [&](const IBullet* pBullet, const coreObject3D* pScrap, const coreVector3 vIntersection, const coreBool bFirstHit)
                 {
                     if((i < 2u) && !g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
                     if(!oScrap.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) return;
 
-                    d_cast<cPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
+                    d_cast<CPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
 
                     this->DisableScrap(i, true);
 
@@ -350,13 +350,13 @@ void cNevoMission::__SetupOwn()
                 {
                     if(vDir.IsAligned())
                     {
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>    (5, 0.0f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>    (5, 0.0f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>    (5, 0.0f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>    (5, 0.0f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
                     else
                     {
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.0f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.0f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.0f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.0f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
                     }
 
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -406,7 +406,7 @@ void cNevoMission::__SetupOwn()
             const coreVector2 vMove1 = vLerp.xy() * TIME;
             const coreVector2 vMove2 = vLerp.zw() * TIME;
 
-            const auto nRewindFunc = [](cBullet* OUTPUT pBullet)
+            const auto nRewindFunc = [](IBullet* OUTPUT pBullet)
             {
                 coreVector2 vNewPos = pBullet->GetPosition().xy();
 
@@ -418,13 +418,13 @@ void cNevoMission::__SetupOwn()
                 pBullet->SetPosition(coreVector3(vNewPos, 0.0f));
             };
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
             {
                 pBullet->SetPosition(coreVector3(pBullet->GetPosition().xy() + vMove1, 0.0f));
                 nRewindFunc(pBullet);
             });
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTriangleBullet>([&](cTriangleBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTriangleBullet>([&](CTriangleBullet* OUTPUT pBullet)
             {
                 pBullet->SetPosition(coreVector3(pBullet->GetPosition().xy() + vMove2, 0.0f));
                 nRewindFunc(pBullet);
@@ -445,12 +445,12 @@ void cNevoMission::__SetupOwn()
             const coreMatrix2 mRota    = coreMatrix3::Rotation(LERPS(0.0f, 0.7f, fWhirlSpeed) * TIME).m12();
             const coreMatrix2 mRotaRev = mRota.Transposed();
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
             {
                 pBullet->SetPosition(coreVector3(pBullet->GetPosition().xy() * mRotaRev, 0.0f));
             });
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cTriangleBullet>([&](cTriangleBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CTriangleBullet>([&](CTriangleBullet* OUTPUT pBullet)
             {
                 pBullet->SetPosition(coreVector3(pBullet->GetPosition().xy() * mRota, 0.0f));
             });
@@ -468,8 +468,8 @@ void cNevoMission::__SetupOwn()
         {
             if(g_pGame->IsCoop())
             {
-                     if((pBulletPlayer->GetOwner() == g_pGame->GetPlayer(0u)) && (pBulletEnemy->GetID() != cQuadBullet    ::ID)) return;
-                else if((pBulletPlayer->GetOwner() == g_pGame->GetPlayer(1u)) && (pBulletEnemy->GetID() != cTriangleBullet::ID)) return;
+                     if((pBulletPlayer->GetOwner() == g_pGame->GetPlayer(0u)) && (pBulletEnemy->GetID() != CQuadBullet    ::ID)) return;
+                else if((pBulletPlayer->GetOwner() == g_pGame->GetPlayer(1u)) && (pBulletEnemy->GetID() != CTriangleBullet::ID)) return;
             }
 
             pBulletEnemy->Deactivate(true, vIntersection.xy(), pBulletPlayer->GetFlyDir());
@@ -481,16 +481,16 @@ void cNevoMission::__SetupOwn()
 
         if(g_pGame->IsEasy())
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](IBullet* OUTPUT pBullet)
             {
                 if(pBullet->GetFlyTime() >= 10.0f) pBullet->Deactivate(true);
             });
         }
 
-        const coreUintW iCount = g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<cQuadBullet>() + g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<cTriangleBullet>();
+        const coreUintW iCount = g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<CQuadBullet>() + g_pGame->GetBulletManagerEnemy()->GetNumBulletsTypedEst<CTriangleBullet>();
         if(iCount > 1500u)   // to prevent infinite creation
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([](IBullet* OUTPUT pBullet)
             {
                 if(pBullet->GetFlyTime() >= 20.0f) pBullet->Deactivate(true);
             });
@@ -516,9 +516,9 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
     });
 
     // ################################################################
@@ -578,7 +578,7 @@ void cNevoMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 61u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 61u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -620,7 +620,7 @@ void cNevoMission::__SetupOwn()
             iGauntlet = 0u;
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -987,8 +987,8 @@ void cNevoMission::__SetupOwn()
                 {
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iNum - 1u) * 0.5f) * 5.3f) + fBase);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, pEnemy, vPos,  vDir)->ChangeSize(1.5f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, pEnemy, vPos, -vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.5f, pEnemy, vPos,  vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.5f, pEnemy, vPos, -vDir)->ChangeSize(1.5f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_PURPLE);
@@ -1048,8 +1048,8 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
     });
 
     // ################################################################
@@ -1100,7 +1100,7 @@ void cNevoMission::__SetupOwn()
     // TODO 5: task: destroy the weird bomb
     STAGE_MAIN({TAKE_ALWAYS, 2u})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 58u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 58u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1166,7 +1166,7 @@ void cNevoMission::__SetupOwn()
             iWallCount = 0u;
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -1205,7 +1205,7 @@ void cNevoMission::__SetupOwn()
                ((vClusterPos.y < -FOREGROUND_AREA.y * 1.3f) && (vClusterDir.y < 0.0f)) ||
                ((vClusterPos.y >  FOREGROUND_AREA.y * 1.3f) && (vClusterDir.y > 0.0f)))
             {
-                const cPlayer* pPlayer = g_pGame->FindPlayerDual(0u);
+                const CPlayer* pPlayer = g_pGame->FindPlayerDual(0u);
 
                 coreVector2 vPos, vForce;
                 nTargetFunc(IsHorizontal(vClusterDir), 1.3f, pPlayer->GetPosition().xy(), &vPos, &vForce);
@@ -1218,7 +1218,7 @@ void cNevoMission::__SetupOwn()
 
             for(coreUintW i = 0u; i < NEVO_BOMBS; ++i)
             {
-                cLodObject& oBomb = m_aBombRaw[i];
+                CLodObject& oBomb = m_aBombRaw[i];
 
                 if(oBomb.IsEnabled(CORE_OBJECT_ENABLE_ALL))
                 {
@@ -1405,7 +1405,7 @@ void cNevoMission::__SetupOwn()
             {
                 if(STAGE_TICK_FREE(0.75f * (g_pGame->IsEasy() ? 0.7f : 1.0f), 0.0f) && (iRotaCount || ((s_iTick % 2u) == 0u)))
                 {
-                    const cPlayer*    pPlayer = g_pGame->FindPlayerDual(1u);
+                    const CPlayer*    pPlayer = g_pGame->FindPlayerDual(1u);
                     const coreBool    bType   = (m_iStageSub <= 2u) ? true : ((m_iStageSub <= 4u) ? false : !((iRotaCount++) % 2u));
                     const coreUintW   iNum    = (m_iStageSub == 3u || m_iStageSub == 4u) ? 3u : 1u;
                     const coreVector2 vOffset = StepRotated45((((s_iTick % 4u) < 2u) ? 0u : 2u) + ((m_iStageSub == 3u) ? 1u : 0u));
@@ -1466,7 +1466,7 @@ void cNevoMission::__SetupOwn()
 
                         if(g_pGame->IsTask())
                         {
-                            const cPlayer*    pPlayer = pEnemy->LastAttacker();
+                            const CPlayer*    pPlayer = pEnemy->LastAttacker();
                             const coreVector2 vDiff   = pEnemy->GetPosition().xy() - pPlayer->GetPosition().xy();
 
                             if(SameDirection90(vDiff.Normalized(), pEnemy->GetDirection().xy()))   // use old direction
@@ -1526,7 +1526,7 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
     });
 
     // ################################################################
@@ -1605,7 +1605,7 @@ void cNevoMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 136u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 136u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1637,7 +1637,7 @@ void cNevoMission::__SetupOwn()
 
         const auto nEnableArrowFunc = [&](const coreUintW iArrowIndex, const coreUintW iEnemyIndex, const coreUint8 iStep)
         {
-            const cEnemy* pEnemy = pSquad1->GetEnemy(iEnemyIndex);
+            const IEnemy* pEnemy = pSquad1->GetEnemy(iEnemyIndex);
 
             this->EnableArrow(iArrowIndex, pEnemy, StepRotated90(iStep));
             aiArrowMap[nEntryFunc(iEnemyIndex, iStep)] = iArrowIndex + 1u;
@@ -1849,7 +1849,7 @@ void cNevoMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
 
         if(!pHelper->HasStatus(HELPER_STATUS_DEAD))
         {
@@ -2008,7 +2008,7 @@ void cNevoMission::__SetupOwn()
                 this->DisableArrow(iArrowIndex, true);
 
                 pEnemy->Kill(true);
-                pEnemy->ApplyScore(d_cast<cPlayer*>(pBullet->GetOwner()));
+                pEnemy->ApplyScore(d_cast<CPlayer*>(pBullet->GetOwner()));
 
                 std::memset(&aiArrowMap[nEntryFunc(iEnemyIndex, 0u)], 0, sizeof(coreUint32));
 
@@ -2022,7 +2022,7 @@ void cNevoMission::__SetupOwn()
 
                     const coreFloat fSpeed = (j == (iNum / 2u)) ? 1.0f : 0.95f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, fSpeed, pEnemy, vPos, vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, fSpeed, pEnemy, vPos, vDir)->ChangeSize(1.8f);
                 }
 
                 if(this->GetArrowFake(iArrowIndex) && (iPack != this->GetArrowDir(iArrowIndex)))
@@ -2049,7 +2049,7 @@ void cNevoMission::__SetupOwn()
             pBullet->Ignore();
         });
 
-        cSeaBackground* pBackground = d_cast<cSeaBackground*>(g_pEnvironment->GetBackground());
+        CSeaBackground* pBackground = d_cast<CSeaBackground*>(g_pEnvironment->GetBackground());
 
         if(STAGE_BEGINNING)
         {
@@ -2073,8 +2073,8 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -2093,7 +2093,7 @@ void cNevoMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 4u, 5u})
     {
-        cSeaBackground* pBackground = d_cast<cSeaBackground*>(g_pEnvironment->GetBackground());
+        CSeaBackground* pBackground = d_cast<CSeaBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetOutdoor()->LerpHeightNow(0.2f, -17.0f);
         pBackground->SetGroundDensity(1u, 0.0f);
@@ -2161,7 +2161,7 @@ void cNevoMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 20u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 20u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2196,14 +2196,14 @@ void cNevoMission::__SetupOwn()
             iBubbleTick = UINT32_MAX;
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
 
         const coreFloat fBulletSpeed = g_pGame->IsEasy() ? 0.8f : 1.0f;
         const coreFloat fAttackSpeed = g_pGame->IsEasy() ? 0.5f : 1.0f;
 
-        const auto nCreateBubbleFunc = [&](const coreFloat fSpeed, cShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection, const coreUintW iBubbleIndex = SIZE_MAX, const coreUint32 iBubbleDelay = 0u, const coreUint32 iBubbleDelayEasy = 0u)
+        const auto nCreateBubbleFunc = [&](const coreFloat fSpeed, IShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection, const coreUintW iBubbleIndex = SIZE_MAX, const coreUint32 iBubbleDelay = 0u, const coreUint32 iBubbleDelayEasy = 0u)
         {
-            cGrowBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(5, fSpeed * fBulletSpeed, pOwner, vPosition, vDirection);
+            CGrowBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(5, fSpeed * fBulletSpeed, pOwner, vPosition, vDirection);
 
             if(g_pGame->IsTask() && (iBubbleIndex != SIZE_MAX) && !HAS_BIT(iBubbleMap, iBubbleIndex))
             {
@@ -2224,9 +2224,9 @@ void cNevoMission::__SetupOwn()
             return pBullet;
         };
 
-        const auto nCreateHelperFunc = [&](const coreFloat fSpeed, cShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection)
+        const auto nCreateHelperFunc = [&](const coreFloat fSpeed, IShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection)
         {
-            cGrowBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(5, fSpeed * fBulletSpeed, pOwner, vPosition, vDirection);
+            CGrowBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(5, fSpeed * fBulletSpeed, pOwner, vPosition, vDirection);
 
             if(++iHelperData == 2u)
             {
@@ -2314,8 +2314,8 @@ void cNevoMission::__SetupOwn()
                 const coreVector2 vDir = coreVector2(0.0f,-1.0f);
                 const coreVector2 vTan = vDir.Rotated90() * 10.3f;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(1, 0.9f * fBulletSpeed, pSquad1->GetEnemy(0u), vPos + vTan, vDir)->ChangeSize(5.0f)->ChangeTexSize(2.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(1, 0.9f * fBulletSpeed, pSquad1->GetEnemy(0u), vPos - vTan, vDir)->ChangeSize(5.0f)->ChangeTexSize(2.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(1, 0.9f * fBulletSpeed, pSquad1->GetEnemy(0u), vPos + vTan, vDir)->ChangeSize(5.0f)->ChangeTexSize(2.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(1, 0.9f * fBulletSpeed, pSquad1->GetEnemy(0u), vPos - vTan, vDir)->ChangeSize(5.0f)->ChangeTexSize(2.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
         }
 
@@ -2481,11 +2481,11 @@ void cNevoMission::__SetupOwn()
             }
         });
 
-        cBullet* apBig[2] = {};
+        IBullet* apBig[2] = {};
 
         const coreBool bEffectTick = STAGE_TICK_FREE(30.0f, 0.0f);
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([&](cGrowBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([&](CGrowBullet* OUTPUT pBullet)
         {
             const coreInt32 iDamage = pBullet->GetDamage();
 
@@ -2557,8 +2557,8 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cGrowBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CGrowBullet>();
     });
 
     // ################################################################
@@ -2626,7 +2626,7 @@ void cNevoMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 124u)                            
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 124u)                            
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2643,14 +2643,14 @@ void cNevoMission::__SetupOwn()
             STAGE_GET_UINT       (iChargeCount)
         STAGE_GET_END
 
-        const auto nForEachBlockFunc = [this](const coreBool bOnlyDead, auto&& nCallback)   // [](coreObject3D* OUTPUT pBlock, const cShip* pOwner, const coreUintW i) -> void
+        const auto nForEachBlockFunc = [this](const coreBool bOnlyDead, auto&& nCallback)   // [](coreObject3D* OUTPUT pBlock, const IShip* pOwner, const coreUintW i) -> void
         {
             for(coreUintW i = 0u; i < NEVO_BLOCKS; ++i)
             {
                 coreObject3D* pBlock = (*m_Block.List())[i];
                 if(!pBlock->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
-                const cShip* pOwner = m_apBlockOwner[i];
+                const IShip* pOwner = m_apBlockOwner[i];
                 if(!pOwner || (bOnlyDead && !pOwner->HasStatus(ENEMY_STATUS_DEAD))) continue;
 
                 nCallback(pBlock, pOwner, i);
@@ -2714,7 +2714,7 @@ void cNevoMission::__SetupOwn()
 
                 const coreVector2 vMove = coreVector2::Direction(fMoveAngle) * (55.0f * TIME * fMoveSpeed)    * 0.35f;
 
-                nForEachBlockFunc(true, [&](coreObject3D* OUTPUT pBlock, const cShip* pOwner, const coreUintW i)
+                nForEachBlockFunc(true, [&](coreObject3D* OUTPUT pBlock, const IShip* pOwner, const coreUintW i)
                 {
                     coreVector2 vNewPos = pBlock->GetPosition().xy() + vMove;
 
@@ -2754,7 +2754,7 @@ void cNevoMission::__SetupOwn()
                 }
             }
 
-            nForEachBlockFunc(true, [&](coreObject3D* OUTPUT pBlock, const cShip* pOwner, const coreUintW i)
+            nForEachBlockFunc(true, [&](coreObject3D* OUTPUT pBlock, const IShip* pOwner, const coreUintW i)
             {
                 if(i == iBig) return;
 
@@ -2788,7 +2788,7 @@ void cNevoMission::__SetupOwn()
             }
         }
 
-        nForEachBlockFunc(false, [&](coreObject3D* OUTPUT pBlock, const cShip* pOwner, const coreUintW i)
+        nForEachBlockFunc(false, [&](coreObject3D* OUTPUT pBlock, const IShip* pOwner, const coreUintW i)
         {
             const coreBool bDead = pOwner->HasStatus(ENEMY_STATUS_DEAD);
 
@@ -2804,7 +2804,7 @@ void cNevoMission::__SetupOwn()
 
             if(!bDead || (afMergeTime[i] <= 0.0f))
             {
-                cPlayer::TestCollision(PLAYER_TEST_NORMAL, pBlock, [](cPlayer* OUTPUT pPlayer, const coreObject3D* pBlock, const coreVector3 vIntersection, const coreBool bFirstHit)
+                CPlayer::TestCollision(PLAYER_TEST_NORMAL, pBlock, [](CPlayer* OUTPUT pPlayer, const coreObject3D* pBlock, const coreVector3 vIntersection, const coreBool bFirstHit)
                 {
                     if(!bFirstHit) return;
 
@@ -2921,22 +2921,22 @@ void cNevoMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -2957,7 +2957,7 @@ void cNevoMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        cSeaBackground* pBackground = d_cast<cSeaBackground*>(g_pEnvironment->GetBackground());
+        CSeaBackground* pBackground = d_cast<CSeaBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->SetOverdrive(false);
 
@@ -2998,7 +2998,7 @@ void cNevoMission::__SetupOwn()
     // story
     if(m_bStory && !g_bDemoVersion) STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        cTracker* pTracker = g_pGame->GetTracker();
+        CTracker* pTracker = g_pGame->GetTracker();
 
         if(STAGE_BEGINNING)
         {
@@ -3032,7 +3032,7 @@ void cNevoMission::__SetupOwn()
 
             g_pPostProcessing->SetDirectionGame(coreVector2(0.0f,1.0f));
 
-            g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(0.0f);
 
             Core::Manager::Resource->UpdateWait();
@@ -3049,7 +3049,7 @@ void cNevoMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(0.0f);
 
-            g_pEnvironment->ChangeBackground(cSeaBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CSeaBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(ENVIRONMENT_DEFAULT_SPEED);
 
             Core::Manager::Resource->UpdateWait();
@@ -3063,7 +3063,7 @@ void cNevoMission::__SetupOwn()
                 pPlayer->SetPosition(coreVector3(fSide, -0.75f * FOREGROUND_AREA.y, 0.0f));
             });
 
-            cSeaBackground* pBackground = d_cast<cSeaBackground*>(g_pEnvironment->GetBackground());
+            CSeaBackground* pBackground = d_cast<CSeaBackground*>(g_pEnvironment->GetBackground());
 
             pBackground->GetOutdoor()->LerpHeightNow(0.2f, -17.0f);
             pBackground->SetGroundDensity(1u, 0.0f);
@@ -3084,7 +3084,7 @@ void cNevoMission::__SetupOwn()
     // demo
     if(g_bDemoVersion) STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        cTracker* pTracker = g_pGame->GetTracker();
+        CTracker* pTracker = g_pGame->GetTracker();
 
         if(STAGE_BEGINNING)
         {
@@ -3124,7 +3124,7 @@ void cNevoMission::__SetupOwn()
 
             g_pPostProcessing->SetDirectionGame(coreVector2(0.0f,1.0f));
 
-            g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(0.0f);
 
             Core::Manager::Resource->UpdateWait();
@@ -3141,7 +3141,7 @@ void cNevoMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(0.0f);
 
-            g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
 
             this->EnableRanges();
         }
@@ -3149,7 +3149,7 @@ void cNevoMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(1.5f);
 
-            g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
 
             Core::Manager::Resource->UpdateWait();
         }
@@ -3161,7 +3161,7 @@ void cNevoMission::__SetupOwn()
             pTracker->SetPosition (coreVector3(0.0f, 0.0f,0.0f));
             pTracker->SetDirection(coreVector3(0.0f,-1.0f,0.0f));
 
-            g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
 
             this->DisableRanges(false);
         }
@@ -3177,12 +3177,12 @@ void cNevoMission::__SetupOwn()
 
             g_pGame->GetInterface()->ShowFragment(INTERFACE_FRAGMENT_TYPE_HIDE);
 
-            g_pEnvironment->ChangeBackground(cSeaBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CSeaBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(ENVIRONMENT_DEFAULT_SPEED);
 
             Core::Manager::Resource->UpdateWait();
 
-            cSeaBackground* pBackground = d_cast<cSeaBackground*>(g_pEnvironment->GetBackground());
+            CSeaBackground* pBackground = d_cast<CSeaBackground*>(g_pEnvironment->GetBackground());
 
             pBackground->GetOutdoor()->LerpHeightNow(0.2f, -17.0f);
             pBackground->SetGroundDensity(1u, 0.0f);

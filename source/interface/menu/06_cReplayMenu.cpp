@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cReplayMenu::cReplayMenu()noexcept
+CReplayMenu::CReplayMenu()noexcept
 : coreMenu            (SURFACE_REPLAY_MAX, SURFACE_REPLAY_OVERVIEW)
 , m_iDetailStartIndex (0u)
 , m_iSelected         (0u)
@@ -506,9 +506,9 @@ cReplayMenu::cReplayMenu()noexcept
 
 // ****************************************************************
 // move the replay menu
-void cReplayMenu::Move()
+void CReplayMenu::Move()
 {
-    cArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
+    CArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
 
     // 
     switch(this->GetCurSurface())
@@ -578,15 +578,15 @@ void cReplayMenu::Move()
                 }
 
                 // 
-                cMenu::UpdateButton(m_PageSelection.GetArrow(0u), &m_NavigatorOverview, m_PageSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
-                cMenu::UpdateButton(m_PageSelection.GetArrow(1u), &m_NavigatorOverview, m_PageSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+                CMenu::UpdateButton(m_PageSelection.GetArrow(0u), &m_NavigatorOverview, m_PageSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+                CMenu::UpdateButton(m_PageSelection.GetArrow(1u), &m_NavigatorOverview, m_PageSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
             }
 
             // 
-            cMenu::UpdateButton(&m_BackButtonOverview, &m_NavigatorOverview, m_BackButtonOverview.IsFocused());
+            CMenu::UpdateButton(&m_BackButtonOverview, &m_NavigatorOverview, m_BackButtonOverview.IsFocused());
 
             // 
-            for(coreUintW i = 0u; i < MENU_REPLAY_ENTRIES; ++i) cMenu::UpdateLine(&m_aLine[i], false);
+            for(coreUintW i = 0u; i < MENU_REPLAY_ENTRIES; ++i) CMenu::UpdateLine(&m_aLine[i], false);
 
             // 
             m_Nothing.SetEnabled(m_aLine[0].IsFocusable() ? CORE_OBJECT_ENABLE_NOTHING : CORE_OBJECT_ENABLE_ALL);
@@ -623,7 +623,7 @@ void cReplayMenu::Move()
                 }
                 else
                 {
-                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [=](const eMsgAnswer eAnswer)
+                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [=](const EMsgAnswer eAnswer)
                     {
                         if(eAnswer != MSGBOX_ANSWER_YES)
                         {
@@ -634,7 +634,7 @@ void cReplayMenu::Move()
                 }
             }
 
-            cReplayMenu::HandleSaveError([=, this](const coreUint8 iAnswer)
+            CReplayMenu::HandleSaveError([=, this](const coreUint8 iAnswer)
             {
                 if(iAnswer == MSGBOX_ANSWER_YES)
                 {
@@ -654,7 +654,7 @@ void cReplayMenu::Move()
 
                 if((i < m_aInfoList.size()) && m_aLine[i].IsClicked())
                 {
-                    const cReplay::sInfo& oInfo = m_aInfoList[i];
+                    const CReplay::SInfo& oInfo = m_aInfoList[i];
 
                     // 
                     m_iOverwrite = i;
@@ -662,11 +662,11 @@ void cReplayMenu::Move()
                     if(oInfo.oHeader.iMagic)
                     {
                         // 
-                        g_pMenu->GetMsgBox()->ShowQuestion(cReplayMenu::__PrintWithName("QUESTION_REPLAY_OVERWRITE", oInfo.oHeader.acName), [=, this](const eMsgAnswer eAnswer1)
+                        g_pMenu->GetMsgBox()->ShowQuestion(CReplayMenu::__PrintWithName("QUESTION_REPLAY_OVERWRITE", oInfo.oHeader.acName), [=, this](const EMsgAnswer eAnswer1)
                         {
                             if(eAnswer1 == MSGBOX_ANSWER_YES)
                             {
-                                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_SURE"), [=, this](const eMsgAnswer eAnswer2)
+                                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_SURE"), [=, this](const EMsgAnswer eAnswer2)
                                 {
                                     if(eAnswer2 == MSGBOX_ANSWER_YES)
                                     {
@@ -723,10 +723,10 @@ void cReplayMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_BackButtonOverview, &m_NavigatorOverview, m_BackButtonOverview.IsFocused());
+            CMenu::UpdateButton(&m_BackButtonOverview, &m_NavigatorOverview, m_BackButtonOverview.IsFocused());
 
             // 
-            for(coreUintW i = 0u; i < MENU_REPLAY_ENTRIES; ++i) cMenu::UpdateLine(&m_aLine[i], false);
+            for(coreUintW i = 0u; i < MENU_REPLAY_ENTRIES; ++i) CMenu::UpdateLine(&m_aLine[i], false);
         }
         break;
 
@@ -735,10 +735,10 @@ void cReplayMenu::Move()
             if(TIME)
             {
                 ASSERT(m_iSelected < m_aInfoList.size())
-                const cReplay::sInfo& oInfo = m_aInfoList[m_iSelected];
+                const CReplay::SInfo& oInfo = m_aInfoList[m_iSelected];
 
                 
-                cReplayMenu::HandleSaveError([=, this](const coreUint8 iAnswer)
+                CReplayMenu::HandleSaveError([=, this](const coreUint8 iAnswer)
                 {
                     if(iAnswer == MSGBOX_ANSWER_YES)
                     {
@@ -753,7 +753,7 @@ void cReplayMenu::Move()
                 if(m_StartButton.IsClicked())
                 {
                     // 
-                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_LOAD"), [=, this](const eMsgAnswer eAnswer)
+                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_LOAD"), [=, this](const EMsgAnswer eAnswer)
                     {
                         if(eAnswer == MSGBOX_ANSWER_YES)
                         {
@@ -773,11 +773,11 @@ void cReplayMenu::Move()
                 else if(m_DeleteButton.IsClicked())
                 {
                     // 
-                    g_pMenu->GetMsgBox()->ShowQuestion(cReplayMenu::__PrintWithName("QUESTION_REPLAY_DELETE", oInfo.oHeader.acName), [this](const eMsgAnswer eAnswer1)
+                    g_pMenu->GetMsgBox()->ShowQuestion(CReplayMenu::__PrintWithName("QUESTION_REPLAY_DELETE", oInfo.oHeader.acName), [this](const EMsgAnswer eAnswer1)
                     {
                         if(eAnswer1 == MSGBOX_ANSWER_YES)
                         {
-                            g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_SURE"), [this](const eMsgAnswer eAnswer2)
+                            g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_SURE"), [this](const EMsgAnswer eAnswer2)
                             {
                                 if(eAnswer2 == MSGBOX_ANSWER_YES) m_bDelete = true;
                             });
@@ -787,7 +787,7 @@ void cReplayMenu::Move()
                 else if(m_RenameButton.IsClicked())
                 {
                     // 
-                    g_pMenu->GetMsgBox()->ShowQuestion(cReplayMenu::__PrintWithName("QUESTION_REPLAY_RENAME", oInfo.oHeader.acName), [this](const eMsgAnswer eAnswer)
+                    g_pMenu->GetMsgBox()->ShowQuestion(CReplayMenu::__PrintWithName("QUESTION_REPLAY_RENAME", oInfo.oHeader.acName), [this](const EMsgAnswer eAnswer)
                     {
                         if(eAnswer == MSGBOX_ANSWER_YES) m_bRename = true;
                     });
@@ -795,7 +795,7 @@ void cReplayMenu::Move()
                 else if(m_SaveButton.IsClicked())
                 {
                     // 
-                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [this](const eMsgAnswer eAnswer)
+                    g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [this](const EMsgAnswer eAnswer)
                     {
                         if(eAnswer == MSGBOX_ANSWER_YES)
                         {
@@ -876,28 +876,28 @@ void cReplayMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_StartButton,       &m_NavigatorDetails, m_StartButton      .IsFocused());
-            cMenu::UpdateButton(&m_DeleteButton,      &m_NavigatorDetails, m_DeleteButton     .IsFocused());
-            cMenu::UpdateButton(&m_RenameButton,      &m_NavigatorDetails, m_RenameButton     .IsFocused());
-            cMenu::UpdateButton(&m_SaveButton,        &m_NavigatorDetails, m_SaveButton       .IsFocused());
-            cMenu::UpdateButton(&m_BackButtonDetails, &m_NavigatorDetails, m_BackButtonDetails.IsFocused());
+            CMenu::UpdateButton(&m_StartButton,       &m_NavigatorDetails, m_StartButton      .IsFocused());
+            CMenu::UpdateButton(&m_DeleteButton,      &m_NavigatorDetails, m_DeleteButton     .IsFocused());
+            CMenu::UpdateButton(&m_RenameButton,      &m_NavigatorDetails, m_RenameButton     .IsFocused());
+            CMenu::UpdateButton(&m_SaveButton,        &m_NavigatorDetails, m_SaveButton       .IsFocused());
+            CMenu::UpdateButton(&m_BackButtonDetails, &m_NavigatorDetails, m_BackButtonDetails.IsFocused());
 
             // 
-            cMenu::UpdateSwitchBox(&m_DetailType,       MENU_UPDATE_STATIC);
-            cMenu::UpdateSwitchBox(&m_DetailDifficulty, MENU_UPDATE_STATIC);
-            cMenu::UpdateSwitchBox(&m_DetailSpeed,      MENU_UPDATE_STATIC);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aDetailShield[i], MENU_UPDATE_STATIC);
-            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) cMenu::UpdateSwitchBox(&m_aDetailWeapon[i], MENU_UPDATE_STATIC);
+            CMenu::UpdateSwitchBox(&m_DetailType,       MENU_UPDATE_STATIC);
+            CMenu::UpdateSwitchBox(&m_DetailDifficulty, MENU_UPDATE_STATIC);
+            CMenu::UpdateSwitchBox(&m_DetailSpeed,      MENU_UPDATE_STATIC);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aDetailShield[i], MENU_UPDATE_STATIC);
+            for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i) CMenu::UpdateSwitchBox(&m_aDetailWeapon[i], MENU_UPDATE_STATIC);
 
             // 
-            for(coreUintW i = 0u; i < MENU_REPLAY_DETAILS; ++i) cMenu::UpdateLine(&m_aDetailLine[i], false);
+            for(coreUintW i = 0u; i < MENU_REPLAY_DETAILS; ++i) CMenu::UpdateLine(&m_aDetailLine[i], false);
             
 
             
             //m_DetailSelection.GetArrow(0u)->SetOverride((m_aInfoList.size() > 1u) ? 0 : -1);
             //m_DetailSelection.GetArrow(1u)->SetOverride((m_aInfoList.size() > 1u) ? 0 : -1);
-            cMenu::UpdateButton(m_DetailSelection.GetArrow(0u), &m_NavigatorDetails, m_DetailSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
-            cMenu::UpdateButton(m_DetailSelection.GetArrow(1u), &m_NavigatorDetails, m_DetailSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_DetailSelection.GetArrow(0u), &m_NavigatorDetails, m_DetailSelection.GetArrow(0u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton(m_DetailSelection.GetArrow(1u), &m_NavigatorDetails, m_DetailSelection.GetArrow(1u)->IsFocused(), g_pMenu->GetButtonColor(), MENU_UPDATE_NO_SOUND);
             
 
             const coreFloat fRotation = Core::System->GetTotalTimeFloat(20.0);
@@ -976,14 +976,14 @@ void cReplayMenu::Move()
             if(pArcadeInput->GetFinished())
             {
                 ASSERT(m_iSelected < m_aInfoList.size())
-                const cReplay::sInfo& oInfo = m_aInfoList[m_iSelected];
+                const CReplay::SInfo& oInfo = m_aInfoList[m_iSelected];
 
                 // 
                 const coreChar* pcText = pArcadeInput->GetText();
                 if(pcText[0] && coreStrCmp(pcText, oInfo.oHeader.acName))
                 {
                     // 
-                    cReplay::RenameReplay(oInfo.sPath.c_str(), pcText);
+                    CReplay::RenameReplay(oInfo.sPath.c_str(), pcText);
 
                     // 
                     this->__UpdateFiles();
@@ -1006,7 +1006,7 @@ void cReplayMenu::Move()
 
 // ****************************************************************
 // 
-void cReplayMenu::LoadOverview()
+void CReplayMenu::LoadOverview()
 {
     // 
     m_iPageOffset = 0u;
@@ -1020,13 +1020,13 @@ void cReplayMenu::LoadOverview()
 
 // ****************************************************************
 // 
-void cReplayMenu::LoadDetails(const coreUintW iIndex)
+void CReplayMenu::LoadDetails(const coreUintW iIndex)
 {
     ASSERT(iIndex < m_aInfoList.size())
 
     // 
     m_iSelected = iIndex;
-    const cReplay::sInfo& oInfo = m_aInfoList[iIndex];
+    const CReplay::SInfo& oInfo = m_aInfoList[iIndex];
 
     // 
     const coreUintW iMissionIndexStart = oInfo.oHeader.iMissionIndexStart;
@@ -1035,7 +1035,7 @@ void cReplayMenu::LoadDetails(const coreUintW iIndex)
     const coreUintW iNumRuns           = oInfo.oHeader.iNumRuns;
 
     // 
-    const coreUint32 iTotalScore = cReplayMenu::__GetTotalScore(oInfo.oHeader);
+    const coreUint32 iTotalScore = CReplayMenu::__GetTotalScore(oInfo.oHeader);
 
     // 
     coreInt32 iShift = 0;
@@ -1074,14 +1074,14 @@ void cReplayMenu::LoadDetails(const coreUintW iIndex)
     m_DetailOneColorClearBack.SetEnabled(bOneColorClear ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
 
     // 
-    cMenu::ApplyMedalTexture(&m_aDetailMedal[0], oInfo.oHeader.iMedalArcade, MEDAL_TYPE_ARCADE, false);
+    CMenu::ApplyMedalTexture(&m_aDetailMedal[0], oInfo.oHeader.iMedalArcade, MEDAL_TYPE_ARCADE, false);
 
     for(coreUintW i = 1u; i < MENU_REPLAY_DETAIL_MEDALS; ++i)
     {
         const coreUint8 iMedal = oInfo.oHeader.aiMedalMission[i - 1u];
 
         // 
-        cMenu::ApplyMedalTexture(&m_aDetailMedal[i], iMedal, MEDAL_TYPE_MISSION, (i - 1u > iMissionIndexEnd));
+        CMenu::ApplyMedalTexture(&m_aDetailMedal[i], iMedal, MEDAL_TYPE_MISSION, (i - 1u > iMissionIndexEnd));
         m_aDetailMedalBack[i].SetEnabled(m_aDetailMedal[i].GetEnabled());
 
         // 
@@ -1213,12 +1213,12 @@ void cReplayMenu::LoadDetails(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cReplayMenu::LoadDownload()
+void CReplayMenu::LoadDownload()
 {
     ASSERT(g_pReplay->HasData())
 
     // 
-    cReplay::sInfo oInfo;
+    CReplay::SInfo oInfo;
     oInfo.sPath   = g_pReplay->GetHeader().acName;
     oInfo.iSlot   = 0xFFu;
     oInfo.oHeader = g_pReplay->GetHeader();
@@ -1242,7 +1242,7 @@ void cReplayMenu::LoadDownload()
 
 // ****************************************************************
 // 
-void cReplayMenu::SelectPrevious()
+void CReplayMenu::SelectPrevious()
 {
     // 
     do
@@ -1258,7 +1258,7 @@ void cReplayMenu::SelectPrevious()
 
 // ****************************************************************
 // 
-void cReplayMenu::SelectNext()
+void CReplayMenu::SelectNext()
 {
     // 
     do
@@ -1274,13 +1274,13 @@ void cReplayMenu::SelectNext()
 
 // ****************************************************************
 // 
-void cReplayMenu::HandleSaveError(const std::function<void(coreInt32)> nCallback)   // TODO 1: optimize
+void CReplayMenu::HandleSaveError(const std::function<void(coreInt32)> nCallback)   // TODO 1: optimize
 {
     // 
-    const eSaveStatus eStatus = g_pReplay->GetStatus();
+    const ESaveStatus eStatus = g_pReplay->GetStatus();
     if((eStatus != SAVE_STATUS_OK) && !g_pMenu->GetMsgBox()->IsVisible())
     {
-        g_pMenu->GetMsgBox()->ShowQuestion(PRINT("%s (%s)", Core::Language->GetString("QUESTION_ERROR_SAVE"), Core::Language->GetString(PRINT("ERROR_SAVE_%02u", eStatus))), [=](const eMsgAnswer eAnswer)
+        g_pMenu->GetMsgBox()->ShowQuestion(PRINT("%s (%s)", Core::Language->GetString("QUESTION_ERROR_SAVE"), Core::Language->GetString(PRINT("ERROR_SAVE_%02u", eStatus))), [=](const EMsgAnswer eAnswer)
         {
             nCallback(eAnswer);
         });
@@ -1290,11 +1290,11 @@ void cReplayMenu::HandleSaveError(const std::function<void(coreInt32)> nCallback
 
 // ****************************************************************
 // 
-void cReplayMenu::__UpdateFiles()
+void CReplayMenu::__UpdateFiles()
 {
     // 
     m_aInfoList.clear();
-    cReplay::LoadInfoList(&m_aInfoList);
+    CReplay::LoadInfoList(&m_aInfoList);
 
     // 
     m_iPageMax = coreMath::DivUp(m_aInfoList.size(), MENU_REPLAY_ENTRIES);
@@ -1303,7 +1303,7 @@ void cReplayMenu::__UpdateFiles()
 
 // ****************************************************************
 //
-void cReplayMenu::__UpdateList(const coreBool bReset)
+void CReplayMenu::__UpdateList(const coreBool bReset)
 {
     
     const coreUint32 iStart   = m_iPageOffset * MENU_REPLAY_ENTRIES;
@@ -1313,7 +1313,7 @@ void cReplayMenu::__UpdateList(const coreBool bReset)
     // 
     for(coreUintW i = 0u, ie = iRealNum; i < ie; ++i)
     {
-        const cReplay::sHeader& oHeader = m_aInfoList[i + iStart].oHeader;
+        const CReplay::SHeader& oHeader = m_aInfoList[i + iStart].oHeader;
 
         const coreUintW iLen   = coreStrLen(oHeader.acName);
         const coreChar* pcName = (iLen <= REPLAY_NAME_INPUT) ? oHeader.acName : PRINT("%.*s~", REPLAY_NAME_INPUT, oHeader.acName);
@@ -1321,7 +1321,7 @@ void cReplayMenu::__UpdateList(const coreBool bReset)
         g_pMenu->SetTextWithFont(&m_aName[i], pcName);
 
         m_aTime [i].SetText(oHeader.iMagic ? coreData::DateTimePrint("%Y-%m-%d %H:%M", TIMEMAP_LOCAL(oHeader.iViewTimestamp)) : "-");
-        m_aScore[i].SetText(oHeader.iMagic ? PRINT("%'u", cReplayMenu::__GetTotalScore(oHeader))                              : "");
+        m_aScore[i].SetText(oHeader.iMagic ? PRINT("%'u", CReplayMenu::__GetTotalScore(oHeader))                              : "");
     }
 
     // 
@@ -1369,7 +1369,7 @@ void cReplayMenu::__UpdateList(const coreBool bReset)
 
 // ****************************************************************
 // 
-void cReplayMenu::__UpdateSelection()
+void CReplayMenu::__UpdateSelection()
 {
     const coreUint32 iNewPageOffset = coreMath::FloorAlign(m_iSelected, MENU_REPLAY_ENTRIES) / MENU_REPLAY_ENTRIES;
 
@@ -1390,7 +1390,7 @@ void cReplayMenu::__UpdateSelection()
 
 // ****************************************************************
 // 
-void cReplayMenu::__UpdateDownloaded(const coreBool bDownloaded)
+void CReplayMenu::__UpdateDownloaded(const coreBool bDownloaded)
 {
     // 
     m_bDownloaded = bDownloaded;
@@ -1431,7 +1431,7 @@ void cReplayMenu::__UpdateDownloaded(const coreBool bDownloaded)
 
 // ****************************************************************
 // 
-void cReplayMenu::__MarkSaved()
+void CReplayMenu::__MarkSaved()
 {
     // 
     m_SaveButton.SetOverride(-1);
@@ -1441,7 +1441,7 @@ void cReplayMenu::__MarkSaved()
 
 // ****************************************************************
 // 
-coreUint32 cReplayMenu::__GetTotalScore(const cReplay::sHeader& oHeader)
+coreUint32 CReplayMenu::__GetTotalScore(const CReplay::SHeader& oHeader)
 {
     // 
     coreUint32 aiScore[REPLAY_RUNS + 1u] = {};
@@ -1463,7 +1463,7 @@ coreUint32 cReplayMenu::__GetTotalScore(const cReplay::sHeader& oHeader)
 
 // ****************************************************************
 // 
-const coreChar* cReplayMenu::__PrintWithName(const coreHashString sLanguageKey, const coreChar* pcName)
+const coreChar* CReplayMenu::__PrintWithName(const coreHashString sLanguageKey, const coreChar* pcName)
 {
     static coreString s_sString;
 

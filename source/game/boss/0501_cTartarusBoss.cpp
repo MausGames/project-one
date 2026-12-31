@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cTartarusBoss::cTartarusBoss()noexcept
+CTartarusBoss::CTartarusBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cTartarusBoss::cTartarusBoss()noexcept
 
 // ****************************************************************
 // destructor
-cTartarusBoss::~cTartarusBoss()
+CTartarusBoss::~CTartarusBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cTartarusBoss::~cTartarusBoss()
 
 // ****************************************************************
 // 
-void cTartarusBoss::__MoveOwn()
+void CTartarusBoss::__MoveOwn()
 {
 
 }

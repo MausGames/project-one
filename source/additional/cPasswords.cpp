@@ -9,7 +9,7 @@
 #include "main.h"
 
 coreBool     g_bCheatP1       = false;
-eCheatRender g_eCheatRender   = CHEAT_RENDER_DEFAULT;
+ECheatRender g_eCheatRender   = CHEAT_RENDER_DEFAULT;
 coreBool     g_bCheatOverdraw = false;
 
 
@@ -180,15 +180,15 @@ coreBool ApplyPassword(const coreChar* pcText)
 
 // ****************************************************************
 // 
-void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
+void ChangeRenderStyle(const ECheatRender eRender, const coreBool bOverdraw)
 {
-    struct sShader final
+    struct SShader final
     {
         const coreChar* pcName;
         const coreBool  bPriority;
     };
 
-    alignas(ALIGNMENT_CACHE) constexpr sShader acShaderList[] =
+    alignas(ALIGNMENT_CACHE) constexpr SShader acShaderList[] =
     {
         {"effect_decal.frag",               false},
         {"effect_decal_inst.frag",          true},
@@ -272,7 +272,7 @@ void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
 
             if(HAS_FLAG(eType, CORE_RESOURCE_TYPE_SHADER))
             {
-                if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const sShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pHandle->GetName()));}))
+                if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const SShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pHandle->GetName()));}))
                 {
                     pHandle->Nullify();
                 }
@@ -283,7 +283,7 @@ void ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw)
 
                 for(coreUintW i = 0u, ie = LOOP_NONZERO(pProgram->GetNumShaders()); i < ie; ++i)
                 {
-                    if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const sShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pProgram->GetShaderHandle(i)->GetName()));}))
+                    if(coreData::RangeContainsIf(acShaderList, acShaderList + ARRAY_SIZE(acShaderList), [&](const SShader& A) {return ((A.bPriority == bPriority) && !coreStrCmp(A.pcName, pProgram->GetShaderHandle(i)->GetName()));}))
                     {
                         pHandle->Nullify();
                         break;

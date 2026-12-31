@@ -61,20 +61,20 @@ STATIC_ASSERT(ARCADE_COLUMNS * ARCADE_ROWS == ARCADE_GLYPHS)
 
 // ****************************************************************
 // arcade input class
-class cArcadeInput final : public cGuiObject
+class CArcadeInput final : public UGuiObject
 {
 private:
-    cGuiObject m_Background;                  // 
+    UGuiObject m_Background;                  // 
 
-    cGuiObject m_aButton   [ARCADE_GLYPHS];   // 
-    cGuiLabel  m_aaGlyph[2][ARCADE_GLYPHS];   // 
+    UGuiObject m_aButton   [ARCADE_GLYPHS];   // 
+    UGuiLabel  m_aaGlyph[2][ARCADE_GLYPHS];   // 
 
-    cGuiLabel  m_aText[ARCADE_TEXTS];         // 
+    UGuiLabel  m_aText[ARCADE_TEXTS];         // 
     coreString m_sTextValue;                  // 
     coreString m_sTextTemplate;               // 
     coreUint8  m_iTextLength;                 // 
 
-    cGuiLabel m_State;                        // 
+    UGuiLabel m_State;                        // 
 
     coreFlow m_fFlashTime;                    // 
 
@@ -82,13 +82,13 @@ private:
     coreUint8 m_iCurGlyph;                    // 
     coreBool  m_bFinished;                    // 
 
-    cMenuNavigator m_Navigator;               // 
+    CMenuNavigator m_Navigator;               // 
 
 
 public:
-    cArcadeInput()noexcept;
+    CArcadeInput()noexcept;
 
-    DISABLE_COPY(cArcadeInput)
+    DISABLE_COPY(CArcadeInput)
 
     // render and move the arcade input
     void Render()final;

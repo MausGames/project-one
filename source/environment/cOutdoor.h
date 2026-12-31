@@ -46,7 +46,7 @@
 
 STATIC_ASSERT((OUTDOOR_WIDTH == OUTDOOR_VIEW) && !coreMath::IsAligned(OUTDOOR_WIDTH, 2u))
 
-enum eOutdoorAlgorithm : coreUint8
+enum EOutdoorAlgorithm : coreUint8
 {
     OUTDOOR_ALGORITHM_NOTHING = 0u,
     OUTDOOR_ALGORITHM_SNOW,
@@ -64,11 +64,11 @@ enum eOutdoorAlgorithm : coreUint8
 
 // ****************************************************************
 // outdoor-surface class
-class cOutdoor final : public coreObject3D, public coreResourceRelation
+class COutdoor final : public coreObject3D, public coreResourceRelation
 {
 private:
     // vertex structure
-    struct sVertex final
+    struct SVertex final
     {
         coreVector3 vPosition;   // vertex position
         coreVector3 vNormal;     // normal vector
@@ -77,13 +77,13 @@ private:
 
     // compressed vertex structure
     #pragma pack(push, 4)
-    struct sVertexPacked final
+    struct SVertexPacked final
     {
         coreFloat  fHeight;    // vertex height
         coreUint32 iNormal;    // normal vector             (Snorm210/Snorm4x8)
         coreUint32 iTangent;   // additional tangent vector (Snorm210/Snorm4x8)
     };
-    STATIC_ASSERT(sizeof(sVertexPacked) == 12u)
+    STATIC_ASSERT(sizeof(SVertexPacked) == 12u)
     #pragma pack(pop)
 
 
@@ -103,7 +103,7 @@ private:
     const coreChar* m_pcTop;                         // 
     const coreChar* m_pcBottom;                      // 
 
-    cShadow         m_ShadowMap;                     // shadow map object
+    CShadow         m_ShadowMap;                     // shadow map object
     coreFrameBuffer m_LightMap;                      // 
 
     coreTexturePtr m_pNormalMap;                     // normal map object
@@ -120,12 +120,12 @@ private:
 
 
 public:
-    cOutdoor()noexcept;
-    cOutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight)noexcept;
-    cOutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight, const coreUint64 iSeed)noexcept;
-    ~cOutdoor()final;
+    COutdoor()noexcept;
+    COutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight)noexcept;
+    COutdoor(const coreChar* pcTextureTop, const coreChar* pcTextureBottom, const coreUint8 iAlgorithm, const coreFloat fGrade, const coreBool bLight, const coreUint64 iSeed)noexcept;
+    ~COutdoor()final;
 
-    DISABLE_COPY(cOutdoor)
+    DISABLE_COPY(COutdoor)
 
     // render the outdoor-surface
     void Render()final;
@@ -152,7 +152,7 @@ public:
     inline coreFloat GetLerp       ()const {return (m_aiLerpRange[1] ? (I_TO_F(m_aiLerpRange[0]) * RCP(I_TO_F(m_aiLerpRange[1]))) : 1.0f);}
 
     // access shadow and light map object
-    inline cShadow*         GetShadowMap() {return &m_ShadowMap;}
+    inline CShadow*         GetShadowMap() {return &m_ShadowMap;}
     inline coreFrameBuffer* GetLightMap () {return &m_LightMap;}
     void UpdateLightMap();
     void InvalidateLightMap();
@@ -182,7 +182,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename F> void cOutdoor::__Render(const coreProgramPtr& pProgram, F&& nFunction)
+template <typename F> void COutdoor::__Render(const coreProgramPtr& pProgram, F&& nFunction)
 {
     if(!this->IsEnabled(CORE_OBJECT_ENABLE_RENDER)) return;
 

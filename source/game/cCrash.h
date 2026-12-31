@@ -21,11 +21,11 @@
 
 // ****************************************************************
 // crash manager class
-class cCrashManager final
+class CCrashManager final
 {
 private:
     // 
-    struct sStatus final
+    struct SStatus final
     {
         coreVector3 vDir;    // 
         coreVector3 vOri;    // 
@@ -36,8 +36,8 @@ private:
 
 
 private:
-    cLodObject m_aObject[CRASH_OBJECTS];      // 
-    sStatus    m_aStatus[CRASH_OBJECTS];      // 
+    CLodObject m_aObject[CRASH_OBJECTS];      // 
+    SStatus    m_aStatus[CRASH_OBJECTS];      // 
 
     coreFlow  m_fSmokeTimer;                  // 
     coreUint8 m_iActiveObjects;               // 
@@ -46,17 +46,17 @@ private:
 
 
 public:
-    cCrashManager()noexcept;
-    ~cCrashManager();
+    CCrashManager()noexcept;
+    ~CCrashManager();
 
-    DISABLE_COPY(cCrashManager)
+    DISABLE_COPY(CCrashManager)
 
     // render and move the crash manager
     void Render();
     void Move();
 
     // 
-    void AddCrash    (const cLodObject& oBase, const coreVector2 vTarget, void* pData);
+    void AddCrash    (const CLodObject& oBase, const coreVector2 vTarget, void* pData);
     void ClearCrashes(const coreBool bAnimated);
 
     // 
@@ -68,8 +68,8 @@ public:
 
 private:
     // 
-    static void __EnableObject (cLodObject* OUTPUT pObject);
-    static void __DisableObject(cLodObject* OUTPUT pObject, const coreBool bAnimated);
+    static void __EnableObject (CLodObject* OUTPUT pObject);
+    static void __DisableObject(CLodObject* OUTPUT pObject, const coreBool bAnimated);
 };
 
 

@@ -22,11 +22,11 @@
 
 // ****************************************************************
 // 
-class cScrollBox final : public coreViewBox
+class CScrollBox final : public coreViewBox
 {
 private:
-    cGuiButton m_aArrow[2];   // 
-    cGuiButton m_Cursor;      // 
+    UGuiButton m_aArrow[2];   // 
+    UGuiButton m_Cursor;      // 
 
     coreFloat m_fCurOffset;   // 
     coreFloat m_fMaxOffset;   // 
@@ -41,9 +41,9 @@ private:
 
 
 public:
-    cScrollBox()noexcept;
+    CScrollBox()noexcept;
 
-    DISABLE_COPY(cScrollBox)
+    DISABLE_COPY(CScrollBox)
 
     // 
     void Render()final;

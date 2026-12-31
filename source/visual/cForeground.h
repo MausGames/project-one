@@ -23,7 +23,7 @@
 
 // ****************************************************************
 // foreground aggregation class
-class cForeground final : public coreResourceRelation
+class CForeground final : public coreResourceRelation
 {
 private:
     coreFrameBuffer m_FrameBuffer;       // foreground frame buffer (multisampled)
@@ -34,9 +34,9 @@ private:
 
 
 public:
-    cForeground()noexcept;
+    CForeground()noexcept;
 
-    DISABLE_COPY(cForeground)
+    DISABLE_COPY(CForeground)
 
     // start and end foreground aggregation
     void Start();

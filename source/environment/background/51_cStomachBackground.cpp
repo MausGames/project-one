@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cStomachBackground::cStomachBackground()noexcept
-: cBackground (false)
+CStomachBackground::CStomachBackground()noexcept
+: IBackground (false)
 , m_iToken    (CORE_THREAD_TOKEN_INVALID)
 {
     coreBatchList* pList1;
@@ -21,7 +21,7 @@ cStomachBackground::cStomachBackground()noexcept
     this->__InitOwn();
 
     // create outdoor-surface object
-    m_pOutdoor = new cOutdoor("rock", "rock", OUTDOOR_ALGORITHM_STOMACH, 4.0f, false);
+    m_pOutdoor = new COutdoor("rock", "rock", OUTDOOR_ALGORITHM_STOMACH, 4.0f, false);
 
     // allocate cloud list
     pList1 = new coreBatchList(STOMACH_CLOUD_RESERVE);
@@ -55,8 +55,8 @@ cStomachBackground::cStomachBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, STOMACH_CLOUD_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, STOMACH_CLOUD_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == STOMACH_CLOUD_RESERVE)
@@ -66,7 +66,7 @@ cStomachBackground::cStomachBackground()noexcept
 
 // ****************************************************************
 // destructor
-cStomachBackground::~cStomachBackground()
+CStomachBackground::~CStomachBackground()
 {
     // 
     this->__ExitOwn();
@@ -75,7 +75,7 @@ cStomachBackground::~cStomachBackground()
 
 // ****************************************************************
 // 
-void cStomachBackground::__InitOwn()
+void CStomachBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_stomach.wav");
@@ -91,7 +91,7 @@ void cStomachBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cStomachBackground::__ExitOwn()
+void CStomachBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -107,7 +107,7 @@ void cStomachBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cStomachBackground::__RenderOwnAfter()
+void CStomachBackground::__RenderOwnAfter()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -120,7 +120,7 @@ void cStomachBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // 
-void cStomachBackground::__MoveOwn()
+void CStomachBackground::__MoveOwn()
 {
     // adjust volume of the base sound-effect
     if(m_pBaseSound.IsUsable()) m_pBaseSound.GetHandle()->LockResource([this](coreSound* OUTPUT pSound)
@@ -150,7 +150,7 @@ void cStomachBackground::__MoveOwn()
 
 // ****************************************************************
 // 
-void cStomachBackground::__UpdateOwn()
+void CStomachBackground::__UpdateOwn()
 {
     // 
     m_Headlight.UpdateDefault(0u);

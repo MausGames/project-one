@@ -25,7 +25,7 @@
 
 // ****************************************************************
 // constructor
-cVausBoss::cVausBoss()noexcept
+CVausBoss::CVausBoss()noexcept
 {
     if(m_bSkipped) return;
 
@@ -57,7 +57,7 @@ cVausBoss::cVausBoss()noexcept
 
 // ****************************************************************
 // destructor
-cVausBoss::~cVausBoss()
+CVausBoss::~CVausBoss()
 {
     if(m_bSkipped) return;
 
@@ -68,9 +68,9 @@ cVausBoss::~cVausBoss()
 
 // ****************************************************************
 // 
-void cVausBoss::__ResurrectOwn()
+void CVausBoss::__ResurrectOwn()
 {
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
 
     // 
     pMission->EnableBall  (0u, coreVector2(0.0f,0.0f), coreVector2(-0.5f,1.0f).Normalized());
@@ -83,9 +83,9 @@ void cVausBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cVausBoss::__KillOwn(const coreBool bAnimated)
+void CVausBoss::__KillOwn(const coreBool bAnimated)
 {
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
 
     // 
     pMission->DisableBall(0u, bAnimated);
@@ -95,9 +95,9 @@ void cVausBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cVausBoss::__MoveOwn()
+void CVausBoss::__MoveOwn()
 {
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
     coreObject3D*   pBall    = pMission->GetBall(0u);
 
     // 
@@ -322,8 +322,8 @@ void cVausBoss::__MoveOwn()
         {
             const coreVector2 vDir = coreVector2::Direction(fAngle + 0.1f * I_TO_F(i - 3u));
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, this, vPos + vDir*(3.0f+fOff) - vRealDir*fOff, vRealDir)->ChangeSize(1.1f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, this, vPos + vDir*(0.5f+fOff) - vRealDir*fOff, vRealDir)->ChangeSize(1.1f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, this, vPos + vDir*(3.0f+fOff) - vRealDir*fOff, vRealDir)->ChangeSize(1.1f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, this, vPos + vDir*(0.5f+fOff) - vRealDir*fOff, vRealDir)->ChangeSize(1.1f);
         }
     }
 
@@ -338,8 +338,8 @@ void cVausBoss::__MoveOwn()
                 const coreVector2 vPos = pBall->GetPosition().xy();
                 const coreVector2 vDir = coreVector2(1.0f,0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, this, vPos,  vDir)->ChangeSize(1.2f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.4f, this, vPos, -vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, this, vPos,  vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.4f, this, vPos, -vDir)->ChangeSize(1.2f);
             }
         });
 

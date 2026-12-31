@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cNagualBoss::cNagualBoss()noexcept
+CNagualBoss::CNagualBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cNagualBoss::cNagualBoss()noexcept
 
 // ****************************************************************
 // destructor
-cNagualBoss::~cNagualBoss()
+CNagualBoss::~CNagualBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cNagualBoss::~cNagualBoss()
 
 // ****************************************************************
 // 
-void cNagualBoss::__MoveOwn()
+void CNagualBoss::__MoveOwn()
 {
 
 }

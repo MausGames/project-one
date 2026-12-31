@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // 
-enum eCheatRender : coreUint8
+enum ECheatRender : coreUint8
 {
     CHEAT_RENDER_DEFAULT = 0u,
     CHEAT_RENDER_PIXEL   = 1u,
@@ -25,14 +25,14 @@ enum eCheatRender : coreUint8
 // ****************************************************************
 // 
 extern coreBool     g_bCheatP1;         // 
-extern eCheatRender g_eCheatRender;     // 
+extern ECheatRender g_eCheatRender;     // 
 extern coreBool     g_bCheatOverdraw;   // 
 
 
 // ****************************************************************
 // 
 extern coreBool ApplyPassword    (const coreChar* pcText);
-extern void     ChangeRenderStyle(const eCheatRender eRender, const coreBool bOverdraw);
+extern void     ChangeRenderStyle(const ECheatRender eRender, const coreBool bOverdraw);
 
 
 #endif // _P1_GUARD_PASSWORDS_H_

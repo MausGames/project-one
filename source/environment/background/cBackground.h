@@ -144,19 +144,19 @@
 
 // ****************************************************************
 // background interface
-class INTERFACE cBackground : public coreResourceRelation
+class INTERFACE IBackground : public coreResourceRelation
 {
 private:
     // 
-    template <typename T> using uDataMap = coreMap<const coreBatchList*, coreList<T>>;
+    template <typename T> using UDataMap = coreMap<const coreBatchList*, coreList<T>>;
 
 
 protected:
     coreFrameBuffer m_FrameBuffer;                   // background frame buffer (multisampled)
     coreFrameBuffer m_ResolvedTexture;               // resolved texture
 
-    cOutdoor* m_pOutdoor;                            // outdoor-surface object (optional)
-    cWater*   m_pWater;                              // water-surface object (optional)
+    COutdoor* m_pOutdoor;                            // outdoor-surface object (optional)
+    CWater*   m_pWater;                              // water-surface object (optional)
 
     coreList<coreBatchList*> m_apGroundObjectList;   // persistent objects connected to the ground
     coreList<coreBatchList*> m_apDecalObjectList;    // persistent transparent objects connected to the ground
@@ -168,8 +168,8 @@ protected:
 
     coreList<coreBatchList*> m_apWaterRefList;       // 
 
-    uDataMap<coreUint16> m_aaiBaseHeight;            // 
-    uDataMap<coreUint32> m_aaiBaseNormal;            // 
+    UDataMap<coreUint16> m_aaiBaseHeight;            // 
+    UDataMap<coreUint32> m_aaiBaseNormal;            // 
 
     coreBool m_bEmpty;                               // 
     coreBool m_bFresh;
@@ -181,10 +181,10 @@ protected:
 
 
 public:
-    cBackground(const coreBool bEmpty)noexcept;
-    virtual ~cBackground()override;
+    IBackground(const coreBool bEmpty)noexcept;
+    virtual ~IBackground()override;
 
-    DISABLE_COPY(cBackground)
+    DISABLE_COPY(IBackground)
     ENABLE_ID_EX
 
     // 
@@ -210,8 +210,8 @@ public:
     inline coreFrameBuffer* GetResolvedTexture() {return &m_ResolvedTexture;}
 
     // access background components
-    inline cOutdoor* GetOutdoor()const {return m_pOutdoor;}
-    inline cWater*   GetWater  ()const {return m_pWater;}
+    inline COutdoor* GetOutdoor()const {return m_pOutdoor;}
+    inline CWater*   GetWater  ()const {return m_pWater;}
 
 
 protected:
@@ -250,7 +250,7 @@ private:
 
 // ****************************************************************
 // empty background class
-class cNoBackground final : public cBackground
+class CNoBackground final : public IBackground
 {
 public:
     // 
@@ -265,9 +265,9 @@ private:
 
 
 public:
-    cNoBackground()noexcept : cBackground (true), m_vColor (Color), m_vColor2 (Color2) {}
+    CNoBackground()noexcept : IBackground (true), m_vColor (Color), m_vColor2 (Color2) {}
 
-    DISABLE_COPY(cNoBackground)
+    DISABLE_COPY(CNoBackground)
     ASSIGN_ID(0, "Nothing")
 
     // 
@@ -282,7 +282,7 @@ public:
 
 // ****************************************************************
 // grass background class
-class cGrassBackground final : public cBackground
+class CGrassBackground final : public IBackground
 {
 private:
     coreFlow  m_fLeafTime;          // 
@@ -296,10 +296,10 @@ private:
 
 
 public:
-    cGrassBackground()noexcept;
-    ~cGrassBackground()final;
+    CGrassBackground()noexcept;
+    ~CGrassBackground()final;
 
-    DISABLE_COPY(cGrassBackground)
+    DISABLE_COPY(CGrassBackground)
     ASSIGN_ID_EX(1, "Grass", COLOR_MENU_GREEN, COLOR_MENU_GREEN, coreVector2(0.75f,0.25f))
 
     // 
@@ -318,7 +318,7 @@ protected:
 
 // ****************************************************************
 // sea background class
-class cSeaBackground final : public cBackground
+class CSeaBackground final : public IBackground
 {
 private:
     coreFlow m_fWaveTime;           // 
@@ -335,10 +335,10 @@ private:
 
 
 public:
-    cSeaBackground()noexcept;
-    ~cSeaBackground()final;
+    CSeaBackground()noexcept;
+    ~CSeaBackground()final;
 
-    DISABLE_COPY(cSeaBackground)
+    DISABLE_COPY(CSeaBackground)
     ASSIGN_ID_EX(2, "Sea", COLOR_MENU_CYAN, COLOR_MENU_CYAN, coreVector2(0.5f,0.25f))
 
     // 
@@ -358,7 +358,7 @@ protected:
 
 // ****************************************************************
 // desert background class
-class cDesertBackground final : public cBackground
+class CDesertBackground final : public IBackground
 {
 private:
     coreFullscreen m_Sand;        // 
@@ -378,10 +378,10 @@ private:
 
 
 public:
-    cDesertBackground()noexcept;
-    ~cDesertBackground()final;
+    CDesertBackground()noexcept;
+    ~CDesertBackground()final;
 
-    DISABLE_COPY(cDesertBackground)
+    DISABLE_COPY(CDesertBackground)
     ASSIGN_ID_EX(3, "Desert", COLOR_MENU_YELLOW, COLOR_MENU_YELLOW, coreVector2(0.0f,0.0f))
 
     // 
@@ -407,7 +407,7 @@ private:
 
 // ****************************************************************
 // space background class
-class cSpaceBackground final : public cBackground
+class CSpaceBackground final : public IBackground
 {
 private:
     coreObject2D m_Cover;           // (# not fullscreen) 
@@ -427,10 +427,10 @@ private:
 
 
 public:
-    cSpaceBackground()noexcept;
-    ~cSpaceBackground()final;
+    CSpaceBackground()noexcept;
+    ~CSpaceBackground()final;
 
-    DISABLE_COPY(cSpaceBackground)
+    DISABLE_COPY(CSpaceBackground)
     ASSIGN_ID_EX(4, "Space", COLOR_MENU_MAGENTA, COLOR_MENU_MAGENTA, coreVector2(0.75f,0.0f))
 
     // 
@@ -455,10 +455,10 @@ private:
 
 // ****************************************************************
 // volcano background class
-class cVolcanoBackground final : public cBackground
+class CVolcanoBackground final : public IBackground
 {
 private:
-    cLava m_Lava;                   // 
+    CLava m_Lava;                   // 
 
     coreParticleSystem m_Smoke;
     coreList<coreParticleEffect> m_aSmokeEffect;
@@ -471,10 +471,10 @@ private:
 
 
 public:
-    cVolcanoBackground()noexcept;
-    ~cVolcanoBackground()final;
+    CVolcanoBackground()noexcept;
+    ~CVolcanoBackground()final;
 
-    DISABLE_COPY(cVolcanoBackground)
+    DISABLE_COPY(CVolcanoBackground)
     ASSIGN_ID_EX(5, "Volcano", COLOR_MENU_ORANGE, COLOR_MENU_ORANGE, coreVector2(0.25f,0.0f))
 
 
@@ -489,7 +489,7 @@ protected:
 
 // ****************************************************************
 // snow background class
-class cSnowBackground final : public cBackground
+class CSnowBackground final : public IBackground
 {
 private:
     coreFullscreen m_Snow;          // 
@@ -501,10 +501,10 @@ private:
 
 
 public:
-    cSnowBackground()noexcept;
-    ~cSnowBackground()final;
+    CSnowBackground()noexcept;
+    ~CSnowBackground()final;
 
-    DISABLE_COPY(cSnowBackground)
+    DISABLE_COPY(CSnowBackground)
     ASSIGN_ID_EX(6, "Snow", COLOR_MENU_BLUE, COLOR_MENU_BLUE, coreVector2(0.25f,0.25f))
 
     // 
@@ -522,7 +522,7 @@ private:
 
 // ****************************************************************
 // moss background class
-class cMossBackground final : public cBackground
+class CMossBackground final : public IBackground
 {
 private:
     coreFullscreen m_Rain;              // 
@@ -540,16 +540,16 @@ private:
     coreSoundPtr    m_pBaseSound;       // base sound-effect
     coreThreadToken m_iToken;           // 
 
-    cHeadlight m_Headlight;             // 
+    CHeadlight m_Headlight;             // 
 
     coreBool m_bEnableLightning;        // 
 
 
 public:
-    cMossBackground()noexcept;
-    ~cMossBackground()final;
+    CMossBackground()noexcept;
+    ~CMossBackground()final;
 
-    DISABLE_COPY(cMossBackground)
+    DISABLE_COPY(CMossBackground)
     ASSIGN_ID_EX(7, "Moss", COLOR_MENU_RED, COLOR_MENU_RED, coreVector2(0.5f,0.0f))
 
     // 
@@ -561,7 +561,7 @@ public:
     inline void SetEnableHeadlight(const coreBool    bEnable) {m_Headlight.SetAlpha(bEnable ? 1.0f : 0.0f);}
 
     // 
-    inline cHeadlight* GetHeadlight() {return &m_Headlight;}
+    inline CHeadlight* GetHeadlight() {return &m_Headlight;}
 
     // 
     inline const coreFloat& GetLightningAlpha ()const {return m_Lightning.GetAlpha();}
@@ -583,7 +583,7 @@ private:
 
 // ****************************************************************
 // dark background class
-class cDarkBackground final : public cBackground
+class CDarkBackground final : public IBackground
 {
 public:
     // 
@@ -615,14 +615,14 @@ private:
     coreFullscreen m_Lightning;               // 
     coreFlow       m_fLightningFlash;         // 
 
-    cHeadlight m_Headlight;                   // 
+    CHeadlight m_Headlight;                   // 
 
 
 public:
-    cDarkBackground()noexcept;
-    ~cDarkBackground()final;
+    CDarkBackground()noexcept;
+    ~CDarkBackground()final;
 
-    DISABLE_COPY(cDarkBackground)
+    DISABLE_COPY(CDarkBackground)
     ASSIGN_ID(8, "Dark")
 
     // 
@@ -641,8 +641,8 @@ public:
     // 
     inline coreVector3      GetColor            ()const final                 {return m_vColor;}
     inline coreVector3      GetColor2           ()const final                 {return m_vColor2;}
-    inline coreVector2      GetIcon             ()const final                 {return cDarkBackground::Icon;}
-    inline coreVector2      GetBlockPosition    (const coreUintW iIndex)const {ASSERT(iIndex < DARK_BLOCKS) return m_aBlockRaw[iIndex].GetPosition().xy() - cDarkBackground::__GetCameraPos();}
+    inline coreVector2      GetIcon             ()const final                 {return CDarkBackground::Icon;}
+    inline coreVector2      GetBlockPosition    (const coreUintW iIndex)const {ASSERT(iIndex < DARK_BLOCKS) return m_aBlockRaw[iIndex].GetPosition().xy() - CDarkBackground::__GetCameraPos();}
     inline coreVector2      GetBlockPositionNorm(const coreUintW iIndex)const {return this->GetBlockPosition(iIndex) / (coreVector2(I_TO_F(DARK_BLOCKS_X - 1u), I_TO_F(DARK_BLOCKS_Y - 1u)) / 2.0f * DARK_DETAIL);}
     inline const coreFloat& GetBlockHeight      (const coreUintW iIndex)const {ASSERT(iIndex < DARK_BLOCKS) return m_aBlockRaw[iIndex].GetPosition().z;}
     inline coreVector3      GetBlockColor       (const coreUintW iIndex)const {ASSERT(iIndex < DARK_BLOCKS) return m_aBlockRaw[iIndex].GetColor3() / m_aBlockRaw[iIndex].GetAlpha();}
@@ -650,7 +650,7 @@ public:
     inline coreUintW        GetRelativeIndex    (const coreUintW iIndex)const {return (iIndex + m_iIndexOffset) % DARK_BLOCKS;}
 
     // 
-    inline cHeadlight* GetHeadlight() {return &m_Headlight;}
+    inline CHeadlight* GetHeadlight() {return &m_Headlight;}
 
 
 private:
@@ -672,24 +672,24 @@ private:
 
 // ****************************************************************
 // 
-class cStomachBackground final : public cBackground
+class CStomachBackground final : public IBackground
 {
 private:
-    cHeadlight m_Headlight;        // 
+    CHeadlight m_Headlight;        // 
 
     coreSoundPtr    m_pBaseSound;  // base sound-effect
     coreThreadToken m_iToken;      // 
 
 
 public:
-    cStomachBackground()noexcept;
-    ~cStomachBackground()final;
+    CStomachBackground()noexcept;
+    ~CStomachBackground()final;
 
-    DISABLE_COPY(cStomachBackground)
+    DISABLE_COPY(CStomachBackground)
     ASSIGN_ID_EX(51, "Stomach", COLOR_MENU_RED, COLOR_MENU_RED, coreVector2(-1.0f,-1.0f))
 
     // 
-    inline cHeadlight* GetHeadlight() {return &m_Headlight;}
+    inline CHeadlight* GetHeadlight() {return &m_Headlight;}
 
 
 private:
@@ -704,7 +704,7 @@ private:
 
 // ****************************************************************
 // cloud background class
-class cCloudBackground final : public cBackground
+class CCloudBackground final : public IBackground
 {
 private:
     coreFullscreen m_Rain;          // 
@@ -718,10 +718,10 @@ private:
 
 
 public:
-    cCloudBackground()noexcept;
-    ~cCloudBackground()final;
+    CCloudBackground()noexcept;
+    ~CCloudBackground()final;
 
-    DISABLE_COPY(cCloudBackground)
+    DISABLE_COPY(CCloudBackground)
     ASSIGN_ID_EX(99, "Cloud", COLOR_MENU_PURPLE, COLOR_MENU_PURPLE, coreVector2(0.0f,0.25f))
 
 

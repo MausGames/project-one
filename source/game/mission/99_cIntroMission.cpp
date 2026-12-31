@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cIntroMission::cIntroMission()noexcept
+CIntroMission::CIntroMission()noexcept
 : m_aafManualTime {}
 , m_vSkewerColor  (COLOR_SHIP_PURPLE)
 , m_bFirstPlay    (REPLAY_WRAP_PROGRESS_FIRSTPLAY)
@@ -32,7 +32,7 @@ cIntroMission::cIntroMission()noexcept
 
 // ****************************************************************
 // 
-coreVector3 cIntroMission::RetrieveEnemyColor(const coreUintW iIndex)
+coreVector3 CIntroMission::RetrieveEnemyColor(const coreUintW iIndex)
 {
     switch(iIndex % 8u)
     {
@@ -51,7 +51,7 @@ coreVector3 cIntroMission::RetrieveEnemyColor(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cIntroMission::__RenderOwnTop()
+void CIntroMission::__RenderOwnTop()
 {
     // 
     if(g_CurConfig.Game.iMirrorMode) glDisable(GL_CULL_FACE);
@@ -72,10 +72,10 @@ void cIntroMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cIntroMission::__MoveOwnAfter()
+void CIntroMission::__MoveOwnAfter()
 {
     // 
-    g_pGame->ForEachPlayerAll([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](const CPlayer* pPlayer, const coreUintW i)
     {
         if((pPlayer->GetInput() != &g_TotalInput) && (P_TO_UI(pPlayer->GetInput() - g_aGameInput) >= INPUT_SETS)) return;   // # skip replay
 
@@ -84,19 +84,19 @@ void cIntroMission::__MoveOwnAfter()
         const coreUint8 iMode = REPLAY_WRAP_CONFIG_CONTROL_MODE[i];
 
         // 
-        cConfigMenu::PrintFigure(&m_aaManual[i][0],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveUp    : SDL_GAMEPAD_BUTTON_DPAD_UP);
-        cConfigMenu::PrintFigure(&m_aaManual[i][1],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveLeft  : SDL_GAMEPAD_BUTTON_DPAD_LEFT);
-        cConfigMenu::PrintFigure(&m_aaManual[i][2],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveDown  : SDL_GAMEPAD_BUTTON_DPAD_DOWN);
-        cConfigMenu::PrintFigure(&m_aaManual[i][3],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveDown  : SDL_GAMEPAD_BUTTON_DPAD_DOWN);   // #
-        cConfigMenu::PrintFigure(&m_aaManual[i][4],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveRight : SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
-        cConfigMenu::PrintFigure(&m_aaManual[i][5],  iType, oSet.aiAction[0]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][6],  iType, oSet.aiAction[0]);   // #
-        cConfigMenu::PrintFigure(&m_aaManual[i][7],  iType, oSet.aiAction[1]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][8],  iType, oSet.aiAction[2]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][9],  iType, oSet.aiAction[3]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][10], iType, oSet.aiAction[4]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][11], iType, oSet.aiAction[5]);
-        cConfigMenu::PrintFigure(&m_aaManual[i][12], iType, oSet.aiAction[6]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][0],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveUp    : SDL_GAMEPAD_BUTTON_DPAD_UP);
+        CConfigMenu::PrintFigure(&m_aaManual[i][1],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveLeft  : SDL_GAMEPAD_BUTTON_DPAD_LEFT);
+        CConfigMenu::PrintFigure(&m_aaManual[i][2],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveDown  : SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+        CConfigMenu::PrintFigure(&m_aaManual[i][3],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveDown  : SDL_GAMEPAD_BUTTON_DPAD_DOWN);   // #
+        CConfigMenu::PrintFigure(&m_aaManual[i][4],  iType, (iType < INPUT_SETS_KEYBOARD) ? oSet.iMoveRight : SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
+        CConfigMenu::PrintFigure(&m_aaManual[i][5],  iType, oSet.aiAction[0]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][6],  iType, oSet.aiAction[0]);   // #
+        CConfigMenu::PrintFigure(&m_aaManual[i][7],  iType, oSet.aiAction[1]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][8],  iType, oSet.aiAction[2]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][9],  iType, oSet.aiAction[3]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][10], iType, oSet.aiAction[4]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][11], iType, oSet.aiAction[5]);
+        CConfigMenu::PrintFigure(&m_aaManual[i][12], iType, oSet.aiAction[6]);
 
         // 
         const coreVector2 vGame  = g_pPostProcessing->GetDirection();

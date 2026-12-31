@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cIntroMenu::cIntroMenu()noexcept
+CIntroMenu::CIntroMenu()noexcept
 : coreMenu       (SURFACE_INTRO_MAX, SURFACE_INTRO_EMPTY)
 , m_fIntroTimer  (0.0f)
 , m_iIntroStatus (0xFFu)
@@ -30,7 +30,7 @@ cIntroMenu::cIntroMenu()noexcept
 
 // ****************************************************************
 // destructor
-cIntroMenu::~cIntroMenu()
+CIntroMenu::~CIntroMenu()
 {
     // 
     FOR_EACH(it, m_apLanguageButton) SAFE_DELETE(*it)
@@ -40,7 +40,7 @@ cIntroMenu::~cIntroMenu()
 
 // ****************************************************************
 // move the intro menu
-void cIntroMenu::Move()
+void CIntroMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -70,7 +70,7 @@ void cIntroMenu::Move()
                     Core::Config->Save();
 
                     // 
-                    cMenu::UpdateLanguageFont();
+                    CMenu::UpdateLanguageFont();
 
                     // 
                     this->ChangeSurface(SURFACE_INTRO_EMPTY, 1.0f);
@@ -96,7 +96,7 @@ void cIntroMenu::Move()
             case 7u: vColor = COLOR_MENU_GREEN;   break;
             }
 
-            cMenu::UpdateButton((*it), &m_Navigator, (*it)->IsFocused(), vColor, bAllow ? MENU_UPDATE_DEFAULT : MENU_UPDATE_NO_SOUND);
+            CMenu::UpdateButton((*it), &m_Navigator, (*it)->IsFocused(), vColor, bAllow ? MENU_UPDATE_DEFAULT : MENU_UPDATE_NO_SOUND);
         }
     }
     else if(this->GetOldSurface() == SURFACE_INTRO_LANGUAGE)   // # old surface
@@ -132,7 +132,7 @@ void cIntroMenu::Move()
         else
         {
             // 
-            if(!g_pMenu->GetMsgBox()->IsVisible()) g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_IMPORT"), [this](const eMsgAnswer eAnswer)
+            if(!g_pMenu->GetMsgBox()->IsVisible()) g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_IMPORT"), [this](const EMsgAnswer eAnswer)
             {
                 if(eAnswer == MSGBOX_ANSWER_YES)
                 {
@@ -182,7 +182,7 @@ void cIntroMenu::Move()
 
 // ****************************************************************
 // 
-void cIntroMenu::StartIntro()
+void CIntroMenu::StartIntro()
 {
     // 
     m_fIntroTimer  = 3.0f;
@@ -193,7 +193,7 @@ void cIntroMenu::StartIntro()
     if(bSelectLanguage)
     {
         // 
-        const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+        const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
 
         // 
         m_apLanguageButton.reserve(aLanguageList.size());
@@ -203,7 +203,7 @@ void cIntroMenu::StartIntro()
         FOR_EACH(it, aLanguageList)
         {
             // create new language button
-            cGuiButton* pButton = new cGuiButton();
+            UGuiButton* pButton = new UGuiButton();
             pButton->Construct    (MENU_BUTTON, it->sFont.c_str(), 20u, MENU_OUTLINE_SMALL);
             pButton->DefineProgram("menu_border_program");
             pButton->SetPosition  (coreVector2(0.0f,0.09f * (fOffset - I_TO_F(m_apLanguageButton.size()))));
@@ -227,8 +227,8 @@ void cIntroMenu::StartIntro()
         // 
         for(coreUintW i = 0u, ie = m_apLanguageButton.size(); i < ie; ++i)
         {
-            cGuiButton* pUp   = m_apLanguageButton.get_valuelist()[(i + ie - 1u) % ie];
-            cGuiButton* pDown = m_apLanguageButton.get_valuelist()[(i + 1u)      % ie];
+            UGuiButton* pUp   = m_apLanguageButton.get_valuelist()[(i + ie - 1u) % ie];
+            UGuiButton* pDown = m_apLanguageButton.get_valuelist()[(i + 1u)      % ie];
 
             m_Navigator.BindObject(m_apLanguageButton.get_valuelist()[i], pUp, NULL, pDown, NULL, MENU_TYPE_DEFAULT);
         }
@@ -248,7 +248,7 @@ void cIntroMenu::StartIntro()
 
 // ****************************************************************
 // 
-void cIntroMenu::ActivateFirstPlay()
+void CIntroMenu::ActivateFirstPlay()
 {
     // 
     m_WelcomeText.SetText("");

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cTurf::cTurf()noexcept
+CTurf::CTurf()noexcept
 : m_fFlash (0.0f)
 {
     // load object resources
@@ -21,14 +21,14 @@ cTurf::cTurf()noexcept
 
 // ****************************************************************
 // 
-void cTurf::Render()
+void CTurf::Render()
 {
     if(!m_fVisibility) return;
 
     this->DefineTexture(2u, g_pEnvironment->GetBackground()->GetResolvedTexture()->GetColorTarget(0u).pTexture);
     
     // 
-    this->cSnow::Render();
+    this->CSnow::Render();
     
     this->DefineTexture(2u, NULL);
 }
@@ -36,7 +36,7 @@ void cTurf::Render()
 
 // ****************************************************************
 // 
-void cTurf::Move()
+void CTurf::Move()
 {
     if(!m_fVisibility) return;
     
@@ -44,13 +44,13 @@ void cTurf::Move()
     m_fFlash.UpdateMax0(-1.0f);
 
     // 
-    this->cSnow::Move();
+    this->CSnow::Move();
 }
 
 
 // ****************************************************************
 // 
-coreFloat cTurf::CalcPercent()const
+coreFloat CTurf::CalcPercent()const
 {
     ASSERT(m_fVisibility)
 

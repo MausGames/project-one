@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cPauseMenu::cPauseMenu()noexcept
+CPauseMenu::CPauseMenu()noexcept
 : coreMenu (SURFACE_PAUSE_MAX, SURFACE_PAUSE_FULL)
 {
     // create menu objects
@@ -120,7 +120,7 @@ cPauseMenu::cPauseMenu()noexcept
 
 // ****************************************************************
 // move the pause menu
-void cPauseMenu::Move()
+void CPauseMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -142,7 +142,7 @@ void cPauseMenu::Move()
             else if(m_RestartButton.IsClicked())
             {
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_RESTART"), [this](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_RESTART"), [this](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                         m_iStatus = 102;
@@ -156,7 +156,7 @@ void cPauseMenu::Move()
             else if(m_ExitButton.IsClicked())
             {
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_EXIT"), [this](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_EXIT"), [this](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                         m_iStatus = 104;
@@ -167,10 +167,10 @@ void cPauseMenu::Move()
             m_ResumeButton.SetPosition(MENU_PAUSE_RESUME_POSITION);
 
             // 
-            cMenu::UpdateButton(&m_ResumeButton,  &m_Navigator, m_ResumeButton .IsFocused());
-            cMenu::UpdateButton(&m_RestartButton, &m_Navigator, m_RestartButton.IsFocused());
-            cMenu::UpdateButton(&m_ConfigButton,  &m_Navigator, m_ConfigButton .IsFocused());
-            cMenu::UpdateButton(&m_ExitButton,    &m_Navigator, m_ExitButton   .IsFocused());
+            CMenu::UpdateButton(&m_ResumeButton,  &m_Navigator, m_ResumeButton .IsFocused());
+            CMenu::UpdateButton(&m_RestartButton, &m_Navigator, m_RestartButton.IsFocused());
+            CMenu::UpdateButton(&m_ConfigButton,  &m_Navigator, m_ConfigButton .IsFocused());
+            CMenu::UpdateButton(&m_ExitButton,    &m_Navigator, m_ExitButton   .IsFocused());
             
             
             const coreFloat fRotation1 = Core::System->GetTotalTimeFloat(4.0*PI_D);
@@ -207,7 +207,7 @@ void cPauseMenu::Move()
             m_ResumeButton.SetPosition(coreVector2(0.0f,0.0f));
 
             // 
-            cMenu::UpdateButton(&m_ResumeButton, &m_Navigator, m_ResumeButton.IsFocused());
+            CMenu::UpdateButton(&m_ResumeButton, &m_Navigator, m_ResumeButton.IsFocused());
         }
         break;
 
@@ -220,7 +220,7 @@ void cPauseMenu::Move()
 
 // ****************************************************************
 // 
-void cPauseMenu::LoadDescriptions()
+void CPauseMenu::LoadDescriptions()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -229,7 +229,7 @@ void cPauseMenu::LoadDescriptions()
     const coreUintW iSegmentIndex = g_pGame->GetCurMission()->GetCurSegmentIndex();
 
     // 
-    const sMissionData& oData = g_aMissionData[iMissionIndex];
+    const SMissionData& oData = g_aMissionData[iMissionIndex];
     const coreBool      bBoss = MISSION_SEGMENT_IS_BOSS(iSegmentIndex);
 
     // 
@@ -355,7 +355,7 @@ void cPauseMenu::LoadDescriptions()
 
 // ****************************************************************
 // 
-void cPauseMenu::ActivateFirstPlay()
+void CPauseMenu::ActivateFirstPlay()
 {
     // 
     m_RestartButton.SetOverride(-1);
@@ -364,7 +364,7 @@ void cPauseMenu::ActivateFirstPlay()
 
 // ****************************************************************
 // 
-void cPauseMenu::DeactivateFirstPlay()
+void CPauseMenu::DeactivateFirstPlay()
 {
     // 
     m_RestartButton.SetOverride(0);
@@ -373,14 +373,14 @@ void cPauseMenu::DeactivateFirstPlay()
 
 // ****************************************************************
 // 
-void cPauseMenu::ResetNavigator()
+void CPauseMenu::ResetNavigator()
 {
     // 
     m_Navigator.ResetFirst();
 
     // 
-    cMenu::ClearButtonTime(&m_ResumeButton);
-    cMenu::ClearButtonTime(&m_RestartButton);
-    cMenu::ClearButtonTime(&m_ConfigButton);
-    cMenu::ClearButtonTime(&m_ExitButton);
+    CMenu::ClearButtonTime(&m_ResumeButton);
+    CMenu::ClearButtonTime(&m_RestartButton);
+    CMenu::ClearButtonTime(&m_ConfigButton);
+    CMenu::ClearButtonTime(&m_ExitButton);
 }

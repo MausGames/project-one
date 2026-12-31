@@ -39,7 +39,7 @@
 #define SAVE_EQUIP_SUPPORTS (EQUIP_SUPPORTS)         // 
 #define SAVE_MEDALS         (MEDAL_MAX)              // 
 
-enum eSaveStatus : coreUint8
+enum ESaveStatus : coreUint8
 {
     SAVE_STATUS_OK            = 0u,
     SAVE_STATUS_ERROR_UNKNOWN = 1u,
@@ -47,17 +47,17 @@ enum eSaveStatus : coreUint8
     SAVE_STATUS_ERROR_ACCESS  = 3u
 };
 
-enum eSaveFeat : coreUint8   // # never change bits after release
+enum ESaveFeat : coreUint8   // # never change bits after release
 {
     FEAT_TWOHUNDRED = 0u
 };
 
-enum eSaveTrophy : coreUint8   // # never change bits after release
+enum ESaveTrophy : coreUint8   // # never change bits after release
 {
     TROPHY_ONECOLORCLEAR = 0u
 };
 
-enum eSaveUnlock : coreUint8   // # never change bits after release
+enum ESaveUnlock : coreUint8   // # never change bits after release
 {
     UNLOCK_MIRRORMODE   = 0u,
     UNLOCK_GAMESPEEDUP  = 1u,
@@ -70,7 +70,7 @@ enum eSaveUnlock : coreUint8   // # never change bits after release
     UNLOCK_WEAPON_ANTI  = 13u,
 };
 
-enum eSaveNew : coreUint8   // # never change bits after release
+enum ESaveNew : coreUint8   // # never change bits after release
 {
     NEW_MAIN_START        = 0u,
     NEW_MAIN_SCORE        = 3u,
@@ -87,7 +87,7 @@ enum eSaveNew : coreUint8   // # never change bits after release
     NEW_ARMORY_WEAPON     = 22u
 };
 
-enum eSaveState : coreUint8   // # never change bits after release
+enum ESaveState : coreUint8   // # never change bits after release
 {
     STATE_AFTER_FIRST   = 0u,
     STATE_STORY_VIRIDO  = 1u,
@@ -124,18 +124,18 @@ template <typename T, typename F> FORCE_INLINE coreBool AllVariants(T& tArray, F
 #define ALL_MEDAL_MISSION(a) AllVariants(g_pSave->GetHeader().oProgress.aaaaiMedalMission,  [&](const coreUint8 a[SAVE_MISSIONS],                const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
 #define ALL_MEDAL_SEGMENT(a) AllVariants(g_pSave->GetHeader().oProgress.aaaaaiMedalSegment, [&](const coreUint8 a[SAVE_MISSIONS][SAVE_SEGMENTS], const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
 
-#define ALL_STATS_ARCADE(a)  AllVariants(g_pSave->GetHeader().aaaLocalStatsArcade,    [&](const cSave::sLocalStats&  a,                                const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
-#define ALL_STATS_MISSION(a) AllVariants(g_pSave->GetHeader().aaaaLocalStatsMission,  [&](const cSave::sLocalStats (&a)[SAVE_MISSIONS],                const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
-#define ALL_STATS_SEGMENT(a) AllVariants(g_pSave->GetHeader().aaaaaLocalStatsSegment, [&](const cSave::sLocalStats (&a)[SAVE_MISSIONS][SAVE_SEGMENTS], const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
+#define ALL_STATS_ARCADE(a)  AllVariants(g_pSave->GetHeader().aaaLocalStatsArcade,    [&](const CSave::SLocalStats&  a,                                const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
+#define ALL_STATS_MISSION(a) AllVariants(g_pSave->GetHeader().aaaaLocalStatsMission,  [&](const CSave::SLocalStats (&a)[SAVE_MISSIONS],                const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
+#define ALL_STATS_SEGMENT(a) AllVariants(g_pSave->GetHeader().aaaaaLocalStatsSegment, [&](const CSave::SLocalStats (&a)[SAVE_MISSIONS][SAVE_SEGMENTS], const coreUintW iType, const coreUintW iMode, const coreUintW iDifficulty)
 
 
 // ****************************************************************
 // 
-class cSave final
+class CSave final
 {
 public:
     // 
-    struct sGlobalStats final
+    struct SGlobalStats final
     {
         coreUint64 iScoreGained;                  // 
         coreUint64 iTimePlayed;                   // 
@@ -159,7 +159,7 @@ public:
     };
 
     // 
-    struct sLocalStats final
+    struct SLocalStats final
     {
         coreUint32 iScoreBest;                    // 
         coreUint32 iScoreWorst;                   // 
@@ -196,7 +196,7 @@ public:
     };
 
     // 
-    struct sOptions final
+    struct SOptions final
     {
         coreChar   acName[SAVE_NAME_LENGTH];                        // 
         coreUint32 iNavigation;                                     // 
@@ -210,7 +210,7 @@ public:
     };
 
     // 
-    struct sProgress final
+    struct SProgress final
     {
         coreBool   bFirstPlay;                                         // 
         coreUint8  aiAdvance         [SAVE_MISSIONS];                  // 
@@ -227,7 +227,7 @@ public:
     };
 
     // 
-    struct sHeader final
+    struct SHeader final
     {
         coreUint32   iMagic;           // 
         coreUint32   iVersion;         // 
@@ -238,30 +238,30 @@ public:
         coreUint16   iReplayFileNum;   // 
         coreUint16   iReplayDataNum;   // 
 
-        sGlobalStats oGlobalStats;     // 
-        sLocalStats  aaaLocalStatsArcade   [SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES];                                 // 
-        sLocalStats  aaaaLocalStatsMission [SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES][SAVE_MISSIONS];                  // 
-        sLocalStats  aaaaaLocalStatsSegment[SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES][SAVE_MISSIONS][SAVE_SEGMENTS];   // 
+        SGlobalStats oGlobalStats;     // 
+        SLocalStats  aaaLocalStatsArcade   [SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES];                                 // 
+        SLocalStats  aaaaLocalStatsMission [SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES][SAVE_MISSIONS];                  // 
+        SLocalStats  aaaaaLocalStatsSegment[SAVE_TYPES][SAVE_MODES][SAVE_DIFFICULTIES][SAVE_MISSIONS][SAVE_SEGMENTS];   // 
 
-        sOptions     oOptions;         // 
-        sProgress    oProgress;        // 
+        SOptions     oOptions;         // 
+        SProgress    oProgress;        // 
 
         coreUint64   iChecksum;        // 
     };
 
     // 
-    struct sScorePack final
+    struct SScorePack final
     {
         coreUint8  iStatus;
         coreUint8  iType;
         coreUint8  iMissionIndex;
         coreUint8  iSegmentIndex;
         coreUint32 iScore;
-        sScoreData oData;
+        SScoreData oData;
     };
 
     // 
-    struct sReplayPack final
+    struct SReplayPack final
     {
         coreUint16 iID;
         coreUint32 iSize;
@@ -270,38 +270,38 @@ public:
 
 
 private:
-    sHeader    m_Header;                     // 
+    SHeader    m_Header;                     // 
     coreString m_sPath;                      // 
     coreString m_sPathDemo;                  // 
 
     coreThreadToken m_iToken;                // 
     coreBool        m_bIgnore;               // 
 
-    coreSet<sScorePack*>  m_apScoreQueue;    // 
-    coreSet<sReplayPack*> m_apReplayQueue;   // 
+    coreSet<SScorePack*>  m_apScoreQueue;    // 
+    coreSet<SReplayPack*> m_apReplayQueue;   // 
 
-    coreAtomic<eSaveStatus> m_eStatus;       // 
+    coreAtomic<ESaveStatus> m_eStatus;       // 
     coreAtomic<coreUint8>   m_iActive;       // 
 
 
 public:
-    cSave()noexcept;
-    ~cSave();
+    CSave()noexcept;
+    ~CSave();
 
-    DISABLE_COPY(cSave)
+    DISABLE_COPY(CSave)
 
     // 
-    sGlobalStats* EditGlobalStats      ();
-    sLocalStats*  EditLocalStatsArcade (const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty);
-    sLocalStats*  EditLocalStatsArcade ();
-    sLocalStats*  EditLocalStatsMission(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex);
-    sLocalStats*  EditLocalStatsMission(const coreUintW iMissionIndex);
-    sLocalStats*  EditLocalStatsMission();
-    sLocalStats*  EditLocalStatsSegment(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
-    sLocalStats*  EditLocalStatsSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
-    sLocalStats*  EditLocalStatsSegment();
-    sOptions*     EditOptions          ();
-    sProgress*    EditProgress         ();
+    SGlobalStats* EditGlobalStats      ();
+    SLocalStats*  EditLocalStatsArcade (const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty);
+    SLocalStats*  EditLocalStatsArcade ();
+    SLocalStats*  EditLocalStatsMission(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex);
+    SLocalStats*  EditLocalStatsMission(const coreUintW iMissionIndex);
+    SLocalStats*  EditLocalStatsMission();
+    SLocalStats*  EditLocalStatsSegment(const coreUint8 iType, const coreUint8 iMode, const coreUint8 iDifficulty, const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
+    SLocalStats*  EditLocalStatsSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
+    SLocalStats*  EditLocalStatsSegment();
+    SOptions*     EditOptions          ();
+    SProgress*    EditProgress         ();
 
     // 
     coreBool LoadFile(const coreChar* pcPath);
@@ -325,31 +325,31 @@ public:
     inline void SetIgnore(const coreBool bIgnore) {m_bIgnore = bIgnore;}
 
     // 
-    inline coreSet<sScorePack*>*  GetScoreQueue () {return &m_apScoreQueue;}
-    inline coreSet<sReplayPack*>* GetReplayQueue() {return &m_apReplayQueue;}
+    inline coreSet<SScorePack*>*  GetScoreQueue () {return &m_apScoreQueue;}
+    inline coreSet<SReplayPack*>* GetReplayQueue() {return &m_apReplayQueue;}
 
     // 
-    inline const sHeader& GetHeader()const {return m_Header;}
-    inline eSaveStatus    GetStatus()const {return m_eStatus;}
+    inline const SHeader& GetHeader()const {return m_Header;}
+    inline ESaveStatus    GetStatus()const {return m_eStatus;}
     inline coreUint8      GetActive()const {return m_iActive;}
 
 
 private:
     // 
-    static coreBool __LoadHeader   (sHeader* OUTPUT pHeader, coreSet<sScorePack*>* OUTPUT pScoreQueue, coreSet<sReplayPack*>* OUTPUT pReplayQueue, const coreChar* pcPath);
-    static void     __UpgradeHeader(sHeader* OUTPUT pHeader);
-    static void     __CheckHeader  (sHeader* OUTPUT pHeader);
+    static coreBool __LoadHeader   (SHeader* OUTPUT pHeader, coreSet<SScorePack*>* OUTPUT pScoreQueue, coreSet<SReplayPack*>* OUTPUT pReplayQueue, const coreChar* pcPath);
+    static void     __UpgradeHeader(SHeader* OUTPUT pHeader);
+    static void     __CheckHeader  (SHeader* OUTPUT pHeader);
 
     // 
-    static void     __CreateScoreQueueData (const coreSet<sScorePack*>&  apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize);
-    static coreBool __RestoreScoreQueueData(coreSet<sScorePack*>* OUTPUT pQueue,  const coreByte*   pData,  const coreUint32   iSize);
+    static void     __CreateScoreQueueData (const coreSet<SScorePack*>&  apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize);
+    static coreBool __RestoreScoreQueueData(coreSet<SScorePack*>* OUTPUT pQueue,  const coreByte*   pData,  const coreUint32   iSize);
 
     // 
-    static void     __CreateReplayQueueData (const coreSet<sReplayPack*>&  apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize);
-    static coreBool __RestoreReplayQueueData(coreSet<sReplayPack*>* OUTPUT pQueue,  const coreByte*   pData,  const coreUint32   iSize);
+    static void     __CreateReplayQueueData (const coreSet<SReplayPack*>&  apQueue, coreByte** OUTPUT ppData, coreUint32* OUTPUT piSize);
+    static coreBool __RestoreReplayQueueData(coreSet<SReplayPack*>* OUTPUT pQueue,  const coreByte*   pData,  const coreUint32   iSize);
 
     // 
-    static coreUint64 __GenerateChecksum(const sHeader& oHeader);
+    static coreUint64 __GenerateChecksum(const SHeader& oHeader);
 };
 
 

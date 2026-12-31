@@ -29,7 +29,7 @@
 #define GAME_GOAL_FACTOR      (10.0f)       // 
 #define GAME_GOAL_MARGIN      (0.1f)        // 
 
-enum eGameStatus : coreUint16
+enum EGameStatus : coreUint16
 {
     GAME_STATUS_INTRO    = 0x0001u,   // 
     GAME_STATUS_OUTRO    = 0x0002u,   // 
@@ -42,7 +42,7 @@ enum eGameStatus : coreUint16
     GAME_STATUS_FINISHED = 0x0100u    // 
 };
 
-enum eGameOutro : coreUint8
+enum EGameOutro : coreUint8
 {
     GAME_OUTRO_MISSION = 0u,    // 
     GAME_OUTRO_SEGMENT,         // 
@@ -51,7 +51,7 @@ enum eGameOutro : coreUint8
     GAME_OUTRO_ENDING_SECRET    // 
 };
 
-enum eGameKind : coreUint8
+enum EGameKind : coreUint8
 {
     GAME_KIND_ALL = 0u,   // 
     GAME_KIND_MISSION,    // 
@@ -59,7 +59,7 @@ enum eGameKind : coreUint8
     GAME_KIND_MAX         // 
 };
 
-enum eGameType : coreUint8
+enum EGameType : coreUint8
 {
     GAME_TYPE_SOLO = 0u,   // (opposite of MULTI) 
     GAME_TYPE_COOP,        // 
@@ -67,7 +67,7 @@ enum eGameType : coreUint8
     GAME_TYPE_MAX          // 
 };
 
-enum eGameMode : coreUint8
+enum EGameMode : coreUint8
 {
     GAME_MODE_STANDARD = 0u,   // 
     GAME_MODE_PACIFIST,        // 
@@ -75,7 +75,7 @@ enum eGameMode : coreUint8
     GAME_MODE_MAX              // 
 };
 
-enum eGameDifficulty : coreUint8
+enum EGameDifficulty : coreUint8
 {
     GAME_DIFFICULTY_EASY = 0u,   // 
     GAME_DIFFICULTY_NORMAL,      // 
@@ -83,14 +83,14 @@ enum eGameDifficulty : coreUint8
     GAME_DIFFICULTY_MAX          // 
 };
 
-enum eGameFlag : coreUint8
+enum EGameFlag : coreUint8
 {
     GAME_FLAG_TASK       = 0x01u,   // 
     GAME_FLAG_TASK_EXTRA = 0x02u,   // 
     GAME_FLAG_FRAGMENT   = 0x04u    // 
 };
 
-struct sGameOptions final
+struct SGameOptions final
 {
     coreUint8 iKind;                                             // 
     coreUint8 iType;                                             // 
@@ -107,28 +107,28 @@ struct sGameOptions final
 // 
 static constexpr coreInt32 GAME_MISSION_LIST_MAIN[] =
 {
-    cIntroMission  ::ID,
-    cViridoMission ::ID,
-    cNevoMission   ::ID,
-    cHarenaMission ::ID,
-    cRutilusMission::ID,
-    cGeluMission   ::ID,
-    cCalorMission  ::ID,
-    cMuscusMission ::ID,
-    cAterMission   ::ID,
-    cBonus1Mission ::ID,
-    cBonus2Mission ::ID,
-    cErrorMission  ::ID
+    CIntroMission  ::ID,
+    CViridoMission ::ID,
+    CNevoMission   ::ID,
+    CHarenaMission ::ID,
+    CRutilusMission::ID,
+    CGeluMission   ::ID,
+    CCalorMission  ::ID,
+    CMuscusMission ::ID,
+    CAterMission   ::ID,
+    CBonus1Mission ::ID,
+    CBonus2Mission ::ID,
+    CErrorMission  ::ID
 };
 
 static constexpr coreInt32 GAME_MISSION_LIST_DEMO[] =
 {
-    cIntroMission ::ID,
-    cViridoMission::ID,
-    cNevoMission  ::ID
+    CIntroMission ::ID,
+    CViridoMission::ID,
+    CNevoMission  ::ID
 };
 
-struct sMissionData final
+struct SMissionData final
 {
     coreInt32       iID;       // 
     const coreChar* pcName;    // 
@@ -138,19 +138,19 @@ struct sMissionData final
     const coreChar* pcBoss;    // 
 };
 
-static constexpr sMissionData g_aMissionData[] =
+static constexpr SMissionData g_aMissionData[] =
 {
-    {cIntroMission  ::ID, cIntroMission  ::Name, cCloudBackground  ::Color, cCloudBackground  ::Color2, cCloudBackground  ::Icon, cIntroBoss     ::Name},
-    {cViridoMission ::ID, cViridoMission ::Name, cGrassBackground  ::Color, cGrassBackground  ::Color2, cGrassBackground  ::Icon, cTorusBoss     ::Name},
-    {cNevoMission   ::ID, cNevoMission   ::Name, cSeaBackground    ::Color, cSeaBackground    ::Color2, cSeaBackground    ::Icon, cLeviathanBoss ::Name},
-    {cHarenaMission ::ID, cHarenaMission ::Name, cDesertBackground ::Color, cDesertBackground ::Color2, cDesertBackground ::Icon, cTigerBoss     ::Name},
-    {cRutilusMission::ID, cRutilusMission::Name, cSpaceBackground  ::Color, cSpaceBackground  ::Color2, cSpaceBackground  ::Icon, cMessierBoss   ::Name},
-    {cGeluMission   ::ID, cGeluMission   ::Name, cVolcanoBackground::Color, cVolcanoBackground::Color2, cVolcanoBackground::Icon, cCholBoss      ::Name},
-    {cCalorMission  ::ID, cCalorMission  ::Name, cSnowBackground   ::Color, cSnowBackground   ::Color2, cSnowBackground   ::Icon, cZerothBoss    ::Name},
-    {cMuscusMission ::ID, cMuscusMission ::Name, cMossBackground   ::Color, cMossBackground   ::Color2, cMossBackground   ::Icon, cGemingaBoss   ::Name},
-    {cAterMission   ::ID, cAterMission   ::Name, cDarkBackground   ::Color, cDarkBackground   ::Color2, cDarkBackground   ::Icon, cProjectOneBoss::Name},
-    {cBonus1Mission ::ID, cBonus1Mission ::Name, cDarkBackground   ::Color, cDarkBackground   ::Color2, cDarkBackground   ::Icon, cVausBoss      ::Name},   // #
-    {cBonus2Mission ::ID, cBonus2Mission ::Name, cDarkBackground   ::Color, cDarkBackground   ::Color2, cDarkBackground   ::Icon, cNautilusBoss  ::Name}    // #
+    {CIntroMission  ::ID, CIntroMission  ::Name, CCloudBackground  ::Color, CCloudBackground  ::Color2, CCloudBackground  ::Icon, CIntroBoss     ::Name},
+    {CViridoMission ::ID, CViridoMission ::Name, CGrassBackground  ::Color, CGrassBackground  ::Color2, CGrassBackground  ::Icon, CTorusBoss     ::Name},
+    {CNevoMission   ::ID, CNevoMission   ::Name, CSeaBackground    ::Color, CSeaBackground    ::Color2, CSeaBackground    ::Icon, CLeviathanBoss ::Name},
+    {CHarenaMission ::ID, CHarenaMission ::Name, CDesertBackground ::Color, CDesertBackground ::Color2, CDesertBackground ::Icon, CTigerBoss     ::Name},
+    {CRutilusMission::ID, CRutilusMission::Name, CSpaceBackground  ::Color, CSpaceBackground  ::Color2, CSpaceBackground  ::Icon, CMessierBoss   ::Name},
+    {CGeluMission   ::ID, CGeluMission   ::Name, CVolcanoBackground::Color, CVolcanoBackground::Color2, CVolcanoBackground::Icon, CCholBoss      ::Name},
+    {CCalorMission  ::ID, CCalorMission  ::Name, CSnowBackground   ::Color, CSnowBackground   ::Color2, CSnowBackground   ::Icon, CZerothBoss    ::Name},
+    {CMuscusMission ::ID, CMuscusMission ::Name, CMossBackground   ::Color, CMossBackground   ::Color2, CMossBackground   ::Icon, CGemingaBoss   ::Name},
+    {CAterMission   ::ID, CAterMission   ::Name, CDarkBackground   ::Color, CDarkBackground   ::Color2, CDarkBackground   ::Icon, CProjectOneBoss::Name},
+    {CBonus1Mission ::ID, CBonus1Mission ::Name, CDarkBackground   ::Color, CDarkBackground   ::Color2, CDarkBackground   ::Icon, CVausBoss      ::Name},   // #
+    {CBonus2Mission ::ID, CBonus2Mission ::Name, CDarkBackground   ::Color, CDarkBackground   ::Color2, CDarkBackground   ::Icon, CNautilusBoss  ::Name}    // #
 };
 
 #define HELPER_DIRECTION (coreVector2(-1.0f,1.0f).Normalized())
@@ -158,7 +158,7 @@ static constexpr sMissionData g_aMissionData[] =
 
 // ****************************************************************
 // 
-struct sFragmentData final
+struct SFragmentData final
 {
     coreUintW   iIndex;    // 
     coreVector2 vOffset;   // 
@@ -167,19 +167,19 @@ struct sFragmentData final
     coreVector3 vColor;    // 
 };
 
-static constexpr sFragmentData g_aFragmentData[] =
+static constexpr SFragmentData g_aFragmentData[] =
 {
-    {8u, coreVector2(760.0f, 1024.0f -  837.0f) / 1024.0f, coreVector2(-0.01f, 0.0f),   coreVector2(264.0f,369.0f) / 1024.0f, cCloudBackground  ::Color2 * 0.9f},
-    {4u, coreVector2(  0.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f,  0.02f),  coreVector2(372.0f,370.0f) / 1024.0f, cGrassBackground  ::Color2 * 0.9f},
-    {5u, coreVector2(  0.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f, -0.01f),  coreVector2(520.0f,647.0f) / 1024.0f, cSeaBackground    ::Color2 * 0.9f},
-    {1u, coreVector2(  0.0f, 1024.0f -  516.0f) / 1024.0f, coreVector2( 0.01f, 0.0f),   coreVector2(452.0f,517.0f) / 1024.0f, cDesertBackground ::Color2 * 0.9f},
-    {6u, coreVector2(439.0f, 1024.0f -  783.0f) / 1024.0f, coreVector2( 0.0f,  0.0f),   coreVector2(588.0f,533.0f) / 1024.0f, cSpaceBackground  ::Color2 * 0.9f},
-    {2u, coreVector2(252.0f, 1024.0f -  453.0f) / 1024.0f, coreVector2( 0.0f,  0.005f), coreVector2(524.0f,454.0f) / 1024.0f, cVolcanoBackground::Color2 * 0.9f},
-    {7u, coreVector2(378.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f,  0.01f),  coreVector2(648.0f,329.0f) / 1024.0f, cSnowBackground   ::Color2 * 0.9f},
-    {3u, coreVector2(638.0f, 1024.0f -  328.0f) / 1024.0f, coreVector2( 0.0f, -0.005f), coreVector2(388.0f,329.0f) / 1024.0f, cMossBackground   ::Color2 * 0.9f},
+    {8u, coreVector2(760.0f, 1024.0f -  837.0f) / 1024.0f, coreVector2(-0.01f, 0.0f),   coreVector2(264.0f,369.0f) / 1024.0f, CCloudBackground  ::Color2 * 0.9f},
+    {4u, coreVector2(  0.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f,  0.02f),  coreVector2(372.0f,370.0f) / 1024.0f, CGrassBackground  ::Color2 * 0.9f},
+    {5u, coreVector2(  0.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f, -0.01f),  coreVector2(520.0f,647.0f) / 1024.0f, CSeaBackground    ::Color2 * 0.9f},
+    {1u, coreVector2(  0.0f, 1024.0f -  516.0f) / 1024.0f, coreVector2( 0.01f, 0.0f),   coreVector2(452.0f,517.0f) / 1024.0f, CDesertBackground ::Color2 * 0.9f},
+    {6u, coreVector2(439.0f, 1024.0f -  783.0f) / 1024.0f, coreVector2( 0.0f,  0.0f),   coreVector2(588.0f,533.0f) / 1024.0f, CSpaceBackground  ::Color2 * 0.9f},
+    {2u, coreVector2(252.0f, 1024.0f -  453.0f) / 1024.0f, coreVector2( 0.0f,  0.005f), coreVector2(524.0f,454.0f) / 1024.0f, CVolcanoBackground::Color2 * 0.9f},
+    {7u, coreVector2(378.0f, 1024.0f - 1023.0f) / 1024.0f, coreVector2( 0.0f,  0.01f),  coreVector2(648.0f,329.0f) / 1024.0f, CSnowBackground   ::Color2 * 0.9f},
+    {3u, coreVector2(638.0f, 1024.0f -  328.0f) / 1024.0f, coreVector2( 0.0f, -0.005f), coreVector2(388.0f,329.0f) / 1024.0f, CMossBackground   ::Color2 * 0.9f},
     {9u, coreVector2(250.0f, 1024.0f -  773.0f) / 1024.0f, coreVector2( 0.0f,  0.0f),   coreVector2(524.0f,524.0f) / 1024.0f, coreVector3(0.7f,0.7f,0.7f)},
-    {0u, coreVector2(0.0f,0.0f),                           coreVector2( 0.0f,  0.0f),   coreVector2(0.0f,0.0f),               cDarkBackground   ::Color2 * 0.9f},   // #
-    {0u, coreVector2(0.0f,0.0f),                           coreVector2( 0.0f,  0.0f),   coreVector2(0.0f,0.0f),               cDarkBackground   ::Color2 * 0.9f}    // #
+    {0u, coreVector2(0.0f,0.0f),                           coreVector2( 0.0f,  0.0f),   coreVector2(0.0f,0.0f),               CDarkBackground   ::Color2 * 0.9f},   // #
+    {0u, coreVector2(0.0f,0.0f),                           coreVector2( 0.0f,  0.0f),   coreVector2(0.0f,0.0f),               CDarkBackground   ::Color2 * 0.9f}    // #
 };
 
 static constexpr coreUintW g_aiFragmentOrder[] = {7u, 3u, 6u, 0u, 4u, 5u, 1u, 2u};
@@ -208,35 +208,35 @@ STATIC_ASSERT(ARRAY_SIZE(g_aFragmentData) == ARRAY_SIZE(g_aMissionData))
 
 // ****************************************************************
 // game class
-class cGame final
+class CGame final
 {
 private:
-    cPlayer  m_aPlayer[GAME_PLAYERS];        // player objects
-    cHelper  m_aHelper[GAME_HELPERS];        // 
-    cTracker m_Tracker;                      // 
+    CPlayer  m_aPlayer[GAME_PLAYERS];        // player objects
+    CHelper  m_aHelper[GAME_HELPERS];        // 
+    CTracker m_Tracker;                      // 
 
-    cEnemyManager   m_EnemyManager;          // enemy manager
-    cBulletManager  m_BulletManagerPlayer;   // low-priority bullet manager
-    cBulletManager  m_BulletManagerEnemy;    // high-priority bullet manager
-    cItemManager    m_ItemManager;           // 
-    cShieldManager  m_ShieldManager;         // 
-    cCrashManager   m_CrashManager;          // 
-    cExhaustManager m_ExhaustManager;        // 
+    CEnemyManager   m_EnemyManager;          // enemy manager
+    CBulletManager  m_BulletManagerPlayer;   // low-priority bullet manager
+    CBulletManager  m_BulletManagerEnemy;    // high-priority bullet manager
+    CItemManager    m_ItemManager;           // 
+    CShieldManager  m_ShieldManager;         // 
+    CCrashManager   m_CrashManager;          // 
+    CExhaustManager m_ExhaustManager;        // 
     
-    cBulletManager m_BulletManagerPlayerTop;
+    CBulletManager m_BulletManagerPlayerTop;
 
-    cInterface  m_Interface;                // interface overlay
-    cCombatText m_CombatText;               // combat text overlay
+    CInterface  m_Interface;                // interface overlay
+    CCombatText m_CombatText;               // combat text overlay
 
-    cRepairEnemy* m_pRepairEnemy;           // 
+    CRepairEnemy* m_pRepairEnemy;           // 
 
     const coreInt32* m_piMissionList;       // (should never be NULL) 
     coreUintW        m_iNumMissions;        // 
 
-    cMission* m_pCurMission;                // currently active mission (should never be NULL)
+    IMission* m_pCurMission;                // currently active mission (should never be NULL)
     coreUintW m_iCurMissionIndex;           // 
 
-    cTimeTable m_TimeTable;                 // 
+    CTimeTable m_TimeTable;                 // 
     coreFlow   m_fTimeInOut;                // 
 
     coreFlow  m_fMusicFade;                 // 
@@ -261,17 +261,17 @@ private:
     coreBool  m_bVisibleCheck;              // 
     coreUint8 m_iRepairMove;                // 
 
-    sGameOptions m_Options;                 // 
+    SGameOptions m_Options;                 // 
     coreUint16   m_iVersion;                // 
 
     coreUint16 m_iStatus;                   // 
 
 
 public:
-    cGame(const sGameOptions oOptions, const coreInt32* piMissionList, const coreUintW iNumMissions)noexcept;
-    ~cGame();
+    CGame(const SGameOptions oOptions, const coreInt32* piMissionList, const coreUintW iNumMissions)noexcept;
+    ~CGame();
 
-    DISABLE_COPY(cGame)
+    DISABLE_COPY(CGame)
 
     // render and move the game
     void Render();
@@ -350,10 +350,10 @@ public:
     coreBool SkipLoadingCache()const;
 
     // 
-    cPlayer* FindPlayerSide(const coreVector2 vPosition);
-    cPlayer* FindPlayerDual(const coreUintW   iIndex);
-    template <typename F> FORCE_INLINE void ForEachPlayer   (F&& nFunction);   // [](cPlayer* OUTPUT pPlayer, const coreUintW i) -> void
-    template <typename F> FORCE_INLINE void ForEachPlayerAll(F&& nFunction);   // [](cPlayer* OUTPUT pPlayer, const coreUintW i) -> void
+    CPlayer* FindPlayerSide(const coreVector2 vPosition);
+    CPlayer* FindPlayerDual(const coreUintW   iIndex);
+    template <typename F> FORCE_INLINE void ForEachPlayer   (F&& nFunction);   // [](CPlayer* OUTPUT pPlayer, const coreUintW i) -> void
+    template <typename F> FORCE_INLINE void ForEachPlayerAll(F&& nFunction);   // [](CPlayer* OUTPUT pPlayer, const coreUintW i) -> void
 
     // 
     inline coreBool IsMulti    ()const                          {return (this->GetType      () != GAME_TYPE_SOLO);}
@@ -369,29 +369,29 @@ public:
     inline coreBool IsVersion  (const coreUint16 iVersion)const {return (this->GetVersion   () >= iVersion);}
 
     // 
-    inline coreUintW GetPlayerIndex(const cPlayer* pPlayer)const {ASSERT(pPlayer) return (pPlayer - &m_aPlayer[0]);}
+    inline coreUintW GetPlayerIndex(const CPlayer* pPlayer)const {ASSERT(pPlayer) return (pPlayer - &m_aPlayer[0]);}
     
     coreBool IsAlone()const;
 
     // access game objects
-    inline cPlayer*         GetPlayer             (const coreUintW iIndex)   {ASSERT(iIndex                   < GAME_PLAYERS) return &m_aPlayer[iIndex];}
-    inline cHelper*         GetHelper             (const coreUint8 iElement) {ASSERT(iElement - ELEMENT_WHITE < GAME_HELPERS) return &m_aHelper[iElement - ELEMENT_WHITE];}
-    inline cTracker*        GetTracker            ()                         {return &m_Tracker;}
-    inline cEnemyManager*   GetEnemyManager       ()                         {return &m_EnemyManager;}
-    inline cBulletManager*  GetBulletManagerPlayer()                         {return &m_BulletManagerPlayer;}
-    inline cBulletManager*  GetBulletManagerEnemy ()                         {return &m_BulletManagerEnemy;}
-    inline cItemManager*    GetItemManager        ()                         {return &m_ItemManager;}
-    inline cShieldManager*  GetShieldManager      ()                         {return &m_ShieldManager;}
-    inline cCrashManager*   GetCrashManager       ()                         {return &m_CrashManager;}
-    inline cExhaustManager* GetExhaustManager     ()                         {return &m_ExhaustManager;}
-    inline cInterface*      GetInterface          ()                         {return &m_Interface;}
-    inline cCombatText*     GetCombatText         ()                         {return &m_CombatText;}
-    inline cRepairEnemy*    GetRepairEnemy        ()const                    {ASSERT(m_pRepairEnemy) return m_pRepairEnemy;}
-    inline cMission*        GetCurMission         ()const                    {ASSERT(m_pCurMission)  return m_pCurMission;}
+    inline CPlayer*         GetPlayer             (const coreUintW iIndex)   {ASSERT(iIndex                   < GAME_PLAYERS) return &m_aPlayer[iIndex];}
+    inline CHelper*         GetHelper             (const coreUint8 iElement) {ASSERT(iElement - ELEMENT_WHITE < GAME_HELPERS) return &m_aHelper[iElement - ELEMENT_WHITE];}
+    inline CTracker*        GetTracker            ()                         {return &m_Tracker;}
+    inline CEnemyManager*   GetEnemyManager       ()                         {return &m_EnemyManager;}
+    inline CBulletManager*  GetBulletManagerPlayer()                         {return &m_BulletManagerPlayer;}
+    inline CBulletManager*  GetBulletManagerEnemy ()                         {return &m_BulletManagerEnemy;}
+    inline CItemManager*    GetItemManager        ()                         {return &m_ItemManager;}
+    inline CShieldManager*  GetShieldManager      ()                         {return &m_ShieldManager;}
+    inline CCrashManager*   GetCrashManager       ()                         {return &m_CrashManager;}
+    inline CExhaustManager* GetExhaustManager     ()                         {return &m_ExhaustManager;}
+    inline CInterface*      GetInterface          ()                         {return &m_Interface;}
+    inline CCombatText*     GetCombatText         ()                         {return &m_CombatText;}
+    inline CRepairEnemy*    GetRepairEnemy        ()const                    {ASSERT(m_pRepairEnemy) return m_pRepairEnemy;}
+    inline IMission*        GetCurMission         ()const                    {ASSERT(m_pCurMission)  return m_pCurMission;}
     inline const coreUintW& GetCurMissionIndex    ()const                    {return m_iCurMissionIndex;}
-    inline cTimeTable*      GetTimeTable          ()                         {return &m_TimeTable;}
+    inline CTimeTable*      GetTimeTable          ()                         {return &m_TimeTable;}
     
-    inline cBulletManager*  GetBulletManagerPlayerTop()                         {return &m_BulletManagerPlayerTop;}
+    inline CBulletManager*  GetBulletManagerPlayerTop()                         {return &m_BulletManagerPlayerTop;}
     
 
     // get object properties
@@ -404,7 +404,7 @@ public:
     inline const coreUint8&    GetRaise        ()const {return m_iRaise;}
     inline const coreUint8&    GetOutroType    ()const {return m_iOutroType;}
     inline const coreBool&     GetRainbow      ()const {return m_bRainbow;}
-    inline const sGameOptions& GetOptions      ()const {return m_Options;}
+    inline const SGameOptions& GetOptions      ()const {return m_Options;}
     inline const coreUint8&    GetKind         ()const {return m_Options.iKind;}
     inline const coreUint8&    GetType         ()const {return m_Options.iType;}
     inline const coreUint8&    GetMode         ()const {return m_Options.iMode;}
@@ -442,12 +442,12 @@ private:
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cGame::ForEachPlayer(F&& nFunction)
+template <typename F> FORCE_INLINE void CGame::ForEachPlayer(F&& nFunction)
 {
     // 
     for(coreUintW i = 0u, ie = this->GetNumPlayers(); i < ie; ++i)
     {
-        cPlayer* pPlayer = &m_aPlayer[i];
+        CPlayer* pPlayer = &m_aPlayer[i];
         if(pPlayer->HasStatus(PLAYER_STATUS_DEAD)) continue;
 
         // 
@@ -458,7 +458,7 @@ template <typename F> FORCE_INLINE void cGame::ForEachPlayer(F&& nFunction)
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cGame::ForEachPlayerAll(F&& nFunction)
+template <typename F> FORCE_INLINE void CGame::ForEachPlayerAll(F&& nFunction)
 {
     // 
     for(coreUintW i = 0u, ie = this->GetNumPlayers(); i < ie; ++i)

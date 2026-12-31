@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // helper definitions
-enum eHelperStatus : coreUint8
+enum EHelperStatus : coreUint8
 {
     HELPER_STATUS_DEAD   = 0x01u,   // completely removed from the game
     HELPER_STATUS_HIDDEN = 0x02u,   // 
@@ -24,7 +24,7 @@ enum eHelperStatus : coreUint8
 
 // ****************************************************************
 // helper entity class
-class cHelper final : public cShip
+class CHelper final : public IShip
 {
 private:
     coreFlow  m_fLifeTime;             // 
@@ -43,10 +43,10 @@ private:
 
 
 public:
-    cHelper()noexcept;
-    ~cHelper()final;
+    CHelper()noexcept;
+    ~CHelper()final;
 
-    DISABLE_COPY(cHelper)
+    DISABLE_COPY(CHelper)
 
     // configure the helper
     void Configure(const coreUint8 iElement);

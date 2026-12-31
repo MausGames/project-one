@@ -175,7 +175,7 @@
 
 // ****************************************************************
 // boss entity interface
-class INTERFACE cBoss : public cEnemy
+class INTERFACE IBoss : public IEnemy
 {
 protected:
     coreTimer  m_aTimer     [BOSS_TIMERS];    // 
@@ -210,10 +210,10 @@ protected:
 
 
 public:
-    cBoss()noexcept;
-    virtual ~cBoss()override;
+    IBoss()noexcept;
+    virtual ~IBoss()override;
 
-    DISABLE_COPY(cBoss)
+    DISABLE_COPY(IBoss)
     ENABLE_ID_EX
     ENABLE_EXTRA
 
@@ -273,10 +273,10 @@ protected:
 
 // ****************************************************************
 // Dharuk boss class
-class cDharukBoss final : public cBoss
+class CDharukBoss final : public IBoss
 {
 private:
-    cCustomEnemy  m_Duplicate;                                  // 
+    CCustomEnemy  m_Duplicate;                                  // 
     coreBatchList m_DuplicateTrail;                             // 
     coreObject3D  m_aDuplicateRaw[DHARUK_DUPLICATE_RAWS];       // 
     coreFloat     m_fDuplicateValue;                            // 
@@ -296,10 +296,10 @@ private:
 
 
 public:
-    cDharukBoss()noexcept;
-    ~cDharukBoss()final;
+    CDharukBoss()noexcept;
+    ~CDharukBoss()final;
 
-    DISABLE_COPY(cDharukBoss)
+    DISABLE_COPY(CDharukBoss)
     ASSIGN_ID_EX(101, "DHARUK", COLOR_MENU_RED, COLOR_MENU_RED, coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("ダルク")
 
@@ -341,30 +341,30 @@ private:
 
 // ****************************************************************
 // Torus boss class
-class cTorusBoss final : public cBoss
+class CTorusBoss final : public IBoss
 {
 private:
     coreObject3D m_Emitter;                            // 
     coreObject3D m_aCircle[2];                         // 
     coreObject3D m_Summon;                             // 
 
-    cCustomEnemy  m_aTurret[TORUS_TURRETS];            // 
+    CCustomEnemy  m_aTurret[TORUS_TURRETS];            // 
     coreBatchList m_TurretHull;                        // 
     coreObject3D  m_aTurretHullRaw[TORUS_TURRETS];     // 
 
-    cCustomEnemy  m_aGunner[TORUS_GUNNERS];            // 
+    CCustomEnemy  m_aGunner[TORUS_GUNNERS];            // 
     coreBatchList m_GunnerHull;                        // 
     coreObject3D  m_aGunnerHullRaw[TORUS_GUNNERS];     // 
 
-    cCustomEnemy  m_aCharger[TORUS_CHARGERS];          // 
+    CCustomEnemy  m_aCharger[TORUS_CHARGERS];          // 
     coreBatchList m_ChargerHull;                       // 
     coreObject3D  m_aChargerHullRaw[TORUS_CHARGERS];   // 
 
-    cCustomEnemy  m_aDriver[TORUS_DRIVERS];            // 
+    CCustomEnemy  m_aDriver[TORUS_DRIVERS];            // 
     coreBatchList m_DriverHull;                        // 
     coreObject3D  m_aDriverHullRaw[TORUS_DRIVERS];     // 
 
-    cCustomEnemy  m_aWaver[TORUS_WAVERS];              // 
+    CCustomEnemy  m_aWaver[TORUS_WAVERS];              // 
     coreBatchList m_WaverHull;                         // 
     coreObject3D  m_aWaverHullRaw[TORUS_WAVERS];       // 
 
@@ -386,10 +386,10 @@ private:
 
 
 public:
-    cTorusBoss()noexcept;
-    ~cTorusBoss()final;
+    CTorusBoss()noexcept;
+    ~CTorusBoss()final;
 
-    DISABLE_COPY(cTorusBoss)
+    DISABLE_COPY(CTorusBoss)
     ASSIGN_ID_EX(102, "TORUS", COLOR_MENU_GREEN, COLOR_MENU_GREEN, coreVector2(0.75f,0.25f))
     ASSIGN_EXTRA("トーラス")
 
@@ -446,17 +446,17 @@ private:
 
 // ****************************************************************
 // Vaus boss class
-class cVausBoss final : public cBoss
+class CVausBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aCompanion[2];   // 
+    CCustomEnemy m_aCompanion[2];   // 
 
 
 public:
-    cVausBoss()noexcept;
-    ~cVausBoss()final;
+    CVausBoss()noexcept;
+    ~CVausBoss()final;
 
-    DISABLE_COPY(cVausBoss)
+    DISABLE_COPY(CVausBoss)
     ASSIGN_ID_EX(103, "VAUS", COLOR_MENU_YELLOW, COLOR_MENU_YELLOW, coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("バウス")
 
@@ -471,10 +471,10 @@ private:
 
 // ****************************************************************
 // Nautilus boss class
-class cNautilusBoss final : public cBoss
+class CNautilusBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aClaw[2];        //
+    CCustomEnemy m_aClaw[2];        //
     coreFloat    m_fClawAngle;      // 
 
     coreObject3D m_InkBullet;       // 
@@ -486,10 +486,10 @@ private:
 
 
 public:
-    cNautilusBoss()noexcept;
-    ~cNautilusBoss()final;
+    CNautilusBoss()noexcept;
+    ~CNautilusBoss()final;
 
-    DISABLE_COPY(cNautilusBoss)
+    DISABLE_COPY(CNautilusBoss)
     ASSIGN_ID_EX(201, "NAUTILUS", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -512,13 +512,13 @@ private:
 
 // ****************************************************************
 // Amemasu boss class
-class cAmemasuBoss final : public cBoss
+class CAmemasuBoss final : public IBoss
 {
 public:
-    cAmemasuBoss()noexcept;
-    ~cAmemasuBoss()final;
+    CAmemasuBoss()noexcept;
+    ~CAmemasuBoss()final;
 
-    DISABLE_COPY(cAmemasuBoss)
+    DISABLE_COPY(CAmemasuBoss)
     ASSIGN_ID_EX(202, "AMEMASU", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -531,12 +531,12 @@ private:
 
 // ****************************************************************
 // Leviathan boss class
-class cLeviathanBoss final : public cBoss
+class CLeviathanBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_Head;                              // 
-    cCustomEnemy m_aBody[LEVIATHAN_PARTS_BODIES];     // 
-    cCustomEnemy m_Tail;                              // 
+    CCustomEnemy m_Head;                              // 
+    CCustomEnemy m_aBody[LEVIATHAN_PARTS_BODIES];     // 
+    CCustomEnemy m_Tail;                              // 
 
     coreBatchList m_Ray;                              // 
     coreBatchList m_RayWave;                          // 
@@ -561,10 +561,10 @@ private:
 
 
 public:
-    cLeviathanBoss()noexcept;
-    ~cLeviathanBoss()final;
+    CLeviathanBoss()noexcept;
+    ~CLeviathanBoss()final;
 
-    DISABLE_COPY(cLeviathanBoss)
+    DISABLE_COPY(CLeviathanBoss)
     ASSIGN_ID_EX(203, "LEVIATHAN", COLOR_MENU_CYAN, COLOR_MENU_CYAN, coreVector2(0.5f,0.25f))
     ASSIGN_EXTRA("レヴィアタン")
 
@@ -603,20 +603,20 @@ private:
     static coreFloat __CalcAngle      (const coreFloat fDistance, const coreFloat fRadius);
 
     // 
-    cEnemy*          __GetPart        (const coreUintW iIndex);
+    IEnemy*          __GetPart        (const coreUintW iIndex);
     static coreFloat __GetPartDistance(const coreUintW iIndex);
 };
 
 
 // ****************************************************************
 // Urtica boss class
-class cUrticaBoss final : public cBoss
+class CUrticaBoss final : public IBoss
 {
 public:
-    cUrticaBoss()noexcept;
-    ~cUrticaBoss()final;
+    CUrticaBoss()noexcept;
+    ~CUrticaBoss()final;
 
-    DISABLE_COPY(cUrticaBoss)
+    DISABLE_COPY(CUrticaBoss)
     ASSIGN_ID_EX(301, "URTICA", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -629,12 +629,12 @@ private:
 
 // ****************************************************************
 // Tiger boss class
-class cTigerBoss final : public cBoss
+class CTigerBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aTrack    [2];                // 
-    cCustomEnemy m_aWeapon   [TIGER_SUBS];       // 
-    cCustomEnemy m_aWeaponOld[TIGER_SUBS];       // 
+    CCustomEnemy m_aTrack    [2];                // 
+    CCustomEnemy m_aWeapon   [TIGER_SUBS];       // 
+    CCustomEnemy m_aWeaponOld[TIGER_SUBS];       // 
 
     coreObject3D m_aBeam[2];                     // 
     coreVector2  m_vBeamPos;                     // 
@@ -667,10 +667,10 @@ private:
 
 
 public:
-    cTigerBoss()noexcept;
-    ~cTigerBoss()final;
+    CTigerBoss()noexcept;
+    ~CTigerBoss()final;
 
-    DISABLE_COPY(cTigerBoss)
+    DISABLE_COPY(CTigerBoss)
     ASSIGN_ID_EX(302, "TIGER MK-III", COLOR_MENU_YELLOW, COLOR_MENU_YELLOW, coreVector2(0.0f,0.0f))
     ASSIGN_EXTRA("タイガーマーク III")
 
@@ -713,7 +713,7 @@ private:
     void __ShootWeapon();
 
     // 
-    void __CauseBeamDamage(cPlayer* OUTPUT pTarget);
+    void __CauseBeamDamage(CPlayer* OUTPUT pTarget);
 
     // 
     void __CreateTrail    (const coreUintW iIndex, const coreVector3 vIntersect);
@@ -723,13 +723,13 @@ private:
 
 // ****************************************************************
 // Lucifer boss class
-class cLuciferBoss final : public cBoss
+class CLuciferBoss final : public IBoss
 {
 public:
-    cLuciferBoss()noexcept;
-    ~cLuciferBoss()final;
+    CLuciferBoss()noexcept;
+    ~CLuciferBoss()final;
 
-    DISABLE_COPY(cLuciferBoss)
+    DISABLE_COPY(CLuciferBoss)
     ASSIGN_ID_EX(303, "L.U.C.I.F.E.R.", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -742,13 +742,13 @@ private:
 
 // ****************************************************************
 // Quaternion boss class
-class cQuaternionBoss final : public cBoss
+class CQuaternionBoss final : public IBoss
 {
 public:
-    cQuaternionBoss()noexcept;
-    ~cQuaternionBoss()final;
+    CQuaternionBoss()noexcept;
+    ~CQuaternionBoss()final;
 
-    DISABLE_COPY(cQuaternionBoss)
+    DISABLE_COPY(CQuaternionBoss)
     ASSIGN_ID_EX(401, "QUATERNION", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -761,13 +761,13 @@ private:
 
 // ****************************************************************
 // Saros boss class
-class cSarosBoss final : public cBoss
+class CSarosBoss final : public IBoss
 {
 public:
-    cSarosBoss()noexcept;
-    ~cSarosBoss()final;
+    CSarosBoss()noexcept;
+    ~CSarosBoss()final;
 
-    DISABLE_COPY(cSarosBoss)
+    DISABLE_COPY(CSarosBoss)
     ASSIGN_ID_EX(402, "SAROS", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -780,10 +780,10 @@ private:
 
 // ****************************************************************
 // Messier boss class
-class cMessierBoss final : public cBoss
+class CMessierBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aShell[MESSIER_SHELLS];             // 
+    CCustomEnemy m_aShell[MESSIER_SHELLS];             // 
 
     coreObject3D m_aRing[MESSIER_RINGS];               // 
     coreFlow     m_fRingTime;                          // 
@@ -820,10 +820,10 @@ private:
 
 
 public:
-    cMessierBoss()noexcept;
-    ~cMessierBoss()final;
+    CMessierBoss()noexcept;
+    ~CMessierBoss()final;
 
-    DISABLE_COPY(cMessierBoss)
+    DISABLE_COPY(CMessierBoss)
     ASSIGN_ID_EX(403, "MESSIER 87", COLOR_MENU_MAGENTA, COLOR_MENU_MAGENTA, coreVector2(0.75f,0.0f))
     ASSIGN_EXTRA("メシエ 87")
 
@@ -868,13 +868,13 @@ private:
 
 // ****************************************************************
 // Tartarus boss class
-class cTartarusBoss final : public cBoss
+class CTartarusBoss final : public IBoss
 {
 public:
-    cTartarusBoss()noexcept;
-    ~cTartarusBoss()final;
+    CTartarusBoss()noexcept;
+    ~CTartarusBoss()final;
 
-    DISABLE_COPY(cTartarusBoss)
+    DISABLE_COPY(CTartarusBoss)
     ASSIGN_ID_EX(501, "TARTARUS", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -887,13 +887,13 @@ private:
 
 // ****************************************************************
 // Phalaris boss class
-class cPhalarisBoss final : public cBoss
+class CPhalarisBoss final : public IBoss
 {
 public:
-    cPhalarisBoss()noexcept;
-    ~cPhalarisBoss()final;
+    CPhalarisBoss()noexcept;
+    ~CPhalarisBoss()final;
 
-    DISABLE_COPY(cPhalarisBoss)
+    DISABLE_COPY(CPhalarisBoss)
     ASSIGN_ID_EX(502, "PHALARIS", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -906,10 +906,10 @@ private:
 
 // ****************************************************************
 // Chol boss class
-class cCholBoss final : public cBoss
+class CCholBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aWing[CHOL_WINGS];         // 
+    CCustomEnemy m_aWing[CHOL_WINGS];         // 
     coreObject3D m_Fire;                      // 
 
     coreUint8   m_aiWingState [CHOL_WINGS];   // 
@@ -938,10 +938,10 @@ private:
 
 
 public:
-    cCholBoss()noexcept;
-    ~cCholBoss()final;
+    CCholBoss()noexcept;
+    ~CCholBoss()final;
 
-    DISABLE_COPY(cCholBoss)
+    DISABLE_COPY(CCholBoss)
     ASSIGN_ID_EX(503, "CHOL", COLOR_MENU_ORANGE, COLOR_MENU_ORANGE, coreVector2(0.25f,0.0f))
     ASSIGN_EXTRA("コール")
 
@@ -992,13 +992,13 @@ private:
 
 // ****************************************************************
 // Fenrir boss class
-class cFenrirBoss final : public cBoss
+class CFenrirBoss final : public IBoss
 {
 public:
-    cFenrirBoss()noexcept;
-    ~cFenrirBoss()final;
+    CFenrirBoss()noexcept;
+    ~CFenrirBoss()final;
 
-    DISABLE_COPY(cFenrirBoss)
+    DISABLE_COPY(CFenrirBoss)
     ASSIGN_ID_EX(601, "FENRIR", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -1011,13 +1011,13 @@ private:
 
 // ****************************************************************
 // Shelob boss class
-class cShelobBoss final : public cBoss
+class CShelobBoss final : public IBoss
 {
 public:
-    cShelobBoss()noexcept;
-    ~cShelobBoss()final;
+    CShelobBoss()noexcept;
+    ~CShelobBoss()final;
 
-    DISABLE_COPY(cShelobBoss)
+    DISABLE_COPY(CShelobBoss)
     ASSIGN_ID_EX(602, "SHELOB", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -1030,13 +1030,13 @@ private:
 
 // ****************************************************************
 // Zeroth boss class
-class cZerothBoss final : public cBoss
+class CZerothBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_aLimb      [ZEROTH_LIMBS];   // 
+    CCustomEnemy m_aLimb      [ZEROTH_LIMBS];   // 
     coreFloat    m_afLimbValue[ZEROTH_LIMBS];   // 
 
-    cCustomEnemy m_Body;                        // 
+    CCustomEnemy m_Body;                        // 
 
     coreObject3D m_Laser;                       // 
     coreObject3D m_LaserWave;                   // 
@@ -1046,7 +1046,7 @@ private:
 
     coreObject3D m_Indicator;                   // 
 
-    cCustomEnemy m_aIce        [ZEROTH_ICES];   // 
+    CCustomEnemy m_aIce        [ZEROTH_ICES];   // 
     coreUint8    m_aiIceDir    [ZEROTH_ICES];   // 
     coreBool     m_abIcePreview[ZEROTH_ICES];   // 
 
@@ -1058,10 +1058,10 @@ private:
 
 
 public:
-    cZerothBoss()noexcept;
-    ~cZerothBoss()final;
+    CZerothBoss()noexcept;
+    ~CZerothBoss()final;
 
-    DISABLE_COPY(cZerothBoss)
+    DISABLE_COPY(CZerothBoss)
     ASSIGN_ID_EX(603, "ZEROTH", COLOR_MENU_BLUE, COLOR_MENU_BLUE, coreVector2(0.25f,0.25f))
     ASSIGN_EXTRA("ゼロフ")
 
@@ -1102,13 +1102,13 @@ private:
 
 // ****************************************************************
 // Orlac boss class
-class cOrlacBoss final : public cBoss
+class COrlacBoss final : public IBoss
 {
 public:
-    cOrlacBoss()noexcept;
-    ~cOrlacBoss()final;
+    COrlacBoss()noexcept;
+    ~COrlacBoss()final;
 
-    DISABLE_COPY(cOrlacBoss)
+    DISABLE_COPY(COrlacBoss)
     ASSIGN_ID_EX(701, "ORLAC", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -1121,16 +1121,16 @@ private:
 
 // ****************************************************************
 // Geminga boss class
-class cGemingaBoss final : public cBoss
+class CGemingaBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_Sphere;             // 
-    cCustomEnemy m_InsideTop;          // 
-    cCustomEnemy m_InsideBottom;       // 
-    cCustomEnemy m_Top;                // 
-    cCustomEnemy m_Bottom;             // 
+    CCustomEnemy m_Sphere;             // 
+    CCustomEnemy m_InsideTop;          // 
+    CCustomEnemy m_InsideBottom;       // 
+    CCustomEnemy m_Top;                // 
+    CCustomEnemy m_Bottom;             // 
 
-    cDharukBoss m_Dharuk;              // 
+    CDharukBoss m_Dharuk;              // 
 
     coreFloat m_fMouthAngle;           // 
 
@@ -1145,10 +1145,10 @@ private:
 
 
 public:
-    cGemingaBoss()noexcept;
-    ~cGemingaBoss()final;
+    CGemingaBoss()noexcept;
+    ~CGemingaBoss()final;
 
-    DISABLE_COPY(cGemingaBoss)
+    DISABLE_COPY(CGemingaBoss)
     ASSIGN_ID_EX(702, "NAGUAL"/*"GEMINGA"*/, COLOR_MENU_RED, COLOR_MENU_RED, coreVector2(0.5f,0.0f))
     ASSIGN_EXTRA("ナワル")
 
@@ -1172,13 +1172,13 @@ private:
 
 // ****************************************************************
 // Nagual boss class
-class cNagualBoss final : public cBoss
+class CNagualBoss final : public IBoss
 {
 public:
-    cNagualBoss()noexcept;
-    ~cNagualBoss()final;
+    CNagualBoss()noexcept;
+    ~CNagualBoss()final;
 
-    DISABLE_COPY(cNagualBoss)
+    DISABLE_COPY(CNagualBoss)
     ASSIGN_ID_EX(703, "NAGUAL", coreVector3(0.0f,0.0f,0.0f), coreVector3(0.0f,0.0f,0.0f), coreVector2(-1.0f,-1.0f))
     ASSIGN_EXTRA("")
 
@@ -1191,7 +1191,7 @@ private:
 
 // ****************************************************************
 // Project One boss class
-class cProjectOneBoss final : public cBoss
+class CProjectOneBoss final : public IBoss
 {
 public:
     // 
@@ -1201,8 +1201,8 @@ public:
 
 
 private:
-    cCustomEnemy m_aShield  [PROJECTONE_SHIELDS];     // 
-    cCustomEnemy m_aClone   [PROJECTONE_CLONES];      // 
+    CCustomEnemy m_aShield  [PROJECTONE_SHIELDS];     // 
+    CCustomEnemy m_aClone   [PROJECTONE_CLONES];      // 
     coreObject3D m_aFragment[PROJECTONE_FRAGMENTS];   // 
 
     coreObject3D m_Roadsign;                          // 
@@ -1275,17 +1275,17 @@ private:
 
 
 public:
-    cProjectOneBoss()noexcept;
-    ~cProjectOneBoss()final;
+    CProjectOneBoss()noexcept;
+    ~CProjectOneBoss()final;
 
-    DISABLE_COPY(cProjectOneBoss)
+    DISABLE_COPY(CProjectOneBoss)
     ASSIGN_ID(801, "P1")
     ASSIGN_EXTRA("")
 
     // get object properties
     inline coreVector3     GetColor    ()const final {return m_vLevelColor;}
     inline coreVector3     GetColor2   ()const final {return m_vLevelColor;}
-    inline coreVector2     GetIcon     ()const final {return cProjectOneBoss::Icon;}
+    inline coreVector2     GetIcon     ()const final {return CProjectOneBoss::Icon;}
     inline const coreChar* GetMusicName()const final {return "boss_08_intro";}
 
     // 
@@ -1360,23 +1360,23 @@ private:
     inline void __CreateChroma(const coreFloat fSpeed) {m_fChromaValue = 1.0f; m_fChromaSpeed = fSpeed;}
 
     // 
-    cBullet* __AddRainbowBullet(const coreUintW iType, const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vPos, const coreVector2 vDir);
+    IBullet* __AddRainbowBullet(const coreUintW iType, const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vPos, const coreVector2 vDir);
 };
 
 
 // ****************************************************************
 // Eigengrau boss class
-class cEigengrauBoss final : public cBoss
+class CEigengrauBoss final : public IBoss
 {
 private:
-    cLodObject m_aLayer[EIGENGRAU_LAYERS];           // 
+    CLodObject m_aLayer[EIGENGRAU_LAYERS];           // 
     coreObject3D m_Range;
     coreObject3D m_RangePlayer;
     
     coreObject3D m_aArrow[BOSS_PLAYERS];            // 
 
-    cCustomEnemy m_aParasite[EIGENGRAU_PARASITES];   // 
-    cCustomEnemy m_aFollower[EIGENGRAU_FOLLOWERS];   // 
+    CCustomEnemy m_aParasite[EIGENGRAU_PARASITES];   // 
+    CCustomEnemy m_aFollower[EIGENGRAU_FOLLOWERS];   // 
     
     coreFlow m_afParasiteAlpha[EIGENGRAU_PARASITES];
     coreFlow m_afFollowerAlpha[EIGENGRAU_FOLLOWERS];
@@ -1408,10 +1408,10 @@ private:
 
 
 public:
-    cEigengrauBoss()noexcept;
-    ~cEigengrauBoss()final;
+    CEigengrauBoss()noexcept;
+    ~CEigengrauBoss()final;
 
-    DISABLE_COPY(cEigengrauBoss)
+    DISABLE_COPY(CEigengrauBoss)
     ASSIGN_ID_EX(802, "EIGENGRAU", COLOR_MENU_WHITE, COLOR_MENU_WHITE, coreVector2(0.0f,0.5f))
     ASSIGN_EXTRA("アイゲングラウ")
 
@@ -1431,7 +1431,7 @@ private:
     coreVector3 __AimAtPlayerDual(const coreUintW iIndex)const;
 
     // 
-    cBullet* __AddBullet     (const coreInt32 iDamage, const coreFloat fSpeed, const coreVector3 vPos, const coreVector3 vDir);
+    IBullet* __AddBullet     (const coreInt32 iDamage, const coreFloat fSpeed, const coreVector3 vPos, const coreVector3 vDir);
     void     __AddBulletLine (const coreInt32 iDamage, const coreFloat fSpeed, const coreVector2 vLinePos, const coreVector2 vLineDir);
     void     __AddBulletBurst();
 
@@ -1453,20 +1453,20 @@ private:
 
 // ****************************************************************
 // Intro boss class
-class cIntroBoss final : public cBoss
+class CIntroBoss final : public IBoss
 {
 private:
-    cCustomEnemy m_Blade;    // 
-    cCustomEnemy m_Hilt;     // 
+    CCustomEnemy m_Blade;    // 
+    CCustomEnemy m_Hilt;     // 
     //cCustomEnemy m_Shield;   // 
-    cCustomEnemy m_Dummy;    // 
+    CCustomEnemy m_Dummy;    // 
 
 
 public:
-    cIntroBoss()noexcept;
-    ~cIntroBoss()final;
+    CIntroBoss()noexcept;
+    ~CIntroBoss()final;
 
-    DISABLE_COPY(cIntroBoss)
+    DISABLE_COPY(CIntroBoss)
     ASSIGN_ID_EX(9901, "SHINAI", COLOR_MENU_PURPLE, COLOR_MENU_PURPLE, coreVector2(0.0f,0.25f))
     ASSIGN_EXTRA("シナイ")
 
@@ -1490,7 +1490,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename F, typename G> void cBoss::_PhaseTimer(const coreUintW iTimerIndex, const coreUint16 iCodeLine, const coreFloat fSpeed, G&& nLerpFunc, F&& nUpdateFunc)
+template <typename F, typename G> void IBoss::_PhaseTimer(const coreUintW iTimerIndex, const coreUint16 iCodeLine, const coreFloat fSpeed, G&& nLerpFunc, F&& nUpdateFunc)
 {
     do
     {
@@ -1534,7 +1534,7 @@ template <typename F, typename G> void cBoss::_PhaseTimer(const coreUintW iTimer
 
 // ****************************************************************
 // 
-template <typename F, typename G> void cBoss::_PhaseTicker(const coreUintW iTimerIndex, const coreUint16 iCodeLine, const coreUint16 iTicks, const coreFloat fRate, G&& nLerpFunc, F&& nUpdateFunc)
+template <typename F, typename G> void IBoss::_PhaseTicker(const coreUintW iTimerIndex, const coreUint16 iCodeLine, const coreUint16 iTicks, const coreFloat fRate, G&& nLerpFunc, F&& nUpdateFunc)
 {
     do
     {

@@ -28,7 +28,7 @@
 
 // ****************************************************************
 // constructor
-cDharukBoss::cDharukBoss()noexcept
+CDharukBoss::CDharukBoss()noexcept
 : m_DuplicateTrail   (DHARUK_DUPLICATE_RAWS)
 , m_fDuplicateValue  (0.0f)
 , m_Boomerang        (DHARUK_BOOMERANGS)
@@ -131,7 +131,7 @@ cDharukBoss::cDharukBoss()noexcept
 
 // ****************************************************************
 // destructor
-cDharukBoss::~cDharukBoss()
+CDharukBoss::~CDharukBoss()
 {
     if(m_bSkipped) return;
 
@@ -147,7 +147,7 @@ cDharukBoss::~cDharukBoss()
 
 // ****************************************************************
 // 
-void cDharukBoss::__ResurrectOwn()
+void CDharukBoss::__ResurrectOwn()
 {
     // 
     g_pGlow->BindList(&m_DuplicateTrail);
@@ -161,7 +161,7 @@ void cDharukBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cDharukBoss::__KillOwn(const coreBool bAnimated)
+void CDharukBoss::__KillOwn(const coreBool bAnimated)
 {
     // 
     this->__DisableDuplicate(bAnimated);
@@ -177,7 +177,7 @@ void cDharukBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cDharukBoss::__RenderOwnUnder()
+void CDharukBoss::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -193,7 +193,7 @@ void cDharukBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cDharukBoss::__RenderOwnOver()
+void CDharukBoss::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -208,7 +208,7 @@ void cDharukBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cDharukBoss::__MoveOwn()
+void CDharukBoss::__MoveOwn()
 {
     // 
     this->_UpdateBoss();
@@ -422,8 +422,8 @@ void cDharukBoss::__MoveOwn()
 
             const coreFloat fSpeed = ((iTick % 3u) == 2u) ? 1.4f : 1.3f;
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.6f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.6f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.6f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.6f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_MAGENTA);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -621,7 +621,7 @@ void cDharukBoss::__MoveOwn()
 
     if(g_pForeground->IsVisiblePoint(this->GetPosition().xy(), 1.1f))
     {
-        g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
         {
             const coreVector2 vPos = pPlayer->GetPosition ().xy();
             const coreVector2 vDir = pPlayer->GetDirection().xy();
@@ -782,7 +782,7 @@ void cDharukBoss::__MoveOwn()
     m_Summon.Move();
 
     // 
-    cPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_DHARUK_BOOMERANG, [this](cPlayer* OUTPUT pPlayer, coreObject3D* pBoomerang, const coreVector3 vIntersection, const coreBool bFirstHit)
+    CPlayer::TestCollision(PLAYER_TEST_NORMAL, TYPE_DHARUK_BOOMERANG, [this](CPlayer* OUTPUT pPlayer, coreObject3D* pBoomerang, const coreVector3 vIntersection, const coreBool bFirstHit)
     {
         if(!bFirstHit) return;
 
@@ -814,7 +814,7 @@ void cDharukBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cDharukBoss::__EnableDuplicate()
+void CDharukBoss::__EnableDuplicate()
 {
     // 
     if(m_aiCounter[DUPLICATE_STATUS] != 0) return;
@@ -846,7 +846,7 @@ void cDharukBoss::__EnableDuplicate()
 
 // ****************************************************************
 // 
-void cDharukBoss::__DisableDuplicate(const coreBool bAnimated)
+void CDharukBoss::__DisableDuplicate(const coreBool bAnimated)
 {
     // 
     if(m_aiCounter[DUPLICATE_STATUS] == 0) return;
@@ -871,7 +871,7 @@ void cDharukBoss::__DisableDuplicate(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cDharukBoss::__EnableBoomerang(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
+void CDharukBoss::__EnableBoomerang(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     ASSERT(iIndex < DHARUK_BOOMERANGS)
     coreObject3D* pBoomerang = (*m_Boomerang     .List())[iIndex];
@@ -905,7 +905,7 @@ void cDharukBoss::__EnableBoomerang(const coreUintW iIndex, const coreVector2 vP
 
 // ****************************************************************
 // 
-void cDharukBoss::__DisableBoomerang(const coreUintW iIndex, const coreBool bAnimated)
+void CDharukBoss::__DisableBoomerang(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < DHARUK_BOOMERANGS)
     coreObject3D* pBoomerang = (*m_Boomerang     .List())[iIndex];
@@ -930,7 +930,7 @@ void cDharukBoss::__DisableBoomerang(const coreUintW iIndex, const coreBool bAni
 
 // ****************************************************************
 // 
-void cDharukBoss::__EnableSummon(const coreVector2 vPosition)
+void CDharukBoss::__EnableSummon(const coreVector2 vPosition)
 {
     WARN_IF(m_Summon.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableSummon(false);
 
@@ -946,7 +946,7 @@ void cDharukBoss::__EnableSummon(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-void cDharukBoss::__DisableSummon(const coreBool bAnimated)
+void CDharukBoss::__DisableSummon(const coreBool bAnimated)
 {
     if(!m_Summon.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -958,7 +958,7 @@ void cDharukBoss::__DisableSummon(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-coreVector2 cDharukBoss::__RepeatPosition(const coreVector2 vPosition, const coreFloat fThreshold, coreBool* OUTPUT pbChange)
+coreVector2 CDharukBoss::__RepeatPosition(const coreVector2 vPosition, const coreFloat fThreshold, coreBool* OUTPUT pbChange)
 {
     // 
     const coreVector2 vThreshVec = fThreshold * FOREGROUND_AREA;
@@ -972,7 +972,7 @@ coreVector2 cDharukBoss::__RepeatPosition(const coreVector2 vPosition, const cor
     return vRepeatPos;
 }
 
-coreVector2 cDharukBoss::__RepeatPosition(const coreVector2 vPosition, const coreFloat fThreshold)
+coreVector2 CDharukBoss::__RepeatPosition(const coreVector2 vPosition, const coreFloat fThreshold)
 {
     coreBool bChange;
     return this->__RepeatPosition(vPosition, fThreshold, &bChange);
@@ -981,7 +981,7 @@ coreVector2 cDharukBoss::__RepeatPosition(const coreVector2 vPosition, const cor
 
 // ****************************************************************
 // 
-void cDharukBoss::__EncodeDirection(const coreUintW iIndex, const coreVector2 vDirection)
+void CDharukBoss::__EncodeDirection(const coreUintW iIndex, const coreVector2 vDirection)
 {
     ASSERT(iIndex < DHARUK_BOOMERANGS)
 
@@ -1001,7 +1001,7 @@ void cDharukBoss::__EncodeDirection(const coreUintW iIndex, const coreVector2 vD
 
 // ****************************************************************
 // 
-coreVector2 cDharukBoss::__DecodeDirection(const coreUintW iIndex)const
+coreVector2 CDharukBoss::__DecodeDirection(const coreUintW iIndex)const
 {
     ASSERT(iIndex < DHARUK_BOOMERANGS)
 

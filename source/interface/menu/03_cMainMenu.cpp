@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cMainMenu::cMainMenu()noexcept
+CMainMenu::CMainMenu()noexcept
 : coreMenu (SURFACE_MAIN_MAX, SURFACE_MAIN_DEFAULT)
 {
     // create menu objects
@@ -40,7 +40,7 @@ cMainMenu::cMainMenu()noexcept
     m_StoreButton.Construct    (MENU_BUTTON, MENU_FONT_DYNAMIC_2, MENU_OUTLINE_SMALL);
     m_StoreButton.DefineProgram("menu_border_program");
     m_StoreButton.SetSize      (m_StartButton.GetSize());
-    m_StoreButton.GetCaption()->SetTextLanguage(cMenu::GetStoreText());
+    m_StoreButton.GetCaption()->SetTextLanguage(CMenu::GetStoreText());
 
     m_CreditsButton.Construct    (MENU_BUTTON, MENU_FONT_DYNAMIC_2, MENU_OUTLINE_SMALL);
     m_CreditsButton.DefineProgram("menu_border_program");
@@ -145,7 +145,7 @@ cMainMenu::cMainMenu()noexcept
 
 // ****************************************************************
 // move the main menu
-void cMainMenu::Move()
+void CMainMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -205,7 +205,7 @@ void cMainMenu::Move()
             else if(m_StoreButton.IsClicked())
             {
                 // 
-                cMenu::OpenStoreLink();
+                CMenu::OpenStoreLink();
             }
             else if(m_CreditsButton.IsClicked())
             {
@@ -215,7 +215,7 @@ void cMainMenu::Move()
             else if(m_ExitButton.IsClicked())
             {
                 // 
-                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_EXIT"), [](const eMsgAnswer eAnswer)
+                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_EXIT"), [](const EMsgAnswer eAnswer)
                 {
                     if(eAnswer == MSGBOX_ANSWER_YES)
                         Core::System->Quit();
@@ -230,14 +230,14 @@ void cMainMenu::Move()
             if(!g_CurConfig.Game.iLeaderboard) m_ScoreNew.SetAlpha(0.0f);
 
             // 
-            cMenu::UpdateButton(&m_StartButton,   &m_Navigator, m_StartButton  .IsFocused());
-            cMenu::UpdateButton(&m_ScoreButton,   &m_Navigator, m_ScoreButton  .IsFocused());
-            cMenu::UpdateButton(&m_ReplayButton,  &m_Navigator, m_ReplayButton .IsFocused());
-            cMenu::UpdateButton(&m_ExtraButton,   &m_Navigator, m_ExtraButton  .IsFocused());
-            cMenu::UpdateButton(&m_ConfigButton,  &m_Navigator, m_ConfigButton .IsFocused());
-            cMenu::UpdateButton(&m_StoreButton,   &m_Navigator, m_StoreButton  .IsFocused());
-            cMenu::UpdateButton(&m_CreditsButton, &m_Navigator, m_CreditsButton.IsFocused());
-            cMenu::UpdateButton(&m_ExitButton,    &m_Navigator, m_ExitButton   .IsFocused());
+            CMenu::UpdateButton(&m_StartButton,   &m_Navigator, m_StartButton  .IsFocused());
+            CMenu::UpdateButton(&m_ScoreButton,   &m_Navigator, m_ScoreButton  .IsFocused());
+            CMenu::UpdateButton(&m_ReplayButton,  &m_Navigator, m_ReplayButton .IsFocused());
+            CMenu::UpdateButton(&m_ExtraButton,   &m_Navigator, m_ExtraButton  .IsFocused());
+            CMenu::UpdateButton(&m_ConfigButton,  &m_Navigator, m_ConfigButton .IsFocused());
+            CMenu::UpdateButton(&m_StoreButton,   &m_Navigator, m_StoreButton  .IsFocused());
+            CMenu::UpdateButton(&m_CreditsButton, &m_Navigator, m_CreditsButton.IsFocused());
+            CMenu::UpdateButton(&m_ExitButton,    &m_Navigator, m_ExitButton   .IsFocused());
         }
         break;
 
@@ -250,7 +250,7 @@ void cMainMenu::Move()
 
 // ****************************************************************
 // 
-void cMainMenu::ActivateFirstPlay()
+void CMainMenu::ActivateFirstPlay()
 {
     // 
     m_ScoreButton .SetOverride(-1);
@@ -266,7 +266,7 @@ void cMainMenu::ActivateFirstPlay()
 
 // ****************************************************************
 // 
-void cMainMenu::DeactivateFirstPlay()
+void CMainMenu::DeactivateFirstPlay()
 {
     // 
     m_ScoreButton .SetOverride(0);
@@ -282,7 +282,7 @@ void cMainMenu::DeactivateFirstPlay()
 
 // ****************************************************************
 // 
-void cMainMenu::ActivateDemoVersion()
+void CMainMenu::ActivateDemoVersion()
 {
     // 
     this->ActivateFirstPlay();

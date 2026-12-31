@@ -13,10 +13,10 @@
 
 // ****************************************************************
 // 
-class cNewIndicator final : public cGuiObject
+class CNewIndicator final : public UGuiObject
 {
 private:
-    cGuiLabel m_Text;      // 
+    UGuiLabel m_Text;      // 
 
     coreFlow  m_fFade;     // 
     coreBool  m_bLocked;   // 
@@ -24,9 +24,9 @@ private:
 
 
 public:
-    cNewIndicator()noexcept;
+    CNewIndicator()noexcept;
 
-    DISABLE_COPY(cNewIndicator)
+    DISABLE_COPY(CNewIndicator)
 
     // 
     void Render()final;

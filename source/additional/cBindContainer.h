@@ -13,7 +13,7 @@
 
 // ****************************************************************
 // bind container interface
-class INTERFACE cBindContainerIn
+class INTERFACE IBindContainer
 {
 private:
     coreSet<coreObject3D*>  m_apObject;   // bound objects
@@ -21,12 +21,12 @@ private:
 
 
 protected:
-    cBindContainerIn() = default;
-    inline ~cBindContainerIn();
+    IBindContainer() = default;
+    inline ~IBindContainer();
 
 
 public:
-    ENABLE_COPY(cBindContainerIn)
+    ENABLE_COPY(IBindContainer)
 
     // manage objects
     inline void BindObject  (coreObject3D* pObject) {ASSERT(!m_apObject.count(pObject)) m_apObject.insert(pObject);}
@@ -49,18 +49,18 @@ public:
 
 // ****************************************************************
 // stand-alone bind container class
-class cBindContainer final : public cBindContainerIn
+class CBindContainer final : public IBindContainer
 {
 public:
-    cBindContainer() {}   // = default;
+    CBindContainer() {}   // = default;
 
-    ENABLE_COPY(cBindContainer)
+    ENABLE_COPY(CBindContainer)
 };
 
 
 // ****************************************************************
 // destructor
-inline cBindContainerIn::~cBindContainerIn()
+inline IBindContainer::~IBindContainer()
 {
     ASSERT(this->IsEmpty())
 

@@ -55,7 +55,7 @@
 
 // ****************************************************************
 // constructor
-cTorusBoss::cTorusBoss()noexcept
+CTorusBoss::CTorusBoss()noexcept
 : m_TurretHull      (TORUS_TURRETS)
 , m_GunnerHull      (TORUS_GUNNERS)
 , m_ChargerHull     (TORUS_CHARGERS)
@@ -307,7 +307,7 @@ cTorusBoss::cTorusBoss()noexcept
 
 // ****************************************************************
 // destructor
-cTorusBoss::~cTorusBoss()
+CTorusBoss::~CTorusBoss()
 {
     if(m_bSkipped) return;
 
@@ -326,7 +326,7 @@ cTorusBoss::~cTorusBoss()
 
 // ****************************************************************
 // 
-void cTorusBoss::__ResurrectOwn()
+void CTorusBoss::__ResurrectOwn()
 {
     // 
     g_pGlow->BindObject(&m_Emitter);
@@ -343,7 +343,7 @@ void cTorusBoss::__ResurrectOwn()
     g_pGlow->BindList(&m_WaverHull);
 
     // 
-    constexpr coreUint8 aiNewOrder[] = {cSpearBullet::ID};
+    constexpr coreUint8 aiNewOrder[] = {CSpearBullet::ID};
     g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
 
     // 
@@ -353,9 +353,9 @@ void cTorusBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cTorusBoss::__KillOwn(const coreBool bAnimated)
+void CTorusBoss::__KillOwn(const coreBool bAnimated)
 {
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
 
     // 
     for(coreUintW i = 0u; i < TORUS_BARRIERS; ++i) pMission->DisableBarrier(i, bAnimated);
@@ -394,7 +394,7 @@ void cTorusBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTorusBoss::__RenderOwnBottom()
+void CTorusBoss::__RenderOwnBottom()
 {
     if(this->HasStatus(ENEMY_STATUS_BOTTOM))
     {
@@ -411,7 +411,7 @@ void cTorusBoss::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cTorusBoss::__RenderOwnUnder()
+void CTorusBoss::__RenderOwnUnder()
 {
     if(m_iTurretActive || m_iGunnerActive || m_iChargerActive || m_iDriverActive || m_iWaverActive)
     {
@@ -433,7 +433,7 @@ void cTorusBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cTorusBoss::__RenderOwnOver()
+void CTorusBoss::__RenderOwnOver()
 {
     DEPTH_PUSH_SHIP
 
@@ -454,9 +454,9 @@ void cTorusBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cTorusBoss::__MoveOwn()
+void CTorusBoss::__MoveOwn()
 {
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
@@ -602,7 +602,7 @@ void cTorusBoss::__MoveOwn()
             {
                 PHASE_CHANGE_INC
 
-                m_avVector[GRIND_VALUE].x = cTorusBoss::__PositionToGrind(this->GetPosition().xy());
+                m_avVector[GRIND_VALUE].x = CTorusBoss::__PositionToGrind(this->GetPosition().xy());
                 m_avVector[GRIND_VALUE].y = m_avVector[GRIND_VALUE].x;
             }
         });
@@ -621,7 +621,7 @@ void cTorusBoss::__MoveOwn()
 
             m_avVector[GRIND_VALUE].x += 0.5f * TIME * fTime;
 
-            this->SetPosition(coreVector3(cTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
+            this->SetPosition(coreVector3(CTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
 
             m_fRotationBoss.UpdateMod(-3.0f * fTime - TORUS_BOSS_ROTATION, 2.0f*PI);
 
@@ -643,7 +643,7 @@ void cTorusBoss::__MoveOwn()
         const coreFloat fPrevGrind = m_avVector[GRIND_VALUE].x;
         m_avVector[GRIND_VALUE].x += 0.5f * TIME;
 
-        this->SetPosition(coreVector3(cTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
+        this->SetPosition(coreVector3(CTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
 
         m_fRotationBoss.UpdateMod(-3.0f - TORUS_BOSS_ROTATION, 2.0f*PI);   // -4.5f is realistic
 
@@ -654,7 +654,7 @@ void cTorusBoss::__MoveOwn()
 
         if(this->GetCurHealth() > 4200)
         {
-            g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
             {
                 if(m_iPhase != 82u) return;
 
@@ -668,7 +668,7 @@ void cTorusBoss::__MoveOwn()
                     PHASE_CHANGE_INC
                     PHASE_RESET(0u)
 
-                    m_avVector[GRIND_VALUE].xy(coreVector2(1.0f,1.0f) * cTorusBoss::__PositionToGrind(this->GetPosition().xy() * (X ? coreVector2(1.0f,-1.0f) : coreVector2(-1.0f,1.0f))));
+                    m_avVector[GRIND_VALUE].xy(coreVector2(1.0f,1.0f) * CTorusBoss::__PositionToGrind(this->GetPosition().xy() * (X ? coreVector2(1.0f,-1.0f) : coreVector2(-1.0f,1.0f))));
 
                     m_aiCounter[CRASH_COUNT] += 1;
 
@@ -705,7 +705,7 @@ void cTorusBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, g_pGame->IsEasy() ? 0.8f : 1.0f, LERP_BREAK_REV)
         {
-            const coreVector2 vTarget = cTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * 0.9f;
+            const coreVector2 vTarget = CTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * 0.9f;
 
             this->DefaultMoveLerp(m_vLastPosition, vTarget, fTime);
 
@@ -747,7 +747,7 @@ void cTorusBoss::__MoveOwn()
         const coreFloat fPrevGrind = m_avVector[GRIND_VALUE].x;
         m_avVector[GRIND_VALUE].x += 0.55f * SQRT2 * TIME;
 
-        this->SetPosition(coreVector3(cTorusBoss::__GrindToPosition2(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
+        this->SetPosition(coreVector3(CTorusBoss::__GrindToPosition2(m_avVector[GRIND_VALUE].x) * FOREGROUND_AREA * 0.9f, 0.0f));
 
         if(InBetweenExt(0.5f, FRACT(fPrevGrind), FRACT(m_avVector[GRIND_VALUE].x)) == 1)
         {
@@ -793,7 +793,7 @@ void cTorusBoss::__MoveOwn()
         const coreFloat fPrevGrind = m_avVector[GRIND_VALUE].x;
         m_avVector[GRIND_VALUE].x += 0.55f * (SQRT(2.0f) / SQRT(10.0f)) * SQRT2 * TIME;
 
-        this->SetPosition(coreVector3(MapStepRotatedInv90(cTorusBoss::__GrindToPosition3(m_avVector[GRIND_VALUE].x), F_TO_UI(m_avVector[GRIND_VALUE].z)) * FOREGROUND_AREA * 0.9f, 0.0f));
+        this->SetPosition(coreVector3(MapStepRotatedInv90(CTorusBoss::__GrindToPosition3(m_avVector[GRIND_VALUE].x), F_TO_UI(m_avVector[GRIND_VALUE].z)) * FOREGROUND_AREA * 0.9f, 0.0f));
 
         if((InBetweenExt(0.5f + (2.0f/3.0f), FMOD(fPrevGrind, 2.0f), FMOD(m_avVector[GRIND_VALUE].x, 2.0f)) == 1) ||
            (InBetweenExt(1.5f + (1.0f/3.0f), FMOD(fPrevGrind, 2.0f), FMOD(m_avVector[GRIND_VALUE].x, 2.0f)) == 1))
@@ -821,7 +821,7 @@ void cTorusBoss::__MoveOwn()
 
                 this->__ChangeColor(1u);
 
-                m_avVector[GRIND_VALUE].x = cTorusBoss::__PositionToGrind(this->GetPosition().xy());
+                m_avVector[GRIND_VALUE].x = CTorusBoss::__PositionToGrind(this->GetPosition().xy());
 
                 g_pReplay->ApplySnapshot(REPLAY_SNAPSHOT_BOSS_DEFAULT(4u));
             }
@@ -844,7 +844,7 @@ void cTorusBoss::__MoveOwn()
                 m_aiCounter[EMIT_STATUS] = 0;
             }
 
-            const coreVector2 vTarget = cTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * 0.8f;
+            const coreVector2 vTarget = CTorusBoss::__GrindToPosition(m_avVector[GRIND_VALUE].x) * 0.8f;
 
             this->DefaultMoveLerp(m_vLastPosition, vTarget, fTime);
 
@@ -985,7 +985,7 @@ void cTorusBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(i) * 90.0f + fAngle));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.2f, this, vPos, vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.2f, this, vPos, vDir)->ChangeSize(1.7f);
             }
 
             g_pSpecialEffects->CreateSplashColor(this->GetPosition(), 5.0f, 1u, COLOR_ENERGY_BLUE);
@@ -1253,8 +1253,8 @@ void cTorusBoss::__MoveOwn()
     // 
     else if(m_iPhase == 140u)
     {
-        const cPlayer* pPlayer1 = g_pGame->GetPlayer(0u);
-        const cPlayer* pPlayer2 = g_pGame->GetPlayer(1u);
+        const CPlayer* pPlayer1 = g_pGame->GetPlayer(0u);
+        const CPlayer* pPlayer2 = g_pGame->GetPlayer(1u);
         STATIC_ASSERT(GAME_PLAYERS == 2u)
 
              if(pPlayer1->HasStatus(PLAYER_STATUS_DEAD)) m_avVector[MIRROR_LERP].y = 1.0f;
@@ -1285,7 +1285,7 @@ void cTorusBoss::__MoveOwn()
             const coreVector2 vDir = this->AimAtPlayerDual(1u - F_TO_UI(m_avVector[MIRROR_LERP].y)).Normalized();
             const coreVector2 vTan = vDir.Rotated90() * NEG(iTick % 2u);
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.2f, this, vPos, (vDir + vTan * 0.01f).Normalized())->ChangeSize(1.8f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.2f, this, vPos, (vDir + vTan * 0.01f).Normalized())->ChangeSize(1.8f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 1u, COLOR_ENERGY_MAGENTA);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1460,7 +1460,7 @@ void cTorusBoss::__MoveOwn()
         // 
         for(coreUintW i = 0u; i < TORUS_TURRETS; ++i)
         {
-            cCustomEnemy* pTurret = &m_aTurret       [i];
+            CCustomEnemy* pTurret = &m_aTurret       [i];
             coreObject3D* pHull   = &m_aTurretHullRaw[i];
             if(!pTurret->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
@@ -1503,7 +1503,7 @@ void cTorusBoss::__MoveOwn()
         // 
         for(coreUintW i = 0u; i < TORUS_GUNNERS; ++i)
         {
-            cCustomEnemy* pGunner = &m_aGunner       [i];
+            CCustomEnemy* pGunner = &m_aGunner       [i];
             coreObject3D* pHull   = &m_aGunnerHullRaw[i];
             if(!pGunner->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
@@ -1526,7 +1526,7 @@ void cTorusBoss::__MoveOwn()
         // 
         for(coreUintW i = 0u; i < TORUS_CHARGERS; ++i)
         {
-            cCustomEnemy* pCharger = &m_aCharger       [i];
+            CCustomEnemy* pCharger = &m_aCharger       [i];
             coreObject3D* pHull    = &m_aChargerHullRaw[i];
             if(!pCharger->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
@@ -1556,7 +1556,7 @@ void cTorusBoss::__MoveOwn()
         // 
         for(coreUintW i = 0u; i < TORUS_DRIVERS; ++i)
         {
-            cCustomEnemy* pDriver = &m_aDriver       [i];
+            CCustomEnemy* pDriver = &m_aDriver       [i];
             coreObject3D* pHull   = &m_aDriverHullRaw[i];
             if(!pDriver->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
@@ -1593,7 +1593,7 @@ void cTorusBoss::__MoveOwn()
         // 
         for(coreUintW i = 0u; i < TORUS_WAVERS; ++i)
         {
-            cCustomEnemy* pWaver = &m_aWaver       [i];
+            CCustomEnemy* pWaver = &m_aWaver       [i];
             coreObject3D* pHull  = &m_aWaverHullRaw[i];
             if(!pWaver->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
@@ -1625,7 +1625,7 @@ void cTorusBoss::__MoveOwn()
             // 
             for(coreUintW i = 0u; i < TORUS_TURRETS; ++i)
             {
-                const cCustomEnemy* pTurret = &m_aTurret[i];
+                const CCustomEnemy* pTurret = &m_aTurret[i];
                 if(!pTurret->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
                 const coreVector2 vPos = pTurret->GetPosition ().xy();
@@ -1636,7 +1636,7 @@ void cTorusBoss::__MoveOwn()
                     const coreVector2 vTan = StepRotated90(j) * 3.0f;
 
                     // 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.1f, this, vPos + vTan, vDir)->ChangeSize(1.2f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.1f, this, vPos + vTan, vDir)->ChangeSize(1.2f);
                 }
 
                 // 
@@ -1653,14 +1653,14 @@ void cTorusBoss::__MoveOwn()
             // 
             for(coreUintW i = 0u; i < TORUS_GUNNERS; ++i)
             {
-                const cCustomEnemy* pGunner = &m_aGunner[i];
+                const CCustomEnemy* pGunner = &m_aGunner[i];
                 if(!pGunner->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
                 const coreVector2 vPos = pGunner->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * (0.05f*PI));
 
                 // 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.2f);
 
                 // 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_RED);
@@ -1674,7 +1674,7 @@ void cTorusBoss::__MoveOwn()
             // 
             for(coreUintW i = 0u; i < TORUS_CHARGERS; ++i)
             {
-                const cCustomEnemy* pCharger = &m_aCharger[i];
+                const CCustomEnemy* pCharger = &m_aCharger[i];
                 if(!pCharger->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
                 if(g_pGame->IsEasy() && (pCharger->GetLifeTime() > 0.6f)) return;
@@ -1683,7 +1683,7 @@ void cTorusBoss::__MoveOwn()
                 const coreVector2 vDir = coreVector2::Direction(pCharger->GetLifeTime() * 8.0f);
 
                 // 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 0.5f, this, vPos, vDir)->ChangeSize(1.6f);
 
                 // 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_ORANGE);
@@ -1697,7 +1697,7 @@ void cTorusBoss::__MoveOwn()
             // 
             for(coreUintW i = 0u; i < TORUS_DRIVERS; ++i)
             {
-                const cCustomEnemy* pDriver = &m_aDriver[i];
+                const CCustomEnemy* pDriver = &m_aDriver[i];
                 if(!pDriver->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
 
@@ -1710,7 +1710,7 @@ void cTorusBoss::__MoveOwn()
             // 
             for(coreUintW i = 0u; i < TORUS_WAVERS; ++i)
             {
-                const cCustomEnemy* pWaver = &m_aWaver[i];
+                const CCustomEnemy* pWaver = &m_aWaver[i];
                 if(!pWaver->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
                 for(coreUintW j = 6u; j--; )
@@ -1721,10 +1721,10 @@ void cTorusBoss::__MoveOwn()
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 30.0f));
 
                     // 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f * 0.8f, this, vPos,  vDir)->ChangeSize(1.5f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f * 0.8f, this, vPos,  vDir)->ChangeSize(1.5f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f * 0.8f, this, vPos, -vDir)->ChangeSize(1.5f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f * 0.8f, this, vPos, -vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f * 0.8f, this, vPos,  vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f * 0.8f, this, vPos,  vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f * 0.8f, this, vPos, -vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f * 0.8f, this, vPos, -vDir)->ChangeSize(1.5f);
                 }
 
                 // 
@@ -1764,7 +1764,7 @@ void cTorusBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition().xy() + vDir * (4.7f * this->GetSize().x);
 
                 // 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.6f);
 
                 // 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 2u, COLOR_ENERGY_YELLOW);
@@ -1838,7 +1838,7 @@ void cTorusBoss::__MoveOwn()
 
     if(m_iPhase == 133u)
     {
-        g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
         {
             const coreVector2 vDiff    = pPlayer->GetPosition().xy() - this->GetPosition().xy();
             const coreVector2 vDiffOld = pPlayer->GetOldPos()        - this->GetOldPos();
@@ -1852,7 +1852,7 @@ void cTorusBoss::__MoveOwn()
             }
         });
     }
-    g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
     {
         coreFloat& fValue = m_avVector[GATE_DATA].arr(i);
         STATIC_ASSERT(GAME_PLAYERS <= 4u)
@@ -1873,7 +1873,7 @@ void cTorusBoss::__MoveOwn()
     
     
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat   fTime = pYellowHelper->GetLifeTime() * 0.3f;
@@ -1887,7 +1887,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vDir = m_avVector[HELPER_DATA].xy();
@@ -1902,7 +1902,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vFactor = (F_TO_UI(m_avVector[GRIND_VALUE].z) % 2u) ? coreVector2(-1.5f,1.0f) : coreVector2(1.0f,-1.5f);
@@ -1916,7 +1916,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pMagentaHelper->GetLifeTime() * 0.4f;
@@ -1927,7 +1927,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         coreUintW iCount = 0u;
@@ -1942,7 +1942,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pBlueHelper->GetLifeTime() * 0.3f;
@@ -1953,7 +1953,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vDir = m_avVector[HELPER_DATA].xy();
@@ -1968,7 +1968,7 @@ void cTorusBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pGreenHelper->GetLifeTime() >= 2.0f)
@@ -1981,7 +1981,7 @@ void cTorusBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableSummon(const coreVector2 vPosition, const coreVector3 vColor)
+void CTorusBoss::__EnableSummon(const coreVector2 vPosition, const coreVector3 vColor)
 {
     WARN_IF(m_Summon.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableSummon(false);
 
@@ -1998,7 +1998,7 @@ void cTorusBoss::__EnableSummon(const coreVector2 vPosition, const coreVector3 v
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableSummon(const coreBool bAnimated)
+void CTorusBoss::__DisableSummon(const coreBool bAnimated)
 {
     if(!m_Summon.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -2010,10 +2010,10 @@ void cTorusBoss::__DisableSummon(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableTurret(const coreUintW iIndex, const coreVector2 vPosition)
+void CTorusBoss::__EnableTurret(const coreUintW iIndex, const coreVector2 vPosition)
 {
     ASSERT(iIndex < TORUS_TURRETS)
-    cCustomEnemy* pTurret = &m_aTurret       [iIndex];
+    CCustomEnemy* pTurret = &m_aTurret       [iIndex];
     coreObject3D* pHull   = &m_aTurretHullRaw[iIndex];
 
     // 
@@ -2042,10 +2042,10 @@ void cTorusBoss::__EnableTurret(const coreUintW iIndex, const coreVector2 vPosit
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableTurret(const coreUintW iIndex, const coreBool bAnimated)
+void CTorusBoss::__DisableTurret(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TORUS_TURRETS)
-    cCustomEnemy* pTurret = &m_aTurret       [iIndex];
+    CCustomEnemy* pTurret = &m_aTurret       [iIndex];
     coreObject3D* pHull   = &m_aTurretHullRaw[iIndex];
 
     // 
@@ -2070,10 +2070,10 @@ void cTorusBoss::__DisableTurret(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableGunner(const coreUintW iIndex, const coreVector2 vPosition)
+void CTorusBoss::__EnableGunner(const coreUintW iIndex, const coreVector2 vPosition)
 {
     ASSERT(iIndex < TORUS_GUNNERS)
-    cCustomEnemy* pGunner = &m_aGunner       [iIndex];
+    CCustomEnemy* pGunner = &m_aGunner       [iIndex];
     coreObject3D* pHull   = &m_aGunnerHullRaw[iIndex];
 
     // 
@@ -2099,10 +2099,10 @@ void cTorusBoss::__EnableGunner(const coreUintW iIndex, const coreVector2 vPosit
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableGunner(const coreUintW iIndex, const coreBool bAnimated)
+void CTorusBoss::__DisableGunner(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TORUS_GUNNERS)
-    cCustomEnemy* pGunner = &m_aGunner       [iIndex];
+    CCustomEnemy* pGunner = &m_aGunner       [iIndex];
     coreObject3D* pHull   = &m_aGunnerHullRaw[iIndex];
 
     // 
@@ -2127,10 +2127,10 @@ void cTorusBoss::__DisableGunner(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableCharger(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
+void CTorusBoss::__EnableCharger(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     ASSERT(iIndex < TORUS_CHARGERS)
-    cCustomEnemy* pCharger = &m_aCharger       [iIndex];
+    CCustomEnemy* pCharger = &m_aCharger       [iIndex];
     coreObject3D* pHull    = &m_aChargerHullRaw[iIndex];
 
     // 
@@ -2157,10 +2157,10 @@ void cTorusBoss::__EnableCharger(const coreUintW iIndex, const coreVector2 vPosi
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableCharger(const coreUintW iIndex, const coreBool bAnimated)
+void CTorusBoss::__DisableCharger(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TORUS_CHARGERS)
-    cCustomEnemy* pCharger = &m_aCharger       [iIndex];
+    CCustomEnemy* pCharger = &m_aCharger       [iIndex];
     coreObject3D* pHull    = &m_aChargerHullRaw[iIndex];
 
     // 
@@ -2185,10 +2185,10 @@ void cTorusBoss::__DisableCharger(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableDriver(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
+void CTorusBoss::__EnableDriver(const coreUintW iIndex, const coreVector2 vPosition, const coreVector2 vDirection)
 {
     ASSERT(iIndex < TORUS_DRIVERS)
-    cCustomEnemy* pDriver = &m_aDriver       [iIndex];
+    CCustomEnemy* pDriver = &m_aDriver       [iIndex];
     coreObject3D* pHull   = &m_aDriverHullRaw[iIndex];
 
     // 
@@ -2207,7 +2207,7 @@ void cTorusBoss::__EnableDriver(const coreUintW iIndex, const coreVector2 vPosit
     pHull->SetEnabled (CORE_OBJECT_ENABLE_ALL);
 
     // 
-    cViridoMission* pMission = d_cast<cViridoMission*>(g_pGame->GetCurMission());
+    CViridoMission* pMission = d_cast<CViridoMission*>(g_pGame->GetCurMission());
     pMission->EnableLaser(iIndex, pDriver);
     pMission->GetLaser(iIndex)->SetPosition (coreVector3(vPosition, 0.0f));//coreVector3(0.0f,0.0f,0.0f));
     pMission->GetLaser(iIndex)->SetDirection(coreVector3(vDirection,0.0f));//coreVector3(vPosition,0.0f).Normalized());
@@ -2220,10 +2220,10 @@ void cTorusBoss::__EnableDriver(const coreUintW iIndex, const coreVector2 vPosit
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableDriver(const coreUintW iIndex, const coreBool bAnimated)
+void CTorusBoss::__DisableDriver(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TORUS_DRIVERS)
-    cCustomEnemy* pDriver = &m_aDriver       [iIndex];
+    CCustomEnemy* pDriver = &m_aDriver       [iIndex];
     coreObject3D* pHull   = &m_aDriverHullRaw[iIndex];
 
     // 
@@ -2238,7 +2238,7 @@ void cTorusBoss::__DisableDriver(const coreUintW iIndex, const coreBool bAnimate
     pHull->SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
 
     // 
-    d_cast<cViridoMission*>(g_pGame->GetCurMission())->DisableLaser(iIndex, bAnimated);
+    d_cast<CViridoMission*>(g_pGame->GetCurMission())->DisableLaser(iIndex, bAnimated);
 
     // 
     if(bAnimated)
@@ -2251,10 +2251,10 @@ void cTorusBoss::__DisableDriver(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cTorusBoss::__EnableWaver(const coreUintW iIndex, const coreVector2 vPosition)
+void CTorusBoss::__EnableWaver(const coreUintW iIndex, const coreVector2 vPosition)
 {
     ASSERT(iIndex < TORUS_WAVERS)
-    cCustomEnemy* pWaver = &m_aWaver       [iIndex];
+    CCustomEnemy* pWaver = &m_aWaver       [iIndex];
     coreObject3D* pHull  = &m_aWaverHullRaw[iIndex];
 
     // 
@@ -2280,10 +2280,10 @@ void cTorusBoss::__EnableWaver(const coreUintW iIndex, const coreVector2 vPositi
 
 // ****************************************************************
 // 
-void cTorusBoss::__DisableWaver(const coreUintW iIndex, const coreBool bAnimated)
+void CTorusBoss::__DisableWaver(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < TORUS_WAVERS)
-    cCustomEnemy* pWaver = &m_aWaver       [iIndex];
+    CCustomEnemy* pWaver = &m_aWaver       [iIndex];
     coreObject3D* pHull  = &m_aWaverHullRaw[iIndex];
 
     // 
@@ -2308,7 +2308,7 @@ void cTorusBoss::__DisableWaver(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cTorusBoss::__CreateOverdrive(const coreVector3 vIntersect)
+void CTorusBoss::__CreateOverdrive(const coreVector3 vIntersect)
 {
     // 
     constexpr coreFloat fMin = 2.5f;
@@ -2385,7 +2385,7 @@ void cTorusBoss::__CreateOverdrive(const coreVector3 vIntersect)
 
 // ****************************************************************
 // 
-void cTorusBoss::__ChangeColor(const coreUint8 iType)
+void CTorusBoss::__ChangeColor(const coreUint8 iType)
 {
     m_avVector[COLOR_CHANGE].x = m_avVector[COLOR_CHANGE].y;
     m_avVector[COLOR_CHANGE].y = I_TO_F(iType);
@@ -2395,7 +2395,7 @@ void cTorusBoss::__ChangeColor(const coreUint8 iType)
 
 // ****************************************************************
 // 
-coreFloat cTorusBoss::__PositionToGrind(const coreVector2 vPosition)
+coreFloat CTorusBoss::__PositionToGrind(const coreVector2 vPosition)
 {
     if(vPosition.IsNull()) return 0.5f;
 
@@ -2406,7 +2406,7 @@ coreFloat cTorusBoss::__PositionToGrind(const coreVector2 vPosition)
 
 // ****************************************************************
 // 
-coreVector2 cTorusBoss::__GrindToPosition(const coreFloat fGrind)
+coreVector2 CTorusBoss::__GrindToPosition(const coreFloat fGrind)
 {
     ASSERT(fGrind >= 0.0f)
 
@@ -2421,7 +2421,7 @@ coreVector2 cTorusBoss::__GrindToPosition(const coreFloat fGrind)
 
 // ****************************************************************
 // 
-coreVector2 cTorusBoss::__GrindToPosition2(const coreFloat fGrind)
+coreVector2 CTorusBoss::__GrindToPosition2(const coreFloat fGrind)
 {
     ASSERT(fGrind >= 0.0f)
 
@@ -2443,7 +2443,7 @@ coreVector2 cTorusBoss::__GrindToPosition2(const coreFloat fGrind)
 
 // ****************************************************************
 // 
-coreVector2 cTorusBoss::__GrindToPosition3(const coreFloat fGrind)
+coreVector2 CTorusBoss::__GrindToPosition3(const coreFloat fGrind)
 {
     ASSERT(fGrind >= 0.0f)
 

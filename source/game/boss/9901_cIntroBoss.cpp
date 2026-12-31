@@ -34,7 +34,7 @@
 
 // ****************************************************************
 // constructor
-cIntroBoss::cIntroBoss()noexcept
+CIntroBoss::CIntroBoss()noexcept
 {
     if(m_bSkipped) return;
 
@@ -88,7 +88,7 @@ cIntroBoss::cIntroBoss()noexcept
 
 // ****************************************************************
 // destructor
-cIntroBoss::~cIntroBoss()
+CIntroBoss::~CIntroBoss()
 {
     if(m_bSkipped) return;
 
@@ -99,7 +99,7 @@ cIntroBoss::~cIntroBoss()
 
 // ****************************************************************
 // 
-void cIntroBoss::ResurrectIntro()
+void CIntroBoss::ResurrectIntro()
 {
     // 
     m_Blade.AddStatus(ENEMY_STATUS_GHOST);
@@ -116,7 +116,7 @@ void cIntroBoss::ResurrectIntro()
 
 // ****************************************************************
 // 
-void cIntroBoss::__ResurrectOwn()
+void CIntroBoss::__ResurrectOwn()
 {
     if(m_iPhase < 200u)
     {
@@ -132,7 +132,7 @@ void cIntroBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cIntroBoss::__KillOwn(const coreBool bAnimated)
+void CIntroBoss::__KillOwn(const coreBool bAnimated)
 {
     // 
     m_Dummy.Kill(bAnimated);
@@ -144,13 +144,13 @@ void cIntroBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cIntroBoss::__MoveOwn()
+void CIntroBoss::__MoveOwn()
 {
     // 
     this->_UpdateBoss();
 
     // 
-    cEnemy* pSkewer = g_pGame->GetCurMission()->GetEnemySquad(0u)->GetEnemy(0u);
+    IEnemy* pSkewer = g_pGame->GetCurMission()->GetEnemySquad(0u)->GetEnemy(0u);
 
     // ################################################################
     // 
@@ -242,7 +242,7 @@ void cIntroBoss::__MoveOwn()
 
             const coreFloat fSpeed = 1.1f * (1.0f - 0.1f * I_TO_F(iTick % 3u));
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.9f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.9f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_BLUE);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -390,8 +390,8 @@ void cIntroBoss::__MoveOwn()
                     const coreVector2 vPos = (vDir * ((i % 2u) ? -1.1f : -1.12f)) * FOREGROUND_AREA;
                     const coreVector2 vTan = vDir.Rotated90() * (I_TO_F(i) * 0.06f + (g_pGame->IsEasy() ? 0.22f : 0.11f)) * FOREGROUND_AREA;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.1f, this, vPos + vTan, vDir)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.1f, this, vPos - vTan, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.1f, this, vPos + vTan, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.1f, this, vPos - vTan, vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos + vTan, 0.0f), 25.0f, 2u, COLOR_ENERGY_PURPLE);
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos - vTan, 0.0f), 25.0f, 2u, COLOR_ENERGY_PURPLE);
@@ -442,7 +442,7 @@ void cIntroBoss::__MoveOwn()
             const coreVector2 vPos = coreVector2(fSide, -1.1f) * FOREGROUND_AREA;
             const coreVector2 vDir = coreVector2((I_TO_F(iTick % 4u) - 1.5f) * 0.3f, 1.0f).Normalized();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.3f, this, vPos, vDir)->ChangeSize(1.7f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.3f, this, vPos, vDir)->ChangeSize(1.7f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_YELLOW);
             g_pSpecialEffects->ShakeScreen(SPECIAL_SHAKE_TINY * 0.5f);
@@ -508,7 +508,7 @@ void cIntroBoss::__MoveOwn()
             {
                 if((iTick < 16u) || (iTick % 8u < (g_pGame->IsEasy() ? 6u : 4u))) return;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.1f, this, vPos, vDir.InvertedY())->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.1f, this, vPos, vDir.InvertedY())->ChangeSize(1.7f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 1u, COLOR_ENERGY_ORANGE);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -575,7 +575,7 @@ void cIntroBoss::__MoveOwn()
             const coreVector2 vPos = this->GetPosition ().xy();
             const coreVector2 vDir = this->GetDirection().xy();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.7f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, this, vPos, vDir)->ChangeSize(1.7f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_GREEN);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -677,8 +677,8 @@ void cIntroBoss::__MoveOwn()
             const coreVector2 vPos = this->GetPosition ().xy();
             const coreVector2 vDir = this->GetDirection().xy();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.1f, this, vPos,  vDir.Rotated90())->ChangeSize(1.8f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 1.1f, this, vPos, -vDir.Rotated90())->ChangeSize(1.8f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.1f, this, vPos,  vDir.Rotated90())->ChangeSize(1.8f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 1.1f, this, vPos, -vDir.Rotated90())->ChangeSize(1.8f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 3u, COLOR_ENERGY_MAGENTA);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -715,8 +715,8 @@ void cIntroBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition ().xy() + this->GetDirection().xy() * (I_TO_F(i) * 2.0f);
                 const coreVector2 vDir = this->GetDirection().xy().Rotated90();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos,  vDir)->ChangeSize(1.6f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, this, vPos, -vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos,  vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, this, vPos, -vDir)->ChangeSize(1.6f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 5.0f, 1u, COLOR_ENERGY_RED);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -793,9 +793,9 @@ void cIntroBoss::__MoveOwn()
             const coreVector2 vPos = this->GetPosition ().xy();
             const coreVector2 vDir = this->GetDirection().xy();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f,  this, vPos, vDir)->ChangeSize(1.5f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.05f, this, vPos, vDir)->ChangeSize(1.5f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.1f,  this, vPos, vDir)->ChangeSize(1.5f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f,  this, vPos, vDir)->ChangeSize(1.5f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.05f, this, vPos, vDir)->ChangeSize(1.5f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.1f,  this, vPos, vDir)->ChangeSize(1.5f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 3u, COLOR_ENERGY_CYAN);
             g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -808,7 +808,7 @@ void cIntroBoss::__MoveOwn()
         // 
         if(!pSkewer->HasStatus(ENEMY_STATUS_DEAD))
         {
-            cEnemy* pTarget = m_Dummy.HasStatus(ENEMY_STATUS_DEAD) ? pSkewer : &m_Dummy;
+            IEnemy* pTarget = m_Dummy.HasStatus(ENEMY_STATUS_DEAD) ? pSkewer : &m_Dummy;
 
             const coreMatrix3 mRota = coreMatrix4::RotationAxis(this->GetOrientation().xz().InvertedX().Angle(), this->GetDirection()).m123();
 
@@ -854,7 +854,7 @@ void cIntroBoss::__MoveOwn()
     
 
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pYellowHelper->GetLifeTime() * 0.5f;
@@ -865,7 +865,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat   fTime = pOrangeHelper->GetLifeTime() * 0.3f;
@@ -880,7 +880,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pRedHelper->GetLifeTime() * 0.4f;
@@ -891,7 +891,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if(pMagentaHelper->GetLifeTime() >= 3.0f)
@@ -901,7 +901,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pPurpleHelper->GetPosition().xy() + coreVector2(0.0f, 1.1f * BULLET_SPEED_FACTOR * TIME);
@@ -915,7 +915,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pBlueHelper->GetLifeTime() * 0.5f;
@@ -926,7 +926,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pCyanHelper->GetLifeTime() * 0.7f;
@@ -937,7 +937,7 @@ void cIntroBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pGreenHelper->GetLifeTime() * 0.4f;
@@ -951,9 +951,9 @@ void cIntroBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-coreBool cIntroBoss::__ResurrectHelperIntro(const coreUint8 iElement, const coreBool bSmooth)
+coreBool CIntroBoss::__ResurrectHelperIntro(const coreUint8 iElement, const coreBool bSmooth)
 {
-    if(d_cast<cIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay()) return false;
+    if(d_cast<CIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay()) return false;
 
     return this->_ResurrectHelper(iElement, bSmooth);
 }

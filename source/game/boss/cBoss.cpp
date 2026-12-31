@@ -8,12 +8,12 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreVector2 cBoss::s_vPositionPoint = coreVector2(0.0f,0.0f);
+coreVector2 IBoss::s_vPositionPoint = coreVector2(0.0f,0.0f);
 
 
 // ****************************************************************
 // constructor
-cBoss::cBoss()noexcept
+IBoss::IBoss()noexcept
 : m_aiTimerLine      {}
 , m_aiCounter        {}
 , m_avVector         {}
@@ -52,7 +52,7 @@ cBoss::cBoss()noexcept
 
 // ****************************************************************
 // destructor
-cBoss::~cBoss()
+IBoss::~IBoss()
 {
     // 
     g_pGame->GetEnemyManager()->UnbindEnemy(this);
@@ -61,7 +61,7 @@ cBoss::~cBoss()
 
 // ****************************************************************
 // 
-void cBoss::ChangePhase(const coreUint8 iPhase)
+void IBoss::ChangePhase(const coreUint8 iPhase)
 {
     // 
     this->StorePosition();
@@ -77,12 +77,12 @@ void cBoss::ChangePhase(const coreUint8 iPhase)
 
 // ****************************************************************
 // 
-void cBoss::StorePosition(const coreVector2 vPos)
+void IBoss::StorePosition(const coreVector2 vPos)
 {
     m_vLastPosition = vPos / FOREGROUND_AREA;
 }
 
-void cBoss::StorePosition()
+void IBoss::StorePosition()
 {
     this->StorePosition(this->GetPosition().xy());
 }
@@ -90,7 +90,7 @@ void cBoss::StorePosition()
 
 // ****************************************************************
 // 
-void cBoss::StoreRotation(const coreVector3 vDir, const coreVector3 vOri)
+void IBoss::StoreRotation(const coreVector3 vDir, const coreVector3 vOri)
 {
     ASSERT(vDir.IsNormalized() && vOri.IsNormalized())
 
@@ -98,7 +98,7 @@ void cBoss::StoreRotation(const coreVector3 vDir, const coreVector3 vOri)
     m_vLastOrientation = vOri;
 }
 
-void cBoss::StoreRotation()
+void IBoss::StoreRotation()
 {
     this->StoreRotation(this->GetDirection(), this->GetOrientation());
 }
@@ -106,7 +106,7 @@ void cBoss::StoreRotation()
 
 // ****************************************************************
 // 
-coreFloat cBoss::CalcHealthGoal()const
+coreFloat IBoss::CalcHealthGoal()const
 {
     const coreInt32* piGoal = m_piHealthGoal;
     if(piGoal && (*piGoal))
@@ -131,7 +131,7 @@ coreFloat cBoss::CalcHealthGoal()const
 
 // ****************************************************************
 // 
-void cBoss::_StartBoss()
+void IBoss::_StartBoss()
 {
     // 
     g_pGame->GetTimeTable()->StartBoss();
@@ -146,7 +146,7 @@ void cBoss::_StartBoss()
 
 // ****************************************************************
 // 
-void cBoss::_EndBoss()
+void IBoss::_EndBoss()
 {
     ASSERT(!HAS_FLAG(g_pGame->GetStatus(), GAME_STATUS_DEFEATED))
 
@@ -154,7 +154,7 @@ void cBoss::_EndBoss()
     m_bActive = false;
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)   // # before DeactivateBoss and __CloseSegment
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)   // # before DeactivateBoss and __CloseSegment
     {
         pPlayer->GetScoreTable()->CancelCooldown();
         pPlayer->GetScoreTable()->ResetOverride();
@@ -171,7 +171,7 @@ void cBoss::_EndBoss()
 
 // ****************************************************************
 // 
-void cBoss::_UpdateBoss()
+void IBoss::_UpdateBoss()
 {
     ASSERT(!m_bSkipped)
 
@@ -185,7 +185,7 @@ void cBoss::_UpdateBoss()
     if(m_bActive && !m_bForeshadow)
     {
         // 
-        g_pGame->ForEachPlayerAll([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->GetScoreTable()->SetOverride(1.0f - this->GetCurHealthPct());
         });
@@ -205,7 +205,7 @@ void cBoss::_UpdateBoss()
 
         for(coreUintW i = 0u; i < BOSS_HELPERS; ++i)
         {
-            cHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
+            CHelper*      pHelper = g_pGame->GetHelper(ELEMENT_YELLOW + i);
             coreObject3D* pShield = pHelper->GetShield();
             if(pHelper->HasStatus(HELPER_STATUS_DEAD)) continue;
 
@@ -214,7 +214,7 @@ void cBoss::_UpdateBoss()
                 coreBool bHit = false;
 
                 // # delay by one frame
-                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, pShield, [&](cBullet* OUTPUT pBullet, const coreObject3D* pShield, const coreVector3 vIntersection, const coreBool bFirstHit)
+                Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, pShield, [&](IBullet* OUTPUT pBullet, const coreObject3D* pShield, const coreVector3 vIntersection, const coreBool bFirstHit)
                 {
                     if(!g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
 
@@ -224,8 +224,8 @@ void cBoss::_UpdateBoss()
 
                         pBullet->Deactivate(true, vIntersection.xy());
 
-                        d_cast<cPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
-                        d_cast<cPlayer*>(pBullet->GetOwner())->GetScoreTable()->AddChain(100);
+                        d_cast<CPlayer*>(pBullet->GetOwner())->GetScoreTable()->RefreshCooldown();
+                        d_cast<CPlayer*>(pBullet->GetOwner())->GetScoreTable()->AddChain(100);
                     }
                 });
 
@@ -240,14 +240,14 @@ void cBoss::_UpdateBoss()
                     g_pSpecialEffects->PlaySound(pHelper->GetPosition(), 1.0f, 1.0f, SOUND_HELPER);
                     g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
 
-                    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW j)
+                    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW j)
                     {
                         pPlayer->GetDataTable()->GiveHelper(i);
                     });
 
                     if(this->HasAllHelpers())
                     {
-                        g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW j)
+                        g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW j)
                         {
                             pPlayer->ActivateDarkShading();
                             g_pSpecialEffects->CreateSplashDark(pPlayer->GetPosition(), SPECIAL_SPLASH_SMALL);
@@ -267,7 +267,7 @@ void cBoss::_UpdateBoss()
 
 // ****************************************************************
 // 
-void cBoss::_ResurrectBoss()
+void IBoss::_ResurrectBoss()
 {
     // 
     m_bActive = true;
@@ -282,7 +282,7 @@ void cBoss::_ResurrectBoss()
 
 // ****************************************************************
 // 
-coreBool cBoss::_ResurrectHelper(const coreUint8 iElement, const coreBool bSmooth)
+coreBool IBoss::_ResurrectHelper(const coreUint8 iElement, const coreBool bSmooth)
 {
     const coreUintW iIndex = iElement - ELEMENT_YELLOW;
 
@@ -294,7 +294,7 @@ coreBool cBoss::_ResurrectHelper(const coreUint8 iElement, const coreBool bSmoot
     if(!g_pGame->IsFragment()) return false;
 
     // 
-    cHelper* pHelper = g_pGame->GetHelper(iElement);
+    CHelper* pHelper = g_pGame->GetHelper(iElement);
 
     // 
     pHelper->Resurrect(bSmooth);
@@ -311,10 +311,10 @@ coreBool cBoss::_ResurrectHelper(const coreUint8 iElement, const coreBool bSmoot
 
 // ****************************************************************
 // 
-void cBoss::_KillHelper(const coreUint8 iElement, const coreBool bAnimated)
+void IBoss::_KillHelper(const coreUint8 iElement, const coreBool bAnimated)
 {
     // 
-    cHelper* pHelper = g_pGame->GetHelper(iElement);
+    CHelper* pHelper = g_pGame->GetHelper(iElement);
 
     // 
     pHelper->Kill(false);
@@ -330,18 +330,18 @@ void cBoss::_KillHelper(const coreUint8 iElement, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cBoss::_CreateFragment(const coreUint8 iType, const coreVector2 vPosition)
+void IBoss::_CreateFragment(const coreUint8 iType, const coreVector2 vPosition)
 {
     const coreUintW iMissionIndex = g_pGame->GetCurMissionIndex();
     const coreUintW iBossIndex    = 0u;
 
     if(!HAS_BIT(REPLAY_WRAP_PROGRESS_FRAGMENT[iMissionIndex], iBossIndex) || (iType == 8u) || ((iType == 0u) && REPLAY_WRAP_PROGRESS_FIRSTPLAY))
     {
-        g_pGame->GetItemManager()->AddItem<cFragmentItem>(vPosition, iType, iMissionIndex, iBossIndex);
+        g_pGame->GetItemManager()->AddItem<CFragmentItem>(vPosition, iType, iMissionIndex, iBossIndex);
     }
 }
 
-void cBoss::_CreateFragment(const coreUint8 iType)
+void IBoss::_CreateFragment(const coreUint8 iType)
 {
     // 
     this->_CreateFragment(iType, this->GetPosition().xy());
@@ -350,7 +350,7 @@ void cBoss::_CreateFragment(const coreUint8 iType)
 
 // ****************************************************************
 // 
-coreInt32 cBoss::_RoundHealth(const coreInt32 iHealth)const
+coreInt32 IBoss::_RoundHealth(const coreInt32 iHealth)const
 {
     const coreFloat fMaxHealth = I_TO_F(this->GetMaxHealth());
     const coreFloat fPercent   = I_TO_F(iHealth) / fMaxHealth;   // # normal division

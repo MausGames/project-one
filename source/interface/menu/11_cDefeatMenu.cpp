@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cDefeatMenu::cDefeatMenu()noexcept
+CDefeatMenu::CDefeatMenu()noexcept
 : coreMenu      (SURFACE_DEFEAT_MAX, SURFACE_DEFEAT_CONTINUE)
 , m_fCountdown  (0.0f)
 , m_fBurst      (0.0f)
@@ -62,10 +62,10 @@ cDefeatMenu::cDefeatMenu()noexcept
 
 // ****************************************************************
 // render the defeat menu
-void cDefeatMenu::Render()
+void CDefeatMenu::Render()
 {
     // 
-    cMenu::UpdateAnimateProgram(&m_Background);
+    CMenu::UpdateAnimateProgram(&m_Background);
 
     // 
     this->coreMenu::Render();
@@ -74,7 +74,7 @@ void cDefeatMenu::Render()
 
 // ****************************************************************
 // move the defeat menu
-void cDefeatMenu::Move()
+void CDefeatMenu::Move()
 {
     // move the menu
     this->coreMenu::Move();
@@ -156,8 +156,8 @@ void cDefeatMenu::Move()
                     }();
 
                     // 
-                    cGuiObject&       oTarget = m_aContinueImage[iContinues - 1u];
-                    const cGuiObject& oSource = m_aContinueImage[iContinues % MENU_DEFEAT_CONTINUES];
+                    UGuiObject&       oTarget = m_aContinueImage[iContinues - 1u];
+                    const UGuiObject& oSource = m_aContinueImage[iContinues % MENU_DEFEAT_CONTINUES];
                     oTarget.SetPosition(coreVector2(oTarget.GetPosition().x, oSource.GetPosition().y + s_Spline.CalcPositionLerp(BLENDBR(MIN1(m_fBurst))).y));
 
                     STATIC_ASSERT(MENU_DEFEAT_CONTINUES > 1u)
@@ -261,7 +261,7 @@ void cDefeatMenu::Move()
 
 // ****************************************************************
 // 
-void cDefeatMenu::ShowContinue()
+void CDefeatMenu::ShowContinue()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -290,7 +290,7 @@ void cDefeatMenu::ShowContinue()
 
 // ****************************************************************
 // 
-void cDefeatMenu::ShowGameOver()
+void CDefeatMenu::ShowGameOver()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -305,7 +305,7 @@ void cDefeatMenu::ShowGameOver()
 
 // ****************************************************************
 // 
-void cDefeatMenu::ShowReplay()
+void CDefeatMenu::ShowReplay()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -320,7 +320,7 @@ void cDefeatMenu::ShowReplay()
 
 // ****************************************************************
 // 
-void cDefeatMenu::__ResetState()
+void CDefeatMenu::__ResetState()
 {
     // 
     m_fCountdown  = 0.0f;

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cRutilusMission::cRutilusMission()noexcept
+CRutilusMission::CRutilusMission()noexcept
 : m_avTeleporterPrev  {}
 , m_avTeleporterRota  {}
 , m_iTeleporterActive (2u)
@@ -211,7 +211,7 @@ cRutilusMission::cRutilusMission()noexcept
 
 // ****************************************************************
 // destructor
-cRutilusMission::~cRutilusMission()
+CRutilusMission::~CRutilusMission()
 {
     // 
     g_pGlow->UnbindList(&m_Wave);
@@ -234,7 +234,7 @@ cRutilusMission::~cRutilusMission()
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableTeleporter(const coreUintW iIndex)
+void CRutilusMission::EnableTeleporter(const coreUintW iIndex)
 {
 #if defined(_P1_UNUSED_)
 
@@ -258,7 +258,7 @@ void cRutilusMission::EnableTeleporter(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableTeleporter(const coreUintW iIndex, const coreBool bAnimated)
+void CRutilusMission::DisableTeleporter(const coreUintW iIndex, const coreBool bAnimated)
 {
 #if defined(_P1_UNUSED_)
 
@@ -277,7 +277,7 @@ void cRutilusMission::DisableTeleporter(const coreUintW iIndex, const coreBool b
     g_pGlow->UnbindObject(&oTeleporter);
 
     // 
-    if(bAnimated) cRutilusMission::__TeleporterEffect(iIndex);
+    if(bAnimated) CRutilusMission::__TeleporterEffect(iIndex);
 
 #endif
 }
@@ -285,7 +285,7 @@ void cRutilusMission::DisableTeleporter(const coreUintW iIndex, const coreBool b
 
 // ****************************************************************
 // 
-void cRutilusMission::EnablePlate(const coreUintW iIndex, const coreFloat fOffsetFrom, const coreFloat fOffsetTo, const coreFloat fScaleFrom, const coreFloat fScaleTo)
+void CRutilusMission::EnablePlate(const coreUintW iIndex, const coreFloat fOffsetFrom, const coreFloat fOffsetTo, const coreFloat fScaleFrom, const coreFloat fScaleTo)
 {
     ASSERT(iIndex < RUTILUS_PLATES)
     coreObject3D& oPlate = m_aPlateRaw[iIndex];
@@ -311,7 +311,7 @@ void cRutilusMission::EnablePlate(const coreUintW iIndex, const coreFloat fOffse
 
 // ****************************************************************
 // 
-void cRutilusMission::DisablePlate(const coreUintW iIndex, const coreBool bAnimated)
+void CRutilusMission::DisablePlate(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < RUTILUS_PLATES)
     coreObject3D& oPlate = m_aPlateRaw[iIndex];
@@ -326,7 +326,7 @@ void cRutilusMission::DisablePlate(const coreUintW iIndex, const coreBool bAnima
     REMOVE_BIT(m_iPlateActive, iIndex)
     if(!m_iPlateActive)
     {
-        g_pGame->ForEachPlayer([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->RemoveStatus(PLAYER_STATUS_WEAK_BACK | PLAYER_STATUS_NO_INPUT_TURN);
         });
@@ -339,7 +339,7 @@ void cRutilusMission::DisablePlate(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableArea()
+void CRutilusMission::EnableArea()
 {
     coreObject3D& oArea = m_aArea[0];
 
@@ -366,7 +366,7 @@ void cRutilusMission::EnableArea()
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableArea(const coreBool bAnimated)
+void CRutilusMission::DisableArea(const coreBool bAnimated)
 {
     coreObject3D& oArea = m_aArea[0];
 
@@ -396,7 +396,7 @@ void cRutilusMission::DisableArea(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableSafe()
+void CRutilusMission::EnableSafe()
 {
     // 
     WARN_IF(m_Safe.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableSafe(false);
@@ -412,7 +412,7 @@ void cRutilusMission::EnableSafe()
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableSafe(const coreBool bAnimated)
+void CRutilusMission::DisableSafe(const coreBool bAnimated)
 {
     // 
     if(!m_Safe.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -434,7 +434,7 @@ void cRutilusMission::DisableSafe(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableWave(const coreUint8 iType)
+void CRutilusMission::EnableWave(const coreUint8 iType)
 {
     coreObject3D& oWave = m_aWaveRaw[0];
 
@@ -467,7 +467,7 @@ void cRutilusMission::EnableWave(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableWave(const coreBool bAnimated)
+void CRutilusMission::DisableWave(const coreBool bAnimated)
 {
     coreObject3D& oWave = m_aWaveRaw[0];
 
@@ -491,7 +491,7 @@ void cRutilusMission::DisableWave(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableTock(const coreUintW iIndex)
+void CRutilusMission::EnableTock(const coreUintW iIndex)
 {
     ASSERT(iIndex < RUTILUS_TOCKS)
     coreObject3D* pTock = (*m_Tock    .List())[iIndex];
@@ -508,7 +508,7 @@ void cRutilusMission::EnableTock(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableTock(const coreUintW iIndex, const coreBool bAnimated)
+void CRutilusMission::DisableTock(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < RUTILUS_TOCKS)
     coreObject3D* pTock = (*m_Tock    .List())[iIndex];
@@ -528,7 +528,7 @@ void cRutilusMission::DisableTock(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableSlap(const coreUintW iIndex)
+void CRutilusMission::EnableSlap(const coreUintW iIndex)
 {
     ASSERT(iIndex < RUTILUS_SLAPS)
     coreObject3D* pSlap = (*m_Slap    .List())[iIndex];
@@ -549,7 +549,7 @@ void cRutilusMission::EnableSlap(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableSlap(const coreUintW iIndex, const coreBool bAnimated)
+void CRutilusMission::DisableSlap(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < RUTILUS_SLAPS)
     coreObject3D* pSlap = (*m_Slap    .List())[iIndex];
@@ -569,7 +569,7 @@ void cRutilusMission::DisableSlap(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cRutilusMission::EnableCapsule()
+void CRutilusMission::EnableCapsule()
 {
     // 
     WARN_IF(m_Capsule.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableCapsule(false);
@@ -590,7 +590,7 @@ void cRutilusMission::EnableCapsule()
 
 // ****************************************************************
 // 
-void cRutilusMission::DisableCapsule(const coreBool bAnimated)
+void CRutilusMission::DisableCapsule(const coreBool bAnimated)
 {
     // 
     if(!m_Capsule.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -611,7 +611,7 @@ void cRutilusMission::DisableCapsule(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-coreFloat cRutilusMission::CalcAreaSpeed(const coreVector2 vPosition, const coreFloat fFactorSlow, const coreFloat fFactorFast)const
+coreFloat CRutilusMission::CalcAreaSpeed(const coreVector2 vPosition, const coreFloat fFactorSlow, const coreFloat fFactorFast)const
 {
     // 
     const coreVector2 vTestPos1    = m_aArea[0].GetPosition().xy();
@@ -638,7 +638,7 @@ coreFloat cRutilusMission::CalcAreaSpeed(const coreVector2 vPosition, const core
 
 // ****************************************************************
 // 
-void cRutilusMission::__RenderOwnBottom()
+void CRutilusMission::__RenderOwnBottom()
 {
     DEPTH_PUSH
 
@@ -671,7 +671,7 @@ void cRutilusMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cRutilusMission::__RenderOwnUnder()
+void CRutilusMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -697,7 +697,7 @@ void cRutilusMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cRutilusMission::__RenderOwnOver()
+void CRutilusMission::__RenderOwnOver()
 {
 #if defined(_P1_UNUSED_)
 
@@ -713,7 +713,7 @@ void cRutilusMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cRutilusMission::__MoveOwnBefore()
+void CRutilusMission::__MoveOwnBefore()
 {
 #if defined(_P1_UNUSED_)
 
@@ -729,9 +729,9 @@ void cRutilusMission::__MoveOwnBefore()
     }
 
     // 
-    g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
     {
-        sGameInput* pInput = c_cast<sGameInput*>(pPlayer->GetInput());   // TODO 1: get rid of const cast
+        SGameInput* pInput = c_cast<SGameInput*>(pPlayer->GetInput());   // TODO 1: get rid of const cast
 
         // 
         if(pInput->vMove.IsNull()) m_aiMoveFlip[i] = 0u;
@@ -746,7 +746,7 @@ void cRutilusMission::__MoveOwnBefore()
 
 // ****************************************************************
 // 
-void cRutilusMission::__MoveOwnAfter()
+void CRutilusMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -806,7 +806,7 @@ void cRutilusMission::__MoveOwnAfter()
     if(m_iPlateActive)
     {
         // 
-        g_pGame->ForEachPlayer([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->RemoveStatus(PLAYER_STATUS_WEAK_BACK | PLAYER_STATUS_NO_INPUT_TURN);
 
@@ -998,7 +998,7 @@ void cRutilusMission::__MoveOwnAfter()
 
         coreFloat fPower = 0.0f;
         coreFloat fLimit = 0.0f;
-        const auto nGravityFunc = [&](cBullet* OUTPUT pBullet)
+        const auto nGravityFunc = [&](IBullet* OUTPUT pBullet)
         {
             const coreVector2 vDiff = m_vWavePos - pBullet->GetPosition().xy();
             const coreVector2 vPush = m_iWaveType ? (vDir * SIGN(coreVector2::Dot(vDiff, vDir)) * fSign) : (vDiff.Normalized() * fSign);
@@ -1013,15 +1013,15 @@ void cRutilusMission::__MoveOwnAfter()
 
         fPower = m_fWavePower * 12.0f;
         fLimit = 1.0f;
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cRayBullet>(nGravityFunc);
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CRayBullet>(nGravityFunc);
 
         fPower = m_fWavePower * 7.2f;
         fLimit = 1.3f;
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cPulseBullet>(nGravityFunc);
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CPulseBullet>(nGravityFunc);
 
         fPower = m_fWavePower * 7.2f;
         fLimit = 1.3f;
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cSurgeBullet>(nGravityFunc);
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CSurgeBullet>(nGravityFunc);
 
         // TODO 1: [TESLA]
 
@@ -1064,7 +1064,7 @@ void cRutilusMission::__MoveOwnAfter()
         if(!pSlap->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
         
         coreBool bActive = false;
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cRayBullet>([&](const cRayBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CRayBullet>([&](const CRayBullet* pBullet)
         {
             const coreVector2 vDiff = pBullet->GetRotation().QuatInvert().QuatApply(pSlap->GetPosition() - pBullet->GetPosition()).xy();
 
@@ -1074,7 +1074,7 @@ void cRutilusMission::__MoveOwnAfter()
                 bActive = true;
             }
         });
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cPulseBullet>([&](const cPulseBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CPulseBullet>([&](const CPulseBullet* pBullet)
         {
             const coreVector2 vDiff = pSlap->GetPosition().xy() - pBullet->GetPosition().xy();
 
@@ -1083,7 +1083,7 @@ void cRutilusMission::__MoveOwnAfter()
                 bActive = true;
             }
         });
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cSurgeBullet>([&](const cSurgeBullet* pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CSurgeBullet>([&](const CSurgeBullet* pBullet)
         {
             const coreVector2 vDiff = pSlap->GetPosition().xy() - pBullet->GetPosition().xy();
 
@@ -1231,9 +1231,9 @@ void cRutilusMission::__MoveOwnAfter()
         };
 
         // 
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
-            sGameInput* pInput = c_cast<sGameInput*>(pPlayer->GetInput());   // TODO 1: get rid of const cast
+            SGameInput* pInput = c_cast<SGameInput*>(pPlayer->GetInput());   // TODO 1: get rid of const cast
 
             // 
             if(pPlayer->IsRolling()) return;
@@ -1256,7 +1256,7 @@ void cRutilusMission::__MoveOwnAfter()
         });
 
         // 
-        g_pGame->GetEnemyManager()->ForEachEnemy([&](cEnemy* OUTPUT pEnemy)
+        g_pGame->GetEnemyManager()->ForEachEnemy([&](IEnemy* OUTPUT pEnemy)
         {
             if(pEnemy->WasTeleporting()) return;
             
@@ -1272,7 +1272,7 @@ void cRutilusMission::__MoveOwnAfter()
         });
 
         // 
-        const auto nTeleportBulletFunc = [&](cBullet* OUTPUT pBullet)
+        const auto nTeleportBulletFunc = [&](IBullet* OUTPUT pBullet)
         {
             // 
             coreVector2 vNewPos, vNewDir, vNewMoveDir;
@@ -1304,11 +1304,11 @@ void cRutilusMission::__MoveOwnAfter()
 
 // ****************************************************************
 // 
-void cRutilusMission::__UpdateAreaSpeed()
+void CRutilusMission::__UpdateAreaSpeed()
 {
     // 
     coreFloat fEnvSpeed = 0.0f;
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         const coreFloat fSpeed = pPlayer->HasStatus(PLAYER_STATUS_DEAD) ? 1.0f : this->CalcAreaSpeed(pPlayer->GetPosition().xy(), 1.0f, 1.0f);
 
@@ -1327,9 +1327,9 @@ void cRutilusMission::__UpdateAreaSpeed()
     {
         g_MusicPlayer.SetPitch(m_fAreaSpeed);
 
-        if(g_pEnvironment->GetBackground()->GetID() == cSpaceBackground::ID)
+        if(g_pEnvironment->GetBackground()->GetID() == CSpaceBackground::ID)
         {
-            cSpaceBackground* pBackground = d_cast<cSpaceBackground*>(g_pEnvironment->GetBackground());
+            CSpaceBackground* pBackground = d_cast<CSpaceBackground*>(g_pEnvironment->GetBackground());
             pBackground->SetMeteorSpeed(m_fAreaSpeed);
 
             g_pEnvironment->SetTargetSpeedNow(4.0f * m_fAreaSpeed);
@@ -1338,7 +1338,7 @@ void cRutilusMission::__UpdateAreaSpeed()
 
     // 
     coreFloat fFactorFast = 0.0f;
-    const auto nBulletSpeedFunc = [&](cBullet* OUTPUT pBullet)
+    const auto nBulletSpeedFunc = [&](IBullet* OUTPUT pBullet)
     {
         // 
         coreFloat fBase = 0.0f;
@@ -1378,7 +1378,7 @@ void cRutilusMission::__UpdateAreaSpeed()
 
 // ****************************************************************
 // 
-void cRutilusMission::__TeleporterEffect(const coreUintW iIndex)const
+void CRutilusMission::__TeleporterEffect(const coreUintW iIndex)const
 {
 #if defined(_P1_UNUSED_)
 

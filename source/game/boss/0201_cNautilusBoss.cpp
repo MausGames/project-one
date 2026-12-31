@@ -25,7 +25,7 @@
 
 // ****************************************************************
 // constructor
-cNautilusBoss::cNautilusBoss()noexcept
+CNautilusBoss::CNautilusBoss()noexcept
 : m_fClawAngle (0.0f)
 , m_vInkTarget (coreVector2(FLT_MAX,FLT_MAX))
 , m_afInkAlpha {}
@@ -70,7 +70,7 @@ cNautilusBoss::cNautilusBoss()noexcept
 
 // ****************************************************************
 // destructor
-cNautilusBoss::~cNautilusBoss()
+CNautilusBoss::~CNautilusBoss()
 {
     if(m_bSkipped) return;
 
@@ -84,9 +84,9 @@ cNautilusBoss::~cNautilusBoss()
 
 // ****************************************************************
 // 
-void cNautilusBoss::__ResurrectOwn()
+void CNautilusBoss::__ResurrectOwn()
 {
-    cNevoMission* pMission = d_cast<cNevoMission*>(g_pGame->GetCurMission());
+    CNevoMission* pMission = d_cast<CNevoMission*>(g_pGame->GetCurMission());
 
     // 
     pMission->EnableContainer     (HIDDEN_POS);
@@ -103,7 +103,7 @@ void cNautilusBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cNautilusBoss::__KillOwn(const coreBool bAnimated)
+void CNautilusBoss::__KillOwn(const coreBool bAnimated)
 {
     // 
     this->__DisableBullet(bAnimated);
@@ -115,7 +115,7 @@ void cNautilusBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cNautilusBoss::__RenderOwnOver()
+void CNautilusBoss::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -127,9 +127,9 @@ void cNautilusBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cNautilusBoss::__MoveOwn()
+void CNautilusBoss::__MoveOwn()
 {
-    cNevoMission* pMission   = d_cast<cNevoMission*>(g_pGame->GetCurMission());
+    CNevoMission* pMission   = d_cast<CNevoMission*>(g_pGame->GetCurMission());
     coreObject3D* pContainer = pMission->GetContainer();
 
     // 
@@ -172,14 +172,14 @@ void cNautilusBoss::__MoveOwn()
             const coreVector2 vPos  = this->GetPosition ().xy() - vDir * 5.0f;
             const coreVector2 vSide = vDir.Rotated90() * 5.0f;
 
-            //if((iTick / 5u) & 0x01u) g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos + vSide, -vDir)->ChangeSize(1.2f);
-            //                    else g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos - vSide, -vDir)->ChangeSize(1.2f);
+            //if((iTick / 5u) & 0x01u) g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos + vSide, -vDir)->ChangeSize(1.2f);
+            //                    else g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos - vSide, -vDir)->ChangeSize(1.2f);
 
             const coreVector2 vPlayerPos = this->NearestPlayerSide()->GetPosition().xy();
-            if((iTick / 5u) & 0x01u) g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos + vSide, (vPlayerPos - (vPos + vSide)).Normalized())->ChangeSize(1.2f);
-                                else g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos - vSide, (vPlayerPos - (vPos - vSide)).Normalized())->ChangeSize(1.2f);
+            if((iTick / 5u) & 0x01u) g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos + vSide, (vPlayerPos - (vPos + vSide)).Normalized())->ChangeSize(1.2f);
+                                else g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos - vSide, (vPlayerPos - (vPos - vSide)).Normalized())->ChangeSize(1.2f);
 
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos, (this->NearestPlayer()->GetPosition().xy() - this->GetPosition().xy()).Normalized())->ChangeSize(1.2f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos, (this->NearestPlayer()->GetPosition().xy() - this->GetPosition().xy()).Normalized())->ChangeSize(1.2f);
         });
 
         PHASE_CONTROL_TICKER(1u, 0u, 0.6f, LERP_LINEAR)
@@ -195,8 +195,8 @@ void cNautilusBoss::__MoveOwn()
 
                 const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(i) * 5.0f + 60.0f));
 
-               // g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.1f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.2f, this, vPos, vDir)->ChangeSize(1.15f);
+               // g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.4f, this, vPos, vDir)->ChangeSize(1.1f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.2f, this, vPos, vDir)->ChangeSize(1.15f);
             }
         });
 
@@ -234,8 +234,8 @@ void cNautilusBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition().xy();
                 const coreVector2 vDir = coreVector2::Direction(LERPS(0.0f*PI, fSpinSign * 15.0f*PI, fTime));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, this, vPos,  vDir)->ChangeSize(1.1f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, this, vPos, -vDir)->ChangeSize(1.1f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, this, vPos,  vDir)->ChangeSize(1.1f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, this, vPos, -vDir)->ChangeSize(1.1f);
             });
 
             if(PHASE_FINISHED)
@@ -252,7 +252,7 @@ void cNautilusBoss::__MoveOwn()
     {
         PHASE_CONTROL_TIMER(0u, 0.15f, LERP_LINEAR)
         {
-            const cPlayer*  pPlayer = this->NearestPlayerDual(m_aiCounter[DASH_SIDE]);
+            const CPlayer*  pPlayer = this->NearestPlayerDual(m_aiCounter[DASH_SIDE]);
             const coreFloat fAim    = (pPlayer->GetPosition().x - this->GetPosition().x) * TIME * fTime * 3.0f;
 
             this->SetPosition         (coreVector3(this->GetPosition().x + fAim, this->GetPosition().y, 0.0f));
@@ -263,9 +263,9 @@ void cNautilusBoss::__MoveOwn()
                 const coreVector2 vDir = this->GetDirection().xy();
                 const coreVector2 vPos = this->GetPosition ().xy() + vDir * 5.0f;
 
-                //g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.6f, this, vPos,                                         vDir)->ChangeSize(1.4f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.6f, this, vPos - vDir * 3.0f + coreVector2( 3.0f,0.0f), vDir)->ChangeSize(1.4f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.6f, this, vPos - vDir * 3.0f + coreVector2(-3.0f,0.0f), vDir)->ChangeSize(1.4f);
+                //g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.6f, this, vPos,                                         vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.6f, this, vPos - vDir * 3.0f + coreVector2( 3.0f,0.0f), vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.6f, this, vPos - vDir * 3.0f + coreVector2(-3.0f,0.0f), vDir)->ChangeSize(1.4f);
             });
 
             if(PHASE_FINISHED)
@@ -321,8 +321,8 @@ void cNautilusBoss::__MoveOwn()
             const coreVector2 vDir    = coreVector2(0.0f, NEG(m_aiCounter[DASH_SIDE]));
             const coreVector2 vOffset = coreVector2(I_TO_F(iTick + 3u) * 0.06f * FOREGROUND_AREA.x, 0.0f);
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f, this, vPos + vOffset, vDir)->ChangeSize(1.4f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f, this, vPos - vOffset, vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f, this, vPos + vOffset, vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f, this, vPos - vOffset, vDir)->ChangeSize(1.4f);
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos + vOffset, 0.0f), 25.0f, 5u, COLOR_ENERGY_GREEN);
             g_pSpecialEffects->CreateSplashColor(coreVector3(vPos - vOffset, 0.0f), 25.0f, 5u, COLOR_ENERGY_GREEN);
@@ -432,8 +432,8 @@ void cNautilusBoss::__MoveOwn()
             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(i) * 9.0f));
 
             // 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, this, vImpact,  vDir)->ChangeSize(1.3f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, this, vImpact, -vDir)->ChangeSize(1.3f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, this, vImpact,  vDir)->ChangeSize(1.3f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, this, vImpact, -vDir)->ChangeSize(1.3f);
             // TODO 1: lower blue balls get overlapped   
         }
 
@@ -509,7 +509,7 @@ void cNautilusBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cNautilusBoss::__CreateInk(const coreUintW iIndex, const coreVector2 vPosition)
+void CNautilusBoss::__CreateInk(const coreUintW iIndex, const coreVector2 vPosition)
 {
     ASSERT(iIndex < ARRAY_SIZE(m_afInkAlpha))
 
@@ -524,7 +524,7 @@ void cNautilusBoss::__CreateInk(const coreUintW iIndex, const coreVector2 vPosit
 
 // ****************************************************************
 // 
-void cNautilusBoss::__EnableBullet(const coreVector2 vStart, const coreVector2 vEnd)
+void CNautilusBoss::__EnableBullet(const coreVector2 vStart, const coreVector2 vEnd)
 {
     WARN_IF(m_InkBullet.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableBullet(false);
 
@@ -545,7 +545,7 @@ void cNautilusBoss::__EnableBullet(const coreVector2 vStart, const coreVector2 v
 
 // ****************************************************************
 // 
-void cNautilusBoss::__DisableBullet(const coreBool bAnimated)
+void CNautilusBoss::__DisableBullet(const coreBool bAnimated)
 {
     if(!m_InkBullet.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 

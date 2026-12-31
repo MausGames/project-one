@@ -21,7 +21,7 @@
 #define MSGBOX_IGNORE_MOUSE (coreVector2(2.0f,2.0f))   // 
 #define MSGBOX_NO_CALLBACK  ([](){})                   // 
 
-enum eMsgType : coreUint8
+enum EMsgType : coreUint8
 {
     MSGBOX_TYPE_INFORMATION = 0u,   // 
     MSGBOX_TYPE_QUESTION    = 1u,   // 
@@ -29,7 +29,7 @@ enum eMsgType : coreUint8
     MSGBOX_TYPE_DOWNLOAD    = 3u    // 
 };
 
-enum eMsgAnswer : coreUint8
+enum EMsgAnswer : coreUint8
 {
     MSGBOX_ANSWER_YES = 0u,   // 
     MSGBOX_ANSWER_NO  = 1u,   // 
@@ -41,36 +41,36 @@ STATIC_ASSERT(MSGBOX_IGNORE_MOUSE != MENUNAVIGATOR_IGNORE_MOUSE)
 
 // ****************************************************************
 // message box class
-class cMsgBox final : public coreFullscreen
+class CMsgBox final : public coreFullscreen
 {
 private:
-    cGuiObject m_Box;                                         // 
-    cGuiLabel  m_Msg;                                         // 
-    cGuiButton m_Delete;                                      // 
-    cGuiButton m_Yes;                                         // 
-    cGuiButton m_No;                                          // 
+    UGuiObject m_Box;                                         // 
+    UGuiLabel  m_Msg;                                         // 
+    UGuiButton m_Delete;                                      // 
+    UGuiButton m_Yes;                                         // 
+    UGuiButton m_No;                                          // 
 
-    cGuiObject             m_aDownloadBar [3];                // (0 = background, 1 = foreground, 2 = empty) 
-    cGuiLabel              m_aDownloadText[2];                // (0 = status, 1 = percent)
+    UGuiObject             m_aDownloadBar [3];                // (0 = background, 1 = foreground, 2 = empty) 
+    UGuiLabel              m_aDownloadText[2];                // (0 = status, 1 = percent) 
     corePlatformFileHandle m_iDownloadHandle;                 // 
     coreFloat              m_fDownloadValue;                  // 
 
-    std::function<void(eMsgAnswer, coreInt16)> m_nCallback;   // 
+    std::function<void(EMsgAnswer, coreInt16)> m_nCallback;   // 
 
     coreVector2 m_vCurMouse;                                  // 
     coreVector2 m_vBoxSize;                                   // 
     coreFlow    m_fFade;                                      // 
 
-    eMsgType  m_eMsgType;                                     // 
+    EMsgType  m_eMsgType;                                     // 
     coreUint8 m_iInputType;                                   // 
 
-    cMenuNavigator m_Navigator;                               // 
+    CMenuNavigator m_Navigator;                               // 
 
 
 public:
-    cMsgBox()noexcept;
+    CMsgBox()noexcept;
 
-    DISABLE_COPY(cMsgBox)
+    DISABLE_COPY(CMsgBox)
 
     // render and move the message box
     void Render()final;
@@ -78,8 +78,8 @@ public:
 
     // 
     template <typename F> void ShowInformation(const coreChar* pcText,                             F&& nCallback);   // []() -> void
-    template <typename F> void ShowQuestion   (const coreChar* pcText,                             F&& nCallback);   // [](const eMsgAnswer eAnswer) -> void
-    template <typename F> void ShowMapping    (const coreChar* pcText, const coreUint8 iInputType, F&& nCallback);   // [](const eMsgAnswer eAnswer, const coreInt16 iKey) -> void
+    template <typename F> void ShowQuestion   (const coreChar* pcText,                             F&& nCallback);   // [](const EMsgAnswer eAnswer) -> void
+    template <typename F> void ShowMapping    (const coreChar* pcText, const coreUint8 iInputType, F&& nCallback);   // [](const EMsgAnswer eAnswer, const coreInt16 iKey) -> void
 
     // 
     void StartDownload(const corePlatformFileHandle iHandle);
@@ -89,15 +89,15 @@ public:
     inline coreBool IsVisible()const {return (m_nCallback != NULL);}
 
     // 
-    inline const eMsgType& GetMsgType()const {return m_eMsgType;}
+    inline const EMsgType& GetMsgType()const {return m_eMsgType;}
 
 
 private:
     // 
-    void __ExecuteCallback(const eMsgAnswer a, const coreInt16 b);
+    void __ExecuteCallback(const EMsgAnswer a, const coreInt16 b);
 
     // 
-    template <typename F> void __ShowMessage(const coreChar* pcText, F&& nCallback);   // [](const eMsgAnswer a, const coreInt16 b) -> void
+    template <typename F> void __ShowMessage(const coreChar* pcText, F&& nCallback);   // [](const EMsgAnswer a, const coreInt16 b) -> void
 
     // 
     static void __ClearInput();
@@ -106,7 +106,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename F> void cMsgBox::ShowInformation(const coreChar* pcText, F&& nCallback)
+template <typename F> void CMsgBox::ShowInformation(const coreChar* pcText, F&& nCallback)
 {
     // 
     m_Delete.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
@@ -115,13 +115,13 @@ template <typename F> void cMsgBox::ShowInformation(const coreChar* pcText, F&& 
 
     // 
     m_eMsgType = MSGBOX_TYPE_INFORMATION;
-    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const eMsgAnswer a, const coreInt16 b) {nCallback();});
+    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const EMsgAnswer a, const coreInt16 b) {nCallback();});
 }
 
 
 // ****************************************************************
 // 
-template <typename F> void cMsgBox::ShowQuestion(const coreChar* pcText, F&& nCallback)
+template <typename F> void CMsgBox::ShowQuestion(const coreChar* pcText, F&& nCallback)
 {
     // 
     m_Delete.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
@@ -130,13 +130,13 @@ template <typename F> void cMsgBox::ShowQuestion(const coreChar* pcText, F&& nCa
 
     // 
     m_eMsgType = MSGBOX_TYPE_QUESTION;
-    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const eMsgAnswer a, const coreInt16 b) {nCallback(a);});
+    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const EMsgAnswer a, const coreInt16 b) {nCallback(a);});
 }
 
 
 // ****************************************************************
 // 
-template <typename F> void cMsgBox::ShowMapping(const coreChar* pcText, const coreUint8 iInputType, F&& nCallback)
+template <typename F> void CMsgBox::ShowMapping(const coreChar* pcText, const coreUint8 iInputType, F&& nCallback)
 {
     // 
     m_iInputType = iInputType;
@@ -148,13 +148,13 @@ template <typename F> void cMsgBox::ShowMapping(const coreChar* pcText, const co
 
     // 
     m_eMsgType = MSGBOX_TYPE_MAPPING;
-    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const eMsgAnswer a, const coreInt16 b) {nCallback(a, b);});
+    this->__ShowMessage(pcText, [nCallback = std::forward<F>(nCallback)](const EMsgAnswer a, const coreInt16 b) {nCallback(a, b);});
 }
 
 
 // ****************************************************************
 // 
-template <typename F> void cMsgBox::__ShowMessage(const coreChar* pcText, F&& nCallback)
+template <typename F> void CMsgBox::__ShowMessage(const coreChar* pcText, F&& nCallback)
 {
     // 
     ASSERT(pcText)

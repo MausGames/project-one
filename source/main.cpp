@@ -22,19 +22,19 @@ coreBool        g_bHandheld       = false;
 coreBool        g_bDebugOutput    = false;
 coreMusicPlayer g_MusicPlayer     = {};
 
-STATIC_MEMORY(cReplay,         g_pReplay)
-STATIC_MEMORY(cSave,           g_pSave)
-STATIC_MEMORY(cOutline,        g_pOutline)
-STATIC_MEMORY(cGlow,           g_pGlow)
-STATIC_MEMORY(cDistortion,     g_pDistortion)
-STATIC_MEMORY(cWindscreen,     g_pWindscreen)
-STATIC_MEMORY(cSpecialEffects, g_pSpecialEffects)
-STATIC_MEMORY(cPostProcessing, g_pPostProcessing)
-STATIC_MEMORY(cForeground,     g_pForeground)
-STATIC_MEMORY(cEnvironment,    g_pEnvironment)
-STATIC_MEMORY(cLayer,          g_pLayer)
-STATIC_MEMORY(cMenu,           g_pMenu)
-STATIC_MEMORY(cGame,           g_pGame)
+STATIC_MEMORY(CReplay,         g_pReplay)
+STATIC_MEMORY(CSave,           g_pSave)
+STATIC_MEMORY(COutline,        g_pOutline)
+STATIC_MEMORY(CGlow,           g_pGlow)
+STATIC_MEMORY(CDistortion,     g_pDistortion)
+STATIC_MEMORY(CWindscreen,     g_pWindscreen)
+STATIC_MEMORY(CSpecialEffects, g_pSpecialEffects)
+STATIC_MEMORY(CPostProcessing, g_pPostProcessing)
+STATIC_MEMORY(CForeground,     g_pForeground)
+STATIC_MEMORY(CEnvironment,    g_pEnvironment)
+STATIC_MEMORY(CLayer,          g_pLayer)
+STATIC_MEMORY(CMenu,           g_pMenu)
+STATIC_MEMORY(CGame,           g_pGame)
 
 static coreProtect<coreUint64> s_iOldPerfTime  = 0u;      // last measured high-precision time value
 static coreProtect<coreFloat>  s_fLogicalRate  = 0.0f;    // logical frame rate
@@ -128,7 +128,7 @@ void CoreApp::Init()
     InitFramerate();
 
     // create and init main components
-    cShadow::GlobalInit();
+    CShadow::GlobalInit();
     STATIC_NEW(g_pReplay)
     STATIC_NEW(g_pSave)
     STATIC_NEW(g_pOutline)
@@ -163,7 +163,7 @@ void CoreApp::Exit()
     STATIC_DELETE(g_pOutline)
     STATIC_DELETE(g_pSave)
     STATIC_DELETE(g_pReplay)
-    cShadow::GlobalExit();
+    CShadow::GlobalExit();
 
     // unload music files
     g_MusicPlayer.KillThread();
@@ -226,7 +226,7 @@ void CoreApp::Render()
                 g_pDistortion->Update();
 
                 // update the shadow map class
-                cShadow::GlobalUpdate();
+                CShadow::GlobalUpdate();
             }
         }
         Core::Debug->MeasureEnd("Update");
@@ -442,7 +442,7 @@ void CoreApp::Move()
 
         if(iSegmentIndex != MISSION_NO_SEGMENT)
         {
-            Core::Platform->SetRichValue("SEGMENT", cMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex));
+            Core::Platform->SetRichValue("SEGMENT", CMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex));
             Core::Platform->SetRichText ("Having fun!", "#game");
         }
     }
@@ -472,27 +472,27 @@ void CoreApp::Move()
         Core::System->SetWindowProgress(0.0f);
     }
     
-    cBackground* pCurBackground = g_pEnvironment->GetBackground();
-    cBackground* pOldBackground = g_pEnvironment->GetOldBackground();
+    IBackground* pCurBackground = g_pEnvironment->GetBackground();
+    IBackground* pOldBackground = g_pEnvironment->GetOldBackground();
 
     const coreInt32 iCurID = pCurBackground->GetID();
-    const coreInt32 iOldID = pOldBackground ? pOldBackground->GetID() : cNoBackground::ID;
+    const coreInt32 iOldID = pOldBackground ? pOldBackground->GetID() : CNoBackground::ID;
 
     coreFloat fCurFactor = 0.0f;
     coreFloat fOldFactor = 0.0f;
 
-         if(iCurID == cMossBackground   ::ID) fCurFactor = d_cast<cMossBackground*>   (pCurBackground)->GetHeadlight()->GetAlpha();
-    else if(iCurID == cStomachBackground::ID) fCurFactor = d_cast<cStomachBackground*>(pCurBackground)->GetHeadlight()->GetAlpha();
-    else if(iCurID == cDarkBackground   ::ID) fCurFactor = d_cast<cDarkBackground*>   (pCurBackground)->GetHeadlight()->GetAlpha();
+         if(iCurID == CMossBackground   ::ID) fCurFactor = d_cast<CMossBackground*>   (pCurBackground)->GetHeadlight()->GetAlpha();
+    else if(iCurID == CStomachBackground::ID) fCurFactor = d_cast<CStomachBackground*>(pCurBackground)->GetHeadlight()->GetAlpha();
+    else if(iCurID == CDarkBackground   ::ID) fCurFactor = d_cast<CDarkBackground*>   (pCurBackground)->GetHeadlight()->GetAlpha();
 
-         if(iOldID == cMossBackground   ::ID) fOldFactor = d_cast<cMossBackground*>   (pOldBackground)->GetHeadlight()->GetAlpha();
-    else if(iOldID == cStomachBackground::ID) fOldFactor = d_cast<cStomachBackground*>(pOldBackground)->GetHeadlight()->GetAlpha();
-    else if(iOldID == cDarkBackground   ::ID) fOldFactor = d_cast<cDarkBackground*>   (pOldBackground)->GetHeadlight()->GetAlpha();
+         if(iOldID == CMossBackground   ::ID) fOldFactor = d_cast<CMossBackground*>   (pOldBackground)->GetHeadlight()->GetAlpha();
+    else if(iOldID == CStomachBackground::ID) fOldFactor = d_cast<CStomachBackground*>(pOldBackground)->GetHeadlight()->GetAlpha();
+    else if(iOldID == CDarkBackground   ::ID) fOldFactor = d_cast<CDarkBackground*>   (pOldBackground)->GetHeadlight()->GetAlpha();
 
     coreVector2 vTarget = coreVector2(0.0f,0.0f);
     if(STATIC_ISVALID(g_pGame))
     {
-        g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
         {
             vTarget += pPlayer->GetPosition().xy();
         });
@@ -785,7 +785,7 @@ static void ReshapeGame()
         g_pGame->GetInterface ()->MoveTimeless();
         g_pGame->GetCombatText()->UpdateLayout();
 
-        if(STATIC_ISVALID(g_pGame) && (g_pGame->GetCurMission()->GetID() == cIntroMission::ID))
+        if(STATIC_ISVALID(g_pGame) && (g_pGame->GetCurMission()->GetID() == CIntroMission::ID))
         {
             Timeless([]()
             {
@@ -823,7 +823,7 @@ static void DebugGame()
     {
         if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(LALT), CORE_INPUT_HOLD))
         {
-            sGameOptions oOptions = {};
+            SGameOptions oOptions = {};
             oOptions.iKind        = GAME_KIND_ALL;
             oOptions.iType        = Core::Input->GetKeyboardButton(CORE_INPUT_KEY(X), CORE_INPUT_HOLD) ? GAME_TYPE_COOP : GAME_TYPE_SOLO;
             oOptions.iMode        = GAME_MODE_STANDARD;
@@ -832,7 +832,7 @@ static void DebugGame()
             for(coreUintW i = 0u; i < MENU_GAME_PLAYERS; ++i)
             {
                 oOptions.aiShield  [i]    = Core::Input->GetKeyboardButton(CORE_INPUT_KEY(C), CORE_INPUT_HOLD) ? 20u : 0u;
-                oOptions.aaiWeapon [i][0] = cRayWeapon::ID;
+                oOptions.aaiWeapon [i][0] = CRayWeapon::ID;
                 oOptions.aaiSupport[i][0] = 0u;
             }
 
@@ -849,24 +849,24 @@ static void DebugGame()
                 g_pPostProcessing->SetWallOpacity(1.0f);
 
                 g_pEnvironment->Activate();
-                g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f); 
+                g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f); 
 
                 InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed(), true);
 
                 g_bOverdrawMode = REPLAY_WRAP_CHEAT_OVERDRAW;
             };
 
-                 if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1),     CORE_INPUT_PRESS)) nLoadGameFunc(cIntroMission  ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2),     CORE_INPUT_PRESS)) nLoadGameFunc(cViridoMission ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3),     CORE_INPUT_PRESS)) nLoadGameFunc(cNevoMission   ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4),     CORE_INPUT_PRESS)) nLoadGameFunc(cHarenaMission ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(5),     CORE_INPUT_PRESS)) nLoadGameFunc(cRutilusMission::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(6),     CORE_INPUT_PRESS)) nLoadGameFunc(cGeluMission   ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(7),     CORE_INPUT_PRESS)) nLoadGameFunc(cCalorMission  ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(8),     CORE_INPUT_PRESS)) nLoadGameFunc(cMuscusMission ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(9),     CORE_INPUT_PRESS)) nLoadGameFunc(cAterMission   ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(0),     CORE_INPUT_PRESS)) nLoadGameFunc(cErrorMission  ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(MINUS), CORE_INPUT_PRESS)) nLoadGameFunc(cBonus1Mission ::ID);
+                 if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1),     CORE_INPUT_PRESS)) nLoadGameFunc(CIntroMission  ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2),     CORE_INPUT_PRESS)) nLoadGameFunc(CViridoMission ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3),     CORE_INPUT_PRESS)) nLoadGameFunc(CNevoMission   ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4),     CORE_INPUT_PRESS)) nLoadGameFunc(CHarenaMission ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(5),     CORE_INPUT_PRESS)) nLoadGameFunc(CRutilusMission::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(6),     CORE_INPUT_PRESS)) nLoadGameFunc(CGeluMission   ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(7),     CORE_INPUT_PRESS)) nLoadGameFunc(CCalorMission  ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(8),     CORE_INPUT_PRESS)) nLoadGameFunc(CMuscusMission ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(9),     CORE_INPUT_PRESS)) nLoadGameFunc(CAterMission   ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(0),     CORE_INPUT_PRESS)) nLoadGameFunc(CErrorMission  ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(MINUS), CORE_INPUT_PRESS)) nLoadGameFunc(CBonus1Mission ::ID);
         }
     }
 
@@ -894,16 +894,16 @@ static void DebugGame()
     // load background
     if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(LSHIFT), CORE_INPUT_HOLD))
     {
-             if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cCloudBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cGrassBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cSeaBackground    ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cDesertBackground ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(5), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cSpaceBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(6), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cVolcanoBackground::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(7), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cSnowBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(8), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cMossBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(9), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cDarkBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
-        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(0), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(cNoBackground     ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+             if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CCloudBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CGrassBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CSeaBackground    ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CDesertBackground ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(5), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CSpaceBackground  ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(6), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CVolcanoBackground::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(7), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CSnowBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(8), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CMossBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(9), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CDarkBackground   ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
+        else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(0), CORE_INPUT_PRESS)) g_pEnvironment->ChangeBackground(CNoBackground     ::ID, ENVIRONMENT_MIX_WIPE, 1.0f, coreVector2(0.0f,-1.0f));
     }
 
     // set background movement
@@ -956,10 +956,10 @@ static void DebugGame()
     {
         if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(LCTRL), CORE_INPUT_HOLD))
         {
-                 if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, cRayWeapon  ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, cPulseWeapon::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, cWaveWeapon ::ID);
-            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, cTeslaWeapon::ID);
+                 if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(1), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, CRayWeapon  ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(2), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, CPulseWeapon::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(3), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, CWaveWeapon ::ID);
+            else if(Core::Input->GetKeyboardButton(CORE_INPUT_KEY(4), CORE_INPUT_PRESS)) g_pGame->GetPlayer(0u)->EquipWeapon(0u, CTeslaWeapon::ID);
         }
     }
 
@@ -970,7 +970,7 @@ static void DebugGame()
         {
             static coreBool s_bInvincible = false;
             s_bInvincible = !s_bInvincible;
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->SetMaxHealth(s_bInvincible ? 100 : PLAYER_LIVES);
                 pPlayer->SetCurHealth(s_bInvincible ? 100 : PLAYER_LIVES);
@@ -983,7 +983,7 @@ static void DebugGame()
     {
         if(STATIC_ISVALID(g_pGame))
         {
-            g_pGame->GetEnemyManager()->ForEachEnemy([](cEnemy* OUTPUT pEnemy)
+            g_pGame->GetEnemyManager()->ForEachEnemy([](IEnemy* OUTPUT pEnemy)
             {
                 const coreBool bInvincible = pEnemy->HasStatus(ENEMY_STATUS_INVINCIBLE);
                 pEnemy->RemoveStatus(ENEMY_STATUS_INVINCIBLE);
@@ -1068,15 +1068,15 @@ static void DebugGame()
             g_pGame->GetPlayer(0u)->TakeDamage(1, ELEMENT_NEUTRAL, coreVector2(0.0f,0.0f));
         }
         
-        //if(g_pEnvironment->GetBackground()->GetID() == cDarkBackground::ID)
+        //if(g_pEnvironment->GetBackground()->GetID() == CDarkBackground::ID)
         //{
-        //    d_cast<cDarkBackground*>(g_pEnvironment->GetBackground())->Dissolve();
+        //    d_cast<CDarkBackground*>(g_pEnvironment->GetBackground())->Dissolve();
         //}
         
         //if(STATIC_ISVALID(g_pGame)) g_pGame->GetBulletManagerEnemy()->ClearBullets(true);
         
         //static coreBool bDense = false;
-        //if(g_pEnvironment->GetBackground()->GetID() == cSpaceBackground::ID)
+        //if(g_pEnvironment->GetBackground()->GetID() == CSpaceBackground::ID)
         //{
         //    g_pEnvironment->GetBackground()->SetGroundDensity(0u, bDense ? 1.0f : 0.3f);
         //    bDense = !bDense;
@@ -1105,7 +1105,7 @@ static void DebugGame()
         //if(STATIC_ISVALID(g_pGame))
         //{
         //    for(coreUintW i = 0u; i < FRAGMENTS; ++i)
-        //        g_pGame->GetItemManager()->AddItem<cFragmentItem>(coreVector2((I_TO_F(i % 3u) - 1.0f) * 0.7f, (I_TO_F(i / 3u) - 1.0f) * 0.7f) * FOREGROUND_AREA     * 1.5f, i, 0u, 0u);
+        //        g_pGame->GetItemManager()->AddItem<CFragmentItem>(coreVector2((I_TO_F(i % 3u) - 1.0f) * 0.7f, (I_TO_F(i / 3u) - 1.0f) * 0.7f) * FOREGROUND_AREA     * 1.5f, i, 0u, 0u);
         //}
     }
 

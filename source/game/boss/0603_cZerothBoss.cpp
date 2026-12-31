@@ -62,7 +62,7 @@
 
 // ****************************************************************
 // constructor
-cZerothBoss::cZerothBoss()noexcept
+CZerothBoss::CZerothBoss()noexcept
 : m_afLimbValue  {}
 , m_vLaserDir    (coreVector2(0.0f,0.0f))
 , m_fLaserTime   (0.0f)
@@ -158,13 +158,13 @@ cZerothBoss::cZerothBoss()noexcept
     // 
     m_pLaserSound = Core::Manager::Resource->Get("effect_laser.wav");
 
-    STATIC_ASSERT(offsetof(cZerothBoss, m_aLimb) < offsetof(cZerothBoss, m_Body))   // initialization order for collision detection
+    STATIC_ASSERT(offsetof(CZerothBoss, m_aLimb) < offsetof(CZerothBoss, m_Body))   // initialization order for collision detection
 }
 
 
 // ****************************************************************
 // destructor
-cZerothBoss::~cZerothBoss()
+CZerothBoss::~CZerothBoss()
 {
     if(m_bSkipped) return;
 
@@ -178,9 +178,9 @@ cZerothBoss::~cZerothBoss()
 
 // ****************************************************************
 // 
-void cZerothBoss::ResurrectIntro()
+void CZerothBoss::ResurrectIntro()
 {
-    cCalorMission* pMission = d_cast<cCalorMission*>(g_pGame->GetCurMission());
+    CCalorMission* pMission = d_cast<CCalorMission*>(g_pGame->GetCurMission());
 
     // 
     for(coreUintW i = 0u, ie = g_pGame->IsMulti() ? CALOR_STARS : 1u; i < ie; ++i)
@@ -203,7 +203,7 @@ void cZerothBoss::ResurrectIntro()
     this->AddStatus(ENEMY_STATUS_WORTHLESS);
 
     // 
-    constexpr coreUint8 aiNewOrder[] = {cSpearBullet::ID};
+    constexpr coreUint8 aiNewOrder[] = {CSpearBullet::ID};
     g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
 
     // 
@@ -214,7 +214,7 @@ void cZerothBoss::ResurrectIntro()
 
 // ****************************************************************
 // 
-void cZerothBoss::__ResurrectOwn()
+void CZerothBoss::__ResurrectOwn()
 {
     if(m_iPhase < 200u)
     {
@@ -229,7 +229,7 @@ void cZerothBoss::__ResurrectOwn()
         m_Body.ChangeToNormal();
 
         // 
-        constexpr coreUint8 aiNewOrder[] = {cConeBullet::ID};
+        constexpr coreUint8 aiNewOrder[] = {CConeBullet::ID};
         g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
 
         // 
@@ -240,11 +240,11 @@ void cZerothBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cZerothBoss::__KillOwn(const coreBool bAnimated)
+void CZerothBoss::__KillOwn(const coreBool bAnimated)
 {
     if(m_iPhase < 200u)
     {
-        cCalorMission* pMission = d_cast<cCalorMission*>(g_pGame->GetCurMission());
+        CCalorMission* pMission = d_cast<CCalorMission*>(g_pGame->GetCurMission());
 
         // 
         for(coreUintW i = 0u; i < CALOR_STARS; ++i) pMission->DisableStar(i, bAnimated);
@@ -277,7 +277,7 @@ void cZerothBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cZerothBoss::__RenderOwnUnder()
+void CZerothBoss::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -298,7 +298,7 @@ void cZerothBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cZerothBoss::__RenderOwnOver()
+void CZerothBoss::__RenderOwnOver()
 {
     DEPTH_PUSH
 
@@ -315,10 +315,10 @@ void cZerothBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cZerothBoss::__MoveOwn()
+void CZerothBoss::__MoveOwn()
 {
-    cCalorMission* pMission = d_cast<cCalorMission*>(g_pGame->GetCurMission());
-    cSnow*         pSnow    = pMission->GetSnow();
+    CCalorMission* pMission = d_cast<CCalorMission*>(g_pGame->GetCurMission());
+    CSnow*         pSnow    = pMission->GetSnow();
 
     // 
     this->_UpdateBoss();
@@ -527,7 +527,7 @@ void cZerothBoss::__MoveOwn()
                 const coreVector2 vDir = MapToAxis(coreVector2::Direction(I_TO_F(j) * ((4.0f/6.0f)*PI)), vBaseDir);
                 const coreVector2 vPos = vBasePos + vDir * ZEROTH_RADIUS_BULLET;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(2.0f);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vBasePos, 0.0f), 25.0f, 5u, COLOR_ENERGY_GREEN);
@@ -639,7 +639,7 @@ void cZerothBoss::__MoveOwn()
                         const coreVector2 vDir = MapToAxis(coreVector2::Direction(I_TO_F(j) * ((1.0f/6.0f)*PI)), this->GetDirection().xy());
                         const coreVector2 vPos = vBase + vDir * ZEROTH_RADIUS_BULLET;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.7f);
                     }
 
                     if(m_avVector[LASER_MOVE].x >= 10.0f)
@@ -704,7 +704,7 @@ void cZerothBoss::__MoveOwn()
             const coreVector2 vBaseDir = g_pGame->FindPlayerDual(0u)->GetDirection().xy();
 
             coreBool bSameBase = true;
-            g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 if(!SameDirection(vBaseDir, pPlayer->GetDirection().xy()))
                     bSameBase = false;
@@ -772,7 +772,7 @@ void cZerothBoss::__MoveOwn()
                 const coreVector2 vDir = MapToAxis(StepRotated90(i), this->GetDirection().xy());
                 const coreVector2 vPos = vBase + vDir * ZEROTH_RADIUS_BULLET;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.6f, this, vPos, vDir)->ChangeSize(2.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.6f, this, vPos, vDir)->ChangeSize(2.1f)->AddStatus(BULLET_STATUS_IMMORTAL);
             }
 
             g_pSpecialEffects->CreateSplashColor(coreVector3(vBase, 0.0f), 25.0f, 5u, COLOR_ENERGY_BLUE);
@@ -800,7 +800,7 @@ void cZerothBoss::__MoveOwn()
             }
         };
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([&](cOrbBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([&](COrbBullet* OUTPUT pBullet)
         {
             if(pBullet->GetFlyTime() >= 4.0f)
             {
@@ -955,7 +955,7 @@ void cZerothBoss::__MoveOwn()
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 4.5f));
                     const coreVector2 vPos = vBase + vDir * ZEROTH_RADIUS_BULLET;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f * fEasy, this, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f * fEasy, this, vPos, vDir)->ChangeSize(1.3f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vBase, 0.0f), SPECIAL_SPLASH_TINY, COLOR_ENERGY_RED);
@@ -1043,7 +1043,7 @@ void cZerothBoss::__MoveOwn()
             const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick) * GA);
             const coreVector2 vPos = vDir * FOREGROUND_AREA * -1.2f * SQRT2;
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.25f * fEasy, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.25f * fEasy, this, vPos, vDir)->ChangeSize(1.5f)->AddStatus(BULLET_STATUS_IMMORTAL);
         });
 
         const coreFloat fSpeed = LERP(1.6f, EPSILON, STEP(0.0f, 1000.0f, I_TO_F(iCurHealth))) * fEasy;
@@ -1059,7 +1059,7 @@ void cZerothBoss::__MoveOwn()
                 const coreVector2 vPos = this->GetPosition().xy() + vBase * ZEROTH_RADIUS;
                 const coreVector2 vDir = (vTarget - vPos).Normalized();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.7f);
             }
 
             const coreVector2 vBase = nGetShootPos();
@@ -1083,7 +1083,7 @@ void cZerothBoss::__MoveOwn()
             this->_ResurrectHelper(ELEMENT_PURPLE, false);
         }
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cFlipBullet>([](cFlipBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CFlipBullet>([](CFlipBullet* OUTPUT pBullet)
         {
             if(pBullet->GetFlyTime() >= 8.0f) pBullet->RemoveStatus(BULLET_STATUS_IMMORTAL);
         });
@@ -1134,8 +1134,8 @@ void cZerothBoss::__MoveOwn()
 
                     const coreFloat fSpeed = (j % 2u) ? 0.7f : 0.73f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.4f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.4f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos,  vDir)->ChangeSize(1.4f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, this, vPos, -vDir)->ChangeSize(1.4f);
                 }
 
                 if((m_iPhase == 62u) && (iCrash == 3))
@@ -1347,7 +1347,7 @@ void cZerothBoss::__MoveOwn()
         const coreUintW iIndex = m_aiCounter[STAR_HOLD] - 1;
         ASSERT(m_aiCounter[STAR_HOLD])
 
-        const cPlayer* pPlayer = g_pGame->GetPlayer(iIndex);
+        const CPlayer* pPlayer = g_pGame->GetPlayer(iIndex);
 
         const coreVector2 vDiff    = this->GetPosition().xy() - pPlayer->GetPosition().xy();
         const coreVector2 vDiffOld = this->GetOldPos()        - pPlayer->GetOldPos();
@@ -1359,7 +1359,7 @@ void cZerothBoss::__MoveOwn()
         {
             PHASE_CHANGE_INC
 
-            g_pGame->ForEachPlayerAll([&](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([&](const CPlayer* pPlayer, const coreUintW i)
             {
                 pMission->DisableStar(i, true);
             });
@@ -1448,7 +1448,7 @@ void cZerothBoss::__MoveOwn()
                     const coreVector2 vDir = coreVector2::Direction(I_TO_F(iTick * 3u + j) * GA);
                     const coreVector2 vPos = this->GetPosition().xy() + vDir * ZEROTH_RADIUS;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.3f);
 
                     g_pSpecialEffects->CreateBlowColor(coreVector3(vPos, 0.0f), coreVector3(vDir, 0.0f), 25.0f, 1u, COLOR_ENERGY_RED);
                 }
@@ -1490,7 +1490,7 @@ void cZerothBoss::__MoveOwn()
                     const coreVector2 vPos = this->GetPosition().xy() + vMap * (ZEROTH_RADIUS * (NEG((iTick / 10u) % 2u) * 1.2f));
                     const coreVector2 vDir = ((((iTick / 10u) % 2u) ? m_avVector[SHOT_TARGET].xy() : m_avVector[SHOT_TARGET].zw()) - vPos).Normalized();
     
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.3f, this, vPos, vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.3f, this, vPos, vDir)->ChangeSize(1.8f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 2u, COLOR_ENERGY_YELLOW);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1522,7 +1522,7 @@ void cZerothBoss::__MoveOwn()
             this->DefaultRotate(LERPBR(0.0f*PI, 6.0f*PI, fTime));
             
                 
-            const cPlayer* pPlayer = g_pGame->GetPlayer(0u);
+            const CPlayer* pPlayer = g_pGame->GetPlayer(0u);
                 
             const coreVector2 vBase = this->GetPosition().xy() + this->GetDirection().xy() * ZEROTH_RADIUS;
             const coreVector2 vDiff = pPlayer->GetPosition().xy() - vBase;
@@ -1542,7 +1542,7 @@ void cZerothBoss::__MoveOwn()
         
         this->DefaultRotate(m_fPhaseTime * fSpeed);
 
-        cPlayer* pPlayer = g_pGame->GetPlayer(g_pGame->IsMulti() ? m_aiCounter[STAR_COUNT] : 0u);
+        CPlayer* pPlayer = g_pGame->GetPlayer(g_pGame->IsMulti() ? m_aiCounter[STAR_COUNT] : 0u);
 
         const coreVector2 vBase = this->GetPosition().xy() + this->GetDirection().xy() * ZEROTH_RADIUS;
         const coreVector2 vDiff = pPlayer->GetPosition().xy() - vBase;
@@ -1626,7 +1626,7 @@ void cZerothBoss::__MoveOwn()
             {
                 this->Kill(false);
 
-                g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+                g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
                 {
                     pPlayer->SetMoveSpeed(1.0f);
                 });
@@ -1647,7 +1647,7 @@ void cZerothBoss::__MoveOwn()
 
                 for(coreUintW i = 0u, ie = g_pGame->IsMulti() ? CALOR_STARS : 1u; i < ie; ++i)
                 {
-                    cPlayer* pPlayer = d_cast<cPlayer*>(pMission->GetCatchObject(i));
+                    CPlayer* pPlayer = d_cast<CPlayer*>(pMission->GetCatchObject(i));
 
                     pMission->DisableStar(i, false);
                     pMission->EnableStar (i, pPlayer, coreVector2(0.0f,0.0f));
@@ -1662,7 +1662,7 @@ void cZerothBoss::__MoveOwn()
                     pPlayer->SetMoveSpeed(0.0f);
                 }
 
-                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cOrbBullet>(true);
+                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<COrbBullet>(true);
 
                 g_pSpecialEffects->MacroExplosionColorBig(pMission->GetStar(0u)->GetPosition(), COLOR_ENERGY_WHITE * 0.8f);
                 g_pSpecialEffects->PlaySound(pMission->GetStar(0u)->GetPosition(), 0.6f, 1.3f, SOUND_EFFECT_SHAKE_01);
@@ -1679,7 +1679,7 @@ void cZerothBoss::__MoveOwn()
         const coreFloat   fPower = STEP(ZEROTH_SPEED_SLOW, ZEROTH_SPEED_FAST, ABS(g_pEnvironment->GetSpeed())) * SIGN(g_pEnvironment->GetSpeed()) * ((m_iPhase == 50u) ? -0.7f : 0.9f);
         const coreVector2 vPush  = g_pEnvironment->GetDirection() * (fPower * 60.0f * TIME);
 
-        g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             pPlayer->SetPosition(pPlayer->GetPosition() - coreVector3(vPush, 0.0f));
         });
@@ -1697,7 +1697,7 @@ void cZerothBoss::__MoveOwn()
                     const coreVector2 vDir = MapToAxis(g_pEnvironment->GetDirection() * -SIGN(g_pEnvironment->GetSpeed()), coreVector2::Direction((I_TO_F(j) - 1.0f) * 0.5f));
                     const coreVector2 vPos = vBase + vDir * ZEROTH_RADIUS_BULLET;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.8f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vBase, 0.0f), 25.0f, 5u, COLOR_ENERGY_YELLOW);
@@ -1738,7 +1738,7 @@ void cZerothBoss::__MoveOwn()
 
                 const coreFloat fSpeed = 0.9f + 0.08f * I_TO_F(1u - (j % 2u));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(2.1f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(2.1f);
 
                 if(j % 2u) g_pSpecialEffects->CreateBlowColor(coreVector3(vPos, 0.0f), coreVector3(vDir, 0.0f), 25.0f, 1u, COLOR_ENERGY_BLUE);
             }
@@ -1812,7 +1812,7 @@ void cZerothBoss::__MoveOwn()
             const coreVector2 vRayPos = vBasePos.xy();
             const coreVector2 vRayDir = vBaseDir.xy();
 
-            cPlayer::TestCollision(PLAYER_TEST_NORMAL, vRayPos, vRayDir, &m_Laser, [&](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
+            CPlayer::TestCollision(PLAYER_TEST_NORMAL, vRayPos, vRayDir, &m_Laser, [&](CPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
             {
                 if(!bFirstHit) return;
                 if(pfHitDistance[0] <= 0.0f) return;
@@ -1872,7 +1872,7 @@ void cZerothBoss::__MoveOwn()
 
     for(coreUintW i = 0u; i < ZEROTH_ICES; ++i)
     {
-        cCustomEnemy& oIce = m_aIce[i];
+        CCustomEnemy& oIce = m_aIce[i];
         if(oIce.HasStatus(ENEMY_STATUS_DEAD)) continue;
 
         const coreFloat   fLerp = m_abIcePreview[i] ? 1.0f : LERPB(1.0f, 0.0f, MIN1(oIce.GetLifeTime() * 0.5f));
@@ -1890,7 +1890,7 @@ void cZerothBoss::__MoveOwn()
             if(!g_pForeground->IsVisibleObject(&oIce)) this->__DestroyCube(i, false);
 
             // 
-            cPlayer::TestCollision(PLAYER_TEST_ALL, &oIce, [this](cPlayer* OUTPUT pPlayer, const cCustomEnemy* pIce, const coreVector3 vIntersection, const coreBool bFirstHit)
+            CPlayer::TestCollision(PLAYER_TEST_ALL, &oIce, [this](CPlayer* OUTPUT pPlayer, const CCustomEnemy* pIce, const coreVector3 vIntersection, const coreBool bFirstHit)
             {
                 if(pPlayer->IsNormal()) pPlayer->TakeDamage(5, ELEMENT_NEUTRAL, vIntersection.xy());   // # no first-hit check
                 ADD_BIT(m_aiCounter[ICE_TOUCH], 0u)
@@ -1949,7 +1949,7 @@ void cZerothBoss::__MoveOwn()
     if((m_iPhase < 200u) && !this->HasStatus(ENEMY_STATUS_DEAD))
     {
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pYellowHelper->GetLifeTime() * 0.5f;
@@ -1960,7 +1960,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pOrangeHelper->GetLifeTime() * 0.2f;
@@ -1971,7 +1971,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pRedHelper->GetPosition().xy() + coreVector2(SIGN(pRedHelper->GetPosition().y) * (0.0f + 20.0f * pRedHelper->GetLifeTime()) * TIME, 0.0f);
@@ -1985,7 +1985,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pMagentaHelper->GetPosition().xy() + coreVector2(-1.0f,-1.0f).Normalized() * (FOREGROUND_AREA.x * 0.4f * TIME);
@@ -1999,13 +1999,13 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreUintW iIndex = m_aiCounter[STAR_HOLD] - 1;
         ASSERT(m_aiCounter[STAR_HOLD])
 
-        const cPlayer* pPlayer = g_pGame->GetPlayer(iIndex);
+        const CPlayer* pPlayer = g_pGame->GetPlayer(iIndex);
 
         const coreVector2 vDiff = this->GetPosition().xy() - pPlayer->GetPosition().xy();
 
@@ -2020,7 +2020,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         if((pBlueHelper->GetLifeTime() >= 3.0f) || (m_iPhase != 30u))
@@ -2030,7 +2030,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = pCyanHelper->GetPosition().xy() + AlongCrossNormal(pCyanHelper->GetPosition().xy()) * (pCyanHelper->GetLifeTime() * 2.0f * TIME);
@@ -2044,7 +2044,7 @@ void cZerothBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pGreenHelper->GetLifeTime() * 0.2f;
@@ -2059,7 +2059,7 @@ void cZerothBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cZerothBoss::__EnableLaser(const coreUintW iLimb, const coreBool bAnimated)
+void CZerothBoss::__EnableLaser(const coreUintW iLimb, const coreBool bAnimated)
 {
     WARN_IF(m_Laser.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->__DisableLaser(false);
 
@@ -2094,7 +2094,7 @@ void cZerothBoss::__EnableLaser(const coreUintW iLimb, const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cZerothBoss::__DisableLaser(const coreBool bAnimated)
+void CZerothBoss::__DisableLaser(const coreBool bAnimated)
 {
     if(!m_Laser.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -2124,7 +2124,7 @@ void cZerothBoss::__DisableLaser(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cZerothBoss::__BeginLaser()
+void CZerothBoss::__BeginLaser()
 {
     // 
     g_pSpecialEffects->ExternPlayPosition(m_pLaserSound, this, 0.0f, 0.5f, true, SOUND_EFFECT, coreVector3(0.0f,0.0f,0.0f));
@@ -2133,14 +2133,14 @@ void cZerothBoss::__BeginLaser()
 
 // ****************************************************************
 // 
-void cZerothBoss::__CreateCube(const coreVector2 vPosition, const coreVector2 vDirection, const coreBool bPreview)
+void CZerothBoss::__CreateCube(const coreVector2 vPosition, const coreVector2 vDirection, const coreBool bPreview)
 {
     // 
     if(!m_aIce[m_aiCounter[ICE_INDEX]].HasStatus(ENEMY_STATUS_DEAD))
         m_aiCounter[ICE_INDEX] = 1 - m_aiCounter[ICE_INDEX];
 
     // 
-    cCustomEnemy& oIce = m_aIce[m_aiCounter[ICE_INDEX]];
+    CCustomEnemy& oIce = m_aIce[m_aiCounter[ICE_INDEX]];
 
     // 
     m_aiIceDir    [m_aiCounter[ICE_INDEX]] = PackDirection(vDirection);
@@ -2165,13 +2165,13 @@ void cZerothBoss::__CreateCube(const coreVector2 vPosition, const coreVector2 vD
 
 // ****************************************************************
 // 
-void cZerothBoss::__DestroyCube(const coreUintW iIndex, const coreBool bAnimated)
+void CZerothBoss::__DestroyCube(const coreUintW iIndex, const coreBool bAnimated)
 {
-    cCalorMission* pMission = d_cast<cCalorMission*>(g_pGame->GetCurMission());
+    CCalorMission* pMission = d_cast<CCalorMission*>(g_pGame->GetCurMission());
 
     // 
     ASSERT(iIndex < ZEROTH_ICES)
-    cCustomEnemy& oIce = m_aIce[iIndex];
+    CCustomEnemy& oIce = m_aIce[iIndex];
 
     // 
     if(oIce.HasStatus(ENEMY_STATUS_DEAD)) return;
@@ -2203,10 +2203,10 @@ void cZerothBoss::__DestroyCube(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cZerothBoss::__SetLimbValue(const coreUintW iIndex, const coreFloat fValue)
+void CZerothBoss::__SetLimbValue(const coreUintW iIndex, const coreFloat fValue)
 {
     ASSERT(iIndex < ZEROTH_LIMBS)
-    cCustomEnemy& oLimb = m_aLimb[iIndex];
+    CCustomEnemy& oLimb = m_aLimb[iIndex];
 
     // 
     m_afLimbValue[iIndex] = CLAMP01(fValue) * -5.0f;
@@ -2223,7 +2223,7 @@ void cZerothBoss::__SetLimbValue(const coreUintW iIndex, const coreFloat fValue)
 
 // ****************************************************************
 // 
-void cZerothBoss::__SetIndicator(const coreFloat fValue, const coreVector3 vColor)
+void CZerothBoss::__SetIndicator(const coreFloat fValue, const coreVector3 vColor)
 {
     ASSERT((fValue >= 0.0f) && (fValue <= 1.0f))
 

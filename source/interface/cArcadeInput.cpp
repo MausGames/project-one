@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cArcadeInput::cArcadeInput()noexcept
+CArcadeInput::CArcadeInput()noexcept
 : m_iTextLength (0u)
 , m_fFlashTime  (0.0f)
 , m_iCurPage    (0u)
@@ -101,7 +101,7 @@ cArcadeInput::cArcadeInput()noexcept
 
 // ****************************************************************
 // render the arcade input
-void cArcadeInput::Render()
+void CArcadeInput::Render()
 {
     // 
     m_Background.SetAlpha(this->GetAlpha() * 0.5f);
@@ -139,7 +139,7 @@ void cArcadeInput::Render()
 
 // ****************************************************************
 // move the arcade input
-void cArcadeInput::Move()
+void CArcadeInput::Move()
 {
     // 
     m_bFinished = false;
@@ -191,7 +191,7 @@ void cArcadeInput::Move()
                     if(cChar)
                     {
                         coreUint8 iNewPage, iNewGlyph;
-                        cArcadeInput::__RetrieveIndex(cChar, &iNewPage, &iNewGlyph);
+                        CArcadeInput::__RetrieveIndex(cChar, &iNewPage, &iNewGlyph);
 
                         this->__MoveCursor(iNewPage, iNewGlyph);
                     }
@@ -200,7 +200,7 @@ void cArcadeInput::Move()
                     //if(g_MenuInput.bAccept && m_sTextTemplate.starts_with(m_sTextValue))
                     //{
                     //  coreUint8 iNewPage, iNewGlyph;
-                    //  cArcadeInput::__RetrieveIndex((m_sTextTemplate == m_sTextValue) ? ARCADE_COMMAND_END : m_sTextTemplate[m_sTextValue.length()], &iNewPage, &iNewGlyph);
+                    //  CArcadeInput::__RetrieveIndex((m_sTextTemplate == m_sTextValue) ? ARCADE_COMMAND_END : m_sTextTemplate[m_sTextValue.length()], &iNewPage, &iNewGlyph);
                     //
                     //  this->__MoveCursor(iNewPage, iNewGlyph);
                     //}
@@ -234,7 +234,7 @@ void cArcadeInput::Move()
     }
 
     // 
-    if(!cMenuNavigator::IsUsingAny() && !g_pMenu->GetMsgBox()->IsVisible()) m_Navigator.OverrideCurrent(&m_aButton[m_iCurGlyph]);
+    if(!CMenuNavigator::IsUsingAny() && !g_pMenu->GetMsgBox()->IsVisible()) m_Navigator.OverrideCurrent(&m_aButton[m_iCurGlyph]);
 
     // 
     for(coreUintW i = 0u; i < ARCADE_GLYPHS; ++i) m_aButton            [i].Move();
@@ -261,7 +261,7 @@ void cArcadeInput::Move()
 
 // ****************************************************************
 // 
-void cArcadeInput::Start(const coreChar* pcTemplate, const coreUint8 iLength)
+void CArcadeInput::Start(const coreChar* pcTemplate, const coreUint8 iLength)
 {
     ASSERT(pcTemplate && iLength)
 
@@ -287,7 +287,7 @@ void cArcadeInput::Start(const coreChar* pcTemplate, const coreUint8 iLength)
     }
     else
     {
-        cArcadeInput::__RetrieveIndex(m_sTextTemplate[0], &m_iCurPage, &m_iCurGlyph);
+        CArcadeInput::__RetrieveIndex(m_sTextTemplate[0], &m_iCurPage, &m_iCurGlyph);
     }
 
     // 
@@ -297,7 +297,7 @@ void cArcadeInput::Start(const coreChar* pcTemplate, const coreUint8 iLength)
 
 // ****************************************************************
 // 
-void cArcadeInput::Clear()
+void CArcadeInput::Clear()
 {
     // 
     m_sTextValue = "";
@@ -309,7 +309,7 @@ void cArcadeInput::Clear()
 
 // ****************************************************************
 // 
-void cArcadeInput::OverrideText(const coreChar* pcText)
+void CArcadeInput::OverrideText(const coreChar* pcText)
 {
     // 
     m_sTextValue = pcText;
@@ -321,7 +321,7 @@ void cArcadeInput::OverrideText(const coreChar* pcText)
 
 // ****************************************************************
 // 
-void cArcadeInput::__MoveCursor(const coreUint8 iNewPage, const coreUint8 iNewGylph)
+void CArcadeInput::__MoveCursor(const coreUint8 iNewPage, const coreUint8 iNewGylph)
 {
     ASSERT(iNewGylph < ARCADE_GLYPHS)
 
@@ -336,7 +336,7 @@ void cArcadeInput::__MoveCursor(const coreUint8 iNewPage, const coreUint8 iNewGy
 
 // ****************************************************************
 // 
-void cArcadeInput::__SetText(const coreChar* pcText)
+void CArcadeInput::__SetText(const coreChar* pcText)
 {
     // 
     const coreUintW iLen = coreStrLen(pcText);
@@ -348,7 +348,7 @@ void cArcadeInput::__SetText(const coreChar* pcText)
 
 // ****************************************************************
 // 
-void cArcadeInput::__PopCharacter()
+void CArcadeInput::__PopCharacter()
 {
     // remove last character
     if(!m_sTextValue.empty()) m_sTextValue.pop_back_utf8();
@@ -357,7 +357,7 @@ void cArcadeInput::__PopCharacter()
 
 // ****************************************************************
 // 
-void cArcadeInput::__RetrieveIndex(const coreChar cChar, coreUint8* OUTPUT piPageIndex, coreUint8* OUTPUT piGylphIndex)
+void CArcadeInput::__RetrieveIndex(const coreChar cChar, coreUint8* OUTPUT piPageIndex, coreUint8* OUTPUT piGylphIndex)
 {
     ASSERT(piPageIndex && piGylphIndex)
 

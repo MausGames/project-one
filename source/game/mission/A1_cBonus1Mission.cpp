@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cBonus1Mission::cBonus1Mission()noexcept
+CBonus1Mission::CBonus1Mission()noexcept
 : m_vBeamPos   (coreVector2(0.0f,0.0f))
 , m_vBeamDir   (coreVector2(0.0f,0.0f))
 , m_fBeamWidth (0.0f)
@@ -72,7 +72,7 @@ cBonus1Mission::cBonus1Mission()noexcept
 
 // ****************************************************************
 // destructor
-cBonus1Mission::~cBonus1Mission()
+CBonus1Mission::~CBonus1Mission()
 {
     for(coreUintW i = 0u; i < BONUS1_SHELTERS; ++i) this->DisableShelter(i, false);
     this->DisableBeam(false);
@@ -81,7 +81,7 @@ cBonus1Mission::~cBonus1Mission()
 
 // ****************************************************************
 // 
-void cBonus1Mission::EnableShelter(const coreUintW iIndex)
+void CBonus1Mission::EnableShelter(const coreUintW iIndex)
 {
     ASSERT(iIndex < BONUS1_SHELTERS)
     coreObject3D& oShelter = m_aShelter     [iIndex];
@@ -109,7 +109,7 @@ void cBonus1Mission::EnableShelter(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cBonus1Mission::DisableShelter(const coreUintW iIndex, const coreBool bAnimated)
+void CBonus1Mission::DisableShelter(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < BONUS1_SHELTERS)
     coreObject3D& oShelter = m_aShelter     [iIndex];
@@ -139,7 +139,7 @@ void cBonus1Mission::DisableShelter(const coreUintW iIndex, const coreBool bAnim
 
 // ****************************************************************
 // 
-void cBonus1Mission::EnableBeam()
+void CBonus1Mission::EnableBeam()
 {
     // 
     WARN_IF(m_Beam.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableBeam(false);
@@ -159,7 +159,7 @@ void cBonus1Mission::EnableBeam()
 
 // ****************************************************************
 // 
-void cBonus1Mission::DisableBeam(const coreBool bAnimated)
+void CBonus1Mission::DisableBeam(const coreBool bAnimated)
 {
     // 
     if(!m_Beam.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -175,7 +175,7 @@ void cBonus1Mission::DisableBeam(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cBonus1Mission::FadeBeam(const coreBool bEnable, const coreFloat fTime)
+void CBonus1Mission::FadeBeam(const coreBool bEnable, const coreFloat fTime)
 {
     if(bEnable)
     {
@@ -191,7 +191,7 @@ void cBonus1Mission::FadeBeam(const coreBool bEnable, const coreFloat fTime)
 
 // ****************************************************************
 // 
-void cBonus1Mission::__RenderOwnUnder()
+void CBonus1Mission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -223,7 +223,7 @@ void cBonus1Mission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cBonus1Mission::__MoveOwnAfter()
+void CBonus1Mission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);

@@ -11,8 +11,8 @@
 
 // ****************************************************************
 // constructor
-cCloudBackground::cCloudBackground()noexcept
-: cBackground (false)
+CCloudBackground::CCloudBackground()noexcept
+: IBackground (false)
 , m_vRainMove (coreVector2(-0.5f,-1.2f))
 , m_fOffset   (0.0f)
 , m_iToken    (CORE_THREAD_TOKEN_INVALID)
@@ -54,8 +54,8 @@ cCloudBackground::cCloudBackground()noexcept
         }
 
         // post-process list and add to the air
-        cBackground::_FillInfinite   (pList1, CLOUD_CLOUD_RESERVE);
-        cBackground::_SortBackToFront(pList1);
+        IBackground::_FillInfinite   (pList1, CLOUD_CLOUD_RESERVE);
+        IBackground::_SortBackToFront(pList1);
         m_apAirObjectList.push_back(pList1);
 
         ASSERT(pList1->GetCapacity() == CLOUD_CLOUD_RESERVE)
@@ -78,7 +78,7 @@ cCloudBackground::cCloudBackground()noexcept
 
 // ****************************************************************
 // destructor
-cCloudBackground::~cCloudBackground()
+CCloudBackground::~CCloudBackground()
 {
     // 
     this->__ExitOwn();
@@ -87,7 +87,7 @@ cCloudBackground::~cCloudBackground()
 
 // ****************************************************************
 // 
-void cCloudBackground::__InitOwn()
+void CCloudBackground::__InitOwn()
 {
     // load base sound-effect
     m_pBaseSound = Core::Manager::Resource->Get("environment_cloud.wav");
@@ -103,7 +103,7 @@ void cCloudBackground::__InitOwn()
 
 // ****************************************************************
 // 
-void cCloudBackground::__ExitOwn()
+void CCloudBackground::__ExitOwn()
 {
     // stop base sound-effect
     if(!Core::Manager::Resource->DetachFunction(m_iToken))
@@ -119,7 +119,7 @@ void cCloudBackground::__ExitOwn()
 
 // ****************************************************************
 // 
-void cCloudBackground::__RenderOwnBefore()
+void CCloudBackground::__RenderOwnBefore()
 {
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_BLEND);
@@ -134,7 +134,7 @@ void cCloudBackground::__RenderOwnBefore()
 
 // ****************************************************************
 // 
-void cCloudBackground::__RenderOwnAfter()
+void CCloudBackground::__RenderOwnAfter()
 {
     // enable the shader-program
     if(!m_Rain.GetProgram().IsUsable()) return;
@@ -161,7 +161,7 @@ void cCloudBackground::__RenderOwnAfter()
 
 // ****************************************************************
 // move the cloud background
-void cCloudBackground::__MoveOwn()
+void CCloudBackground::__MoveOwn()
 {
     // 
     const coreVector2 vEnvMove   = coreVector2(0.3f,1.0f) * (-0.35f * MAX0(g_pEnvironment->GetSpeed()));

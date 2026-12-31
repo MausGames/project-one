@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cForeground::cForeground()noexcept
+CForeground::CForeground()noexcept
 : m_mViewProj (coreMatrix4::Identity())
 , m_bTarget   (false)
 {
@@ -33,7 +33,7 @@ cForeground::cForeground()noexcept
 
 // ****************************************************************
 // start foreground aggregation
-void cForeground::Start()
+void CForeground::Start()
 {
     // fill foreground frame buffer
     m_FrameBuffer.StartDraw();
@@ -49,7 +49,7 @@ void cForeground::Start()
 
 // ****************************************************************
 // end foreground aggregation
-void cForeground::End()
+void CForeground::End()
 {
     // 
     m_bTarget = false;
@@ -65,7 +65,7 @@ void cForeground::End()
 
 // ****************************************************************
 // 
-coreBool cForeground::IsVisiblePoint(const coreVector2 vPosition, const coreFloat fFactor)const
+coreBool CForeground::IsVisiblePoint(const coreVector2 vPosition, const coreFloat fFactor)const
 {
     // 
     return ((ABS(vPosition.x) < FOREGROUND_AREA.x * fFactor) &&
@@ -75,7 +75,7 @@ coreBool cForeground::IsVisiblePoint(const coreVector2 vPosition, const coreFloa
 
 // ****************************************************************
 // 
-coreBool cForeground::IsVisibleObject(const coreObject3D* pObject)const
+coreBool CForeground::IsVisibleObject(const coreObject3D* pObject)const
 {
     ASSERT(pObject)
     
@@ -115,7 +115,7 @@ coreBool cForeground::IsVisibleObject(const coreObject3D* pObject)const
 
 // ****************************************************************
 // 
-coreFloat cForeground::RayIntersection(const coreVector2 vPosition, const coreVector2 vDirection, const coreFloat fFactor)const
+coreFloat CForeground::RayIntersection(const coreVector2 vPosition, const coreVector2 vDirection, const coreFloat fFactor)const
 {
     ASSERT(vDirection.IsNormalized())
 
@@ -134,7 +134,7 @@ coreFloat cForeground::RayIntersection(const coreVector2 vPosition, const coreVe
 
 // ****************************************************************
 // reset with the resource manager
-void cForeground::__Reset(const coreResourceReset eInit)
+void CForeground::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_FrameBuffer.Create(g_vGameResolution, CORE_FRAMEBUFFER_CREATE_MULTISAMPLED); m_ResolvedTexture.Create(g_vGameResolution, CORE_FRAMEBUFFER_CREATE_NORMAL); this->__CalculateViewProj();}
          else {m_FrameBuffer.Delete();                                                        m_ResolvedTexture.Delete();}
@@ -143,7 +143,7 @@ void cForeground::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // 
-void cForeground::__CalculateViewProj()
+void CForeground::__CalculateViewProj()
 {
     m_mViewProj = coreMatrix4::Camera(CAMERA_POSITION, CAMERA_DIRECTION, CAMERA_ORIENTATION) * coreMatrix4::Perspective(g_vGameResolution, Core::Graphics->GetFOV(), Core::Graphics->GetNearClip(), Core::Graphics->GetFarClip());
 }

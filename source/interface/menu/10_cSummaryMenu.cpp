@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cSummaryMenu::cSummaryMenu()noexcept
+CSummaryMenu::CSummaryMenu()noexcept
 : coreMenu           (SURFACE_SUMMARY_MAX, SURFACE_SUMMARY_MISSION_SOLO)
 , m_iFinalValue      (0u)
 , m_aiFinalPart      {}
@@ -472,7 +472,7 @@ cSummaryMenu::cSummaryMenu()noexcept
 
 // ****************************************************************
 // render the summary menu
-void cSummaryMenu::Render()
+void CSummaryMenu::Render()
 {
     if((this->GetCurSurface() == SURFACE_SUMMARY_ARCADE_1) ||
        (this->GetCurSurface() == SURFACE_SUMMARY_ARCADE_2))
@@ -489,7 +489,7 @@ void cSummaryMenu::Render()
     else
     {
         // 
-        cMenu::UpdateAnimateProgram(&m_BackgroundMain);
+        CMenu::UpdateAnimateProgram(&m_BackgroundMain);
         ASSERT(m_BackgroundMain.GetSize() == m_BackgroundCoop.GetSize())
 
         // 
@@ -500,7 +500,7 @@ void cSummaryMenu::Render()
 
 // ****************************************************************
 // move the summary menu
-void cSummaryMenu::Move()
+void CSummaryMenu::Move()
 {
     // 
     m_Navigator.Update();
@@ -517,7 +517,7 @@ void cSummaryMenu::Move()
         {
             constexpr coreFloat fSpinFrom = 1.0f;
             
-            cReplayMenu::HandleSaveError([this](const coreUint8 iAnswer)
+            CReplayMenu::HandleSaveError([this](const coreUint8 iAnswer)
             {
                 if(iAnswer == MSGBOX_ANSWER_YES)
                 {
@@ -550,7 +550,7 @@ void cSummaryMenu::Move()
                             if(m_bHasReplay)
                             {
                                 m_eState = SUMMARY_WAIT;
-                                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [this](const eMsgAnswer eAnswer)
+                                g_pMenu->GetMsgBox()->ShowQuestion(Core::Language->GetString("QUESTION_REPLAY_SAVE"), [this](const EMsgAnswer eAnswer)
                                 {
                                     if(eAnswer == MSGBOX_ANSWER_YES)
                                     {
@@ -590,7 +590,7 @@ void cSummaryMenu::Move()
             const coreFloat fBlendIn  = m_fIntroTimer;
             const coreFloat fBlendOut = 1.0f - m_fOutroTimer;
             
-            const auto nBlendMedalFunc = [&](cGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const eSoundEffect eSoundIndex = SOUND_NONE)
+            const auto nBlendMedalFunc = [&](UGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const ESoundEffect eSoundIndex = SOUND_NONE)
             {
                 const coreFloat fFadeIn     = CLAMP01((fBlendIn - fThreshold) * 10.0f);
                 const coreInt32 iStatusdOld = pMedal->GetStatus();
@@ -608,7 +608,7 @@ void cSummaryMenu::Move()
                 if(pMedal->GetEnabled() && !iStatusdOld && iStatusdNew && (eSoundIndex != SOUND_NONE)) g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, eSoundIndex);
             };
             
-            const auto nAlphaFunc = [&](coreObject2D* OUTPUT pObject, const coreFloat fTime, const eSoundEffect eSoundIndex = SOUND_NONE)
+            const auto nAlphaFunc = [&](coreObject2D* OUTPUT pObject, const coreFloat fTime, const ESoundEffect eSoundIndex = SOUND_NONE)
             {
                 const coreFloat        fFade       = fTime * fBlendOut;
                 const coreObjectEnable eEnabledOld = pObject->GetEnabled();
@@ -684,7 +684,7 @@ void cSummaryMenu::Move()
             m_aArcadeTotalBest[1].SetAlpha  (m_ArcadeTotalTime.GetAlpha());
             
             
-            const auto nSignalFunc = [&](cGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition)
+            const auto nSignalFunc = [&](UGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition)
             {
                 const coreObjectEnable eEnabledOld = pSignal->GetEnabled();
                 const coreObjectEnable eEnabledNew = (pParent->IsEnabled(CORE_OBJECT_ENABLE_ALL) && bCondition) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
@@ -733,7 +733,7 @@ void cSummaryMenu::Move()
     case SURFACE_SUMMARY_MISSION_SOLO:
     case SURFACE_SUMMARY_MISSION_COOP:
         {
-            const eSummaryState eOld = m_eState;
+            const ESummaryState eOld = m_eState;
                 
             // 
             constexpr coreFloat fSpinFrom = (2.5f + 0.8f * I_TO_F(MENU_SUMMARY_ENTRIES));
@@ -749,7 +749,7 @@ void cSummaryMenu::Move()
                 else if(m_fIntroTimer <  fSpinTo)         m_eState = SUMMARY_SKIPPED;   // skip blend-in
                 
                 if((g_pGame->GetKind() == GAME_KIND_ALL) && (eOld != SUMMARY_OUTRO) && (m_eState == SUMMARY_OUTRO)) 
-                    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
+                    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
             }
             
             
@@ -780,7 +780,7 @@ void cSummaryMenu::Move()
                 const coreFloat fBlendOut = 1.0f - m_fOutroTimer * MENU_SUMMARY_BANNER_SPEED;
 
                 // (# enable-state should not be changed) 
-                const auto nBlendMedalFunc = [&](cGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const coreBool bMission)
+                const auto nBlendMedalFunc = [&](UGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const coreBool bMission)
                 {
                     const coreFloat fFadeIn     = CLAMP01((fBlendIn - fThreshold) * 10.0f);
                     const coreInt32 iStatusdOld = pMedal->GetStatus();
@@ -801,7 +801,7 @@ void cSummaryMenu::Move()
                 for(coreUintW i = 0u; i < MENU_SUMMARY_MEDALS; ++i) nBlendMedalFunc(&m_aMedalSegment[i], MISSION_SEGMENT_IS_BOSS(i) ? 0.09f : 0.07f, 0.8f + 0.1f * I_TO_F(i), false);
 
                 // 
-                const auto nBlendLabelFunc = [&](cGuiLabel* OUTPUT pName, cGuiLabel* OUTPUT pValue, cGuiLabel* OUTPUT pPart, const coreFloat fThreshold)
+                const auto nBlendLabelFunc = [&](UGuiLabel* OUTPUT pName, UGuiLabel* OUTPUT pValue, UGuiLabel* OUTPUT pPart, const coreFloat fThreshold)
                 {
                     const coreObjectEnable eEnabledOld = pName->GetEnabled();
                     const coreObjectEnable eEnabledNew = (fBlendIn >= fThreshold) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
@@ -836,7 +836,7 @@ void cSummaryMenu::Move()
                 m_fFinalSpinOld = fFinalSpin;
 
                 // 
-                const auto nSignalFunc = [&](cGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition, const eSoundEffect eSoundIndex)
+                const auto nSignalFunc = [&](UGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition, const ESoundEffect eSoundIndex)
                 {
                     const coreObjectEnable eEnabledOld = pSignal->GetEnabled();
                     const coreObjectEnable eEnabledNew = (pParent->IsEnabled(CORE_OBJECT_ENABLE_ALL) && bCondition) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
@@ -927,7 +927,7 @@ void cSummaryMenu::Move()
             }
             
             
-            const eSummaryState eOld = m_eState;
+            const ESummaryState eOld = m_eState;
             
             // 
             constexpr coreFloat fSpinFrom = (2.5f + 0.8f * I_TO_F(MENU_SUMMARY_ENTRIES_SEGMENT));
@@ -946,7 +946,7 @@ void cSummaryMenu::Move()
                 else if(m_fIntroTimer <  fSpinTo)         m_eState = SUMMARY_SKIPPED;   // skip blend-in
                 
                 //if((eOld != SUMMARY_OUTRO) && (m_eState == SUMMARY_OUTRO)) 
-                //    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
+                //    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
             }
             
             if((eOld != SUMMARY_SKIPPED) && (m_eState == SUMMARY_SKIPPED)) m_fTimeShift = MAX0(MENU_SUMMARY_SKIP_SEGMENT - m_fIntroTimer);
@@ -973,7 +973,7 @@ void cSummaryMenu::Move()
                 const coreFloat fBlendOut = 1.0f - m_fOutroTimer * MENU_SUMMARY_BANNER_SPEED;
 
                 // (# enable-state should not be changed) 
-                const auto nBlendMedalFunc = [&](cGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const coreBool bMission)
+                const auto nBlendMedalFunc = [&](UGuiObject* OUTPUT pMedal, const coreFloat fScale, const coreFloat fThreshold, const coreBool bMission)
                 {
                     const coreFloat fFadeIn     = CLAMP01((fBlendIn - fThreshold) * 10.0f);
                     const coreInt32 iStatusdOld = pMedal->GetStatus();
@@ -993,7 +993,7 @@ void cSummaryMenu::Move()
                 nBlendMedalFunc(&m_SegmentMedal, 0.13f, MENU_SUMMARY_SKIP_SEGMENT, true);
 
                 // 
-                const auto nBlendBadgeFunc = [&](cGuiObject* OUTPUT pBadge, cGuiObject* OUTPUT pWave, const coreFloat fThreshold)
+                const auto nBlendBadgeFunc = [&](UGuiObject* OUTPUT pBadge, UGuiObject* OUTPUT pWave, const coreFloat fThreshold)
                 {
                     const coreFloat fFadeIn = CLAMP01((fBlendIn - fThreshold) * 10.0f);
 
@@ -1013,7 +1013,7 @@ void cSummaryMenu::Move()
                 for(coreUintW i = 0u; i < MENU_SUMMARY_BADGES; ++i) nBlendBadgeFunc(&m_aSegmentBadge[i], &m_aSegmentBadgeWave[i], 2.3f + 0.1f * I_TO_F(i));
 
                 // 
-                const auto nBlendLabelFunc = [&](cGuiLabel* OUTPUT pName, cGuiLabel* OUTPUT pValue1, cGuiLabel* OUTPUT pValue2, cGuiLabel* OUTPUT pPart, const coreFloat fThreshold)
+                const auto nBlendLabelFunc = [&](UGuiLabel* OUTPUT pName, UGuiLabel* OUTPUT pValue1, UGuiLabel* OUTPUT pValue2, UGuiLabel* OUTPUT pPart, const coreFloat fThreshold)
                 {
                     const coreObjectEnable eEnabledOld = pName->GetEnabled();
                     const coreObjectEnable eEnabledNew = (fBlendIn >= fThreshold) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
@@ -1036,7 +1036,7 @@ void cSummaryMenu::Move()
                 for(coreUintW i = 0u; i < MENU_SUMMARY_ENTRIES_SEGMENT; ++i) nBlendLabelFunc(&m_aSegmentName[i], &m_aaSegmentValue[i][0], &m_aaSegmentValue[i][1], m_aaSegmentPart[i], 1.0f + 0.6f * I_TO_F(i));
 
                 // 
-                const auto nSignalFunc = [&](cGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition, const eSoundEffect eSoundIndex)
+                const auto nSignalFunc = [&](UGuiLabel* OUTPUT pSignal, const coreObject2D* pParent, const coreBool bCondition, const ESoundEffect eSoundIndex)
                 {
                     const coreObjectEnable eEnabledOld = pSignal->GetEnabled();
                     const coreObjectEnable eEnabledNew = (pParent->IsEnabled(CORE_OBJECT_ENABLE_ALL) && bCondition) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING;
@@ -1093,9 +1093,9 @@ void cSummaryMenu::Move()
             }
 
             // 
-            cMenu::UpdateButton(&m_NextButton,  &m_Navigator, m_NextButton .IsFocused());   // after SetAlpha
-            cMenu::UpdateButton(&m_AgainButton, &m_Navigator, m_AgainButton.IsFocused());
-            cMenu::UpdateButton(&m_ExitButton,  &m_Navigator, m_ExitButton .IsFocused());
+            CMenu::UpdateButton(&m_NextButton,  &m_Navigator, m_NextButton .IsFocused());   // after SetAlpha
+            CMenu::UpdateButton(&m_AgainButton, &m_Navigator, m_AgainButton.IsFocused());
+            CMenu::UpdateButton(&m_ExitButton,  &m_Navigator, m_ExitButton .IsFocused());
             
             const coreFloat fRotation = Core::System->GetTotalTimeFloat(2.0*PI_D);
 
@@ -1142,7 +1142,7 @@ void cSummaryMenu::Move()
                     this->ChangeSurface(SURFACE_SUMMARY_BEGINNING, 0.7f);
 
                     // 
-                    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);   // to blend out environment sound
+                    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);   // to blend out environment sound
                 }
 
                 if(m_fIntroTimer >= 14.0f)
@@ -1157,7 +1157,7 @@ void cSummaryMenu::Move()
                     this->__ApplyDeferred();
 
                     // 
-                    cMenu::ClearScreen();
+                    CMenu::ClearScreen();
                 }
             }
 
@@ -1204,11 +1204,11 @@ void cSummaryMenu::Move()
                 this->__ApplyDeferred();
 
                 // 
-                g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+                g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
                 g_pPostProcessing->SetSoundVolume(1.0f);
 
                 // 
-                cMenu::ClearScreen();
+                CMenu::ClearScreen();
             }
         }
         break;
@@ -1230,10 +1230,10 @@ void cSummaryMenu::Move()
                 this->__ApplyDeferred();
 
                 // 
-                g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+                g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
 
                 // 
-                cMenu::ClearScreen();
+                CMenu::ClearScreen();
             }
         }
         break;
@@ -1251,7 +1251,7 @@ void cSummaryMenu::Move()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowArcade()
+void CSummaryMenu::ShowArcade()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1259,7 +1259,7 @@ void cSummaryMenu::ShowArcade()
     this->__ResetState();
 
     // 
-    const cDataTable* pTable         = g_pGame->GetPlayer(0u)->GetDataTable();
+    const CDataTable* pTable         = g_pGame->GetPlayer(0u)->GetDataTable();
     const coreUint16  iContinuesUsed = pTable->GetCounterTotal().iContinuesUsed;
     ASSERT(iContinuesUsed < MENU_SUMMARY_RUNS)
 
@@ -1274,7 +1274,7 @@ void cSummaryMenu::ShowArcade()
         // 
         coreUint32 aiRunScore[MENU_SUMMARY_RUNS] = {};
         coreUint8  aiRunIndex[MENU_SUMMARY_RUNS] = {}; std::memset(aiRunIndex, 0xFFu, sizeof(aiRunIndex));
-        g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW j)
+        g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW j)
         {
             // 
             for(coreUintW k = 0u; k < iContinuesUsed; ++k)
@@ -1316,7 +1316,7 @@ void cSummaryMenu::ShowArcade()
         const coreUint8 iMedalMission = pTable->GetMedalMission(i);
 
         // 
-        cMenu::ApplyMedalTexture(&m_aArcadeMedalMission[i], iMedalMission, MEDAL_TYPE_MISSION, true);
+        CMenu::ApplyMedalTexture(&m_aArcadeMedalMission[i], iMedalMission, MEDAL_TYPE_MISSION, true);
         if(iMedalMission) m_iOtherNumMedal += 1u;
 
         // 
@@ -1329,7 +1329,7 @@ void cSummaryMenu::ShowArcade()
             const coreUint8 iMedalSegment = pTable->GetMedalSegment(i, iIndex);
 
             // 
-            cMenu::ApplyMedalTexture(&m_aaArcadeMedalSegment[i][j], iMedalSegment, MISSION_SEGMENT_IS_BOSS(iIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
+            CMenu::ApplyMedalTexture(&m_aaArcadeMedalSegment[i][j], iMedalSegment, MISSION_SEGMENT_IS_BOSS(iIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
             if(iMedalSegment) m_iOtherNumMedal += 1u;
 
             // 
@@ -1382,13 +1382,13 @@ void cSummaryMenu::ShowArcade()
     const coreUint8 iMedal = iMedalCount ? MIN<coreUint8>((iMedalTotal + MEDAL_MARGIN_ARCADE) / iMedalCount, MEDAL_MAX - 1u) : MEDAL_NONE;   // TODO 1: get rid of template parameter
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->GetDataTable()->GiveMedalArade(iMedal);
     });
 
     // 
-    cMenu::ApplyMedalTexture(&m_ArcadeTotalMedal, iMedal, MEDAL_TYPE_ARCADE, false);
+    CMenu::ApplyMedalTexture(&m_ArcadeTotalMedal, iMedal, MEDAL_TYPE_ARCADE, false);
     m_aiApplyMedal[0] = iMedal;
 
     // 
@@ -1505,7 +1505,7 @@ void cSummaryMenu::ShowArcade()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowMission()
+void CSummaryMenu::ShowMission()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1520,7 +1520,7 @@ void cSummaryMenu::ShowMission()
     const coreBool  bAter         = (iMissionIndex == MISSION_ATER);
 
     // 
-    m_aHeader[0].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), cMenu::GetMissionLetters(iMissionIndex)));
+    m_aHeader[0].SetText(PRINT("%s %s", Core::Language->GetString("MISSION"), CMenu::GetMissionLetters(iMissionIndex)));
     m_aHeader[1].SetText(g_pGame->GetCurMission()->GetName());
 
     // 
@@ -1537,7 +1537,7 @@ void cSummaryMenu::ShowMission()
         const coreUint8 iMedalSegment = g_pGame->GetPlayer(0u)->GetDataTable()->GetMedalSegment(iMissionIndex, iIndex);
 
         // 
-        iBonusMedal += cGame::CalcBonusMedal(iMedalSegment);
+        iBonusMedal += CGame::CalcBonusMedal(iMedalSegment);
         iMedalTotal += iMedalSegment;
         iMedalCount += 1u;
 
@@ -1548,14 +1548,14 @@ void cSummaryMenu::ShowMission()
     // 
     coreUint32 iBonusSurvive   = 0u;
     coreBool   bPerfectSurvive = true;
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         const coreUint32 iDamageTaken   = pPlayer->GetDataTable()->GetCounterMission(iMissionIndex).iDamageTaken;
         const coreUint16 iContinuesUsed = pPlayer->GetDataTable()->GetCounterMission(iMissionIndex).iContinuesUsed;
         const coreUint16 iRepairsUsed   = pPlayer->GetDataTable()->GetCounterMission(iMissionIndex).iRepairsUsed;
 
         // 
-        iBonusSurvive += cGame::CalcBonusSurvive(iDamageTaken, iContinuesUsed || iRepairsUsed);
+        iBonusSurvive += CGame::CalcBonusSurvive(iDamageTaken, iContinuesUsed || iRepairsUsed);
 
         // 
         if(iDamageTaken || iContinuesUsed || iRepairsUsed) bPerfectSurvive = false;
@@ -1574,7 +1574,7 @@ void cSummaryMenu::ShowMission()
     this->__SetMedalMission(iMedalMission);
 
     // 
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         const coreUint32 iBonus = iBonusMedal + iBonusSurvive;
         const coreUint32 iScore = pPlayer->GetScoreTable()->GetScoreMission(iMissionIndex);
@@ -1614,7 +1614,7 @@ void cSummaryMenu::ShowMission()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowSegment()
+void CSummaryMenu::ShowSegment()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1631,7 +1631,7 @@ void cSummaryMenu::ShowSegment()
     const coreBool  bIntro        = (iMissionIndex == MISSION_INTRO);
 
     // 
-    m_aHeader[0].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), cMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
+    m_aHeader[0].SetText(PRINT("%s %s", Core::Language->GetString("SEGMENT"), CMenu::GetSegmentLetters(iMissionIndex, iSegmentIndex)));
     m_aHeader[1].SetText(g_pGame->GetCurMission()->GetName());
 
     // 
@@ -1640,7 +1640,7 @@ void cSummaryMenu::ShowSegment()
 
     // 
     coreUint32 iScoreFull = 0u;
-    g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         const auto& oCounter = pPlayer->GetDataTable()->GetCounterSegment(iMissionIndex, iSegmentIndex);
 
@@ -1674,7 +1674,7 @@ void cSummaryMenu::ShowSegment()
 
     // 
     const coreUint8 iMedal = g_pGame->GetPlayer(0u)->GetDataTable()->GetMedalSegment(iMissionIndex, iSegmentIndex);
-    cMenu::ApplyMedalTexture(&m_SegmentMedal, iMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
+    CMenu::ApplyMedalTexture(&m_SegmentMedal, iMedal, bBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
 
     // 
     m_aiApplyMedal[0] = iMedal;
@@ -1719,7 +1719,7 @@ void cSummaryMenu::ShowSegment()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowBeginning()
+void CSummaryMenu::ShowBeginning()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1734,7 +1734,7 @@ void cSummaryMenu::ShowBeginning()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowEndingNormal()
+void CSummaryMenu::ShowEndingNormal()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1756,7 +1756,7 @@ void cSummaryMenu::ShowEndingNormal()
 
 // ****************************************************************
 // 
-void cSummaryMenu::ShowEndingSecret()
+void CSummaryMenu::ShowEndingSecret()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -1778,7 +1778,7 @@ void cSummaryMenu::ShowEndingSecret()
 
 // ****************************************************************
 // 
-void cSummaryMenu::SetHighlightColor(const coreVector3 vColor)
+void CSummaryMenu::SetHighlightColor(const coreVector3 vColor)
 {
     // 
     m_aHeader[1].SetColor3(vColor);
@@ -1800,30 +1800,30 @@ void cSummaryMenu::SetHighlightColor(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-void cSummaryMenu::__SetMedalMission(const coreUint8 iMedal)
+void CSummaryMenu::__SetMedalMission(const coreUint8 iMedal)
 {
     // 
-    cMenu::ApplyMedalTexture(&m_MedalMission, iMedal, MEDAL_TYPE_MISSION, true);
+    CMenu::ApplyMedalTexture(&m_MedalMission, iMedal, MEDAL_TYPE_MISSION, true);
 }
 
-void cSummaryMenu::__SetMedalSegment(const coreUintW iIndex, const coreUint8 iMedal)
+void CSummaryMenu::__SetMedalSegment(const coreUintW iIndex, const coreUint8 iMedal)
 {
     // 
     ASSERT(iIndex < MENU_SUMMARY_MEDALS)
-    cMenu::ApplyMedalTexture(&m_aMedalSegment[iIndex], iMedal, MISSION_SEGMENT_IS_BOSS(iIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
+    CMenu::ApplyMedalTexture(&m_aMedalSegment[iIndex], iMedal, MISSION_SEGMENT_IS_BOSS(iIndex) ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
 }
 
 
 // ****************************************************************
 // 
-void cSummaryMenu::__ApplyDeferred()
+void CSummaryMenu::__ApplyDeferred()
 {
     if(STATIC_ISVALID(g_pGame))
     {
         ASSERT((g_pGame->GetCurMission()->GetCurSegmentIndex() == MISSION_NO_SEGMENT))
 
         // 
-        g_pGame->ForEachPlayerAll([this](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayerAll([this](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             if(m_aiApplyBonus[i]) {pPlayer->GetScoreTable()->AddScore(m_aiApplyBonus[i], false);  m_aiApplyBonus[i] = 0u;}
             if(m_aiApplyMedal[i]) {pPlayer->GetDataTable ()->GiveMedalMission(m_aiApplyMedal[i]); m_aiApplyMedal[i] = 0u;}
@@ -1834,7 +1834,7 @@ void cSummaryMenu::__ApplyDeferred()
 
 // ****************************************************************
 // 
-void cSummaryMenu::__ResetState()
+void CSummaryMenu::__ResetState()
 {
     // 
     m_iFinalValue      = 0u;

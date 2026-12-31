@@ -19,7 +19,7 @@
 
 // ****************************************************************
 // constructor
-cShelobBoss::cShelobBoss()noexcept
+CShelobBoss::CShelobBoss()noexcept
 {
     // load models
     this->DefineModelHigh("ship_projectone_high.md3"); 
@@ -35,7 +35,7 @@ cShelobBoss::cShelobBoss()noexcept
 
 // ****************************************************************
 // destructor
-cShelobBoss::~cShelobBoss()
+CShelobBoss::~CShelobBoss()
 {
     // 
     this->Kill(false);
@@ -44,7 +44,7 @@ cShelobBoss::~cShelobBoss()
 
 // ****************************************************************
 // 
-void cShelobBoss::__MoveOwn()
+void CShelobBoss::__MoveOwn()
 {
 
 }

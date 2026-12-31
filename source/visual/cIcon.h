@@ -25,7 +25,7 @@
 
 // ****************************************************************
 // 
-class cIcon final: public coreResourceRelation
+class CIcon final: public coreResourceRelation
 {
 private:
     coreFrameBuffer m_FrameBuffer;                // 
@@ -44,9 +44,9 @@ private:
 
 
 public:
-    cIcon()noexcept;
+    CIcon()noexcept;
 
-    DISABLE_COPY(cIcon)
+    DISABLE_COPY(CIcon)
 
     // 
     void Update();

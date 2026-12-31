@@ -31,11 +31,11 @@
 
 // ****************************************************************
 // data table class
-class cDataTable final
+class CDataTable final
 {
 public:
     // 
-    struct sCounter final
+    struct SCounter final
     {
         coreUint64 iDamageGiven;      // 
         coreUint32 iDamageTaken;      // 
@@ -50,9 +50,9 @@ public:
 
 
 private:
-    sCounter m_CounterTotal;                                       // 
-    sCounter m_aCounterMission [TABLE_MISSIONS];                   // 
-    sCounter m_aaCounterSegment[TABLE_MISSIONS][TABLE_SEGMENTS];   // 
+    SCounter m_CounterTotal;                                       // 
+    SCounter m_aCounterMission [TABLE_MISSIONS];                   // 
+    SCounter m_aaCounterSegment[TABLE_MISSIONS][TABLE_SEGMENTS];   // 
 
     coreUint8 m_iMedalArcade;                                      // (for post-game handling) 
     coreUint8 m_aiMedalMission [TABLE_MISSIONS];                   // 
@@ -62,13 +62,13 @@ private:
     coreUint8 m_aaiBadge  [TABLE_MISSIONS][TABLE_SEGMENTS];        // (bitfield) 
     coreUint8 m_aiHelper  [TABLE_MISSIONS];                        // (bitfield) 
 
-    const cPlayer* m_pOwner;                                       // 
+    const CPlayer* m_pOwner;                                       // 
 
 
 public:
-    cDataTable()noexcept;
+    CDataTable()noexcept;
 
-    DISABLE_COPY(cDataTable)
+    DISABLE_COPY(CDataTable)
 
     // 
     void Update();
@@ -81,11 +81,11 @@ public:
     void RevertSegment();
 
     // 
-    sCounter* EditCounterTotal  ();
-    sCounter* EditCounterMission(const coreUintW iMissionIndex);
-    sCounter* EditCounterMission();
-    sCounter* EditCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
-    sCounter* EditCounterSegment();
+    SCounter* EditCounterTotal  ();
+    SCounter* EditCounterMission(const coreUintW iMissionIndex);
+    SCounter* EditCounterMission();
+    SCounter* EditCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex);
+    SCounter* EditCounterSegment();
 
     // 
     void GiveMedalArade  (const coreUint8 iMedal);
@@ -107,12 +107,12 @@ public:
     void GiveHelper(const coreUintW iHelperIndex);
 
     // 
-    inline void SetOwner(const cPlayer* pOwner) {m_pOwner = pOwner;}
+    inline void SetOwner(const CPlayer* pOwner) {m_pOwner = pOwner;}
 
     // 
-    inline const sCounter&  GetCounterTotal  ()const                                                             {return m_CounterTotal;}
-    inline const sCounter&  GetCounterMission(const coreUintW iMissionIndex)const                                {ASSERT(iMissionIndex < TABLE_MISSIONS)                                   return m_aCounterMission [iMissionIndex];}
-    inline const sCounter&  GetCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const {ASSERT(iMissionIndex < TABLE_MISSIONS && iSegmentIndex < TABLE_SEGMENTS) return m_aaCounterSegment[iMissionIndex][iSegmentIndex];}
+    inline const SCounter&  GetCounterTotal  ()const                                                             {return m_CounterTotal;}
+    inline const SCounter&  GetCounterMission(const coreUintW iMissionIndex)const                                {ASSERT(iMissionIndex < TABLE_MISSIONS)                                   return m_aCounterMission [iMissionIndex];}
+    inline const SCounter&  GetCounterSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const {ASSERT(iMissionIndex < TABLE_MISSIONS && iSegmentIndex < TABLE_SEGMENTS) return m_aaCounterSegment[iMissionIndex][iSegmentIndex];}
     inline const coreUint8& GetMedalArcade   ()const                                                             {return m_iMedalArcade;}
     inline const coreUint8& GetMedalMission  (const coreUintW iMissionIndex)const                                {ASSERT(iMissionIndex < TABLE_MISSIONS)                                   return m_aiMedalMission  [iMissionIndex];}
     inline const coreUint8& GetMedalSegment  (const coreUintW iMissionIndex, const coreUintW iSegmentIndex)const {ASSERT(iMissionIndex < TABLE_MISSIONS && iSegmentIndex < TABLE_SEGMENTS) return m_aaiMedalSegment [iMissionIndex][iSegmentIndex];}
@@ -127,7 +127,7 @@ public:
 
 // ****************************************************************
 // score table class
-class cScoreTable final
+class CScoreTable final
 {
 private:
     coreProtect<coreUint32> m_iScoreTotal;                                                    // 
@@ -148,13 +148,13 @@ private:
     coreProtect<coreUint8>  m_aiRunMissionIndex[TABLE_RUNS];                                   // 
     coreProtect<coreUint8>  m_aiRunSegmentIndex[TABLE_RUNS];                                   // 
 
-    cPlayer* m_pOwner;                                                                         // 
+    CPlayer* m_pOwner;                                                                         // 
 
 
 public:
-    cScoreTable()noexcept;
+    CScoreTable()noexcept;
 
-    DISABLE_COPY(cScoreTable)
+    DISABLE_COPY(CScoreTable)
 
     // 
     void Update();
@@ -191,7 +191,7 @@ public:
     inline coreUint32 ModifyValue(const coreUint32 iValue)const {return (iValue * this->GetModifier()) / 10u;}
 
     // 
-    inline void SetOwner(cPlayer* pOwner) {m_pOwner = pOwner;}
+    inline void SetOwner(CPlayer* pOwner) {m_pOwner = pOwner;}
 
     // 
     inline coreUint32 GetScoreTotal      ()const                                                                                        {return m_iScoreTotal;}
@@ -218,7 +218,7 @@ private:
 
 // ****************************************************************
 // time table class
-class cTimeTable final
+class CTimeTable final
 {
 private:
     coreProtect<coreUint32> m_iTimeMono;                                             // 
@@ -238,9 +238,9 @@ private:
 
 
 public:
-    cTimeTable()noexcept;
+    CTimeTable()noexcept;
 
-    DISABLE_COPY(cTimeTable)
+    DISABLE_COPY(CTimeTable)
 
     // 
     void Update();

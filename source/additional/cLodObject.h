@@ -15,7 +15,7 @@
 
 // ****************************************************************
 // LOD object class
-class cLodObject : public coreObject3D
+class CLodObject : public coreObject3D
 {
 private:
     coreModelPtr m_pModelHigh;      // high-polygon model object (used for regular shading)
@@ -25,10 +25,10 @@ private:
 
 
 public:
-    cLodObject() = default;
-    virtual ~cLodObject()override = default;
+    CLodObject() = default;
+    virtual ~CLodObject()override = default;
 
-    ENABLE_COPY(cLodObject)
+    ENABLE_COPY(CLodObject)
 
     // define the visual appearance
     inline void DefineModelHigh(std::nullptr_t)               {m_pModelHigh = NULL;}
@@ -47,8 +47,8 @@ public:
     inline const coreModelPtr& GetModelLow ()const {return m_pModelLow;}
 
     // 
-    static inline void RenderHighObject(cLodObject*    pObject) {pObject->ActivateModelHigh(); pObject->coreObject3D::Render(); pObject->ActivateModelLow();}
-    static inline void RenderHighList  (coreBatchList* pList)   {FOR_EACH(it, *pList->List()) d_cast<cLodObject*>(*it)->ActivateModelHigh(); pList->Render(); FOR_EACH(it, *pList->List()) d_cast<cLodObject*>(*it)->ActivateModelLow();}
+    static inline void RenderHighObject(CLodObject*    pObject) {pObject->ActivateModelHigh(); pObject->coreObject3D::Render(); pObject->ActivateModelLow();}
+    static inline void RenderHighList  (coreBatchList* pList)   {FOR_EACH(it, *pList->List()) d_cast<CLodObject*>(*it)->ActivateModelHigh(); pList->Render(); FOR_EACH(it, *pList->List()) d_cast<CLodObject*>(*it)->ActivateModelLow();}
 
     // 
     static inline void AllowHigh(const coreBool bState) {ASSERT(s_bAllowHigh != bState) s_bAllowHigh = bState;}
@@ -62,7 +62,7 @@ private:
 
 // ****************************************************************
 // 
-inline coreBool cLodObject::s_bAllowHigh = true;
+inline coreBool CLodObject::s_bAllowHigh = true;
 
 
 #endif // _P1_GUARD_LODOBJECT_H_

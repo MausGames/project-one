@@ -10,22 +10,22 @@
 #ifndef _P1_GUARD_TURF_H_
 #define _P1_GUARD_TURF_H_
 
-// TODO 1: use snow as base instead, the functionality there is quite advanced, if necessary as new base (cCanvas)
+// TODO 1: use snow as base instead, the functionality there is quite advanced, if necessary as new base (CCanvas)
 // TODO 3: cache and recalculate percentage value only on changes
 
 
 // ****************************************************************
 // 
-class cTurf final : public cSnow
+class CTurf final : public CSnow
 {
 private:
     coreFlow m_fFlash;   // 
 
 
 public:
-    cTurf()noexcept;
+    CTurf()noexcept;
 
-    DISABLE_COPY(cTurf)
+    DISABLE_COPY(CTurf)
 
     // 
     void Render()final;

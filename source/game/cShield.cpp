@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cShieldEffect::cShieldEffect()noexcept
+CShieldEffect::CShieldEffect()noexcept
 : m_ShieldList (SHIELD_SHIELDS)
 , m_apOwner    {}
 , m_iCurShield (0u)
@@ -27,7 +27,7 @@ cShieldEffect::cShieldEffect()noexcept
 
 // ****************************************************************
 // destructor
-cShieldEffect::~cShieldEffect()
+CShieldEffect::~CShieldEffect()
 {
     // 
     g_pGlow->UnbindList(&m_ShieldList);
@@ -36,7 +36,7 @@ cShieldEffect::~cShieldEffect()
 
 // ****************************************************************
 // 
-void cShieldEffect::Construct(const coreHashString& sModelName, const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName, const coreFloat fScale, const coreFloat fTexScale, const coreVector3 vColor)
+void CShieldEffect::Construct(const coreHashString& sModelName, const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName, const coreFloat fScale, const coreFloat fTexScale, const coreVector3 vColor)
 {
     // 
     m_ShieldList.DefineProgram(sProgramInstancedName);
@@ -67,7 +67,7 @@ void cShieldEffect::Construct(const coreHashString& sModelName, const coreHashSt
 
 // ****************************************************************
 // render the shield effect
-void cShieldEffect::Render()
+void CShieldEffect::Render()
 {
     // 
     m_ShieldList.Render();
@@ -76,7 +76,7 @@ void cShieldEffect::Render()
 
 // ****************************************************************
 // move the shield effect
-void cShieldEffect::Move()
+void CShieldEffect::Move()
 {
     // 
     m_fAnimation.UpdateMod(m_fTexSpeed, 10.0f);
@@ -89,7 +89,7 @@ void cShieldEffect::Move()
         if(!pShield->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cEnemy* pOwner = m_apOwner[i];
+        const IEnemy* pOwner = m_apOwner[i];
         if(pOwner)
         {
             const coreFloat fRealScale    = m_fScale * pOwner->GetVisualRadius();
@@ -124,7 +124,7 @@ void cShieldEffect::Move()
 
 // ****************************************************************
 // 
-void cShieldEffect::ClearShields(const coreBool bAnimated)
+void CShieldEffect::ClearShields(const coreBool bAnimated)
 {
     // 
     std::memset(m_apOwner, 0, sizeof(m_apOwner));
@@ -143,7 +143,7 @@ void cShieldEffect::ClearShields(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cShieldEffect::SetActive(const coreBool bActive)
+void CShieldEffect::SetActive(const coreBool bActive)
 {
     for(coreUintW i = 0u; i < SHIELD_SHIELDS; ++i)
     {
@@ -157,7 +157,7 @@ void cShieldEffect::SetActive(const coreBool bActive)
 
 // ****************************************************************
 // 
-void cShieldEffect::BindEnemy(cEnemy* pEnemy)
+void CShieldEffect::BindEnemy(IEnemy* pEnemy)
 {
     if(pEnemy->HasStatus(ENEMY_STATUS_SHIELDED)) return;
 
@@ -188,7 +188,7 @@ void cShieldEffect::BindEnemy(cEnemy* pEnemy)
 
 // ****************************************************************
 // 
-void cShieldEffect::UnbindEnemy(cEnemy* pEnemy)
+void CShieldEffect::UnbindEnemy(IEnemy* pEnemy)
 {
     if(!pEnemy->HasStatus(ENEMY_STATUS_SHIELDED)) return;
 
@@ -213,7 +213,7 @@ void cShieldEffect::UnbindEnemy(cEnemy* pEnemy)
 
 // ****************************************************************
 // constructor
-cShieldManager::cShieldManager()noexcept
+CShieldManager::CShieldManager()noexcept
 {
     // 
     m_aShieldEffect[SHIELD_EFFECT_INVINCIBLE].Construct("object_sphere.md3", "effect_energy_flat_spheric_program", "effect_energy_flat_spheric_inst_program", 1.05f, 0.7f, COLOR_ENERGY_BLUE);
@@ -224,7 +224,7 @@ cShieldManager::cShieldManager()noexcept
 
 // ****************************************************************
 // render the shield manager
-void cShieldManager::Render()
+void CShieldManager::Render()
 {
     //
     for(coreUintW i = 0u; i < SHIELD_EFFECTS; ++i)
@@ -234,7 +234,7 @@ void cShieldManager::Render()
 
 // ****************************************************************
 // move the shield manager
-void cShieldManager::Move()
+void CShieldManager::Move()
 {
     //
     for(coreUintW i = 0u; i < SHIELD_EFFECTS; ++i)
@@ -244,7 +244,7 @@ void cShieldManager::Move()
 
 // ****************************************************************
 // 
-void cShieldManager::ClearShields(const coreBool bAnimated)
+void CShieldManager::ClearShields(const coreBool bAnimated)
 {
     // 
     for(coreUintW i = 0u; i < SHIELD_EFFECTS; ++i)
@@ -254,7 +254,7 @@ void cShieldManager::ClearShields(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cShieldManager::SetActive(const coreBool bActive)
+void CShieldManager::SetActive(const coreBool bActive)
 {
     // 
     for(coreUintW i = 0u; i < SHIELD_EFFECTS; ++i)

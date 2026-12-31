@@ -44,7 +44,7 @@
 
 STATIC_ASSERT(SCORE_PURE_UPDATEFREQ >= F_TO_UI(FRAMERATE_MIN))
 
-struct sScoreData final
+struct SScoreData final
 {
     coreUint16 iMagic;
     coreUint16 iVersion;
@@ -96,7 +96,7 @@ struct sScoreData final
     coreUint64 iTimestamp;
 };
 
-STATIC_ASSERT(sizeof(sScoreData) == 0x100u)
+STATIC_ASSERT(sizeof(SScoreData) == 0x100u)
 STATIC_ASSERT(coreMath::IsAligned(SCORE_MISSIONS, 2u) && (MEDAL_MAX <= 0x0Fu))
 
 
@@ -115,7 +115,7 @@ extern void UploadLeaderboardsArcade (                                          
 extern void UploadLeaderboardsMission(const coreUintW iMissionIndex,                                const coreUint32 iScore, const coreUint32 iTimeShifted);
 extern void UploadLeaderboardsSegment(const coreUintW iMissionIndex, const coreUintW iSegmentIndex, const coreUint32 iScore, const coreUint32 iTimeShifted);
 extern void CheckLeaderboards();
-extern const sScoreData* GetScoreData(const corePlatformScore* pScore);
+extern const SScoreData* GetScoreData(const corePlatformScore* pScore);
 
 
 #endif // _P1_GUARD_ACHIEVEMENTS_H_

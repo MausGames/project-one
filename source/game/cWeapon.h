@@ -23,7 +23,7 @@
 
 // ****************************************************************
 // weapon interface
-class INTERFACE cWeapon
+class INTERFACE IWeapon
 {
 protected:
     coreTimer m_CooldownTimer;    // controls the cooldown between two successive primary shots
@@ -31,14 +31,14 @@ protected:
 
     coreUint8 m_iBurst;           // 
 
-    cPlayer* m_pOwner;            // associated owner of the weapon (and bullets)
+    CPlayer* m_pOwner;            // associated owner of the weapon (and bullets)
 
 
 public:
-    constexpr cWeapon()noexcept;
-    virtual ~cWeapon() = default;
+    constexpr IWeapon()noexcept;
+    virtual ~IWeapon() = default;
 
-    DISABLE_COPY(cWeapon)
+    DISABLE_COPY(IWeapon)
     ENABLE_ID
 
     // update the weapon
@@ -54,7 +54,7 @@ public:
 
     // set object properties
     inline void SetCooldownTime(const coreFloat fTime) {m_CooldownTimer.SetValue(fTime);}
-    inline void SetOwner       (cPlayer* pOwner)       {m_pOwner = pOwner;}
+    inline void SetOwner       (CPlayer* pOwner)       {m_pOwner = pOwner;}
 
     // get object properties
     inline  coreBool         GetCooldown     ()const {return m_CooldownTimer.GetStatus();}
@@ -62,7 +62,7 @@ public:
     inline  coreFloat        GetCooldownSpeed()const {return m_CooldownTimer.GetSpeed();}
     inline  const coreUint8& GetLastStatus   ()const {return m_iLastStatus;}
     inline  const coreUint8& GetBurst        ()const {return m_iBurst;}
-    inline  cPlayer*         GetOwner        ()const {return m_pOwner;}
+    inline  CPlayer*         GetOwner        ()const {return m_pOwner;}
     virtual coreVector3      GetColorEnergy  ()const {return coreVector3(0.5f,0.5f,0.5f);}
     virtual coreVector3      GetColorShip    ()const {return coreVector3(0.5f,0.5f,0.5f);}
     virtual coreUint8        GetElement      ()const {return ELEMENT_NEUTRAL;}
@@ -94,19 +94,19 @@ private:
 
 // ****************************************************************
 // empty weapon class
-class cNoWeapon final : public cWeapon
+class CNoWeapon final : public IWeapon
 {
 public:
-    cNoWeapon() = default;
+    CNoWeapon() = default;
 
-    DISABLE_COPY(cNoWeapon)
+    DISABLE_COPY(CNoWeapon)
     ASSIGN_ID(0, "Nothing")
 };
 
 
 // ****************************************************************
 // ray weapon class
-class cRayWeapon final : public cWeapon
+class CRayWeapon final : public IWeapon
 {
 private:
     coreObject3D m_aMuzzle[2];     // 
@@ -116,10 +116,10 @@ private:
 
 
 public:
-    cRayWeapon()noexcept;
-    ~cRayWeapon()final;
+    CRayWeapon()noexcept;
+    ~CRayWeapon()final;
 
-    DISABLE_COPY(cRayWeapon)
+    DISABLE_COPY(CRayWeapon)
     ASSIGN_ID(1, "Laser Gun")
 
     // get object properties
@@ -142,7 +142,7 @@ private:
 
 // ****************************************************************
 // pulse weapon class
-class cPulseWeapon final : public cWeapon
+class CPulseWeapon final : public IWeapon
 {
 private:
     coreFlow  m_fCharge;           // 
@@ -161,10 +161,10 @@ private:
 
 
 public:
-    cPulseWeapon()noexcept;
-    ~cPulseWeapon()final;
+    CPulseWeapon()noexcept;
+    ~CPulseWeapon()final;
 
-    DISABLE_COPY(cPulseWeapon)
+    DISABLE_COPY(CPulseWeapon)
     ASSIGN_ID(2, "Pulse Cannon")
 
     // get object properties
@@ -187,12 +187,12 @@ private:
 
 // ****************************************************************
 // wave weapon class
-class cWaveWeapon final : public cWeapon
+class CWaveWeapon final : public IWeapon
 {
 public:
-    cWaveWeapon()noexcept;
+    CWaveWeapon()noexcept;
 
-    DISABLE_COPY(cWaveWeapon)
+    DISABLE_COPY(CWaveWeapon)
     ASSIGN_ID(3, "Wave Mortar")
 
     // get object properties
@@ -211,7 +211,7 @@ private:
 
 // ****************************************************************
 // tesla weapon class
-class cTeslaWeapon final : public cWeapon
+class CTeslaWeapon final : public IWeapon
 {
 private:
     coreUint8 m_iStrikeType;     // 
@@ -219,9 +219,9 @@ private:
 
 
 public:
-    cTeslaWeapon()noexcept;
+    CTeslaWeapon()noexcept;
 
-    DISABLE_COPY(cTeslaWeapon)
+    DISABLE_COPY(CTeslaWeapon)
     ASSIGN_ID(4, "Tesla Rifle")
 
     // get object properties
@@ -241,12 +241,12 @@ private:
 
 // ****************************************************************
 // antimatter weapon class
-class cAntiWeapon final : public cWeapon
+class CAntiWeapon final : public IWeapon
 {
 public:
-    cAntiWeapon() = default;
+    CAntiWeapon() = default;
 
-    DISABLE_COPY(cAntiWeapon)
+    DISABLE_COPY(CAntiWeapon)
     ASSIGN_ID(5, "Antimatter")
 
     // get object properties
@@ -258,12 +258,12 @@ public:
 
 // ****************************************************************
 // enemy weapon class
-class cEnemyWeapon final : public cWeapon
+class CEnemyWeapon final : public IWeapon
 {
 public:
-    cEnemyWeapon()noexcept;
+    CEnemyWeapon()noexcept;
 
-    DISABLE_COPY(cEnemyWeapon)
+    DISABLE_COPY(CEnemyWeapon)
     ASSIGN_ID(10, "Enemy Weapon")
 
     // get object properties
@@ -281,12 +281,12 @@ private:
 
 // ****************************************************************
 // final weapon class
-class cFinalWeapon final : public cWeapon
+class CFinalWeapon final : public IWeapon
 {
 public:
-    cFinalWeapon()noexcept;
+    CFinalWeapon()noexcept;
 
-    DISABLE_COPY(cFinalWeapon)
+    DISABLE_COPY(CFinalWeapon)
     ASSIGN_ID(11, "Final Weapon")
 
     // get object properties
@@ -304,7 +304,7 @@ private:
 
 // ****************************************************************
 // constructor
-constexpr cWeapon::cWeapon()noexcept
+constexpr IWeapon::IWeapon()noexcept
 : m_CooldownTimer (coreTimer(1.0f, 1.0f, 0u))
 , m_iLastStatus   (0u)
 , m_iBurst        (0u)

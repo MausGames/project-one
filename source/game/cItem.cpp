@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cItem::cItem()noexcept
+IItem::IItem()noexcept
 : m_fLifeTime (0.0f)
 {
     // set initial status
@@ -21,7 +21,7 @@ cItem::cItem()noexcept
 
 // ****************************************************************
 // 
-void cItem::Collect(cPlayer* OUTPUT pPlayer)
+void IItem::Collect(CPlayer* OUTPUT pPlayer)
 {
     // 
     if(!HAS_FLAG(m_iStatus, ITEM_STATUS_ACTIVE)) return;
@@ -36,7 +36,7 @@ void cItem::Collect(cPlayer* OUTPUT pPlayer)
 
 // ****************************************************************
 // 
-void cItem::Lose()
+void IItem::Lose()
 {
     // 
     if(!HAS_FLAG(m_iStatus, ITEM_STATUS_ACTIVE)) return;
@@ -50,7 +50,7 @@ void cItem::Lose()
 
 // ****************************************************************
 // 
-void cItem::Destroy(const coreBool bAnimated)
+void IItem::Destroy(const coreBool bAnimated)
 {
     // 
     if(HAS_FLAG(m_iStatus, ITEM_STATUS_FINISHED)) return;
@@ -63,7 +63,7 @@ void cItem::Destroy(const coreBool bAnimated)
 
 // ****************************************************************
 // destructor
-cItemManager::~cItemManager()
+CItemManager::~CItemManager()
 {
     // 
     this->ClearItems(false);
@@ -72,7 +72,7 @@ cItemManager::~cItemManager()
 
 // ****************************************************************
 // 
-void cItemManager::Render()
+void CItemManager::Render()
 {
     // 
     FOR_EACH(it, m_apItemList)
@@ -82,12 +82,12 @@ void cItemManager::Render()
 
 // ****************************************************************
 // 
-void cItemManager::Move()
+void CItemManager::Move()
 {
     // 
     FOR_EACH_DYN(it, m_apItemList)
     {
-        cItem* pItem = (*it);
+        IItem* pItem = (*it);
 
         // 
         if(HAS_FLAG(pItem->GetStatus(), ITEM_STATUS_FINISHED))
@@ -106,12 +106,12 @@ void cItemManager::Move()
 
 // ****************************************************************
 // 
-void cItemManager::ClearItems(const coreBool bAnimated)
+void CItemManager::ClearItems(const coreBool bAnimated)
 {
     // 
     FOR_EACH(it, m_apItemList)
     {
-        cItem* pItem = (*it);
+        IItem* pItem = (*it);
 
         // 
         pItem->Destroy(bAnimated);
@@ -125,7 +125,7 @@ void cItemManager::ClearItems(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cItemManager::LoseItems()
+void CItemManager::LoseItems()
 {
     // 
     FOR_EACH(it, m_apItemList)
@@ -135,7 +135,7 @@ void cItemManager::LoseItems()
 
 // ****************************************************************
 // 
-coreVector2 cItemManager::__Project3D(const coreVector3 vPosition)
+coreVector2 CItemManager::__Project3D(const coreVector3 vPosition)
 {
     return g_pForeground->Project3D(vPosition);
 }
@@ -143,7 +143,7 @@ coreVector2 cItemManager::__Project3D(const coreVector3 vPosition)
 
 // ****************************************************************
 // constructor
-cFragmentItem::cFragmentItem(const coreUint8 iType, const coreUint8 iMissionIndex, const coreUint8 iBossIndex)noexcept
+CFragmentItem::CFragmentItem(const coreUint8 iType, const coreUint8 iMissionIndex, const coreUint8 iBossIndex)noexcept
 : m_pTarget       (NULL)
 , m_iType         (iType)
 , m_iMissionIndex (iMissionIndex)
@@ -197,7 +197,7 @@ cFragmentItem::cFragmentItem(const coreUint8 iType, const coreUint8 iMissionInde
 
 // ****************************************************************
 // 
-void cFragmentItem::Render()
+void CFragmentItem::Render()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -235,7 +235,7 @@ void cFragmentItem::Render()
 
 // ****************************************************************
 // 
-void cFragmentItem::Move()
+void CFragmentItem::Move()
 {
     // 
     m_fLifeTime.Update(1.0f);
@@ -252,7 +252,7 @@ void cFragmentItem::Move()
             m_pTarget->SetDesaturate(PLAYER_DESATURATE_FRAGMENT);
 
             // 
-            g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
             {
                 pPlayer->ActivateNormalShading();
             });
@@ -343,7 +343,7 @@ void cFragmentItem::Move()
 
 // ****************************************************************
 // 
-void cFragmentItem::__CollectOwn(cPlayer* OUTPUT pPlayer)
+void CFragmentItem::__CollectOwn(CPlayer* OUTPUT pPlayer)
 {
     // 
     m_pTarget = pPlayer;
@@ -359,7 +359,7 @@ void cFragmentItem::__CollectOwn(cPlayer* OUTPUT pPlayer)
 
 // ****************************************************************
 // 
-void cFragmentItem::__LoseOwn()
+void CFragmentItem::__LoseOwn()
 {
     // 
     this->Destroy(true);
@@ -368,7 +368,7 @@ void cFragmentItem::__LoseOwn()
 
 // ****************************************************************
 // 
-void cFragmentItem::__DestroyOwn(const coreBool bAnimated)
+void CFragmentItem::__DestroyOwn(const coreBool bAnimated)
 {
     // 
     if(bAnimated) g_pSpecialEffects->MacroExplosionDarkSmall(this->GetPosition());

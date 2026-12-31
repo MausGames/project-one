@@ -140,16 +140,16 @@ STATIC_ASSERT(REPLAY_SLOTS <= MENU_REPLAY_ENTRIES)
 #define MENU_OUTLINE_BIG        (4u)
 #define MENU_SWITCHBOX_ZOOM     (3u)
 
-enum eMenuUpdate : coreUint8
+enum EMenuUpdate : coreUint8
 {
     MENU_UPDATE_DEFAULT  = 0x00u,   // 
     MENU_UPDATE_NO_GROW  = 0x01u,   // 
     MENU_UPDATE_NO_SOUND = 0x02u,   // 
     MENU_UPDATE_STATIC   = 0x04u    // 
 };
-ENABLE_BITWISE(eMenuUpdate)
+ENABLE_BITWISE(EMenuUpdate)
 
-struct sLanguage final
+struct SLanguage final
 {
     coreString sName;   // 
     coreString sPath;   // 
@@ -159,7 +159,7 @@ struct sLanguage final
 
 // ****************************************************************
 // menu surface indices
-enum eSurface : coreUint8
+enum ESurface : coreUint8
 {
     SURFACE_EMPTY = 0u,
     SURFACE_INTRO,
@@ -258,7 +258,7 @@ enum eSurface : coreUint8
 
 // ****************************************************************
 // configuration entry indices
-enum eEntry : coreUint8
+enum EEntry : coreUint8
 {
     ENTRY_VIDEO_MONITOR = 0u,
     ENTRY_VIDEO_RESOLUTION,
@@ -350,27 +350,27 @@ enum eEntry : coreUint8
 
 // ****************************************************************
 // intro menu class
-class cIntroMenu final : public coreMenu
+class CIntroMenu final : public coreMenu
 {
 private:
-    cGuiLabel m_WelcomeText;                               // 
+    UGuiLabel m_WelcomeText;                               // 
 
     coreFlow  m_fIntroTimer;                               // intro animation timer
     coreUint8 m_iIntroStatus;                              // 
 
     coreFlow m_fDelayTimer;                                // 
 
-    coreMap<coreString, cGuiButton*> m_apLanguageButton;   // list with buttons for valid language files
-    cScrollBox m_LanguageBox;                              // 
+    coreMap<coreString, UGuiButton*> m_apLanguageButton;   // list with buttons for valid language files
+    CScrollBox m_LanguageBox;                              // 
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cIntroMenu()noexcept;
-    ~cIntroMenu()final;
+    CIntroMenu()noexcept;
+    ~CIntroMenu()final;
 
-    DISABLE_COPY(cIntroMenu)
+    DISABLE_COPY(CIntroMenu)
 
     // move the intro menu
     void Move()final;
@@ -385,25 +385,25 @@ public:
 
 // ****************************************************************
 // title menu class
-class cTitleMenu final : public coreMenu
+class CTitleMenu final : public coreMenu
 {
 private:
-    cGuiObject m_GameLogo;          // game logo
-    cGuiObject m_GameLogoDemo;      // 
-    cGuiObject m_GameLogoKana;      // 
-    cGuiObject m_Shadow;            // 
+    UGuiObject m_GameLogo;          // game logo
+    UGuiObject m_GameLogoDemo;      // 
+    UGuiObject m_GameLogoKana;      // 
+    UGuiObject m_Shadow;            // 
 
-    cGuiLabel m_PromptText;         // 
+    UGuiLabel m_PromptText;         // 
     coreFlow  m_fPromptAnimation;   // 
     coreFlow  m_fPromptExpand;      // 
 
-    cGuiLabel m_aVersionText[2];    // hard-coded version info strings 
+    UGuiLabel m_aVersionText[2];    // hard-coded version info strings 
 
 
 public:
-    cTitleMenu()noexcept;
+    CTitleMenu()noexcept;
 
-    DISABLE_COPY(cTitleMenu)
+    DISABLE_COPY(CTitleMenu)
 
     // move the title menu
     void Move()final;
@@ -416,31 +416,31 @@ public:
 
 // ****************************************************************
 // main menu class
-class cMainMenu final : public coreMenu
+class CMainMenu final : public coreMenu
 {
 private:
-    cGuiButton m_StartButton;     // start button
-    cGuiButton m_ScoreButton;     // score button
-    cGuiButton m_ReplayButton;    // replay button
-    cGuiButton m_ExtraButton;     // extra button
-    cGuiButton m_ConfigButton;    // config button
-    cGuiButton m_StoreButton;     // store button
-    cGuiButton m_CreditsButton;   // credits button
-    cGuiButton m_ExitButton;      // exit button
+    UGuiButton m_StartButton;     // start button
+    UGuiButton m_ScoreButton;     // score button
+    UGuiButton m_ReplayButton;    // replay button
+    UGuiButton m_ExtraButton;     // extra button
+    UGuiButton m_ConfigButton;    // config button
+    UGuiButton m_StoreButton;     // store button
+    UGuiButton m_CreditsButton;   // credits button
+    UGuiButton m_ExitButton;      // exit button
 
-    cNewIndicator m_StartNew;
-    cNewIndicator m_ScoreNew;
-    cNewIndicator m_ReplayNew;
-    cNewIndicator m_ExtraNew;
-    cNewIndicator m_ConfigNew;
+    CNewIndicator m_StartNew;
+    CNewIndicator m_ScoreNew;
+    CNewIndicator m_ReplayNew;
+    CNewIndicator m_ExtraNew;
+    CNewIndicator m_ConfigNew;
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cMainMenu()noexcept;
+    CMainMenu()noexcept;
 
-    DISABLE_COPY(cMainMenu)
+    DISABLE_COPY(CMainMenu)
 
     // move the main menu
     void Move()final;
@@ -459,127 +459,127 @@ public:
 
 // ****************************************************************
 // game menu class
-class cGameMenu final : public coreMenu
+class CGameMenu final : public coreMenu
 {
 private:
-    cGuiObject m_BackgroundMain;                                  // 
-    cGuiObject m_BackgroundArmory;                                // 
-    cGuiObject m_BackgroundFirst;                                 // 
-    cGuiObject m_BackgroundDemo;                                  // 
+    UGuiObject m_BackgroundMain;                                  // 
+    UGuiObject m_BackgroundArmory;                                // 
+    UGuiObject m_BackgroundFirst;                                 // 
+    UGuiObject m_BackgroundDemo;                                  // 
 
-    cGuiButton m_StartButtonArmory;                               // start button   
-    cGuiButton m_StartButtonFirst;                                // start button   
-    cGuiButton m_StartButtonDemo;                                 // start button   
-    cGuiButton m_InputButtonArmory;                               // input button   
-    cGuiButton m_InputButtonFirst;                                // input button   
-    cGuiButton m_InputButtonDemo;                                 // input button   
-    cGuiButton m_BackButtonMain;                                  // back button   
-    cGuiButton m_BackButtonArmory;                                // back button   
-    cGuiButton m_BackButtonFirst;                                 // back button   
-    cGuiButton m_BackButtonDemo;                                  // back button   
+    UGuiButton m_StartButtonArmory;                               // start button   
+    UGuiButton m_StartButtonFirst;                                // start button   
+    UGuiButton m_StartButtonDemo;                                 // start button   
+    UGuiButton m_InputButtonArmory;                               // input button   
+    UGuiButton m_InputButtonFirst;                                // input button   
+    UGuiButton m_InputButtonDemo;                                 // input button   
+    UGuiButton m_BackButtonMain;                                  // back button   
+    UGuiButton m_BackButtonArmory;                                // back button   
+    UGuiButton m_BackButtonFirst;                                 // back button   
+    UGuiButton m_BackButtonDemo;                                  // back button   
 
-    cGuiLabel  m_aSegmentName  [MENU_GAME_MISSIONS];              // 
-    cGuiLabel  m_aSegmentNumber[MENU_GAME_MISSIONS];              // 
-    cGuiObject m_aSegmentIcon  [MENU_GAME_MISSIONS];              // 
-    cGuiObject m_aSegmentIconBack  [MENU_GAME_MISSIONS];              // 
-    cGuiObject m_aSegmentLine  [MENU_GAME_MISSIONS];              // 
+    UGuiLabel  m_aSegmentName  [MENU_GAME_MISSIONS];              // 
+    UGuiLabel  m_aSegmentNumber[MENU_GAME_MISSIONS];              // 
+    UGuiObject m_aSegmentIcon  [MENU_GAME_MISSIONS];              // 
+    UGuiObject m_aSegmentIconBack  [MENU_GAME_MISSIONS];              // 
+    UGuiObject m_aSegmentLine  [MENU_GAME_MISSIONS];              // 
 
-    cGuiObject m_aaSegmentTile[MENU_GAME_MISSIONS][MENU_GAME_SEGMENTS];   // 
-    cGuiObject m_aaSegmentBack[MENU_GAME_MISSIONS][MENU_GAME_SEGMENTS];   // 
-    cGuiObject m_aaSegmentArrow[MENU_GAME_MISSIONS][MENU_GAME_ARROWS];                // 
-    cGuiObject m_aSegmentCursor[3];                               // 
-    cGuiObject m_SegmentMedal;                                    // 
-    cGuiObject m_aSegmentBadge    [MENU_GAME_ARMORY_BADGES];      // 
-    cGuiObject m_aSegmentBadgeWave[MENU_GAME_ARMORY_BADGES];      // 
+    UGuiObject m_aaSegmentTile[MENU_GAME_MISSIONS][MENU_GAME_SEGMENTS];   // 
+    UGuiObject m_aaSegmentBack[MENU_GAME_MISSIONS][MENU_GAME_SEGMENTS];   // 
+    UGuiObject m_aaSegmentArrow[MENU_GAME_MISSIONS][MENU_GAME_ARROWS];                // 
+    UGuiObject m_aSegmentCursor[3];                               // 
+    UGuiObject m_SegmentMedal;                                    // 
+    UGuiObject m_aSegmentBadge    [MENU_GAME_ARMORY_BADGES];      // 
+    UGuiObject m_aSegmentBadgeWave[MENU_GAME_ARMORY_BADGES];      // 
     coreUint8  m_aiSegmentSelection[2];                           // 
     coreUint8  m_iSegmentLast;                                    // 
     coreFlow   m_fSegmentTime;                                    // 
-    cScrollBox m_SegmentBox;                                      // 
+    CScrollBox m_SegmentBox;                                      // 
 
-    cGuiLabel  m_aArcadeName[MENU_GAME_ARCADES];                  // 
-    cGuiObject m_aArcadeBack[MENU_GAME_ARCADES];                  // 
-    cGuiObject m_aArcadeLine[MENU_GAME_ARCADES];                  // 
+    UGuiLabel  m_aArcadeName[MENU_GAME_ARCADES];                  // 
+    UGuiObject m_aArcadeBack[MENU_GAME_ARCADES];                  // 
+    UGuiObject m_aArcadeLine[MENU_GAME_ARCADES];                  // 
 
-    cGuiButton m_ArcadeComplete;                                  // 
+    UGuiButton m_ArcadeComplete;                                  // 
 
-    cGuiLabel  m_ArmoryHeader;                                    // 
-    cGuiLabel  m_aArmoryName[MENU_GAME_ARMORIES];                 // 
-    cGuiObject m_aArmoryLine[MENU_GAME_ARMORIES];                 // 
+    UGuiLabel  m_ArmoryHeader;                                    // 
+    UGuiLabel  m_aArmoryName[MENU_GAME_ARMORIES];                 // 
+    UGuiObject m_aArmoryLine[MENU_GAME_ARMORIES];                 // 
 
-    cGuiObject m_ArmoryArea;                                      // 
-    cGuiObject m_ArmoryArea2;                                     // 
-    cGuiObject m_aArmoryMedal    [MENU_GAME_ARMORY_MEDALS];       // 
-    cGuiObject m_aArmoryMedalBest[MENU_GAME_ARMORY_MEDALS];       // 
-    cGuiObject m_ArmoryMedalBack;                                 // 
-    cGuiObject m_aArmoryMedalBack2[MENU_GAME_ARMORY_MEDALS];      // 
-    cGuiObject m_ArmoryFragment;                                  // 
-    cGuiObject m_ArmoryFragmentBack;                              // 
-    cGuiObject m_aArmoryBadge    [MENU_GAME_ARMORY_BADGES_ALL];   // 
-    cGuiObject m_aArmoryBadgeWave[MENU_GAME_ARMORY_BADGES_ALL];   // 
-    cGuiObject m_aArmoryBadgeBack[MENU_GAME_ARMORY_BADGES];       // 
-    cGuiLabel  m_aArmoryBadgeDesc[MENU_GAME_ARMORY_BADGES];       // 
-    cGuiLabel  m_aArmoryBadgeDesc2[MENU_GAME_ARMORY_BADGES][2];       // 
-    cGuiObject m_aArmoryHelperBack;                               // 
-    cGuiObject m_aArmoryHelper   [MENU_GAME_ARMORY_HELPERS];      // 
-    cGuiObject m_aArmoryHelperWave[MENU_GAME_ARMORY_HELPERS];      //    
-    cGuiObject m_aArmoryIcon     [MENU_GAME_ARMORY_ICONS];        // 
-    cGuiObject m_aArmoryIconBack [MENU_GAME_ARMORY_ICONS];        // 
-    cGuiObject m_aArmoryArrow    [MENU_GAME_ARMORY_ARROWS];       // 
-    cGuiLabel  m_aArmoryTitle    [2];                             // 
-    cGuiLabel  m_aArmoryScore    [2];                             // 
-    cGuiLabel  m_aArmoryTime     [2];                             // 
-    cGuiObject m_ArmoryTile;                                      // 
-    cGuiObject m_ArmoryBack;                                      // 
-    cGuiObject m_ArmoryIconBig;                                   // 
-    cGuiObject m_ArmoryLogo;                                      // 
-    cGuiLabel  m_ArmoryTrophy;                                    // 
+    UGuiObject m_ArmoryArea;                                      // 
+    UGuiObject m_ArmoryArea2;                                     // 
+    UGuiObject m_aArmoryMedal    [MENU_GAME_ARMORY_MEDALS];       // 
+    UGuiObject m_aArmoryMedalBest[MENU_GAME_ARMORY_MEDALS];       // 
+    UGuiObject m_ArmoryMedalBack;                                 // 
+    UGuiObject m_aArmoryMedalBack2[MENU_GAME_ARMORY_MEDALS];      // 
+    UGuiObject m_ArmoryFragment;                                  // 
+    UGuiObject m_ArmoryFragmentBack;                              // 
+    UGuiObject m_aArmoryBadge    [MENU_GAME_ARMORY_BADGES_ALL];   // 
+    UGuiObject m_aArmoryBadgeWave[MENU_GAME_ARMORY_BADGES_ALL];   // 
+    UGuiObject m_aArmoryBadgeBack[MENU_GAME_ARMORY_BADGES];       // 
+    UGuiLabel  m_aArmoryBadgeDesc[MENU_GAME_ARMORY_BADGES];       // 
+    UGuiLabel  m_aArmoryBadgeDesc2[MENU_GAME_ARMORY_BADGES][2];       // 
+    UGuiObject m_aArmoryHelperBack;                               // 
+    UGuiObject m_aArmoryHelper   [MENU_GAME_ARMORY_HELPERS];      // 
+    UGuiObject m_aArmoryHelperWave[MENU_GAME_ARMORY_HELPERS];      //    
+    UGuiObject m_aArmoryIcon     [MENU_GAME_ARMORY_ICONS];        // 
+    UGuiObject m_aArmoryIconBack [MENU_GAME_ARMORY_ICONS];        // 
+    UGuiObject m_aArmoryArrow    [MENU_GAME_ARMORY_ARROWS];       // 
+    UGuiLabel  m_aArmoryTitle    [2];                             // 
+    UGuiLabel  m_aArmoryScore    [2];                             // 
+    UGuiLabel  m_aArmoryTime     [2];                             // 
+    UGuiObject m_ArmoryTile;                                      // 
+    UGuiObject m_ArmoryBack;                                      // 
+    UGuiObject m_ArmoryIconBig;                                   // 
+    UGuiObject m_ArmoryLogo;                                      // 
+    UGuiLabel  m_ArmoryTrophy;                                    // 
 
-    cGuiSwitchBox m_ArmorySelection;                              // 
+    UGuiSwitchBox m_ArmorySelection;                              // 
 
-    cGuiObject m_aArmoryStartArrow[2];                            // 
-    cGuiLabel  m_ArmoryStartLabel;                                // 
-    cGuiObject m_ArmoryStartBack;                                 // 
+    UGuiObject m_aArmoryStartArrow[2];                            // 
+    UGuiLabel  m_ArmoryStartLabel;                                // 
+    UGuiObject m_ArmoryStartBack;                                 // 
     coreUint8  m_iArmoryStartIndex;                               // 
 
-    cGuiSwitchBox m_ArmoryType;                                   // 
-    cGuiSwitchBox m_ArmoryMode;                                   // 
-    cGuiSwitchBox m_ArmoryDifficulty;                             // 
-    cGuiSwitchBox m_ArmorySpeed;                                  // 
-    cGuiSwitchBox m_aArmoryShield    [MENU_GAME_PLAYERS];         // 
-    cGuiSwitchBox m_aArmoryWeapon    [MENU_GAME_PLAYERS];         // 
-    cGuiObject    m_aArmoryWeaponIcon[MENU_GAME_PLAYERS];         // 
-    cGuiLabel     m_aArmoryPlayer    [MENU_GAME_PLAYERS];         // 
-    cGuiLabel     m_aArmoryRaise     [3];                         // 
-    cGuiLabel     m_ArmoryRaiseText;                              // 
-    cGuiLabel     m_aArmoryCueLock[2];                            // 
+    UGuiSwitchBox m_ArmoryType;                                   // 
+    UGuiSwitchBox m_ArmoryMode;                                   // 
+    UGuiSwitchBox m_ArmoryDifficulty;                             // 
+    UGuiSwitchBox m_ArmorySpeed;                                  // 
+    UGuiSwitchBox m_aArmoryShield    [MENU_GAME_PLAYERS];         // 
+    UGuiSwitchBox m_aArmoryWeapon    [MENU_GAME_PLAYERS];         // 
+    UGuiObject    m_aArmoryWeaponIcon[MENU_GAME_PLAYERS];         // 
+    UGuiLabel     m_aArmoryPlayer    [MENU_GAME_PLAYERS];         // 
+    UGuiLabel     m_aArmoryRaise     [3];                         // 
+    UGuiLabel     m_ArmoryRaiseText;                              // 
+    UGuiLabel     m_aArmoryCueLock[2];                            // 
 
-    cGuiLabel  m_FirstHeader;                                     // 
-    cGuiLabel  m_aFirstName[MENU_GAME_FIRSTS];                    // 
-    cGuiObject m_aFirstLine[MENU_GAME_FIRSTS];                    // 
+    UGuiLabel  m_FirstHeader;                                     // 
+    UGuiLabel  m_aFirstName[MENU_GAME_FIRSTS];                    // 
+    UGuiObject m_aFirstLine[MENU_GAME_FIRSTS];                    // 
 
-    cGuiSwitchBox m_FirstType;                                    // 
-    cGuiSwitchBox m_FirstDifficulty;                              // 
-    cGuiSwitchBox m_FirstSpeed;                                   // 
-    cGuiSwitchBox m_aFirstShield[MENU_GAME_PLAYERS];              // 
-    cGuiLabel     m_aFirstPlayer[MENU_GAME_PLAYERS];              // 
-    cGuiLabel     m_aFirstRaise [3];                              // 
-    cGuiLabel     m_FirstRaiseText;                               // 
-    cGuiLabel     m_aFirstCueLock[2];                             // 
+    UGuiSwitchBox m_FirstType;                                    // 
+    UGuiSwitchBox m_FirstDifficulty;                              // 
+    UGuiSwitchBox m_FirstSpeed;                                   // 
+    UGuiSwitchBox m_aFirstShield[MENU_GAME_PLAYERS];              // 
+    UGuiLabel     m_aFirstPlayer[MENU_GAME_PLAYERS];              // 
+    UGuiLabel     m_aFirstRaise [3];                              // 
+    UGuiLabel     m_FirstRaiseText;                               // 
+    UGuiLabel     m_aFirstCueLock[2];                             // 
 
-    cGuiLabel  m_DemoHeader;                                      // 
-    cGuiLabel  m_aDemoName[MENU_GAME_DEMOS];                      // 
-    cGuiObject m_aDemoLine[MENU_GAME_DEMOS];                      // 
+    UGuiLabel  m_DemoHeader;                                      // 
+    UGuiLabel  m_aDemoName[MENU_GAME_DEMOS];                      // 
+    UGuiObject m_aDemoLine[MENU_GAME_DEMOS];                      // 
 
-    cGuiSwitchBox m_DemoType;                                     // 
-    cGuiSwitchBox m_DemoDifficulty;                               // 
-    cGuiSwitchBox m_DemoSpeed;                                    // 
-    cGuiSwitchBox m_DemoStage;                                    // 
-    cGuiObject    m_DemoStageIcon;                                // 
-    cGuiSwitchBox m_aDemoShield[MENU_GAME_PLAYERS];               // 
-    cGuiLabel     m_aDemoPlayer[MENU_GAME_PLAYERS];               // 
-    cGuiLabel     m_aDemoRaise [3];                               // 
-    cGuiLabel     m_DemoRaiseText;                                // 
-    cGuiLabel     m_aDemoCueLock[2];                              // 
+    UGuiSwitchBox m_DemoType;                                     // 
+    UGuiSwitchBox m_DemoDifficulty;                               // 
+    UGuiSwitchBox m_DemoSpeed;                                    // 
+    UGuiSwitchBox m_DemoStage;                                    // 
+    UGuiObject    m_DemoStageIcon;                                // 
+    UGuiSwitchBox m_aDemoShield[MENU_GAME_PLAYERS];               // 
+    UGuiLabel     m_aDemoPlayer[MENU_GAME_PLAYERS];               // 
+    UGuiLabel     m_aDemoRaise [3];                               // 
+    UGuiLabel     m_DemoRaiseText;                                // 
+    UGuiLabel     m_aDemoCueLock[2];                              // 
 
     coreUint8 m_iCurPage;                                         // 
     coreUintW m_aiCurIndex[4];                                    // 
@@ -594,20 +594,20 @@ private:
     coreTexturePtr m_apFragment[FRAGMENTS];
     coreTexturePtr m_apSegment [2];
 
-    cNewIndicator m_SpeedNew;
-    cNewIndicator m_ShieldNew;
-    cNewIndicator m_WeaponNew;
+    CNewIndicator m_SpeedNew;
+    CNewIndicator m_ShieldNew;
+    CNewIndicator m_WeaponNew;
 
-    cMenuNavigator m_NavigatorMain;
-    cMenuNavigator m_NavigatorArmory;
-    cMenuNavigator m_NavigatorFirst;
-    cMenuNavigator m_NavigatorDemo;
+    CMenuNavigator m_NavigatorMain;
+    CMenuNavigator m_NavigatorArmory;
+    CMenuNavigator m_NavigatorFirst;
+    CMenuNavigator m_NavigatorDemo;
 
 
 public:
-    cGameMenu()noexcept;
+    CGameMenu()noexcept;
 
-    DISABLE_COPY(cGameMenu)
+    DISABLE_COPY(CGameMenu)
 
     // move the game menu
     void Move()final;
@@ -665,47 +665,47 @@ private:
 
 // ****************************************************************
 // score menu class
-class cScoreMenu final : public coreMenu
+class CScoreMenu final : public coreMenu
 {
 private:
-    cGuiObject m_Background;                        // 
+    UGuiObject m_Background;                        // 
 
-    cGuiLabel m_Header;                             // 
+    UGuiLabel m_Header;                             // 
 
-    cGuiButton m_BackButton;                        // back button
+    UGuiButton m_BackButton;                        // back button
 
-    cGuiObject m_aFilterLine[MENU_SCORE_FILTERS];   // 
-    cGuiObject m_FilterIcon;                        // 
+    UGuiObject m_aFilterLine[MENU_SCORE_FILTERS];   // 
+    UGuiObject m_FilterIcon;                        // 
 
-    cGuiSwitchBox m_FilterMission;                  // 
-    cGuiSwitchBox m_FilterSegment;                  // 
-    cGuiSwitchBox m_FilterPure;                     // 
-    cGuiSwitchBox m_FilterDifficulty;               // 
+    UGuiSwitchBox m_FilterMission;                  // 
+    UGuiSwitchBox m_FilterSegment;                  // 
+    UGuiSwitchBox m_FilterPure;                     // 
+    UGuiSwitchBox m_FilterDifficulty;               // 
 
-    cGuiLabel  m_aRank [MENU_SCORE_ENTRIES];        // 
-    cGuiLabel  m_aName [MENU_SCORE_ENTRIES];        // 
-    cGuiLabel  m_aTime [MENU_SCORE_ENTRIES];        // 
-    cGuiLabel  m_aScore[MENU_SCORE_ENTRIES];        // 
-    cGuiLabel  m_aFile [MENU_SCORE_ENTRIES];        // 
-    cGuiObject m_aIcon [MENU_SCORE_ENTRIES];        // 
-    cGuiObject m_aMedal[MENU_SCORE_ENTRIES];        // 
-    cGuiObject m_aLine [MENU_SCORE_ENTRIES];        // 
-    cScrollBox m_ScoreBox;                          // 
+    UGuiLabel  m_aRank [MENU_SCORE_ENTRIES];        // 
+    UGuiLabel  m_aName [MENU_SCORE_ENTRIES];        // 
+    UGuiLabel  m_aTime [MENU_SCORE_ENTRIES];        // 
+    UGuiLabel  m_aScore[MENU_SCORE_ENTRIES];        // 
+    UGuiLabel  m_aFile [MENU_SCORE_ENTRIES];        // 
+    UGuiObject m_aIcon [MENU_SCORE_ENTRIES];        // 
+    UGuiObject m_aMedal[MENU_SCORE_ENTRIES];        // 
+    UGuiObject m_aLine [MENU_SCORE_ENTRIES];        // 
+    CScrollBox m_ScoreBox;                          // 
 
-    cGuiLabel  m_PlayerRank;                        // 
-    cGuiLabel  m_PlayerName;                        // 
-    cGuiLabel  m_PlayerTime;                        // 
-    cGuiLabel  m_PlayerScore;                       // 
-    cGuiObject m_PlayerIcon;                        // 
-    cGuiObject m_PlayerMedal;                       // 
-    cGuiObject m_PlayerLine;                        // 
+    UGuiLabel  m_PlayerRank;                        // 
+    UGuiLabel  m_PlayerName;                        // 
+    UGuiLabel  m_PlayerTime;                        // 
+    UGuiLabel  m_PlayerScore;                       // 
+    UGuiObject m_PlayerIcon;                        // 
+    UGuiObject m_PlayerMedal;                       // 
+    UGuiObject m_PlayerLine;                        // 
 
-    cGuiSwitchBox m_PageSelection;                  // 
-    cGuiLabel     m_PageText;                       // 
+    UGuiSwitchBox m_PageSelection;                  // 
+    UGuiLabel     m_PageText;                       // 
 
-    cGuiLabel m_Loading;                            // 
-    cGuiLabel m_LoadingPlayer;                      // 
-    cGuiLabel m_Nothing;                            // 
+    UGuiLabel m_Loading;                            // 
+    UGuiLabel m_LoadingPlayer;                      // 
+    UGuiLabel m_Nothing;                            // 
 
     coreMap<coreUint8, coreUint8> m_aiCurFilter;
     coreUint8 m_iCurIndex;
@@ -723,13 +723,13 @@ private:
     coreBool m_bLimitRequest;                       // 
     coreFlow m_fLimitCooldown;                      // 
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cScoreMenu()noexcept;
+    CScoreMenu()noexcept;
 
-    DISABLE_COPY(cScoreMenu)
+    DISABLE_COPY(CScoreMenu)
 
     // move the score menu
     void Move()final;
@@ -748,78 +748,78 @@ private:
     void __ResetScores();
 
     // 
-    static void __SetWeaponIcon     (cGuiObject* OUTPUT pObject, const coreUint8 iWeapon);
-    static void __SetMedalIcon      (cGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType);
-    static void __SetMedalIconArcade(cGuiObject* OUTPUT pObject, const coreUint8 (&aaiMedal)[SCORE_MISSIONS / 2u][SCORE_SEGMENTS]);
+    static void __SetWeaponIcon     (UGuiObject* OUTPUT pObject, const coreUint8 iWeapon);
+    static void __SetMedalIcon      (UGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType);
+    static void __SetMedalIconArcade(UGuiObject* OUTPUT pObject, const coreUint8 (&aaiMedal)[SCORE_MISSIONS / 2u][SCORE_SEGMENTS]);
 };
 
 
 // ****************************************************************
 // replay menu class
-class cReplayMenu final : public coreMenu
+class CReplayMenu final : public coreMenu
 {
 private:
-    cGuiObject m_Background;                    // 
+    UGuiObject m_Background;                    // 
 
-    cGuiLabel m_Header;                         // 
+    UGuiLabel m_Header;                         // 
 
-    cGuiButton m_StartButton;                   // 
-    cGuiButton m_DeleteButton;                  // 
-    cGuiButton m_RenameButton;                  // 
-    cGuiButton m_SaveButton;                    // 
-    cGuiButton m_BackButtonOverview;            // 
-    cGuiButton m_BackButtonDetails;             // 
+    UGuiButton m_StartButton;                   // 
+    UGuiButton m_DeleteButton;                  // 
+    UGuiButton m_RenameButton;                  // 
+    UGuiButton m_SaveButton;                    // 
+    UGuiButton m_BackButtonOverview;            // 
+    UGuiButton m_BackButtonDetails;             // 
 
-    cGuiSwitchBox m_PageSelection;              // 
-    cGuiLabel     m_PageText;                   // 
+    UGuiSwitchBox m_PageSelection;              // 
+    UGuiLabel     m_PageText;                   // 
 
-    cGuiLabel  m_aName [MENU_REPLAY_ENTRIES];   // 
-    cGuiLabel  m_aTime [MENU_REPLAY_ENTRIES];   // 
-    cGuiLabel  m_aScore[MENU_REPLAY_ENTRIES];   // 
-    cGuiObject m_aLine [MENU_REPLAY_ENTRIES];   // 
-    cScrollBox m_ReplayBox;                     // 
+    UGuiLabel  m_aName [MENU_REPLAY_ENTRIES];   // 
+    UGuiLabel  m_aTime [MENU_REPLAY_ENTRIES];   // 
+    UGuiLabel  m_aScore[MENU_REPLAY_ENTRIES];   // 
+    UGuiObject m_aLine [MENU_REPLAY_ENTRIES];   // 
+    CScrollBox m_ReplayBox;                     // 
 
-    cGuiLabel m_Nothing;                        // 
+    UGuiLabel m_Nothing;                        // 
 
-    cGuiSwitchBox m_DetailSelection;                              // 
+    UGuiSwitchBox m_DetailSelection;                              // 
 
-    cGuiLabel  m_aDetailName[MENU_REPLAY_DETAILS];                // 
-    cGuiObject m_aDetailLine[MENU_REPLAY_DETAILS];                // 
+    UGuiLabel  m_aDetailName[MENU_REPLAY_DETAILS];                // 
+    UGuiObject m_aDetailLine[MENU_REPLAY_DETAILS];                // 
 
-    cGuiObject m_DetailArea;                                      // 
-    cGuiObject m_DetailArea2;                                     // 
-    cGuiObject m_aDetailMedal    [MENU_REPLAY_DETAIL_MEDALS];     // 
-    cGuiObject m_aDetailMedalBack[MENU_REPLAY_DETAIL_MEDALS];     // 
-    cGuiObject m_aDetailIcon     [MENU_REPLAY_DETAIL_ICONS];      // 
-    cGuiObject m_aDetailIconBack [MENU_REPLAY_DETAIL_ICONS];      // 
-    cGuiObject m_aDetailArrow    [MENU_REPLAY_DETAIL_ARROWS];     // 
-    cGuiLabel  m_DetailTitle;                                     // 
-    cGuiLabel  m_DetailTitleSmall;                                // 
-    cGuiLabel  m_DetailTitleSmall2;                               // 
-    cGuiLabel  m_aDetailScore[2];                                 // 
-    cGuiLabel  m_aDetailTime [2];                                 // 
-    cGuiLabel  m_DetailOneColorClear;                             // 
-    cGuiObject m_DetailOneColorClearBack;                         // 
+    UGuiObject m_DetailArea;                                      // 
+    UGuiObject m_DetailArea2;                                     // 
+    UGuiObject m_aDetailMedal    [MENU_REPLAY_DETAIL_MEDALS];     // 
+    UGuiObject m_aDetailMedalBack[MENU_REPLAY_DETAIL_MEDALS];     // 
+    UGuiObject m_aDetailIcon     [MENU_REPLAY_DETAIL_ICONS];      // 
+    UGuiObject m_aDetailIconBack [MENU_REPLAY_DETAIL_ICONS];      // 
+    UGuiObject m_aDetailArrow    [MENU_REPLAY_DETAIL_ARROWS];     // 
+    UGuiLabel  m_DetailTitle;                                     // 
+    UGuiLabel  m_DetailTitleSmall;                                // 
+    UGuiLabel  m_DetailTitleSmall2;                               // 
+    UGuiLabel  m_aDetailScore[2];                                 // 
+    UGuiLabel  m_aDetailTime [2];                                 // 
+    UGuiLabel  m_DetailOneColorClear;                             // 
+    UGuiObject m_DetailOneColorClearBack;                         // 
 
-    cGuiSwitchBox m_DetailType;                                   // 
-    cGuiSwitchBox m_DetailDifficulty;                             // 
-    cGuiSwitchBox m_DetailSpeed;                                  // 
-    cGuiSwitchBox m_aDetailShield    [MENU_REPLAY_PLAYERS];       // 
-    cGuiSwitchBox m_aDetailWeapon    [MENU_REPLAY_PLAYERS];       // 
-    cGuiObject    m_aDetailWeaponIcon[MENU_REPLAY_PLAYERS];       // 
-    cGuiLabel     m_aDetailData[MENU_REPLAY_DETAIL_DATAS];        // 
-    cGuiLabel     m_aaDetailRun[MENU_REPLAY_MISSIONS][MENU_REPLAY_DETAIL_RUNS];
+    UGuiSwitchBox m_DetailType;                                   // 
+    UGuiSwitchBox m_DetailDifficulty;                             // 
+    UGuiSwitchBox m_DetailSpeed;                                  // 
+    UGuiSwitchBox m_aDetailShield    [MENU_REPLAY_PLAYERS];       // 
+    UGuiSwitchBox m_aDetailWeapon    [MENU_REPLAY_PLAYERS];       // 
+    UGuiObject    m_aDetailWeaponIcon[MENU_REPLAY_PLAYERS];       // 
+    UGuiLabel     m_aDetailData[MENU_REPLAY_DETAIL_DATAS];        // 
+    UGuiLabel     m_aaDetailRun[MENU_REPLAY_MISSIONS][MENU_REPLAY_DETAIL_RUNS];
 
-    cGuiObject m_aDetailStartArrow[2];                            // 
-    cGuiLabel  m_DetailStartLabel;                                // 
-    cGuiObject m_DetailStartBack;                                 // 
+    UGuiObject m_aDetailStartArrow[2];                            // 
+    UGuiLabel  m_DetailStartLabel;                                // 
+    UGuiObject m_DetailStartBack;                                 // 
     coreUint8  m_iDetailStartIndex;                               // 
 
-    cScrollBox m_DetailBox;                                       // 
+    CScrollBox m_DetailBox;                                       // 
 
-    cGuiLabel m_RenameHeader;                  // 
+    UGuiLabel m_RenameHeader;                  // 
 
-    coreList<cReplay::sInfo> m_aInfoList;      // 
+    coreList<CReplay::SInfo> m_aInfoList;      // 
     coreUintW m_iSelected;                     // 
     coreUintW m_iOverwrite;                    // 
     coreBool  m_bDelete;                       // 
@@ -832,14 +832,14 @@ private:
     coreUint32 m_iPageMax;                     // 
     coreBool   m_bPageChanged;                 // 
 
-    cMenuNavigator m_NavigatorOverview;
-    cMenuNavigator m_NavigatorDetails;
+    CMenuNavigator m_NavigatorOverview;
+    CMenuNavigator m_NavigatorDetails;
 
 
 public:
-    cReplayMenu()noexcept;
+    CReplayMenu()noexcept;
 
-    DISABLE_COPY(cReplayMenu)
+    DISABLE_COPY(CReplayMenu)
 
     // move the replay menu
     void Move()final;
@@ -873,7 +873,7 @@ private:
     void __MarkSaved();
 
     // 
-    static coreUint32 __GetTotalScore(const cReplay::sHeader& oHeader);
+    static coreUint32 __GetTotalScore(const CReplay::SHeader& oHeader);
 
     // 
     static const coreChar* __PrintWithName(const coreHashString sLanguageKey, const coreChar* pcName);
@@ -882,77 +882,77 @@ private:
 
 // ****************************************************************
 // extra menu class
-class cExtraMenu final : public coreMenu
+class CExtraMenu final : public coreMenu
 {
 private:
-    cGuiObject m_Background;                          // 
+    UGuiObject m_Background;                          // 
 
-    cGuiButton m_TrophyTab;                           // 
-    cGuiButton m_StatsTab;                            // 
-    cGuiButton m_OtherTab;                            // 
+    UGuiButton m_TrophyTab;                           // 
+    UGuiButton m_StatsTab;                            // 
+    UGuiButton m_OtherTab;                            // 
 
-    cGuiButton m_BackButton;                          // back button
+    UGuiButton m_BackButton;                          // back button
 
-    cGuiLabel  m_SummaryName;                         // 
-    cGuiLabel  m_SummaryValue;                        // 
-    cGuiObject m_SummaryLine;                         // 
+    UGuiLabel  m_SummaryName;                         // 
+    UGuiLabel  m_SummaryValue;                        // 
+    UGuiObject m_SummaryLine;                         // 
 
-    cGuiLabel  m_CueTrophy;                           // 
+    UGuiLabel  m_CueTrophy;                           // 
 
-    cGuiLabel  m_aTrophyName [MENU_EXTRA_TROPHIES];   // 
-    cGuiLabel  m_aaTrophyDesc[MENU_EXTRA_TROPHIES][2];   // 
-    cGuiLabel  m_aTrophyCheck[MENU_EXTRA_TROPHIES];   // 
-    cGuiButton m_aTrophyArrow[MENU_EXTRA_TROPHIES];   // 
-    cGuiObject m_aTrophyTile [MENU_EXTRA_TROPHIES];   // 
-    cGuiObject m_aTrophyBack [MENU_EXTRA_TROPHIES];   // 
-    cGuiObject m_aTrophyLine [MENU_EXTRA_TROPHIES];   // 
-    cScrollBox m_TrophyBox;                           // 
+    UGuiLabel  m_aTrophyName [MENU_EXTRA_TROPHIES];   // 
+    UGuiLabel  m_aaTrophyDesc[MENU_EXTRA_TROPHIES][2];   // 
+    UGuiLabel  m_aTrophyCheck[MENU_EXTRA_TROPHIES];   // 
+    UGuiButton m_aTrophyArrow[MENU_EXTRA_TROPHIES];   // 
+    UGuiObject m_aTrophyTile [MENU_EXTRA_TROPHIES];   // 
+    UGuiObject m_aTrophyBack [MENU_EXTRA_TROPHIES];   // 
+    UGuiObject m_aTrophyLine [MENU_EXTRA_TROPHIES];   // 
+    CScrollBox m_TrophyBox;                           // 
 
-    cGuiObject m_aFilterLine[MENU_EXTRA_FILTERS];     // 
-    cGuiObject m_FilterIcon;                          // 
+    UGuiObject m_aFilterLine[MENU_EXTRA_FILTERS];     // 
+    UGuiObject m_FilterIcon;                          // 
 
-    cGuiSwitchBox m_FilterMission;                    // 
-    cGuiSwitchBox m_FilterSegment;                    // 
-    cGuiSwitchBox m_FilterType;                       // 
-    cGuiSwitchBox m_FilterDifficulty;                 // 
+    UGuiSwitchBox m_FilterMission;                    // 
+    UGuiSwitchBox m_FilterSegment;                    // 
+    UGuiSwitchBox m_FilterType;                       // 
+    UGuiSwitchBox m_FilterDifficulty;                 // 
 
-    cGuiLabel  m_aStatsName [MENU_EXTRA_STATS];       // 
-    cGuiLabel  m_aStatsValue[MENU_EXTRA_STATS];       // 
-    cGuiObject m_aStatsLine [MENU_EXTRA_STATS];       // 
-    cScrollBox m_StatsBox;                            // 
+    UGuiLabel  m_aStatsName [MENU_EXTRA_STATS];       // 
+    UGuiLabel  m_aStatsValue[MENU_EXTRA_STATS];       // 
+    UGuiObject m_aStatsLine [MENU_EXTRA_STATS];       // 
+    CScrollBox m_StatsBox;                            // 
 
-    cGuiLabel  m_aOtherName[MENU_EXTRA_OTHERS];       // 
-    cGuiObject m_aOtherLine[MENU_EXTRA_OTHERS];       // 
+    UGuiLabel  m_aOtherName[MENU_EXTRA_OTHERS];       // 
+    UGuiObject m_aOtherLine[MENU_EXTRA_OTHERS];       // 
 
-    cGuiButton    m_Password;                         // 
-    cGuiButton    m_Credits;                          // 
-    cGuiButton    m_Music;                            // 
-    cGuiSwitchBox m_Style;                            // 
+    UGuiButton    m_Password;                         // 
+    UGuiButton    m_Credits;                          // 
+    UGuiButton    m_Music;                            // 
+    UGuiSwitchBox m_Style;                            // 
 
-    cGuiObject m_StylePreview;                        // 
-    cGuiLabel  m_NoLeaderboards;                      // 
+    UGuiObject m_StylePreview;                        // 
+    UGuiLabel  m_NoLeaderboards;                      // 
 
-    cGuiLabel m_PasswordHeader;                       // 
+    UGuiLabel m_PasswordHeader;                       // 
 
     coreMap<coreUint8, coreUint8> m_aiCurFilter;
     coreUint8 m_iCurIndex;
 
-    cSave::sLocalStats m_Stats;
+    CSave::SLocalStats m_Stats;
 
     coreUintW m_iTrophyMission;
     coreUintW m_iTrophySegment;
 
-    cNewIndicator m_OtherNew;
-    cNewIndicator m_MusicBoxNew;
-    cNewIndicator m_RenderStyleNew;
+    CNewIndicator m_OtherNew;
+    CNewIndicator m_MusicBoxNew;
+    CNewIndicator m_RenderStyleNew;
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cExtraMenu()noexcept;
+    CExtraMenu()noexcept;
 
-    DISABLE_COPY(cExtraMenu)
+    DISABLE_COPY(CExtraMenu)
 
     // move the extra menu
     void Move()final;
@@ -975,102 +975,102 @@ private:
     void __UpdateStats();
 
     // 
-    const cSave::sLocalStats& __PrepareStats(const coreUint8 iTypeValue, const coreUint8 iModeValue, const coreUint8 iDifficultyValue, const coreUint8 iMissionValue, const coreUint8 iSegmentValue);
+    const CSave::SLocalStats& __PrepareStats(const coreUint8 iTypeValue, const coreUint8 iModeValue, const coreUint8 iDifficultyValue, const coreUint8 iMissionValue, const coreUint8 iSegmentValue);
 };
 
 
 // ****************************************************************
 // config menu class
-class cConfigMenu final : public coreMenu
+class CConfigMenu final : public coreMenu
 {
 private:
     // 
-    struct sPlayerInput final
+    struct SPlayerInput final
     {
-        cGuiLabel     oHeader;                            // 
-        cGuiSwitchBox oType;                              // 
-        cGuiSwitchBox oRumble;                            // 
-        cGuiSwitchBox oFireMode;                          // 
-        cGuiSwitchBox oControlMode;                       // 
-        cGuiButton    oMoveUp;                            // 
-        cGuiButton    oMoveLeft;                          // 
-        cGuiButton    oMoveDown;                          // 
-        cGuiButton    oMoveRight;                         // 
-        cGuiButton    aAction[INPUT_KEYS_ACTION];         // 
-        cFigure       oFigureMoveUp;                      // 
-        cFigure       oFigureMoveLeft;                    // 
-        cFigure       oFigureMoveDown;                    // 
-        cFigure       oFigureMoveRight;                   // 
-        cFigure       aFigureAction[INPUT_KEYS_ACTION];   // 
-        cFigure       oFigureStickL;                      // 
-        cFigure       oFigureStickR;                      // 
+        UGuiLabel     oHeader;                            // 
+        UGuiSwitchBox oType;                              // 
+        UGuiSwitchBox oRumble;                            // 
+        UGuiSwitchBox oFireMode;                          // 
+        UGuiSwitchBox oControlMode;                       // 
+        UGuiButton    oMoveUp;                            // 
+        UGuiButton    oMoveLeft;                          // 
+        UGuiButton    oMoveDown;                          // 
+        UGuiButton    oMoveRight;                         // 
+        UGuiButton    aAction[INPUT_KEYS_ACTION];         // 
+        CFigure       oFigureMoveUp;                      // 
+        CFigure       oFigureMoveLeft;                    // 
+        CFigure       oFigureMoveDown;                    // 
+        CFigure       oFigureMoveRight;                   // 
+        CFigure       aFigureAction[INPUT_KEYS_ACTION];   // 
+        CFigure       oFigureStickL;                      // 
+        CFigure       oFigureStickR;                      // 
     };
 
 
 private:
-    cGuiObject m_Background;                             // 
+    UGuiObject m_Background;                             // 
 
-    cGuiButton m_VideoTab;                               // 
-    cGuiButton m_AudioTab;                               // 
-    cGuiButton m_InputTab;                               // 
-    cGuiButton m_GameTab;                                // 
+    UGuiButton m_VideoTab;                               // 
+    UGuiButton m_AudioTab;                               // 
+    UGuiButton m_InputTab;                               // 
+    UGuiButton m_GameTab;                                // 
 
-    cGuiButton m_SaveButton;                             // save button
-    cGuiButton m_DiscardButton;                          // discard button
-    cGuiButton m_InputButton;                            // input button
-    cGuiButton m_BackButton;                             // back button
+    UGuiButton m_SaveButton;                             // save button
+    UGuiButton m_DiscardButton;                          // discard button
+    UGuiButton m_InputButton;                            // input button
+    UGuiButton m_BackButton;                             // back button
 
-    cGuiLabel  m_aLabel[ENTRY_MAX];                      // 
-    cGuiObject m_aLine [ENTRY_MAX];                      // 
+    UGuiLabel  m_aLabel[ENTRY_MAX];                      // 
+    UGuiObject m_aLine [ENTRY_MAX];                      // 
 
-    cGuiLabel       m_Description;                       // 
+    UGuiLabel       m_Description;                       // 
     const coreChar* m_apcDescKey[ENTRY_MAX];             // 
 
-    cGuiSwitchBox m_Monitor;                             // 
-    cGuiSwitchBox m_Resolution;                          // 
-    cGuiSwitchBox m_DisplayMode;                         // 
-    cGuiSwitchBox m_Vsync;                               // 
-    cGuiSwitchBox m_Brightness;                          // 
-    cGuiSwitchBox m_AntiAliasing;                        // 
-    cGuiSwitchBox m_TextureFilter;                       // 
-    cGuiSwitchBox m_RenderQuality;                       // 
-    cGuiSwitchBox m_ShadowQuality;                       // 
-    cGuiSwitchBox m_WaterQuality;                        // 
-    cGuiSwitchBox m_ParticleEffects;                     // 
-    cGuiSwitchBox m_ShakeEffects;                        // 
-    cGuiSwitchBox m_FlashEffects;                        // 
-    cGuiSwitchBox m_HitStopEffects;                      // 
-    cGuiSwitchBox m_ChromaEffects;                       // 
-    cGuiSwitchBox m_GlobalVolume;                        // 
-    cGuiSwitchBox m_MusicVolume;                         // 
-    cGuiSwitchBox m_EffectVolume;                        // 
-    cGuiSwitchBox m_AmbientVolume;                       // 
-    cGuiSwitchBox m_MenuVolume;                          // 
-    cGuiSwitchBox m_AudioQuality;                        // 
-    cGuiSwitchBox m_AudioMode;                           // 
-    cGuiSwitchBox m_3DSound;                             // 
-    cGuiSwitchBox m_Language;                            // 
-    cGuiSwitchBox m_GameDirection;                       // 
-    cGuiSwitchBox m_MirrorMode;                          // 
-    cGuiSwitchBox m_HudDirection;                        // 
-    cGuiSwitchBox m_HudType;                             // 
-    cGuiSwitchBox m_CombatText;                          // 
-    cGuiSwitchBox m_BackRotation;                        // 
-    cGuiSwitchBox m_BackSpeed;                           // 
-    cGuiSwitchBox m_UpdateFreq;                          // 
-    cGuiSwitchBox m_PureMode;                            // 
-    cGuiSwitchBox m_Leaderboard;                         // 
-    cGuiSwitchBox m_Version;                             // 
+    UGuiSwitchBox m_Monitor;                             // 
+    UGuiSwitchBox m_Resolution;                          // 
+    UGuiSwitchBox m_DisplayMode;                         // 
+    UGuiSwitchBox m_Vsync;                               // 
+    UGuiSwitchBox m_Brightness;                          // 
+    UGuiSwitchBox m_AntiAliasing;                        // 
+    UGuiSwitchBox m_TextureFilter;                       // 
+    UGuiSwitchBox m_RenderQuality;                       // 
+    UGuiSwitchBox m_ShadowQuality;                       // 
+    UGuiSwitchBox m_WaterQuality;                        // 
+    UGuiSwitchBox m_ParticleEffects;                     // 
+    UGuiSwitchBox m_ShakeEffects;                        // 
+    UGuiSwitchBox m_FlashEffects;                        // 
+    UGuiSwitchBox m_HitStopEffects;                      // 
+    UGuiSwitchBox m_ChromaEffects;                       // 
+    UGuiSwitchBox m_GlobalVolume;                        // 
+    UGuiSwitchBox m_MusicVolume;                         // 
+    UGuiSwitchBox m_EffectVolume;                        // 
+    UGuiSwitchBox m_AmbientVolume;                       // 
+    UGuiSwitchBox m_MenuVolume;                          // 
+    UGuiSwitchBox m_AudioQuality;                        // 
+    UGuiSwitchBox m_AudioMode;                           // 
+    UGuiSwitchBox m_3DSound;                             // 
+    UGuiSwitchBox m_Language;                            // 
+    UGuiSwitchBox m_GameDirection;                       // 
+    UGuiSwitchBox m_MirrorMode;                          // 
+    UGuiSwitchBox m_HudDirection;                        // 
+    UGuiSwitchBox m_HudType;                             // 
+    UGuiSwitchBox m_CombatText;                          // 
+    UGuiSwitchBox m_BackRotation;                        // 
+    UGuiSwitchBox m_BackSpeed;                           // 
+    UGuiSwitchBox m_UpdateFreq;                          // 
+    UGuiSwitchBox m_PureMode;                            // 
+    UGuiSwitchBox m_Leaderboard;                         // 
+    UGuiSwitchBox m_Version;                             // 
 
-    sPlayerInput m_aInput[MENU_CONFIG_INPUTS];           // 
-    cGuiButton   m_SwapInput;                            //
+    SPlayerInput m_aInput[MENU_CONFIG_INPUTS];           // 
+    UGuiButton   m_SwapInput;                            //
 
-    cGuiLabel m_aCueInput[INPUT_KEYS];                   // 
-    cGuiLabel m_aCueRota [2];                            // 
-    cGuiLabel m_aCueLock [5];                            // 
+    UGuiLabel m_aCueInput[INPUT_KEYS];                   // 
+    UGuiLabel m_aCueRota [2];                            // 
+    UGuiLabel m_aCueLock [5];                            // 
 
-    cScrollBox m_VideoBox;                               // 
-    cScrollBox m_InputBox;                               // 
+    CScrollBox m_VideoBox;                               // 
+    CScrollBox m_InputBox;                               // 
 
     coreUintW                      m_iCurMonitorIndex;   // 
     coreMap<coreUintW, coreString> m_asCurResolution;    // 
@@ -1078,16 +1078,16 @@ private:
     coreUintW m_iMonitorNum;                             // 
     coreUintW m_iJoystickNum;                            // 
 
-    cNewIndicator m_GameNew;                             // 
-    cNewIndicator m_MirrorModeNew;                       // 
+    CNewIndicator m_GameNew;                             // 
+    CNewIndicator m_MirrorModeNew;                       // 
 
-    cMenuNavigator m_Navigator;                          // 
+    CMenuNavigator m_Navigator;                          // 
 
 
 public:
-    cConfigMenu()noexcept;
+    CConfigMenu()noexcept;
 
-    DISABLE_COPY(cConfigMenu)
+    DISABLE_COPY(CConfigMenu)
 
     // move the config menu
     void Move()final;
@@ -1101,7 +1101,7 @@ public:
     void ResetNavigator();
 
     // convert input key to readable string                 
-    static void PrintFigure(cFigure* OUTPUT pFigure, const coreUint8 iType, const coreInt16 iKey);
+    static void PrintFigure(CFigure* OUTPUT pFigure, const coreUint8 iType, const coreInt16 iKey);
 
 
 private:
@@ -1135,8 +1135,8 @@ private:
     coreBool __SetupInput();
 
     // 
-    inline cGuiButton& __RetrieveInputButton     (const coreUintW iPlayerIndex, const coreUintW iKeyIndex) {ASSERT((iPlayerIndex < MENU_CONFIG_INPUTS) && (iKeyIndex < INPUT_KEYS)) return *((&m_aInput[iPlayerIndex].oMoveUp)                                         + iKeyIndex);}
-    inline cFigure&    __RetrieveInputFigure     (const coreUintW iPlayerIndex, const coreUintW iKeyIndex) {ASSERT((iPlayerIndex < MENU_CONFIG_INPUTS) && (iKeyIndex < INPUT_KEYS)) return *((&m_aInput[iPlayerIndex].oFigureMoveUp)                                   + iKeyIndex);}
+    inline UGuiButton& __RetrieveInputButton     (const coreUintW iPlayerIndex, const coreUintW iKeyIndex) {ASSERT((iPlayerIndex < MENU_CONFIG_INPUTS) && (iKeyIndex < INPUT_KEYS)) return *((&m_aInput[iPlayerIndex].oMoveUp)                                         + iKeyIndex);}
+    inline CFigure&    __RetrieveInputFigure     (const coreUintW iPlayerIndex, const coreUintW iKeyIndex) {ASSERT((iPlayerIndex < MENU_CONFIG_INPUTS) && (iKeyIndex < INPUT_KEYS)) return *((&m_aInput[iPlayerIndex].oFigureMoveUp)                                   + iKeyIndex);}
     inline coreInt16&  __RetrieveInputCurValue   (const coreUintW iPlayerIndex, const coreUintW iKeyIndex) {ASSERT((iPlayerIndex < INPUT_TYPES)        && (iKeyIndex < INPUT_KEYS)) return *((&g_CurConfig.Input.aSet[g_CurConfig.Input.aiType[iPlayerIndex]].iMoveUp) + iKeyIndex);}
     inline coreInt16&  __RetrieveInputDirCurValue(const coreUintW iType,        const coreUintW iKeyIndex) {ASSERT((iType        < INPUT_SETS)         && (iKeyIndex < INPUT_KEYS)) return *((&g_CurConfig.Input.aSet[iType].iMoveUp)                                  + iKeyIndex);}
     inline coreInt16&  __RetrieveInputDirOldValue(const coreUintW iType,        const coreUintW iKeyIndex) {ASSERT((iType        < INPUT_SETS)         && (iKeyIndex < INPUT_KEYS)) return *((&g_OldConfig.Input.aSet[iType].iMoveUp)                                  + iKeyIndex);}
@@ -1153,32 +1153,32 @@ private:
 
 // ****************************************************************
 // pause menu class
-class cPauseMenu final : public coreMenu
+class CPauseMenu final : public coreMenu
 {
 private:
-    cGuiButton m_ResumeButton;                        // resume button
-    cGuiButton m_RestartButton;                       // restart button
-    cGuiButton m_ConfigButton;                        // config button
-    cGuiButton m_ExitButton;                          // exit button
+    UGuiButton m_ResumeButton;                        // resume button
+    UGuiButton m_RestartButton;                       // restart button
+    UGuiButton m_ConfigButton;                        // config button
+    UGuiButton m_ExitButton;                          // exit button
 
-    cGuiObject m_aBadge     [MENU_PAUSE_BADGES];      // 
-    cGuiObject m_aBadgeWave [MENU_PAUSE_BADGES];      // 
-    cGuiObject m_aBadgeBack [MENU_PAUSE_BADGES];      // 
-    cGuiLabel  m_aaBadgeDesc[MENU_PAUSE_BADGES][2];   // 
+    UGuiObject m_aBadge     [MENU_PAUSE_BADGES];      // 
+    UGuiObject m_aBadgeWave [MENU_PAUSE_BADGES];      // 
+    UGuiObject m_aBadgeBack [MENU_PAUSE_BADGES];      // 
+    UGuiLabel  m_aaBadgeDesc[MENU_PAUSE_BADGES][2];   // 
 
-    cGuiObject m_Trophy;                              // 
-    cGuiObject m_TrophyWave;                          // 
-    cGuiObject m_TrophyBack;                          // 
-    cGuiLabel  m_TrophyMark;                          // 
-    cGuiLabel  m_aTrophyDesc[2];                      // 
+    UGuiObject m_Trophy;                              // 
+    UGuiObject m_TrophyWave;                          // 
+    UGuiObject m_TrophyBack;                          // 
+    UGuiLabel  m_TrophyMark;                          // 
+    UGuiLabel  m_aTrophyDesc[2];                      // 
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cPauseMenu()noexcept;
+    CPauseMenu()noexcept;
 
-    DISABLE_COPY(cPauseMenu)
+    DISABLE_COPY(CPauseMenu)
 
     // move the pause menu
     void Move()final;
@@ -1197,11 +1197,11 @@ public:
 
 // ****************************************************************
 // summary menu class
-class cSummaryMenu final : public coreMenu
+class CSummaryMenu final : public coreMenu
 {
 private:
     // 
-    enum eSummaryState : coreUint8
+    enum ESummaryState : coreUint8
     {
         SUMMARY_INTRO   = 0u,
         SUMMARY_SKIPPED = 1u,
@@ -1211,54 +1211,54 @@ private:
 
 
 private:
-    cGuiObject m_BackgroundMain;                                    // 
-    cGuiObject m_BackgroundCoop;                                    // 
+    UGuiObject m_BackgroundMain;                                    // 
+    UGuiObject m_BackgroundCoop;                                    // 
 
-    cGuiButton m_NextButton;                                        // next button
-    cGuiButton m_AgainButton;                                       // again button
-    cGuiButton m_ExitButton;                                        // exit button
+    UGuiButton m_NextButton;                                        // next button
+    UGuiButton m_AgainButton;                                       // again button
+    UGuiButton m_ExitButton;                                        // exit button
 
-    cGuiLabel m_aTitle[2];                                          // 
+    UGuiLabel m_aTitle[2];                                          // 
 
     coreFullscreen m_ArcadeLayer;                                   // 
-    cGuiLabel      m_ArcadeHeader;                                  // 
+    UGuiLabel      m_ArcadeHeader;                                  // 
 
-    cGuiLabel  m_aArcadeName         [MENU_SUMMARY_ARCADES];              // 
-    cGuiLabel  m_aaArcadeScoreRun    [MENU_SUMMARY_ARCADES][MENU_SUMMARY_RUNS];   // 
-    cGuiLabel  m_aArcadeScore        [MENU_SUMMARY_ARCADES];   // 
-    cGuiLabel  m_aArcadeTime         [MENU_SUMMARY_ARCADES];              // 
-    cGuiObject m_aArcadeIcon         [MENU_SUMMARY_ARCADES];              // 
-    cGuiObject m_aArcadeIconBack     [MENU_SUMMARY_ARCADES];              // 
-    cGuiObject m_aArcadeMedalMission [MENU_SUMMARY_ARCADES];
-    cGuiObject m_aaArcadeMedalSegment[MENU_SUMMARY_ARCADES][MENU_SUMMARY_MEDALS];
-    cGuiObject m_aArcadeLine         [MENU_SUMMARY_ARCADES];              // 
+    UGuiLabel  m_aArcadeName         [MENU_SUMMARY_ARCADES];              // 
+    UGuiLabel  m_aaArcadeScoreRun    [MENU_SUMMARY_ARCADES][MENU_SUMMARY_RUNS];   // 
+    UGuiLabel  m_aArcadeScore        [MENU_SUMMARY_ARCADES];   // 
+    UGuiLabel  m_aArcadeTime         [MENU_SUMMARY_ARCADES];              // 
+    UGuiObject m_aArcadeIcon         [MENU_SUMMARY_ARCADES];              // 
+    UGuiObject m_aArcadeIconBack     [MENU_SUMMARY_ARCADES];              // 
+    UGuiObject m_aArcadeMedalMission [MENU_SUMMARY_ARCADES];
+    UGuiObject m_aaArcadeMedalSegment[MENU_SUMMARY_ARCADES][MENU_SUMMARY_MEDALS];
+    UGuiObject m_aArcadeLine         [MENU_SUMMARY_ARCADES];              // 
 
-    cGuiLabel  m_aArcadeSum[MENU_SUMMARY_RUNS];                     // 
-    cGuiLabel  m_aArcadeTotalName[2];
-    cGuiLabel  m_aArcadeTotalBest[2];
-    cGuiLabel  m_ArcadeTotalScore;
-    cGuiLabel  m_ArcadeTotalTime;
-    cGuiLabel  m_ArcadeOptions;
-    cGuiObject m_ArcadeTotalMedal;
+    UGuiLabel  m_aArcadeSum[MENU_SUMMARY_RUNS];                     // 
+    UGuiLabel  m_aArcadeTotalName[2];
+    UGuiLabel  m_aArcadeTotalBest[2];
+    UGuiLabel  m_ArcadeTotalScore;
+    UGuiLabel  m_ArcadeTotalTime;
+    UGuiLabel  m_ArcadeOptions;
+    UGuiObject m_ArcadeTotalMedal;
 
-    cGuiObject m_aContinueImage[MENU_SUMMARY_RUNS];                 // 
+    UGuiObject m_aContinueImage[MENU_SUMMARY_RUNS];                 // 
 
-    cGuiLabel  m_aHeader[2];                                        // 
-    cGuiObject m_Icon;                                              // 
+    UGuiLabel  m_aHeader[2];                                        // 
+    UGuiObject m_Icon;                                              // 
 
-    cGuiObject m_MedalMission;                                      // 
-    cGuiObject m_aMedalSegment[MENU_SUMMARY_MEDALS];                // 
+    UGuiObject m_MedalMission;                                      // 
+    UGuiObject m_aMedalSegment[MENU_SUMMARY_MEDALS];                // 
 
-    cGuiLabel m_aName [MENU_SUMMARY_ENTRIES];                       // 
-    cGuiLabel m_aValue[MENU_SUMMARY_ENTRIES];                       // 
-    cGuiLabel m_aaPart[MENU_SUMMARY_ENTRIES][MENU_SUMMARY_PARTS];   // 
+    UGuiLabel m_aName [MENU_SUMMARY_ENTRIES];                       // 
+    UGuiLabel m_aValue[MENU_SUMMARY_ENTRIES];                       // 
+    UGuiLabel m_aaPart[MENU_SUMMARY_ENTRIES][MENU_SUMMARY_PARTS];   // 
 
-    cGuiLabel m_TotalName;                                          // 
-    cGuiLabel m_TotalValue;                                         // 
-    cGuiLabel m_aTotalPart[MENU_SUMMARY_PARTS];                     // 
-    cGuiLabel m_TotalBest;                                          // 
+    UGuiLabel m_TotalName;                                          // 
+    UGuiLabel m_TotalValue;                                         // 
+    UGuiLabel m_aTotalPart[MENU_SUMMARY_PARTS];                     // 
+    UGuiLabel m_TotalBest;                                          // 
 
-    cGuiLabel m_Raise;
+    UGuiLabel m_Raise;
 
     coreUint32 m_iFinalValue;                                       // (just for display) 
     coreUint32 m_aiFinalPart [MENU_SUMMARY_PARTS];                  // (just for display) 
@@ -1276,24 +1276,24 @@ private:
 #define MENU_SUMMARY_SIDES (2u)
 #define MENU_SUMMARY_BADGES (BADGES - 4u)
 
-    cGuiLabel m_aSegmentName [MENU_SUMMARY_ENTRIES_SEGMENT];                       // 
-    cGuiLabel m_aaSegmentValue[MENU_SUMMARY_ENTRIES_SEGMENT][MENU_SUMMARY_SIDES];                       // 
-    cGuiLabel m_aaSegmentPart[MENU_SUMMARY_ENTRIES_SEGMENT][MENU_SUMMARY_PARTS];   // 
+    UGuiLabel m_aSegmentName [MENU_SUMMARY_ENTRIES_SEGMENT];                       // 
+    UGuiLabel m_aaSegmentValue[MENU_SUMMARY_ENTRIES_SEGMENT][MENU_SUMMARY_SIDES];                       // 
+    UGuiLabel m_aaSegmentPart[MENU_SUMMARY_ENTRIES_SEGMENT][MENU_SUMMARY_PARTS];   // 
     
-    cGuiLabel m_aSegmentShift[MENU_SUMMARY_SIDES];                       // 
+    UGuiLabel m_aSegmentShift[MENU_SUMMARY_SIDES];                       // 
     
-    cGuiObject m_SegmentMedal;
+    UGuiObject m_SegmentMedal;
     
-    cGuiObject m_aSegmentBadge    [MENU_SUMMARY_BADGES];
-    cGuiObject m_aSegmentBadgeWave[MENU_SUMMARY_BADGES];
+    UGuiObject m_aSegmentBadge    [MENU_SUMMARY_BADGES];
+    UGuiObject m_aSegmentBadgeWave[MENU_SUMMARY_BADGES];
     
-    cGuiLabel m_SegmentRaise;
+    UGuiLabel m_SegmentRaise;
     
     coreUint8 m_iSelection;
     
     
-    cGuiLabel m_aPerfect[2];
-    cGuiLabel m_aRecord[6];   // TODO 1: one too much (from max series)
+    UGuiLabel m_aPerfect[2];
+    UGuiLabel m_aRecord[6];   // TODO 1: one too much (from max series)
     coreFlow  m_afSignalTime[2];
     coreUint8 m_iSignalActive;
     
@@ -1304,16 +1304,16 @@ private:
 
     coreFloat m_fFinalSpinOld;                                      // 
 
-    eSummaryState m_eState;                                         // 
+    ESummaryState m_eState;                                         // 
     coreBool m_bHasReplay;
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cSummaryMenu()noexcept;
+    CSummaryMenu()noexcept;
 
-    DISABLE_COPY(cSummaryMenu)
+    DISABLE_COPY(CSummaryMenu)
 
     // render and move the summary menu
     void Render()final;
@@ -1346,11 +1346,11 @@ private:
 
 // ****************************************************************
 // defeat menu class
-class cDefeatMenu final : public coreMenu
+class CDefeatMenu final : public coreMenu
 {
 private:
     // 
-    enum eDefeatState : coreUint8
+    enum EDefeatState : coreUint8
     {
         DEFEAT_INTRO = 0u,
         DEFEAT_WAIT  = 1u,
@@ -1360,12 +1360,12 @@ private:
 
 
 private:
-    cGuiObject m_Background;                              // 
+    UGuiObject m_Background;                              // 
 
-    cGuiLabel  m_GameOverText;                            // 
-    cGuiLabel  m_ContinueText;                            // 
-    cGuiLabel  m_ContinueTimer;                           // 
-    cGuiObject m_aContinueImage[MENU_DEFEAT_CONTINUES];   // 
+    UGuiLabel  m_GameOverText;                            // 
+    UGuiLabel  m_ContinueText;                            // 
+    UGuiLabel  m_ContinueTimer;                           // 
+    UGuiObject m_aContinueImage[MENU_DEFEAT_CONTINUES];   // 
 
     coreFlow m_fCountdown;                                // 
     coreFlow m_fBurst;                                    // 
@@ -1373,13 +1373,13 @@ private:
     coreFlow m_fIntroTimer;                               // 
     coreFlow m_fOutroTimer;                               // 
 
-    eDefeatState m_eState;                                // 
+    EDefeatState m_eState;                                // 
 
 
 public:
-    cDefeatMenu()noexcept;
+    CDefeatMenu()noexcept;
 
-    DISABLE_COPY(cDefeatMenu)
+    DISABLE_COPY(CDefeatMenu)
 
     // render and move the defeat menu
     void Render()final;
@@ -1399,11 +1399,11 @@ private:
 
 // ****************************************************************
 // finish menu class
-class cFinishMenu final : public coreMenu
+class CFinishMenu final : public coreMenu
 {
 private:
     // 
-    enum eFinishState : coreUint8
+    enum EFinishState : coreUint8
     {
         FINISH_INTRO = 0u,
         FINISH_WAIT  = 1u,
@@ -1412,29 +1412,29 @@ private:
 
 
 private:
-    cGuiObject m_Background;                     // 
+    UGuiObject m_Background;                     // 
 
-    cGuiLabel m_ThankYouText;                    // 
+    UGuiLabel m_ThankYouText;                    // 
 
-    cGuiLabel m_TotalName;                       // 
-    cGuiLabel m_TotalValue;                      // 
-    cGuiLabel m_aTotalPart[MENU_FINISH_PARTS];   // 
+    UGuiLabel m_TotalName;                       // 
+    UGuiLabel m_TotalValue;                      // 
+    UGuiLabel m_aTotalPart[MENU_FINISH_PARTS];   // 
 
-    cGuiButton m_StoreButton;                    // store button
-    cGuiButton m_ExitButton;                     // exit button
+    UGuiButton m_StoreButton;                    // store button
+    UGuiButton m_ExitButton;                     // exit button
 
     coreFlow m_fIntroTimer;                      // 
     coreFlow m_fOutroTimer;                      // 
 
-    eFinishState m_eState;                       // 
+    EFinishState m_eState;                       // 
 
-    cMenuNavigator m_Navigator;
+    CMenuNavigator m_Navigator;
 
 
 public:
-    cFinishMenu()noexcept;
+    CFinishMenu()noexcept;
 
-    DISABLE_COPY(cFinishMenu)
+    DISABLE_COPY(CFinishMenu)
 
     // render and move the finish menu
     void Render()final;
@@ -1456,16 +1456,16 @@ private:
 
 // ****************************************************************
 // bridge menu class
-class cBridgeMenu final : public coreMenu
+class CBridgeMenu final : public coreMenu
 {
 private:
-    cGuiLabel m_InputHeader;       // 
+    UGuiLabel m_InputHeader;       // 
 
-    cGuiLabel  m_UnlockHeader;     // 
-    cGuiLabel  m_UnlockName;       // 
-    cGuiLabel  m_aUnlockDesc[2];   // 
-    cGuiObject m_UnlockIcon;       // 
-    cGuiObject m_UnlockBack;       // 
+    UGuiLabel  m_UnlockHeader;     // 
+    UGuiLabel  m_UnlockName;       // 
+    UGuiLabel  m_aUnlockDesc[2];   // 
+    UGuiObject m_UnlockIcon;       // 
+    UGuiObject m_UnlockBack;       // 
 
     coreFlow m_fReturnTime;        // 
     coreBool m_bReturnState;       // 
@@ -1480,9 +1480,9 @@ private:
 
 
 public:
-    cBridgeMenu()noexcept;
+    CBridgeMenu()noexcept;
 
-    DISABLE_COPY(cBridgeMenu)
+    DISABLE_COPY(CBridgeMenu)
 
     // move the bridge menu
     void Move()final;
@@ -1515,11 +1515,11 @@ private:
 
 // ****************************************************************
 // primary menu class
-class cMenu final : public coreMenu, public coreResourceRelation
+class CMenu final : public coreMenu, public coreResourceRelation
 {
 private:
     // 
-    struct sButtonData final
+    struct SButtonData final
     {
         coreVector2 vPosition;    // 
         coreVector2 vSize;        // 
@@ -1530,30 +1530,30 @@ private:
 
 
 private:
-    cIntroMenu   m_IntroMenu;            // intro menu object
-    cTitleMenu   m_TitleMenu;            // title menu object
-    cMainMenu    m_MainMenu;             // main menu object
-    cGameMenu    m_GameMenu;             // game menu object
-    cScoreMenu   m_ScoreMenu;            // score menu object
-    cReplayMenu  m_ReplayMenu;           // replay menu object
-    cExtraMenu   m_ExtraMenu;            // extra menu object
-    cConfigMenu  m_ConfigMenu;           // config menu object
-    cPauseMenu   m_PauseMenu;            // pause menu object
-    cSummaryMenu m_SummaryMenu;          // summary menu object
-    cDefeatMenu  m_DefeatMenu;           // defeat menu object
-    cFinishMenu  m_FinishMenu;           // finish menu object
-    cBridgeMenu  m_BridgeMenu;           // bridge menu object
+    CIntroMenu   m_IntroMenu;            // intro menu object
+    CTitleMenu   m_TitleMenu;            // title menu object
+    CMainMenu    m_MainMenu;             // main menu object
+    CGameMenu    m_GameMenu;             // game menu object
+    CScoreMenu   m_ScoreMenu;            // score menu object
+    CReplayMenu  m_ReplayMenu;           // replay menu object
+    CExtraMenu   m_ExtraMenu;            // extra menu object
+    CConfigMenu  m_ConfigMenu;           // config menu object
+    CPauseMenu   m_PauseMenu;            // pause menu object
+    CSummaryMenu m_SummaryMenu;          // summary menu object
+    CDefeatMenu  m_DefeatMenu;           // defeat menu object
+    CFinishMenu  m_FinishMenu;           // finish menu object
+    CBridgeMenu  m_BridgeMenu;           // bridge menu object
 
-    cMsgBox      m_MsgBox;               // message box overlay
-    cTooltip     m_Tooltip;              // tooltip overlay
-    cArcadeInput m_ArcadeInput;          // 
-    cCreditRoll  m_CreditRoll;           // 
-    cMusicBox    m_MusicBox;             // 
+    CMsgBox      m_MsgBox;               // message box overlay
+    CTooltip     m_Tooltip;              // tooltip overlay
+    CArcadeInput m_ArcadeInput;          // 
+    CCreditRoll  m_CreditRoll;           // 
+    CMusicBox    m_MusicBox;             // 
 
     coreFullscreen m_PauseLayer;         // 
     coreUint32     m_iPauseFrame;        // 
 
-    cGuiLabel m_NoticeSave;              // 
+    UGuiLabel m_NoticeSave;              // 
     coreFlow  m_fNoticeSaveTime;         // 
     coreBool  m_bNoticeSavePrevent;      // 
 
@@ -1571,7 +1571,7 @@ private:
     
     coreFlow m_fVolume;
     
-    cInterface m_Interface;
+    CInterface m_Interface;
     coreFlow   m_fInterfaceAlpha;
 
     static coreVector3 s_vHighlightColor;       // 
@@ -1579,30 +1579,30 @@ private:
     
     static coreMap<const void*, coreButton*> s_apCurButton;
     static coreMap<const void*, coreButton*> s_apNewButton;
-    static cGuiButton* s_pCurTab;
-    static cGuiButton* s_pNewTab;
-    static cGuiObject* s_pCurLine;
-    static cGuiObject* s_pNewLine;
+    static UGuiButton* s_pCurTab;
+    static UGuiButton* s_pNewTab;
+    static UGuiObject* s_pCurLine;
+    static UGuiObject* s_pNewLine;
     
-    static coreMap<const void*, sButtonData> s_aButtonData;
+    static coreMap<const void*, SButtonData> s_aButtonData;
 
 
 public:
-    cMenu()noexcept;
-    ~cMenu()final;
+    CMenu()noexcept;
+    ~CMenu()final;
 
-    DISABLE_COPY(cMenu)
+    DISABLE_COPY(CMenu)
 
     // render and move the menu
     void Render()final;
     void Move  ()final;
 
     // access special menu overlays
-    inline cMsgBox*      GetMsgBox     () {return &m_MsgBox;}
-    inline cTooltip*     GetTooltip    () {return &m_Tooltip;}
-    inline cArcadeInput* GetArcadeInput() {return &m_ArcadeInput;}
-    inline cCreditRoll*  GetCreditRoll () {return &m_CreditRoll;}
-    inline cMusicBox*    GetMusicBox   () {return &m_MusicBox;}
+    inline CMsgBox*      GetMsgBox     () {return &m_MsgBox;}
+    inline CTooltip*     GetTooltip    () {return &m_Tooltip;}
+    inline CArcadeInput* GetArcadeInput() {return &m_ArcadeInput;}
+    inline CCreditRoll*  GetCreditRoll () {return &m_CreditRoll;}
+    inline CMusicBox*    GetMusicBox   () {return &m_MusicBox;}
 
     // 
     coreBool IsPaused()const;
@@ -1625,7 +1625,7 @@ public:
     inline const coreVector3& GetHighlightColor()const {return s_vHighlightColor;}
     inline const coreVector3& GetButtonColor()const {return s_vButtonColor;}
     
-    inline cInterface* GetInterface() {return &m_Interface;}
+    inline CInterface* GetInterface() {return &m_Interface;}
     
     inline void PreventSaveText() {m_bNoticeSavePrevent = true;}
 
@@ -1639,7 +1639,7 @@ public:
 
     // 
     static void UpdateLanguageFont();
-    static const coreList<sLanguage>& GetLanguageList();
+    static const coreList<SLanguage>& GetLanguageList();
     
     static void ClearScreen();
     
@@ -1650,18 +1650,18 @@ public:
     static void            OpenStoreLink();
 
     // menu helper routines
-    static void UpdateButton        (coreButton*    OUTPUT pButton, const void* pMenu, const coreBool bFocused, const coreVector3 vFocusColor,   const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateButton        (coreButton*    OUTPUT pButton, const void* pMenu, const coreBool bFocused,                                  const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateTab           (cGuiButton*    OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const coreVector3 vFocusColor, const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateTab           (cGuiButton*    OUTPUT pTab, const coreBool bLocked, const coreBool bFocused,                                const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateSwitchBox     (cGuiSwitchBox* OUTPUT pSwitchBox,                                                                           const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateLine          (cGuiObject*    OUTPUT pLine, const coreBool bInteract, const coreVector3 vFocusColor,                       const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateLine          (cGuiObject*    OUTPUT pLine, const coreBool bInteract,                                                      const eMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
-    static void UpdateAnimateProgram(cGuiObject*    OUTPUT pObject);
-    static void ApplyMedalTexture   (cGuiObject*    OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType, const coreBool bHide);
+    static void UpdateButton        (coreButton*    OUTPUT pButton, const void* pMenu, const coreBool bFocused, const coreVector3 vFocusColor,   const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateButton        (coreButton*    OUTPUT pButton, const void* pMenu, const coreBool bFocused,                                  const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateTab           (UGuiButton*    OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const coreVector3 vFocusColor, const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateTab           (UGuiButton*    OUTPUT pTab, const coreBool bLocked, const coreBool bFocused,                                const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateSwitchBox     (UGuiSwitchBox* OUTPUT pSwitchBox,                                                                           const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateLine          (UGuiObject*    OUTPUT pLine, const coreBool bInteract, const coreVector3 vFocusColor,                       const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateLine          (UGuiObject*    OUTPUT pLine, const coreBool bInteract,                                                      const EMenuUpdate eUpdate = MENU_UPDATE_DEFAULT);
+    static void UpdateAnimateProgram(UGuiObject*    OUTPUT pObject);
+    static void ApplyMedalTexture   (UGuiObject*    OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType, const coreBool bHide);
     static void ChangeTab           (coreMenu*      OUTPUT pMenu, const coreUint8 iNewSurface);
     
-    static void ClearButtonTime(cGuiButton* OUTPUT pButton);
+    static void ClearButtonTime(UGuiButton* OUTPUT pButton);
 
 
 private:

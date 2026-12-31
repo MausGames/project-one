@@ -27,7 +27,7 @@
 // TODO 3: morning star chain should be above player wind
 // TODO 3: insanity functions in harena copy (and override) some of the mission code, maybe this can be cleaned up
 // TODO 4: remove direct access with .List() or Raw containers in all missions (change to Getters)
-// TODO 4: change fangs back from cLodObject to coreObject3D, if lod not required (other objects as well ? (low == high))
+// TODO 4: change fangs back from CLodObject to coreObject3D, if lod not required (other objects as well ? (low == high))
 // TODO 3: hail should only use one batchlist, both can be merged
 // TODO 3: manual/tutorial might react strange on inverted and toggled firing mode, because iActionHold is inspected
 // TODO 1: [MF] add 3 different pearl-collect-pitch tracks (wave, boss, p1) and reset state properly
@@ -85,7 +85,7 @@
 #define VIRIDO_BEANS_RAWS           (VIRIDO_BEANS * 2u)                               // 
 #define VIRIDO_DRUMS                (2u)                                              // 
 #define VIRIDO_BALL_SPEED           (1.5f)                                            // 
-#define VIRIDO_BARRIER_FREE         (r_cast<cShip*>(1u))                              // 
+#define VIRIDO_BARRIER_FREE         (r_cast<IShip*>(1u))                              // 
 
 #define NEVO_BOMBS                  (24u)                                             // 
 #define NEVO_BOMBS_RAWS             (NEVO_BOMBS)                                      // 
@@ -181,7 +181,7 @@
 
 // ****************************************************************
 // stage management macros
-#define STAGE_MAIN(...)                        if([this]() {static constexpr coreUint8 A[] = __VA_ARGS__; return cMission::_TakeRange(m_iTakeFrom, m_iTakeTo, A, ARRAY_SIZE(A));}()) this->_AddStage(__LINE__, [this]()
+#define STAGE_MAIN(...)                        if([this]() {static constexpr coreUint8 A[] = __VA_ARGS__; return IMission::_TakeRange(m_iTakeFrom, m_iTakeTo, A, ARRAY_SIZE(A));}()) this->_AddStage(__LINE__, [this]()
 #define STAGE_SUB(i)                           ((m_iStageSub < (i)) && [&]() {m_iStageSub = (i); m_fStageSubTime = 0.0f; m_fStageSubTimeBefore = 0.0f; return true;}())
 #define STAGE_PRE()                            []()
 
@@ -193,12 +193,12 @@
 #define STAGE_BOSS(e,...)                      {if(STAGE_BEGINNING) {STAGE_MEDAL_GOAL(__VA_ARGS__) (e).Resurrect();} if((e).HasStatus(ENEMY_STATUS_DEAD)) STAGE_FINISH_NOW}
 #define STAGE_WAVE(i,n,...)                    {if(STAGE_BEGINNING) {STAGE_MEDAL_GOAL(__VA_ARGS__) this->ActivateWave(i, n);} if(STAGE_CLEARED && !HAS_FLAG(g_pGame->GetStatus(), GAME_STATUS_DEFEATED)) {this->DeactivateWave(); if(this->_UpdateWait()) STAGE_FINISH_NOW}}
 
-#define STAGE_CLEARED                          (std::all_of(m_aSquad.begin(), m_aSquad.end(), [](const cEnemySquad& oSquad) {return oSquad.IsFinished();}))
+#define STAGE_CLEARED                          (std::all_of(m_aSquad.begin(), m_aSquad.end(), [](const CEnemySquad& oSquad) {return oSquad.IsFinished();}))
 #define STAGE_RESURRECT(s,f,t)                 {STAGE_FOREACH_ENEMY_ALL(s, pEnemy, __i) {if((coreIntW(__i) >= coreIntW(f)) && (coreIntW(__i) <= coreIntW(t))) pEnemy->Resurrect();}); ASSERT((coreIntW(f) <= coreIntW(t)) && (coreIntW(t) < coreIntW((s)->GetNumEnemies())))}
 #define STAGE_BADGE(i,b,p)                     {this->GiveBadge(i, b, p);}
 #define STAGE_FAILTROPHY                       {this->FailTrophy();}
 
-#define STAGE_DELAY_START                      {UNUSED STAGE_ADD_SQUAD(pDelay, cDummyEnemy, 1u) {pDelay->GetEnemy(0u)->Configure(1, COLOR_SHIP_GREY); pDelay->GetEnemy(0u)->Resurrect(); this->SetDelay(true);});}
+#define STAGE_DELAY_START                      {UNUSED STAGE_ADD_SQUAD(pDelay, CDummyEnemy, 1u) {pDelay->GetEnemy(0u)->Configure(1, COLOR_SHIP_GREY); pDelay->GetEnemy(0u)->Resurrect(); this->SetDelay(true);});}
 #define STAGE_DELAY_START_CLEAR                {STAGE_DELAY_START g_pGame->GetBulletManagerEnemy()->ClearBullets(true);}
 #define STAGE_DELAY_END                        {if(this->GetDelay()) m_aSquad.back().GetEnemy(0u)->Kill(false); this->SetDelay(false);}
 
@@ -207,20 +207,20 @@
 #define STAGE_SINK_VEC2(x)                     (bIsDead ? r_cast<coreVector2&>(s_aiSink) : (x))
 
 #define STAGE_ADD_PATH(n)                      coreSpline2* const OUTPUT n = this->_AddPath    (__LINE__,      [&](coreSpline2* OUTPUT n)
-#define STAGE_ADD_SQUAD(n,t,c)                 cEnemySquad* const OUTPUT n = this->_AddSquad<t>(__LINE__, (c), [&](cEnemySquad* OUTPUT n)
+#define STAGE_ADD_SQUAD(n,t,c)                 CEnemySquad* const OUTPUT n = this->_AddSquad<t>(__LINE__, (c), [&](CEnemySquad* OUTPUT n)
 
-#define STAGE_COLL_PLAYER_ENEMY(a,b,i,f,...)   if(!m_nCollPlayerEnemy)  m_nCollPlayerEnemy  = ([__VA_ARGS__](cPlayer* OUTPUT a, cEnemy*  OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
-#define STAGE_COLL_PLAYER_BULLET(a,b,i,f,...)  if(!m_nCollPlayerBullet) m_nCollPlayerBullet = ([__VA_ARGS__](cPlayer* OUTPUT a, cBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
-#define STAGE_COLL_ENEMY_BULLET(a,b,i,f,...)   if(!m_nCollEnemyBullet)  m_nCollEnemyBullet  = ([__VA_ARGS__](cEnemy*  OUTPUT a, cBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
-#define STAGE_COLL_BULLET_BULLET(a,b,i,f,...)  if(!m_nCollBulletBullet) m_nCollBulletBullet = ([__VA_ARGS__](cBullet* OUTPUT a, cBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
+#define STAGE_COLL_PLAYER_ENEMY(a,b,i,f,...)   if(!m_nCollPlayerEnemy)  m_nCollPlayerEnemy  = ([__VA_ARGS__](CPlayer* OUTPUT a, IEnemy*  OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
+#define STAGE_COLL_PLAYER_BULLET(a,b,i,f,...)  if(!m_nCollPlayerBullet) m_nCollPlayerBullet = ([__VA_ARGS__](CPlayer* OUTPUT a, IBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
+#define STAGE_COLL_ENEMY_BULLET(a,b,i,f,...)   if(!m_nCollEnemyBullet)  m_nCollEnemyBullet  = ([__VA_ARGS__](IEnemy*  OUTPUT a, IBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
+#define STAGE_COLL_BULLET_BULLET(a,b,i,f,...)  if(!m_nCollBulletBullet) m_nCollBulletBullet = ([__VA_ARGS__](IBullet* OUTPUT a, IBullet* OUTPUT b, const coreVector3 i, const coreBool f)   // NOLINT
 #define COLL_VAL(x)                             x = s_cast<std::conditional_t<!std::is_reference_v<decltype(x)>, decltype(x), void>>(x)
 #define COLL_REF(x)                            &x = s_cast<std::conditional_t< std::is_reference_v<decltype(x)>, decltype(x), void>>(x)
 #define COLL_THIS                              this
 
-#define STAGE_FOREACH_PLAYER(e,i)              g_pGame->ForEachPlayer   ([&](cPlayer* OUTPUT e, const coreUintW i)   // NOLINT
-#define STAGE_FOREACH_PLAYER_ALL(e,i)          g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT e, const coreUintW i)   // NOLINT
-#define STAGE_FOREACH_ENEMY(s,e,i)             (s)->ForEachEnemy        ([&](cEnemy*  OUTPUT e, const coreUintW i)   // NOLINT
-#define STAGE_FOREACH_ENEMY_ALL(s,e,i)         (s)->ForEachEnemyAll     ([&](cEnemy*  OUTPUT e, const coreUintW i)   // NOLINT
+#define STAGE_FOREACH_PLAYER(e,i)              g_pGame->ForEachPlayer   ([&](CPlayer* OUTPUT e, const coreUintW i)   // NOLINT
+#define STAGE_FOREACH_PLAYER_ALL(e,i)          g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT e, const coreUintW i)   // NOLINT
+#define STAGE_FOREACH_ENEMY(s,e,i)             (s)->ForEachEnemy        ([&](IEnemy*  OUTPUT e, const coreUintW i)   // NOLINT
+#define STAGE_FOREACH_ENEMY_ALL(s,e,i)         (s)->ForEachEnemyAll     ([&](IEnemy*  OUTPUT e, const coreUintW i)   // NOLINT
 
 #define STAGE_GET_START(c)                     {if((c) > m_iDataSize) {ALIGNED_DELETE(m_piData) STATIC_ASSERT((c) <= 0xFFu) m_iDataSize = (c); m_piData = ALIGNED_NEW(coreUint32, m_iDataSize, ALIGNMENT_CACHE); std::memset(m_piData, 0, sizeof(coreUint32) * m_iDataSize);}} coreUintW iDataIndex = 0u; constexpr coreUintW iCurDataSize = (c);
 #define STAGE_GET_END                          {ASSERT(iDataIndex == iCurDataSize)}
@@ -251,7 +251,7 @@
 #define STAGE_BRANCH(x,y)                      ((fLifeTime < (x)) || [&]() {fLifeTime = FMOD(fLifeTime - (x), (y)); fLifeTimeBefore = FMOD(fLifeTimeBefore - (x), (y)); if(fLifeTimeBefore > fLifeTime) fLifeTimeBefore -= (y); return false;}())
 #define STAGE_REPEAT(x)                        {if(STAGE_BRANCH(x, x)) {}}
 
-#define STAGE_TICK_EXTERN(a,b,c,o)             (cMission::_Tick(a, b, c, o))
+#define STAGE_TICK_EXTERN(a,b,c,o)             (IMission::_Tick(a, b, c, o))
 #define STAGE_TICK_FREE(c,o)                   ((m_fStageTimeBefore    >= 0.0f) &&             STAGE_TICK_EXTERN(m_fStageTime,    m_fStageTimeBefore,    RoundFreq(c), o))
 #define STAGE_TICK_FREE2(c,o)                  ((m_fStageSubTimeBefore >= 0.0f) &&             STAGE_TICK_EXTERN(m_fStageSubTime, m_fStageSubTimeBefore, RoundFreq(c), o))
 #define STAGE_TICK_TIME(c,o)                   ((fLifeTimeBeforeBase   >= 0.0f) && !bIsDead && STAGE_TICK_FREE (c, o))
@@ -302,20 +302,20 @@
 
 // ****************************************************************
 // mission interface
-class INTERFACE cMission
+class INTERFACE IMission
 {
 private:
     // 
-    using uCollPlayerEnemyType  = std::function<void(cPlayer* OUTPUT, cEnemy*  OUTPUT, const coreVector3, const coreBool)>;
-    using uCollPlayerBulletType = std::function<void(cPlayer* OUTPUT, cBullet* OUTPUT, const coreVector3, const coreBool)>;
-    using uCollEnemyBulletType  = std::function<void(cEnemy*  OUTPUT, cBullet* OUTPUT, const coreVector3, const coreBool)>;
-    using uCollBulletBulletType = std::function<void(cBullet* OUTPUT, cBullet* OUTPUT, const coreVector3, const coreBool)>;
+    using UCollPlayerEnemyType  = std::function<void(CPlayer* OUTPUT, IEnemy*  OUTPUT, const coreVector3, const coreBool)>;
+    using UCollPlayerBulletType = std::function<void(CPlayer* OUTPUT, IBullet* OUTPUT, const coreVector3, const coreBool)>;
+    using UCollEnemyBulletType  = std::function<void(IEnemy*  OUTPUT, IBullet* OUTPUT, const coreVector3, const coreBool)>;
+    using UCollBulletBulletType = std::function<void(IBullet* OUTPUT, IBullet* OUTPUT, const coreVector3, const coreBool)>;
 
 
 protected:
-    cBoss* m_apBoss[MISSION_BOSSES];                        // pointers to all available bosses
+    IBoss* m_apBoss[MISSION_BOSSES];                        // pointers to all available bosses
 
-    cBoss*    m_pCurBoss;                                   // pointer to currently active boss
+    IBoss*    m_pCurBoss;                                   // pointer to currently active boss
     coreUintW m_iCurBossIndex;                              // index of the active boss (or error-value)
     coreUintW m_iCurWaveIndex;                              // 
     coreUintW m_iCurSegmentIndex;                           // 
@@ -323,7 +323,7 @@ protected:
 
     coreMap<coreUint16, std::function<void()>> m_anStage;   // 
     coreMap<coreUint16, coreSpline2>           m_aPath;     // 
-    coreMap<coreUint16, cEnemySquad>           m_aSquad;    // 
+    coreMap<coreUint16, CEnemySquad>           m_aSquad;    // 
 
     coreUint32* m_piData;                                   // 
     coreUint8   m_iDataSize;                                // 
@@ -343,10 +343,10 @@ protected:
 
     coreUint8 m_iRecordBroken;                              // 
 
-    uCollPlayerEnemyType  m_nCollPlayerEnemy;               // 
-    uCollPlayerBulletType m_nCollPlayerBullet;              // 
-    uCollEnemyBulletType  m_nCollEnemyBullet;               // 
-    uCollBulletBulletType m_nCollBulletBullet;              // 
+    UCollPlayerEnemyType  m_nCollPlayerEnemy;               // 
+    UCollPlayerBulletType m_nCollPlayerBullet;              // 
+    UCollEnemyBulletType  m_nCollEnemyBullet;               // 
+    UCollBulletBulletType m_nCollBulletBullet;              // 
 
     coreUint8 m_iTakeFrom;                                  // 
     coreUint8 m_iTakeTo;                                    // 
@@ -365,10 +365,10 @@ protected:
 
 
 public:
-    cMission()noexcept;
-    virtual ~cMission();
+    IMission()noexcept;
+    virtual ~IMission();
 
-    DISABLE_COPY(cMission)
+    DISABLE_COPY(IMission)
     ENABLE_ID
     ENABLE_EXTRA
 
@@ -394,7 +394,7 @@ public:
     inline coreBool IsFinished()const {return m_anStage.empty();}
 
     // 
-    void ActivateBoss  (const cBoss* pBoss);
+    void ActivateBoss  (const IBoss* pBoss);
     void DeactivateBoss();
 
     // 
@@ -411,22 +411,22 @@ public:
     inline void FailTrophy() {m_bTrophyFailed = true;}
 
     // 
-    void AddExtraScore(cPlayer* OUTPUT pPlayer, const coreUint32 iScore, const coreVector3 vPosition);
+    void AddExtraScore(CPlayer* OUTPUT pPlayer, const coreUint32 iScore, const coreVector3 vPosition);
 
     // 
     inline void SetDelay(const coreBool bDelay) {m_bDelay = bDelay;}
 
     // 
-    inline void CollPlayerEnemy (cPlayer* OUTPUT pPlayer,       cEnemy*  OUTPUT pEnemy,       const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollPlayerEnemy)  m_nCollPlayerEnemy (pPlayer,       pEnemy,       vIntersection, bFirstHit);}
-    inline void CollPlayerBullet(cPlayer* OUTPUT pPlayer,       cBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollPlayerBullet) m_nCollPlayerBullet(pPlayer,       pBullet,      vIntersection, bFirstHit);}
-    inline void CollEnemyBullet (cEnemy*  OUTPUT pEnemy,        cBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollEnemyBullet)  m_nCollEnemyBullet (pEnemy,        pBullet,      vIntersection, bFirstHit);}
-    inline void CollBulletBullet(cBullet* OUTPUT pPlayerBullet, cBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollBulletBullet) m_nCollBulletBullet(pPlayerBullet, pEnemyBullet, vIntersection, bFirstHit);}
+    inline void CollPlayerEnemy (CPlayer* OUTPUT pPlayer,       IEnemy*  OUTPUT pEnemy,       const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollPlayerEnemy)  m_nCollPlayerEnemy (pPlayer,       pEnemy,       vIntersection, bFirstHit);}
+    inline void CollPlayerBullet(CPlayer* OUTPUT pPlayer,       IBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollPlayerBullet) m_nCollPlayerBullet(pPlayer,       pBullet,      vIntersection, bFirstHit);}
+    inline void CollEnemyBullet (IEnemy*  OUTPUT pEnemy,        IBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollEnemyBullet)  m_nCollEnemyBullet (pEnemy,        pBullet,      vIntersection, bFirstHit);}
+    inline void CollBulletBullet(IBullet* OUTPUT pPlayerBullet, IBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit) {if(m_nCollBulletBullet) m_nCollBulletBullet(pPlayerBullet, pEnemyBullet, vIntersection, bFirstHit);}
 
     // 
-    template <typename F> inline void SetCollPlayerEnemy (F&& nCollFunc) {if(!m_nCollPlayerEnemy)  m_nCollPlayerEnemy  = std::forward<F>(nCollFunc);}   // [](cPlayer* OUTPUT pPlayer,       cEnemy*  OUTPUT pEnemy,       const coreVector3 vIntersection, const coreBool bFirstHit) -> void
-    template <typename F> inline void SetCollPlayerBullet(F&& nCollFunc) {if(!m_nCollPlayerBullet) m_nCollPlayerBullet = std::forward<F>(nCollFunc);}   // [](cPlayer* OUTPUT pPlayer,       cBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) -> void
-    template <typename F> inline void SetCollEnemyBullet (F&& nCollFunc) {if(!m_nCollEnemyBullet)  m_nCollEnemyBullet  = std::forward<F>(nCollFunc);}   // [](cEnemy*  OUTPUT pEnemy,        cBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) -> void
-    template <typename F> inline void SetCollBulletBullet(F&& nCollFunc) {if(!m_nCollBulletBullet) m_nCollBulletBullet = std::forward<F>(nCollFunc);}   // [](cBullet* OUTPUT pPlayerBullet, cBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> inline void SetCollPlayerEnemy (F&& nCollFunc) {if(!m_nCollPlayerEnemy)  m_nCollPlayerEnemy  = std::forward<F>(nCollFunc);}   // [](CPlayer* OUTPUT pPlayer,       IEnemy*  OUTPUT pEnemy,       const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> inline void SetCollPlayerBullet(F&& nCollFunc) {if(!m_nCollPlayerBullet) m_nCollPlayerBullet = std::forward<F>(nCollFunc);}   // [](CPlayer* OUTPUT pPlayer,       IBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> inline void SetCollEnemyBullet (F&& nCollFunc) {if(!m_nCollEnemyBullet)  m_nCollEnemyBullet  = std::forward<F>(nCollFunc);}   // [](IEnemy*  OUTPUT pEnemy,        IBullet* OUTPUT pBullet,      const coreVector3 vIntersection, const coreBool bFirstHit) -> void
+    template <typename F> inline void SetCollBulletBullet(F&& nCollFunc) {if(!m_nCollBulletBullet) m_nCollBulletBullet = std::forward<F>(nCollFunc);}   // [](IBullet* OUTPUT pPlayerBullet, IBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit) -> void
 
     // 
     inline void ResetCollPlayerEnemy () {m_nCollPlayerEnemy  = NULL;}
@@ -438,13 +438,13 @@ public:
     inline coreBool HasCollBulletBullet()const {return (m_nCollBulletBullet != NULL);}
 
     // access mission objects
-    inline cBoss*           GetBoss            (const coreUintW iIndex)const {ASSERT(iIndex < MISSION_BOSSES) return m_apBoss[iIndex];}
-    inline cBoss*           GetCurBoss         ()const                       {return m_pCurBoss;}
+    inline IBoss*           GetBoss            (const coreUintW iIndex)const {ASSERT(iIndex < MISSION_BOSSES) return m_apBoss[iIndex];}
+    inline IBoss*           GetCurBoss         ()const                       {return m_pCurBoss;}
     inline const coreUintW& GetCurBossIndex    ()const                       {return m_iCurBossIndex;}
     inline const coreUintW& GetCurWaveIndex    ()const                       {return m_iCurWaveIndex;}
     inline const coreUintW& GetCurSegmentIndex ()const                       {return m_iCurSegmentIndex;}
     inline const coreUintW& GetLastSegmentIndex()const                       {return m_iLastSegmentIndex;}
-    inline cEnemySquad*     GetEnemySquad      (const coreUintW iIndex)      {ASSERT(iIndex < m_aSquad.size()) return &(*(m_aSquad.begin() + iIndex));}   // TODO 1: besseres indexieren
+    inline CEnemySquad*     GetEnemySquad      (const coreUintW iIndex)      {ASSERT(iIndex < m_aSquad.size()) return &(*(m_aSquad.begin() + iIndex));}   // TODO 1: besseres indexieren
     inline const coreUint8& GetStageSub        ()const                       {return m_iStageSub;}
     inline const coreFloat* GetMedalGoal       ()const                       {return m_pfMedalGoal;}
     inline const coreBool&  GetTrophyFailed    ()const                       {return m_bTrophyFailed;}
@@ -464,7 +464,7 @@ protected:
 
     // 
     template             <typename F> RETURN_RESTRICT coreSpline2* _AddPath (const coreUint16 iCodeLine,                       F&& nInitFunc);   // [](coreSpline2* OUTPUT pPath)  -> void
-    template <typename T, typename F> RETURN_RESTRICT cEnemySquad* _AddSquad(const coreUint16 iCodeLine, const coreUint8 iNum, F&& nInitFunc);   // [](cEnemySquad* OUTPUT pSquad) -> void
+    template <typename T, typename F> RETURN_RESTRICT CEnemySquad* _AddSquad(const coreUint16 iCodeLine, const coreUint8 iNum, F&& nInitFunc);   // [](CEnemySquad* OUTPUT pSquad) -> void
 
     // 
     inline coreBool _UpdateWait() {m_fStageWait.UpdateMax0(-1.0f); return !m_fStageWait;}
@@ -496,12 +496,12 @@ private:
 
 // ****************************************************************
 // empty mission class
-class cNoMission final : public cMission
+class CNoMission final : public IMission
 {
 public:
-    cNoMission() = default;
+    CNoMission() = default;
 
-    DISABLE_COPY(cNoMission)
+    DISABLE_COPY(CNoMission)
     ASSIGN_ID(0, "NOTHING")
     ASSIGN_EXTRA("")
 };
@@ -509,10 +509,10 @@ public:
 
 // ****************************************************************
 // Virido mission class
-class cViridoMission final : public cMission
+class CViridoMission final : public IMission
 {
 private:
-    cTorusBoss m_Torus;                                     // 
+    CTorusBoss m_Torus;                                     // 
 
     coreBatchList m_Ball;                                   // 
     coreBatchList m_BallTrail;                              // 
@@ -520,12 +520,12 @@ private:
 
     coreObject3D m_aPaddle      [VIRIDO_PADDLES];           // 
     coreObject3D m_aPaddleSphere[VIRIDO_PADDLES];           // 
-    const cShip* m_apPaddleOwner[VIRIDO_PADDLES];           // 
+    const IShip* m_apPaddleOwner[VIRIDO_PADDLES];           // 
 
     coreBatchList m_Barrier1;                               // 
     coreBatchList m_Barrier2;                               // 
     coreObject3D  m_aBarrierRaw   [VIRIDO_BARRIERS_RAWS];   // 
-    const cShip*  m_apBarrierOwner[VIRIDO_BARRIERS];        // 
+    const IShip*  m_apBarrierOwner[VIRIDO_BARRIERS];        // 
     coreVector2   m_avBarrierPos  [VIRIDO_BARRIERS];        // 
     coreVector2   m_avBarrierDir  [VIRIDO_BARRIERS];        // 
     coreFloat     m_fBarrierRange;                          // 
@@ -538,7 +538,7 @@ private:
     coreBatchList m_Laser;                                  // 
     coreBatchList m_LaserWave;                              // 
     coreObject3D  m_aLaserRaw   [VIRIDO_LASERS_RAWS];       // 
-    const cShip*  m_apLaserOwner[VIRIDO_LASERS];            // 
+    const IShip*  m_apLaserOwner[VIRIDO_LASERS];            // 
     coreVector2   m_avLaserPos  [VIRIDO_LASERS];            // 
     coreVector2   m_avLaserDir  [VIRIDO_LASERS];            // 
     coreFlow      m_afLaserTick [MISSION_PLAYERS];          // 
@@ -548,7 +548,7 @@ private:
 
     coreBatchList m_Shadow;                                 // 
     coreObject3D  m_aShadowRaw   [VIRIDO_SHADOWS_RAWS];     // 
-    const cShip*  m_apShadowOwner[VIRIDO_SHADOWS];          // 
+    const IShip*  m_apShadowOwner[VIRIDO_SHADOWS];          // 
     coreUint32    m_iShadowType;                            // 
 
     coreBatchList m_Hint;                                   // 
@@ -560,7 +560,7 @@ private:
     coreBatchList m_BeanWave;                               // 
     coreObject3D  m_aBeanRaw[VIRIDO_BEANS_RAWS];            // 
 
-    cCustomEnemy m_Globe;                                   // 
+    CCustomEnemy m_Globe;                                   // 
     coreObject3D m_GlobeWave;                               // 
 
     coreObject3D m_Target;                                  // 
@@ -582,10 +582,10 @@ private:
 
 
 public:
-    cViridoMission()noexcept;
-    ~cViridoMission()final;
+    CViridoMission()noexcept;
+    ~CViridoMission()final;
 
-    DISABLE_COPY(cViridoMission)
+    DISABLE_COPY(CViridoMission)
     ASSIGN_ID(1, "VIRIDO")
     ASSIGN_EXTRA("ビリッド")
 
@@ -594,19 +594,19 @@ public:
     void DisableBall(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnablePaddle (const coreUintW iIndex, const cShip* pOwner);
+    void EnablePaddle (const coreUintW iIndex, const IShip* pOwner);
     void DisablePaddle(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableBarrier (const coreUintW iIndex, const cShip* pOwner, const coreVector2 vDirection, const coreFloat fScale);
+    void EnableBarrier (const coreUintW iIndex, const IShip* pOwner, const coreVector2 vDirection, const coreFloat fScale);
     void DisableBarrier(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableLaser (const coreUintW iIndex, const cShip* pOwner);
+    void EnableLaser (const coreUintW iIndex, const IShip* pOwner);
     void DisableLaser(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableShadow (const coreUintW iIndex, const cShip* pOwner, const coreVector2 vPosition, const coreBool bQuad);
+    void EnableShadow (const coreUintW iIndex, const IShip* pOwner, const coreVector2 vPosition, const coreBool bQuad);
     void DisableShadow(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
@@ -685,13 +685,13 @@ private:
 
 // ****************************************************************
 // Nevo mission class
-class cNevoMission final : public cMission
+class CNevoMission final : public IMission
 {
 private:
-    cLeviathanBoss m_Leviathan;                       // 
+    CLeviathanBoss m_Leviathan;                       // 
 
     coreBatchList m_Bomb;                             // 
-    cLodObject    m_aBombRaw  [NEVO_BOMBS_RAWS];      // 
+    CLodObject    m_aBombRaw  [NEVO_BOMBS_RAWS];      // 
     coreFlow      m_afBombTime[NEVO_BOMBS];           // 
     coreUint32    m_iBombGone;                        // 
 
@@ -706,7 +706,7 @@ private:
 
     coreBatchList m_Arrow;                            // 
     coreObject3D  m_aArrowRaw   [NEVO_ARROWS_RAWS];   // 
-    const cShip*  m_apArrowOwner[NEVO_ARROWS];        // 
+    const IShip*  m_apArrowOwner[NEVO_ARROWS];        // 
     coreFloat     m_afArrowAlpha[NEVO_ARROWS];        // 
     coreUint8     m_aiArrowDir  [NEVO_ARROWS];        // 
     coreUint8     m_iArrowActive;                     // 
@@ -716,7 +716,7 @@ private:
     coreBatchList m_Block;                            // 
     coreBatchList m_BlockWave;                        // 
     coreObject3D  m_aBlockRaw   [NEVO_BLOCKS_RAWS];   // 
-    const cShip*  m_apBlockOwner[NEVO_BLOCKS];        // 
+    const IShip*  m_apBlockOwner[NEVO_BLOCKS];        // 
     coreFloat     m_afBlockScale[NEVO_BLOCKS];        // 
     coreFloat     m_afBlockRota [NEVO_BLOCKS];        // 
 
@@ -732,7 +732,7 @@ private:
 
     coreObject3D m_Trend;                             // 
 
-    cLodObject  m_Container;                          // 
+    CLodObject  m_Container;                          // 
     coreVector2 m_vForce;                             // 
     coreVector2 m_vImpact;                            // 
     coreBool    m_bClamp;                             // 
@@ -750,10 +750,10 @@ private:
 
 
 public:
-    cNevoMission()noexcept;
-    ~cNevoMission()final;
+    CNevoMission()noexcept;
+    ~CNevoMission()final;
 
-    DISABLE_COPY(cNevoMission)
+    DISABLE_COPY(CNevoMission)
     ASSIGN_ID(2, "NEVO")
     ASSIGN_EXTRA("ネボ")
 
@@ -770,11 +770,11 @@ public:
     void DisableTile(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableArrow (const coreUintW iIndex, const cShip* pOwner, const coreVector2 vDirection);
+    void EnableArrow (const coreUintW iIndex, const IShip* pOwner, const coreVector2 vDirection);
     void DisableArrow(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableBlock (const coreUintW iIndex, const cShip* pOwner, const coreFloat fScale);
+    void EnableBlock (const coreUintW iIndex, const IShip* pOwner, const coreFloat fScale);
     void DisableBlock(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
@@ -827,10 +827,10 @@ public:
     inline const coreVector2& GetContainerImpact()const                       {return m_vImpact;}
 
     // 
-    inline cLodObject*   GetBomb     (const coreUintW iIndex) {ASSERT(iIndex < NEVO_BOMBS) return &m_aBombRaw[iIndex];}
+    inline CLodObject*   GetBomb     (const coreUintW iIndex) {ASSERT(iIndex < NEVO_BOMBS) return &m_aBombRaw[iIndex];}
     inline coreObject3D* GetTile     (const coreUintW iIndex) {ASSERT(iIndex < NEVO_TILES) return &m_aTileRaw[iIndex];}
     inline coreObject3D* GetChip     (const coreUintW iIndex) {ASSERT(iIndex < NEVO_CHIPS) return &m_aChipRaw[iIndex * 2u];}
-    inline cLodObject*   GetContainer()                       {return &m_Container;}
+    inline CLodObject*   GetContainer()                       {return &m_Container;}
 
     // get object properties
     inline const coreChar* GetMusicName()const final {return "mission_02_intro";}
@@ -849,11 +849,11 @@ private:
 
 // ****************************************************************
 // Harena mission class
-class cHarenaMission final : public cMission
+class CHarenaMission final : public IMission
 {
 private:
     // 
-    struct sChildData final
+    struct SChildData final
     {
         coreVector2 vPosition;   // 
         coreVector2 vMove;       // 
@@ -862,13 +862,13 @@ private:
 
 
 private:
-    cTigerBoss m_Tiger;                                 // 
+    CTigerBoss m_Tiger;                                 // 
 
-    coreList<sChildData> m_avChildData;                 // 
+    coreList<SChildData> m_avChildData;                 // 
 
     coreBatchList m_Floor;                              // 
     coreObject3D  m_aFloorRaw   [HARENA_FLOORS_RAWS];   // 
-    const cShip*  m_apFloorOwner[HARENA_FLOORS];        // 
+    const IShip*  m_apFloorOwner[HARENA_FLOORS];        // 
 
     coreBatchList m_Spike;                              // 
     coreBatchList m_SpikeBoard;                         // 
@@ -899,15 +899,15 @@ private:
 
 
 public:
-    cHarenaMission()noexcept;
-    ~cHarenaMission()final;
+    CHarenaMission()noexcept;
+    ~CHarenaMission()final;
 
-    DISABLE_COPY(cHarenaMission)
+    DISABLE_COPY(CHarenaMission)
     ASSIGN_ID(3, "HARENA")
     ASSIGN_EXTRA("ハレーナ")
 
     // 
-    void EnableFloor (const coreUintW iIndex, const cShip* pOwner, const coreFloat fScale);
+    void EnableFloor (const coreUintW iIndex, const IShip* pOwner, const coreFloat fScale);
     void DisableFloor(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
@@ -943,7 +943,7 @@ public:
     void ChangeInsanityP1();
 
     // 
-    void CrashEnemy(cEnemy* OUTPUT pEnemy)const;
+    void CrashEnemy(IEnemy* OUTPUT pEnemy)const;
 
     // 
     inline coreBool GetSpikeLaunched(const coreUintW iIndex)const {ASSERT(iIndex < HARENA_SPIKES) return (m_afSpikeMax[iIndex] && InBetween(m_afSpikeCur[iIndex], HARENA_SPIKE_LAUNCH + 0.1f, m_afSpikeMax[iIndex] - HARENA_SPIKE_FADE));}
@@ -971,10 +971,10 @@ private:
 
 // ****************************************************************
 // Rutilus mission class
-class cRutilusMission final : public cMission
+class CRutilusMission final : public IMission
 {
 private:
-    cMessierBoss m_Messier;                                // 
+    CMessierBoss m_Messier;                                // 
 
     coreObject3D m_aTeleporter     [RUTILUS_TELEPORTER];   // 
     coreVector2  m_avTeleporterPrev[RUTILUS_TELEPORTER];   // 
@@ -1036,10 +1036,10 @@ private:
 
 
 public:
-    cRutilusMission()noexcept;
-    ~cRutilusMission()final;
+    CRutilusMission()noexcept;
+    ~CRutilusMission()final;
 
-    DISABLE_COPY(cRutilusMission)
+    DISABLE_COPY(CRutilusMission)
     ASSIGN_ID(4, "RUTILUS")
     ASSIGN_EXTRA("ルーティルズ")
 
@@ -1136,13 +1136,13 @@ private:
 
 // ****************************************************************
 // Gelu mission class
-class cGeluMission final : public cMission
+class CGeluMission final : public IMission
 {
 private:
-    cCholBoss m_Chol;                                // 
+    CCholBoss m_Chol;                                // 
 
     coreBatchList m_Fang;                            // 
-    cLodObject    m_aFangRaw[GELU_FANGS_RAWS];       // 
+    CLodObject    m_aFangRaw[GELU_FANGS_RAWS];       // 
     coreUint32    m_iFangActive;                     // 
 
     coreBatchList m_Way;                             // 
@@ -1177,7 +1177,7 @@ private:
     coreFlow      m_afShineTime[GELU_SHINES];        // 
     coreUint16    m_iShineActive;                    // 
 
-    cCustomEnemy m_Surfer;                           // 
+    CCustomEnemy m_Surfer;                           // 
     coreObject3D m_SurferWave;                       // 
 
     coreVector2 m_avOldPos[GELU_POSITIONS];          // 
@@ -1196,10 +1196,10 @@ private:
 
 
 public:
-    cGeluMission()noexcept;
-    ~cGeluMission()final;
+    CGeluMission()noexcept;
+    ~CGeluMission()final;
 
-    DISABLE_COPY(cGeluMission)
+    DISABLE_COPY(CGeluMission)
     ASSIGN_ID(5, "GELU")
     ASSIGN_EXTRA("ゲル")
 
@@ -1294,19 +1294,19 @@ private:
 
 // ****************************************************************
 // Calor mission class
-class cCalorMission final : public cMission
+class CCalorMission final : public IMission
 {
 private:
-    cZerothBoss m_Zeroth;                             // 
+    CZerothBoss m_Zeroth;                             // 
 
-    cSnow    m_Snow;                                  // 
+    CSnow    m_Snow;                                  // 
     coreFlow m_fSnowTick;                             // 
     coreFlow m_afSnowStuck[MISSION_PLAYERS];          // 
 
     coreBatchList m_Load;                             // 
     coreObject3D  m_aLoadRaw[CALOR_LOADS_RAWS];       // 
     coreObject3D  m_LoadCopy;                         // 
-    const cShip*  m_pLoadOwner;                       // 
+    const IShip*  m_pLoadOwner;                       // 
     coreFlow      m_afLoadPower[3];                   // (0 = current | 1 = previous | 2 = bump) 
 
     coreBatchList m_Hail;                             // 
@@ -1321,18 +1321,18 @@ private:
 
     coreObject3D m_AimArrow;                          // 
     coreObject3D m_aAimSphere[3];                     // 
-    const cShip* m_pAimOwner;                         // 
+    const IShip* m_pAimOwner;                         // 
     coreFlow     m_fAimTime;                          // 
     coreFlow     m_fAimAlpha;                         // 
     coreFloat    m_fAimFade;                          // 
 
-    cCustomEnemy m_Bull;                              // 
+    CCustomEnemy m_Bull;                              // 
     coreObject3D m_aBullWave[2];                      // 
 
     coreBatchList m_Star;                             // 
     coreBatchList m_StarChain;                        // 
     coreObject3D  m_aStarRaw    [CALOR_STARS_RAWS];   // 
-    const cShip*  m_apStarOwner [CALOR_STARS];        // 
+    const IShip*  m_apStarOwner [CALOR_STARS];        // 
     coreVector2   m_avStarOffset[CALOR_STARS];        // 
     coreFloat     m_afStarLength[CALOR_STARS];        // 
     coreUint8     m_iStarSwing;                       // 
@@ -1343,13 +1343,13 @@ private:
     coreFlow  m_fSwingStart;                          // 
     coreFlow  m_afSwingValue[CALOR_STARS];            // 
 
-    cShip*      m_apCatchObject[CALOR_STARS];         // 
+    IShip*      m_apCatchObject[CALOR_STARS];         // 
     coreVector2 m_avCatchPos   [CALOR_STARS];         // 
     coreVector2 m_avCatchDir   [CALOR_STARS];         // 
     coreVector3 m_avCatchEnd   [CALOR_STARS];         // 
     coreFlow    m_fCatchTransfer;                     // 
 
-    cCustomEnemy m_Boulder;                           // 
+    CCustomEnemy m_Boulder;                           // 
 
     coreObject3D m_aStoryRange[2];                    // 
     coreFlow     m_fStoryRangeAnim;                   // 
@@ -1363,10 +1363,10 @@ private:
 
 
 public:
-    cCalorMission()noexcept;
-    ~cCalorMission()final;
+    CCalorMission()noexcept;
+    ~CCalorMission()final;
 
-    DISABLE_COPY(cCalorMission)
+    DISABLE_COPY(CCalorMission)
     ASSIGN_ID(6, "CALOR")
     ASSIGN_EXTRA("カロル")
 
@@ -1375,7 +1375,7 @@ public:
     void DisableSnow(const coreBool bAnimated);
 
     // 
-    void EnableLoad (const cShip* pOwner);
+    void EnableLoad (const IShip* pOwner);
     void DisableLoad(const coreBool bAnimated);
 
     // 
@@ -1387,7 +1387,7 @@ public:
     void DisableChest(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
-    void EnableAim (const cShip* pOwner);
+    void EnableAim (const IShip* pOwner);
     void DisableAim(const coreBool bAnimated);
 
     // 
@@ -1395,7 +1395,7 @@ public:
     void DisableBull(const coreBool bAnimated);
 
     // 
-    void EnableStar (const coreUintW iIndex, const cShip* pOwner, const coreVector2 vOffset);
+    void EnableStar (const coreUintW iIndex, const IShip* pOwner, const coreVector2 vOffset);
     void DisableStar(const coreUintW iIndex, const coreBool bAnimated);
 
     // 
@@ -1421,19 +1421,19 @@ public:
     inline void SetSwingSpeed(const coreFloat fSpeed) {ASSERT(m_fSwingStart >= 1.0f) m_fSwingSpeed = fSpeed;}
 
     // 
-    void CatchObject  (const coreUintW iIndex, cShip* pObject);
+    void CatchObject  (const coreUintW iIndex, IShip* pObject);
     void UncatchObject(const coreUintW iIndex);
 
     // 
     inline const coreFloat& GetStarLength(const coreUintW iIndex)const {ASSERT(iIndex < CALOR_STARS) return m_afStarLength[iIndex];}
 
     // 
-    inline cSnow*        GetSnow       ()                            {return &m_Snow;}
+    inline CSnow*        GetSnow       ()                            {return &m_Snow;}
     inline coreObject3D* GetHail       (const coreUintW iIndex)      {ASSERT(iIndex < CALOR_HAILS)  return &m_aHailRaw    [iIndex * 2u];}
     inline coreObject3D* GetChest      (const coreUintW iIndex)      {ASSERT(iIndex < CALOR_CHESTS) return &m_aChestRaw   [iIndex * 2u];}
     inline coreObject3D* GetStar       (const coreUintW iIndex)      {ASSERT(iIndex < CALOR_STARS)  return &m_aStarRaw    [iIndex * (CALOR_CHAINS + 1u)];}
-    inline cShip*        GetCatchObject(const coreUintW iIndex)const {ASSERT(iIndex < CALOR_STARS)  return m_apCatchObject[iIndex];}
-    inline cCustomEnemy* GetBoulder    ()                            {return &m_Boulder;}
+    inline IShip*        GetCatchObject(const coreUintW iIndex)const {ASSERT(iIndex < CALOR_STARS)  return m_apCatchObject[iIndex];}
+    inline CCustomEnemy* GetBoulder    ()                            {return &m_Boulder;}
 
     // get object properties
     inline const coreChar* GetMusicName()const final {return "mission_06_intro";}
@@ -1454,10 +1454,10 @@ private:
 
 // ****************************************************************
 // Muscus mission class
-class cMuscusMission final : public cMission
+class CMuscusMission final : public IMission
 {
 private:
-    cGemingaBoss m_Geminga;                                  // 
+    CGemingaBoss m_Geminga;                                  // 
 
     coreBatchList m_Generate;                                // 
     coreBatchList m_GenerateWave;                            // 
@@ -1488,8 +1488,8 @@ private:
 
     coreSpline2  m_aStrikeSpline [MUSCUS_PEARLS];            // 
     coreFlow     m_afStrikeTime  [MUSCUS_PEARLS];            // 
-    cPlayer*     m_apStrikePlayer[MUSCUS_PEARLS];            // 
-    const cShip* m_apStrikeTarget[MUSCUS_PEARLS];            // 
+    CPlayer*     m_apStrikePlayer[MUSCUS_PEARLS];            // 
+    const IShip* m_apStrikeTarget[MUSCUS_PEARLS];            // 
     coreUint64   m_iStrikeState;                             // 
     coreFlow     m_fStrikeTicker;                            // 
 
@@ -1499,10 +1499,10 @@ private:
 
 
 public:
-    cMuscusMission()noexcept;
-    ~cMuscusMission()final;
+    CMuscusMission()noexcept;
+    ~CMuscusMission()final;
 
-    DISABLE_COPY(cMuscusMission)
+    DISABLE_COPY(CMuscusMission)
     ASSIGN_ID(7, "MUSCUS")
     ASSIGN_EXTRA("マスカズ")
 
@@ -1545,10 +1545,10 @@ public:
     coreFloat RetrievePearlPitch();
 
     // 
-    void StrikeAttack(const coreUintW iIndex, cPlayer* pPlayer, const cShip* pTarget);
+    void StrikeAttack(const coreUintW iIndex, CPlayer* pPlayer, const IShip* pTarget);
 
     // 
-    inline cPlayer*           GetStrikePlayer(const coreUintW iIndex)const {ASSERT(iIndex < MUSCUS_PEARLS) return m_apStrikePlayer[iIndex];}
+    inline CPlayer*           GetStrikePlayer(const coreUintW iIndex)const {ASSERT(iIndex < MUSCUS_PEARLS) return m_apStrikePlayer[iIndex];}
     inline const coreVector2& GetStrikeDir   (const coreUintW iIndex)const {ASSERT(iIndex < MUSCUS_PEARLS) return m_aStrikeSpline [iIndex].GetNode(1u).tTangent;}
     inline const coreUint64&  GetStrikeState ()const                       {return m_iStrikeState;}
 
@@ -1572,16 +1572,16 @@ private:
 
 // ****************************************************************
 // Ater mission class
-class cAterMission final : public cMission
+class CAterMission final : public IMission
 {
 private:
-    cProjectOneBoss m_ProjectOne;   // 
-    cEigengrauBoss  m_Eigengrau;    // 
+    CProjectOneBoss m_ProjectOne;   // 
+    CEigengrauBoss  m_Eigengrau;    // 
 
-    cMission* m_pInnerMission;      // 
+    IMission* m_pInnerMission;      // 
     coreInt32 m_iNextID;            // 
 
-    cTurf    m_Turf;                // 
+    CTurf    m_Turf;                // 
     coreBool m_bTurfState;          // 
 
     coreBool  m_bSecret;            // 
@@ -1589,10 +1589,10 @@ private:
 
 
 public:
-    cAterMission()noexcept;
-    ~cAterMission()final;
+    CAterMission()noexcept;
+    ~CAterMission()final;
 
-    DISABLE_COPY(cAterMission)
+    DISABLE_COPY(CAterMission)
     ASSIGN_ID(8, "ATER")
     ASSIGN_EXTRA("アータ")
 
@@ -1607,10 +1607,10 @@ public:
     inline void LaunchSecret() {m_bSecret = true;}
 
     // 
-    inline cMission* GetInnerMission()const {ASSERT(m_pInnerMission) return m_pInnerMission;}
+    inline IMission* GetInnerMission()const {ASSERT(m_pInnerMission) return m_pInnerMission;}
 
     // 
-    inline cTurf* GetTurf() {return &m_Turf;}
+    inline CTurf* GetTurf() {return &m_Turf;}
 
 
 private:
@@ -1629,12 +1629,12 @@ private:
 
 // ****************************************************************
 // Intro mission class
-class cIntroMission final : public cMission
+class CIntroMission final : public IMission
 {
 private:
-    cIntroBoss m_Intro;                                         // 
+    CIntroBoss m_Intro;                                         // 
 
-    cFigure  m_aaManual     [MISSION_PLAYERS][INTRO_MANUALS];   // 
+    CFigure  m_aaManual     [MISSION_PLAYERS][INTRO_MANUALS];   // 
     coreFlow m_aafManualTime[MISSION_PLAYERS][INTRO_MANUALS];   // 
 
     coreVector3 m_vSkewerColor;                                 // 
@@ -1643,9 +1643,9 @@ private:
 
 
 public:
-    cIntroMission()noexcept;
+    CIntroMission()noexcept;
 
-    DISABLE_COPY(cIntroMission)
+    DISABLE_COPY(CIntroMission)
     ASSIGN_ID(99, "INTRO")
     ASSIGN_EXTRA("イントロ")
 
@@ -1672,10 +1672,10 @@ private:
 
 // ****************************************************************
 // Bonus1 mission class
-class cBonus1Mission final : public cMission
+class CBonus1Mission final : public IMission
 {
 private:
-    cVausBoss m_Vaus;                                // 
+    CVausBoss m_Vaus;                                // 
 
     coreObject3D m_aShelter     [BONUS1_SHELTERS];   // 
     coreObject3D m_aShelterWave [BONUS1_SHELTERS];   // 
@@ -1693,10 +1693,10 @@ private:
 
 
 public:
-    cBonus1Mission()noexcept;
-    ~cBonus1Mission()final;
+    CBonus1Mission()noexcept;
+    ~CBonus1Mission()final;
 
-    DISABLE_COPY(cBonus1Mission)
+    DISABLE_COPY(CBonus1Mission)
     ASSIGN_ID(101, "BONUS 1")
     ASSIGN_EXTRA("")
 
@@ -1725,16 +1725,16 @@ private:
 
 // ****************************************************************
 // Bonus2 mission class
-class cBonus2Mission final : public cMission
+class CBonus2Mission final : public IMission
 {
 private:
-    cProjectOneBoss m_ProjectOne;   // 
+    CProjectOneBoss m_ProjectOne;   // 
 
 
 public:
-    cBonus2Mission()noexcept;
+    CBonus2Mission()noexcept;
 
-    DISABLE_COPY(cBonus2Mission)
+    DISABLE_COPY(CBonus2Mission)
     ASSIGN_ID(102, "BONUS 2")
     ASSIGN_EXTRA("")
 
@@ -1750,16 +1750,16 @@ private:
 
 // ****************************************************************
 // Error mission class
-class cErrorMission final : public cMission
+class CErrorMission final : public IMission
 {
 private:
-    cProjectOneBoss m_ProjectOne;   // 
+    CProjectOneBoss m_ProjectOne;   // 
 
 
 public:
-    cErrorMission()noexcept;
+    CErrorMission()noexcept;
 
-    DISABLE_COPY(cErrorMission)
+    DISABLE_COPY(CErrorMission)
     ASSIGN_ID(201, "ERROR")
     ASSIGN_EXTRA("")
 
@@ -1772,17 +1772,17 @@ private:
 
 // ****************************************************************
 // Demo mission class
-class cDemoMission final : public cMission
+class CDemoMission final : public IMission
 {
 private:
-    cProjectOneBoss m_ProjectOne;   // 
+    CProjectOneBoss m_ProjectOne;   // 
 
 
 public:
-    cDemoMission()noexcept;
-    ~cDemoMission()final;
+    CDemoMission()noexcept;
+    ~CDemoMission()final;
 
-    DISABLE_COPY(cDemoMission)
+    DISABLE_COPY(CDemoMission)
     ASSIGN_ID(202, "DEMO")
     ASSIGN_EXTRA("")
 
@@ -1795,7 +1795,7 @@ private:
 
 // ****************************************************************
 // 
-template <typename F, typename G> FORCE_INLINE void cMission::_AddStage(const coreUint16 iCodeLine, F&& nBodyFunc, G&& nPreFunc)
+template <typename F, typename G> FORCE_INLINE void IMission::_AddStage(const coreUint16 iCodeLine, F&& nBodyFunc, G&& nPreFunc)
 {
     // 
     nPreFunc();
@@ -1804,7 +1804,7 @@ template <typename F, typename G> FORCE_INLINE void cMission::_AddStage(const co
     m_anStage.emplace(iCodeLine, std::forward<F>(nBodyFunc));
 }
 
-template <typename F> FORCE_INLINE void cMission::_AddStage(const coreUint16 iCodeLine, F&& nBodyFunc)
+template <typename F> FORCE_INLINE void IMission::_AddStage(const coreUint16 iCodeLine, F&& nBodyFunc)
 {
     // 
     m_anStage.emplace(iCodeLine, std::forward<F>(nBodyFunc));
@@ -1813,7 +1813,7 @@ template <typename F> FORCE_INLINE void cMission::_AddStage(const coreUint16 iCo
 
 // ****************************************************************
 // 
-template <typename F> RETURN_RESTRICT coreSpline2* cMission::_AddPath(const coreUint16 iCodeLine, F&& nInitFunc)
+template <typename F> RETURN_RESTRICT coreSpline2* IMission::_AddPath(const coreUint16 iCodeLine, F&& nInitFunc)
 {
     if(!m_aPath.count(iCodeLine))
     {
@@ -1834,14 +1834,14 @@ template <typename F> RETURN_RESTRICT coreSpline2* cMission::_AddPath(const core
 
 // ****************************************************************
 // 
-template <typename T, typename F> RETURN_RESTRICT cEnemySquad* cMission::_AddSquad(const coreUint16 iCodeLine, const coreUint8 iNum, F&& nInitFunc)
+template <typename T, typename F> RETURN_RESTRICT CEnemySquad* IMission::_AddSquad(const coreUint16 iCodeLine, const coreUint8 iNum, F&& nInitFunc)
 {
     if(!m_aSquad.count(iCodeLine))
     {
         ASSERT(m_aSquad.size() < MISSION_MAP_SQUADS)
 
         // 
-        cEnemySquad oNewSquad;
+        CEnemySquad oNewSquad;
         oNewSquad.AllocateEnemies<T>(iNum);
         nInitFunc(&oNewSquad);
 
@@ -1855,7 +1855,7 @@ template <typename T, typename F> RETURN_RESTRICT cEnemySquad* cMission::_AddSqu
 
 // ****************************************************************
 // 
-constexpr coreBool cMission::_TakeRange(const coreUint8 iFrom, const coreUint8 iTo, const coreUint8* piIndexList, const coreUintW iSize)
+constexpr coreBool IMission::_TakeRange(const coreUint8 iFrom, const coreUint8 iTo, const coreUint8* piIndexList, const coreUintW iSize)
 {
     ASSERT((iFrom <= iTo) && piIndexList && iSize)
 

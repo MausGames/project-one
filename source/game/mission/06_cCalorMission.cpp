@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cCalorMission::cCalorMission()noexcept
+CCalorMission::CCalorMission()noexcept
 : m_fSnowTick       (0.0f)
 , m_afSnowStuck     {}
 , m_Load            (CALOR_LOADS)
@@ -281,7 +281,7 @@ cCalorMission::cCalorMission()noexcept
 
 // ****************************************************************
 // destructor
-cCalorMission::~cCalorMission()
+CCalorMission::~CCalorMission()
 {
     // 
     m_Boulder.Kill(false);
@@ -312,7 +312,7 @@ cCalorMission::~cCalorMission()
 
 // ****************************************************************
 // 
-void cCalorMission::EnableSnow()
+void CCalorMission::EnableSnow()
 {
     // 
     m_Snow.Enable();
@@ -321,13 +321,13 @@ void cCalorMission::EnableSnow()
 
 // ****************************************************************
 // 
-void cCalorMission::DisableSnow(const coreBool bAnimated)
+void CCalorMission::DisableSnow(const coreBool bAnimated)
 {
     // 
     m_Snow.Disable(bAnimated ? 0.5f : 0.0f);
 
     // 
-    g_pGame->ForEachPlayerAll([](cPlayer* OUTPUT pPlayer, const coreUintW i)
+    g_pGame->ForEachPlayerAll([](CPlayer* OUTPUT pPlayer, const coreUintW i)
     {
         pPlayer->SetMoveSpeed(1.0f);
     });
@@ -336,7 +336,7 @@ void cCalorMission::DisableSnow(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCalorMission::EnableLoad(const cShip* pOwner)
+void CCalorMission::EnableLoad(const IShip* pOwner)
 {
 #if defined(_P1_UNUSED_)
 
@@ -370,7 +370,7 @@ void cCalorMission::EnableLoad(const cShip* pOwner)
 
 // ****************************************************************
 // 
-void cCalorMission::DisableLoad(const coreBool bAnimated)
+void CCalorMission::DisableLoad(const coreBool bAnimated)
 {
 #if defined(_P1_UNUSED_)
 
@@ -403,7 +403,7 @@ void cCalorMission::DisableLoad(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCalorMission::EnableHail(const coreUintW iIndex)
+void CCalorMission::EnableHail(const coreUintW iIndex)
 {
     ASSERT(iIndex < CALOR_HAILS)
     coreObject3D* pHail = (*m_Hail    .List())[iIndex];
@@ -420,7 +420,7 @@ void cCalorMission::EnableHail(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cCalorMission::DisableHail(const coreUintW iIndex, const coreBool bAnimated)
+void CCalorMission::DisableHail(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < CALOR_HAILS)
     coreObject3D* pHail = (*m_Hail    .List())[iIndex];
@@ -440,7 +440,7 @@ void cCalorMission::DisableHail(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cCalorMission::EnableChest(const coreUintW iIndex)
+void CCalorMission::EnableChest(const coreUintW iIndex)
 {
     ASSERT(iIndex < CALOR_CHESTS)
     coreObject3D* pChest = (*m_Chest    .List())[iIndex];
@@ -461,7 +461,7 @@ void cCalorMission::EnableChest(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cCalorMission::DisableChest(const coreUintW iIndex, const coreBool bAnimated)
+void CCalorMission::DisableChest(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < CALOR_CHESTS)
     coreObject3D* pChest = (*m_Chest    .List())[iIndex];
@@ -484,7 +484,7 @@ void cCalorMission::DisableChest(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cCalorMission::EnableAim(const cShip* pOwner)
+void CCalorMission::EnableAim(const IShip* pOwner)
 {
     // 
     WARN_IF(m_AimArrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableAim(false);
@@ -510,7 +510,7 @@ void cCalorMission::EnableAim(const cShip* pOwner)
 
 // ****************************************************************
 // 
-void cCalorMission::DisableAim(const coreBool bAnimated)
+void CCalorMission::DisableAim(const coreBool bAnimated)
 {
     // 
     if(!m_AimArrow.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -534,7 +534,7 @@ void cCalorMission::DisableAim(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCalorMission::EnableBull()
+void CCalorMission::EnableBull()
 {
     WARN_IF(m_aBullWave[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableBull(false);
 
@@ -554,7 +554,7 @@ void cCalorMission::EnableBull()
 
 // ****************************************************************
 // 
-void cCalorMission::DisableBull(const coreBool bAnimated)
+void CCalorMission::DisableBull(const coreBool bAnimated)
 {
     if(!m_aBullWave[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -576,7 +576,7 @@ void cCalorMission::DisableBull(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCalorMission::EnableStar(const coreUintW iIndex, const cShip* pOwner, const coreVector2 vOffset)
+void CCalorMission::EnableStar(const coreUintW iIndex, const IShip* pOwner, const coreVector2 vOffset)
 {
     ASSERT(iIndex < CALOR_STARS)
     coreObject3D* pStar  = (*m_Star     .List())[iIndex];
@@ -610,7 +610,7 @@ void cCalorMission::EnableStar(const coreUintW iIndex, const cShip* pOwner, cons
 
 // ****************************************************************
 // 
-void cCalorMission::DisableStar(const coreUintW iIndex, const coreBool bAnimated)
+void CCalorMission::DisableStar(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < CALOR_STARS)
     coreObject3D* pStar  = (*m_Star     .List())[iIndex];
@@ -650,7 +650,7 @@ void cCalorMission::DisableStar(const coreUintW iIndex, const coreBool bAnimated
 
 // ****************************************************************
 // 
-void cCalorMission::EnableRanges()
+void CCalorMission::EnableRanges()
 {
     // 
     WARN_IF(m_aStoryRange[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableRanges(false);
@@ -665,7 +665,7 @@ void cCalorMission::EnableRanges()
 
 // ****************************************************************
 // 
-void cCalorMission::DisableRanges(const coreBool bAnimated)
+void CCalorMission::DisableRanges(const coreBool bAnimated)
 {
     // 
     if(!m_aStoryRange[0].IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
@@ -680,7 +680,7 @@ void cCalorMission::DisableRanges(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cCalorMission::StartSwing(const coreFloat fSpeed)
+void CCalorMission::StartSwing(const coreFloat fSpeed)
 {
     ASSERT(!m_iStarSwing)
 
@@ -698,7 +698,7 @@ void cCalorMission::StartSwing(const coreFloat fSpeed)
             m_afSwingValue[i] = ((pStar->GetPosition().xy() - m_apStarOwner[i]->GetPosition().xy()) * coreVector2(NEG(i), 1.0f)).Angle();
             
             
-            cPlayer* pPlayer = g_pGame->GetPlayer(i);
+            CPlayer* pPlayer = g_pGame->GetPlayer(i);
             if(pPlayer == m_apStarOwner[i])
             {
                 if(!pPlayer->HasStatus(PLAYER_STATUS_NO_INPUT_MOVE))   // should not be changed on intro
@@ -713,7 +713,7 @@ void cCalorMission::StartSwing(const coreFloat fSpeed)
 
 // ****************************************************************
 // 
-void cCalorMission::StopSwing()
+void CCalorMission::StopSwing()
 {
     // 
     m_iStarSwing  = 0u;
@@ -724,7 +724,7 @@ void cCalorMission::StopSwing()
 
 // ****************************************************************
 // 
-void cCalorMission::CatchObject(const coreUintW iIndex, cShip* pObject)
+void CCalorMission::CatchObject(const coreUintW iIndex, IShip* pObject)
 {
     ASSERT(iIndex < CALOR_STARS)
     const coreObject3D* pStar = (*m_Star.List())[iIndex];
@@ -741,7 +741,7 @@ void cCalorMission::CatchObject(const coreUintW iIndex, cShip* pObject)
     m_avCatchEnd   [iIndex] = {};
 }
 
-void cCalorMission::UncatchObject(const coreUintW iIndex)
+void CCalorMission::UncatchObject(const coreUintW iIndex)
 {
     ASSERT(iIndex < CALOR_STARS)
 
@@ -752,7 +752,7 @@ void cCalorMission::UncatchObject(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cCalorMission::__RenderOwnBottom()
+void CCalorMission::__RenderOwnBottom()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -765,7 +765,7 @@ void cCalorMission::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cCalorMission::__RenderOwnUnder()
+void CCalorMission::__RenderOwnUnder()
 {
     DEPTH_PUSH
 
@@ -812,7 +812,7 @@ void cCalorMission::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cCalorMission::__RenderOwnOver()
+void CCalorMission::__RenderOwnOver()
 {
 #if defined(_P1_UNUSED_)
 
@@ -827,7 +827,7 @@ void cCalorMission::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cCalorMission::__RenderOwnTop()
+void CCalorMission::__RenderOwnTop()
 {
     DEPTH_PUSH
 
@@ -846,7 +846,7 @@ void cCalorMission::__RenderOwnTop()
 
 // ****************************************************************
 // 
-void cCalorMission::__MoveOwnBefore()
+void CCalorMission::__MoveOwnBefore()
 {
     if(m_Snow.IsActive())
     {
@@ -859,7 +859,7 @@ void cCalorMission::__MoveOwnBefore()
             bTick       = true;
         }
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cRayBullet>([&](cRayBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CRayBullet>([&](CRayBullet* OUTPUT pBullet)
         {
             const auto nHitFunc = [this](const coreVector2 vPosition, const coreFloat fSize)
             {
@@ -883,7 +883,7 @@ void cCalorMission::__MoveOwnBefore()
             }
         });
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cPulseBullet>([&](cPulseBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CPulseBullet>([&](CPulseBullet* OUTPUT pBullet)
         {
             const auto nHitFunc = [this](const coreVector2 vPosition, const coreFloat fSize)
             {
@@ -908,7 +908,7 @@ void cCalorMission::__MoveOwnBefore()
             }
         });
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<cSurgeBullet>([&](cSurgeBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBulletTyped<CSurgeBullet>([&](CSurgeBullet* OUTPUT pBullet)
         {
             const auto nHitFunc = [this](const coreVector2 vPosition, const coreFloat fSize)
             {
@@ -935,7 +935,7 @@ void cCalorMission::__MoveOwnBefore()
 
         // TODO 1: [TESLA]
 
-        g_pGame->ForEachPlayer([&](cPlayer* OUTPUT pPlayer, const coreUintW i)
+        g_pGame->ForEachPlayer([&](CPlayer* OUTPUT pPlayer, const coreUintW i)
         {
             const coreBool bHit  = m_Snow.TestCollision(pPlayer->GetPosition().xy());
             const coreBool bMove = !pPlayer->GetInput()->vMove.IsNull();
@@ -972,7 +972,7 @@ void cCalorMission::__MoveOwnBefore()
 
 // ****************************************************************
 // 
-void cCalorMission::__MoveOwnMiddle()
+void CCalorMission::__MoveOwnMiddle()
 {
     // 
     m_fSwingStart   .UpdateMin1( 0.2f);
@@ -988,10 +988,10 @@ void cCalorMission::__MoveOwnMiddle()
         m_afSwingValue[i].UpdateMod(CALOR_SWING_SPEED * m_fSwingSpeed * m_fSwingStart, 2.0f*PI);
 
         // 
-        const cShip* pOwner = m_apStarOwner[i];
+        const IShip* pOwner = m_apStarOwner[i];
         if(pOwner)
         {
-            cPlayer* pPlayer = g_pGame->GetPlayer(i);
+            CPlayer* pPlayer = g_pGame->GetPlayer(i);
 
             // 
             if(pPlayer == pOwner)
@@ -1034,9 +1034,9 @@ void cCalorMission::__MoveOwnMiddle()
                 if(!coreMath::IsNear(vDiff.LengthSq(), 0.0f))   // # defeated game or retracted star
                 {
                     // 
-                    Core::Manager::Object->TestCollision(TYPE_ENEMY, pStar, [&](cEnemy* OUTPUT pEnemy, const coreObject3D* pStar, const coreVector3 vIntersection, const coreBool bFirstHit)
+                    Core::Manager::Object->TestCollision(TYPE_ENEMY, pStar, [&](IEnemy* OUTPUT pEnemy, const coreObject3D* pStar, const coreVector3 vIntersection, const coreBool bFirstHit)
                     {
-                        if(m_apCatchObject[i] || (pEnemy == &m_Bull) || pEnemy->HasStatus(ENEMY_STATUS_BOSS) || pEnemy->IsChild() || (pEnemy->GetID() == cRepairEnemy::ID)) return;
+                        if(m_apCatchObject[i] || (pEnemy == &m_Bull) || pEnemy->HasStatus(ENEMY_STATUS_BOSS) || pEnemy->IsChild() || (pEnemy->GetID() == CRepairEnemy::ID)) return;
 
                         if(pEnemy == m_apCatchObject[1u - i])
                         {
@@ -1070,16 +1070,16 @@ void cCalorMission::__MoveOwnMiddle()
 
                     if(m_apCatchObject[i])
                     {
-                        cEnemy* pCopy = d_cast<cEnemy*>(m_apCatchObject[i]);
+                        IEnemy* pCopy = d_cast<IEnemy*>(m_apCatchObject[i]);
 
                         // 
                         pCopy->SetPosition (coreVector3(MapToAxis(m_avCatchPos[i], -vDir), 0.0f) + pStar->GetPosition());
                         pCopy->SetDirection(coreVector3(MapToAxis(m_avCatchDir[i], -vDir), 0.0f));
 
                         // 
-                        Core::Manager::Object->TestCollision(TYPE_BULLET_ENEMY, pCopy, [](cBullet* OUTPUT pBullet, const cEnemy* pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
+                        Core::Manager::Object->TestCollision(TYPE_BULLET_ENEMY, pCopy, [](IBullet* OUTPUT pBullet, const IEnemy* pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
                         {
-                            if((pBullet->GetID() != cFlipBullet::ID) && (pBullet->GetID() != cTriangleBullet::ID)) return;
+                            if((pBullet->GetID() != CFlipBullet::ID) && (pBullet->GetID() != CTriangleBullet::ID)) return;
 
                             pBullet->Deactivate(true, vIntersection.xy());
 
@@ -1087,12 +1087,12 @@ void cCalorMission::__MoveOwnMiddle()
                         });
 
                         // 
-                        Core::Manager::Object->TestCollision(TYPE_ENEMY, pCopy, [&](cEnemy* OUTPUT pEnemy, cEnemy* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
+                        Core::Manager::Object->TestCollision(TYPE_ENEMY, pCopy, [&](IEnemy* OUTPUT pEnemy, IEnemy* OUTPUT pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
                         {
                             if(!m_apCatchObject[i])                   return;
                             if(pEnemy == &m_Bull)                     return;
                             if(pObject->HasStatus(ENEMY_STATUS_BOSS)) return;   // boss should not collide with own children
-                            if(pEnemy->GetID() == cRepairEnemy::ID)   return;
+                            if(pEnemy->GetID() == CRepairEnemy::ID)   return;
 
                             // 
                             const coreBool bEnemyBig  = (pEnemy ->GetMaxHealth() >= 10) || pEnemy->HasStatus(ENEMY_STATUS_BOSS) || pEnemy->IsChild();
@@ -1219,7 +1219,7 @@ void cCalorMission::__MoveOwnMiddle()
 
             if(m_apCatchObject[i])
             {
-                cShip* pCopy = m_apCatchObject[i];
+                IShip* pCopy = m_apCatchObject[i];
 
                 // 
                 pCopy->SetPosition (coreVector3(MapToAxis(m_avCatchPos[i], -vDir1), 0.0f) + pStar->GetPosition());
@@ -1237,7 +1237,7 @@ void cCalorMission::__MoveOwnMiddle()
 
 // ****************************************************************
 // 
-void cCalorMission::__MoveOwnAfter()
+void CCalorMission::__MoveOwnAfter()
 {
     // 
     m_fAnimation.UpdateMod(0.2f, 10.0f);
@@ -1259,7 +1259,7 @@ void cCalorMission::__MoveOwnAfter()
         const coreFloat   fOffset = I_TO_F(i) * (1.0f/12.0f);
 
         // 
-        const cShip* pOwner = m_pLoadOwner;
+        const IShip* pOwner = m_pLoadOwner;
         if(pOwner)
         {
             // 
@@ -1469,10 +1469,10 @@ void cCalorMission::__MoveOwnAfter()
         if(!pStar->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cShip* pOwner = m_apStarOwner[i];
+        const IShip* pOwner = m_apStarOwner[i];
         if(pOwner)
         {
-            cPlayer* pPlayer = g_pGame->GetPlayer(i);
+            CPlayer* pPlayer = g_pGame->GetPlayer(i);
 
             if(pPlayer == pOwner)
             {
@@ -1519,16 +1519,16 @@ void cCalorMission::__MoveOwnAfter()
             {
                 if(m_apCatchObject[i])
                 {
-                    cShip* pCopy = m_apCatchObject[i];
+                    IShip* pCopy = m_apCatchObject[i];
 
                     // 
                     pCopy->SetPosition (coreVector3(MapToAxis(m_avCatchPos[i], -vDir), 0.0f) + pStar->GetPosition());
                     pCopy->SetDirection(coreVector3(MapToAxis(m_avCatchDir[i], -vDir), 0.0f));
 
                     // 
-                    Core::Manager::Object->TestCollision(TYPE_BULLET_ENEMY, pCopy, [](cBullet* OUTPUT pBullet, const cShip* pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
+                    Core::Manager::Object->TestCollision(TYPE_BULLET_ENEMY, pCopy, [](IBullet* OUTPUT pBullet, const IShip* pObject, const coreVector3 vIntersection, const coreBool bFirstHit)
                     {
-                        if((pBullet->GetID() != cFlipBullet::ID) && (pBullet->GetID() != cTriangleBullet::ID)) return;
+                        if((pBullet->GetID() != CFlipBullet::ID) && (pBullet->GetID() != CTriangleBullet::ID)) return;
 
                         pBullet->Deactivate(true, vIntersection.xy());
 

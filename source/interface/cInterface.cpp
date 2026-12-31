@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // construct player view
-void cInterface::sPlayerView::Construct(const coreUintW iIndex)
+void CInterface::SPlayerView::Construct(const coreUintW iIndex)
 {
     // create view objects
     for(coreUintW i = 0u; i < INTERFACE_LIVES; ++i)
@@ -71,7 +71,7 @@ void cInterface::sPlayerView::Construct(const coreUintW iIndex)
 
 // ****************************************************************
 // constructor
-cInterface::cInterface(const coreUint8 iNumViews)noexcept
+CInterface::CInterface(const coreUint8 iNumViews)noexcept
 : m_aView             {}
 , m_iNumViews         (iNumViews)
 , m_fBossSpin         (0.0f)
@@ -344,7 +344,7 @@ cInterface::cInterface(const coreUint8 iNumViews)noexcept
 
 // ****************************************************************
 // destructor
-cInterface::~cInterface()
+CInterface::~CInterface()
 {
     if(m_pAlertSound->EnableRef(this))
     {
@@ -355,7 +355,7 @@ cInterface::~cInterface()
 
 // ****************************************************************
 // render the interface
-void cInterface::Render()
+void CInterface::Render()
 {
     // 
     const coreMatrix4 mOldOrtho = Core::Graphics->GetOrtho();
@@ -364,7 +364,7 @@ void cInterface::Render()
     if(this->IsBannerActive())
     {
         // 
-        cMenu::UpdateAnimateProgram(&m_BannerBar);
+        CMenu::UpdateAnimateProgram(&m_BannerBar);
 
         // render banner
         m_BannerBar     .Render();
@@ -506,7 +506,7 @@ void cInterface::Render()
 
 // ****************************************************************
 // move the interface
-void cInterface::Move()
+void CInterface::Move()
 {
     const coreBool bInGame = STATIC_ISVALID(g_pGame);
 
@@ -533,7 +533,7 @@ void cInterface::Move()
     this->UpdateSpacing();   // TODO 1: should not be called all the time
     
     
-    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (cInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
+    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (CInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
     const coreVector2 vAdd  = coreVector2((vFlip.x < 0.0f) ? 0.02f : 0.0f, (vFlip.y < 0.0f) ? 0.02f : 0.0f);
     
     const auto nFlipFunc = [&](const coreVector2 vBasePos, const coreObject2D* pObject)
@@ -548,8 +548,8 @@ void cInterface::Move()
     // loop through all player views
     for(coreUintW i = 0u, ie = LOOP_NONZERO(m_iNumViews); i < ie; ++i)
     {
-        sPlayerView& oView   = m_aView[i];
-        cPlayer*     pPlayer = g_pGame->GetPlayer(i);
+        SPlayerView& oView   = m_aView[i];
+        CPlayer*     pPlayer = g_pGame->GetPlayer(i);
         
         const coreObject2D* apObject1[] = {&oView.aShieldBar[0],   &oView.aLife[0],        &oView.aLife[1],        &oView.aLife[2],        &oView.aLife[3],        &oView.aLife[4],        &m_Trophy}; STATIC_ASSERT(INTERFACE_LIVES == 5u)
         const coreVector2   avScale1 [] = {coreVector2(1.2f,2.2f), coreVector2(1.4f,1.4f), coreVector2(1.4f,1.4f), coreVector2(1.4f,1.4f), coreVector2(1.4f,1.4f), coreVector2(1.4f,1.4f), coreVector2(2.0f,2.0f)};
@@ -636,7 +636,7 @@ void cInterface::Move()
             oView.aLife[j].Move();
         }
 
-        const cScoreTable* pScoreTable = bInGame ? pPlayer->GetScoreTable() : NULL;
+        const CScoreTable* pScoreTable = bInGame ? pPlayer->GetScoreTable() : NULL;
 
         // display score
         oView.oScore.SetText(PRINT("%07u", bInGame ? pScoreTable->GetScoreTotal() : 0));
@@ -707,7 +707,7 @@ void cInterface::Move()
     }
 
     // check for active boss
-    const cBoss* pBoss = bInGame ? g_pGame->GetCurMission()->GetCurBoss() : NULL;
+    const IBoss* pBoss = bInGame ? g_pGame->GetCurMission()->GetCurBoss() : NULL;
     if(pBoss)
     {
         // 
@@ -730,7 +730,7 @@ void cInterface::Move()
         m_aBossHealthBar[2].SetTexSize  (coreVector2(fRev,     1.0f));
         m_aBossHealthBar[2].SetTexOffset(coreVector2(fPerGoal, 0.0f));
 
-        const coreVector3 vColor = LERP(coreVector3(1.0f,1.0f,1.0f), pBoss->GetColor(), cShip::TransformColorFactor(fBase)) + ((fBase <= 0.2f) ? (fDanger * 0.5f) : 0.0f);
+        const coreVector3 vColor = LERP(coreVector3(1.0f,1.0f,1.0f), pBoss->GetColor(), IShip::TransformColorFactor(fBase)) + ((fBase <= 0.2f) ? (fDanger * 0.5f) : 0.0f);
         m_aBossHealthBar[1].SetColor3(vColor * 1.0f);
         m_aBossHealthBar[2].SetColor3(vColor * 0.3f);
 
@@ -739,9 +739,9 @@ void cInterface::Move()
     }
 
     coreBool bTurf = false;
-    if(bInGame && (g_pGame->GetCurMission()->GetID() == cAterMission::ID))
+    if(bInGame && (g_pGame->GetCurMission()->GetID() == CAterMission::ID))
     {
-        const cTurf* pTurf = d_cast<cAterMission*>(g_pGame->GetCurMission())->GetTurf();
+        const CTurf* pTurf = d_cast<CAterMission*>(g_pGame->GetCurMission())->GetTurf();
 
         bTurf = pTurf->IsActive();
         if(bTurf)
@@ -961,13 +961,13 @@ void cInterface::Move()
     const coreFloat  fTimeShifted = bInGame ? g_pGame->GetTimeTable ()->GetTimeShiftedSegmentSafe() : 0.0f;
     if(pfMedalGoal && fTime && !m_iFakeEnd    && (!bInGame || (iSegmentIndex != MISSION_NO_SEGMENT)))
     {
-        const coreUint8 iNewMedal = cGame::CalcMedal(fTimeShifted, pfMedalGoal);
+        const coreUint8 iNewMedal = CGame::CalcMedal(fTimeShifted, pfMedalGoal);
 
         if(m_iGoalOld != iNewMedal) m_fGoalBump = 1.0f;
         m_iGoalOld = iNewMedal;
 
-        cMenu::ApplyMedalTexture(&m_GoalMedal, iNewMedal, pBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
-        m_GoalTime.SetText(PRINT("%03.0f", CEIL(cGame::CalcMedalTime(fTimeShifted, pfMedalGoal))));
+        CMenu::ApplyMedalTexture(&m_GoalMedal, iNewMedal, pBoss ? MEDAL_TYPE_BOSS : MEDAL_TYPE_WAVE, true);
+        m_GoalTime.SetText(PRINT("%03.0f", CEIL(CGame::CalcMedalTime(fTimeShifted, pfMedalGoal))));
 
         m_fAlphaGoal = 1.0f;
     }
@@ -1064,7 +1064,7 @@ void cInterface::Move()
 
         coreVector2 vBasePos = coreVector2(-0.013f - 0.02f * SIN(fBump * (1.0f*PI)), m_aHelper[i].GetAlignment().y ? (0.011f + I_TO_F(INTERFACE_HELPERS - i - 1u) * 0.06f) : ((I_TO_F(INTERFACE_HELPERS - i - 1u) - I_TO_F(INTERFACE_HELPERS - 1u) * 0.5f) * 0.06f));
         
-        if(!cInterface::__IsFlipped() && m_aHelper[i].GetAlignment().y) vBasePos = vBasePos.yx();
+        if(!CInterface::__IsFlipped() && m_aHelper[i].GetAlignment().y) vBasePos = vBasePos.yx();
         
         // 
         m_aHelper[i].SetPosition (nFlipFunc(vBasePos, &m_aHelper[i]));
@@ -1085,7 +1085,7 @@ void cInterface::Move()
         // 
         if(pBoss)
         {
-            const coreBool bVisible = ((pBoss->GetID() != cIntroBoss::ID) || !d_cast<cIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay()) /*&& (pBoss->GetID() != cProjectOneBoss::ID)*/ && (pBoss->GetID() != cEigengrauBoss::ID);
+            const coreBool bVisible = ((pBoss->GetID() != CIntroBoss::ID) || !d_cast<CIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay()) /*&& (pBoss->GetID() != CProjectOneBoss::ID)*/ && (pBoss->GetID() != CEigengrauBoss::ID);
             m_aHelper    [i].SetEnabled(bVisible ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
             m_aHelperWave[i].SetEnabled(bVisible ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_NOTHING);
         }
@@ -1127,8 +1127,8 @@ void cInterface::Move()
         const coreFloat fBump = BLENDBR(m_afBadgeBump[i]);
         
         
-        const coreBool bIntro = (bInGame && (g_pGame->GetCurMission()->GetID() == cIntroMission::ID));
-        const coreBool bIntroShow = !bIntro || ((i < 1u) && !d_cast<cIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay());
+        const coreBool bIntro = (bInGame && (g_pGame->GetCurMission()->GetID() == CIntroMission::ID));
+        const coreBool bIntroShow = !bIntro || ((i < 1u) && !d_cast<CIntroMission*>(g_pGame->GetCurMission())->GetFirstPlay());
         const coreUintW iNum = bIntro ? 1u : INTERFACE_BADGES;
         
         const coreFloat fOffset = m_aBadge[i].GetAlignment().x ? ((0.007f + I_TO_F((m_aBadge[i].GetAlignment().x > 0.0f) ? i : (iNum - i - 1u)) * 0.06f) * SIGN(m_aBadge[i].GetAlignment().x)) : ((I_TO_F(i) - I_TO_F(iNum - 1u) * 0.5f) * 0.06f);
@@ -1435,7 +1435,7 @@ void cInterface::Move()
 
 // ****************************************************************
 // show mission banner
-void cInterface::ShowMission(const coreChar* pcMain, const coreChar* pcSub, const coreChar* pcExtra)
+void CInterface::ShowMission(const coreChar* pcMain, const coreChar* pcSub, const coreChar* pcExtra)
 {
     // 
     this->__PrepareBanner();
@@ -1495,18 +1495,18 @@ void cInterface::ShowMission(const coreChar* pcMain, const coreChar* pcSub, cons
     m_Medal.SetEnabled(CORE_OBJECT_ENABLE_NOTHING);
 }
 
-void cInterface::ShowMission(const cMission* pMission)
+void CInterface::ShowMission(const IMission* pMission)
 {
     ASSERT(pMission && (pMission == g_pGame->GetCurMission()))
 
     // show default mission banner
-    this->ShowMission(pMission->GetName(), PRINT("%s %s", Core::Language->GetString("MISSION"), cMenu::GetMissionLetters(g_pGame->GetCurMissionIndex())), pMission->GetExtra());
+    this->ShowMission(pMission->GetName(), PRINT("%s %s", Core::Language->GetString("MISSION"), CMenu::GetMissionLetters(g_pGame->GetCurMissionIndex())), pMission->GetExtra());
 }
 
 
 // ****************************************************************
 // show boss banner
-void cInterface::ShowBoss(const coreChar* pcMain, const coreChar* pcSub, const coreChar* pcExtra)
+void CInterface::ShowBoss(const coreChar* pcMain, const coreChar* pcSub, const coreChar* pcExtra)
 {
     // 
     this->__PrepareBanner();
@@ -1567,7 +1567,7 @@ void cInterface::ShowBoss(const coreChar* pcMain, const coreChar* pcSub, const c
     m_sSegmentString = "";
 }
 
-void cInterface::ShowBoss(const cBoss* pBoss, const coreBool bSilent)
+void CInterface::ShowBoss(const IBoss* pBoss, const coreBool bSilent)
 {
     ASSERT(pBoss)
 
@@ -1597,7 +1597,7 @@ void cInterface::ShowBoss(const cBoss* pBoss, const coreBool bSilent)
 
 // ****************************************************************
 // 
-void cInterface::ShowWave(const coreChar* pcName)
+void CInterface::ShowWave(const coreChar* pcName)
 {
     // 
     m_sSegmentString = pcName;
@@ -1609,7 +1609,7 @@ void cInterface::ShowWave(const coreChar* pcName)
 
 // ****************************************************************
 // 
-void cInterface::ShowScore(const coreChar* pcMain, const coreChar* pcSub, const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss)
+void CInterface::ShowScore(const coreChar* pcMain, const coreChar* pcSub, const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss)
 {
     // 
     this->__PrepareBanner();
@@ -1657,23 +1657,23 @@ void cInterface::ShowScore(const coreChar* pcMain, const coreChar* pcSub, const 
 
     // 
     ASSERT(iMedal != MEDAL_NONE)
-    cMenu::ApplyMedalTexture(&m_Medal, iMedal, iMedalType, true);
+    CMenu::ApplyMedalTexture(&m_Medal, iMedal, iMedalType, true);
     
     
     if(fGoalMiss)
     {
-        cMenu::ApplyMedalTexture(&m_MissMedal, iMedal + 1u, iMedalType, true);
+        CMenu::ApplyMedalTexture(&m_MissMedal, iMedal + 1u, iMedalType, true);
         m_MissTime.SetText(PRINT("%.1f", fGoalMiss));
         m_fAlphaMiss = 0.0f;
     }
     else
     {
-        cMenu::ApplyMedalTexture(&m_MissMedal, MEDAL_NONE, iMedalType, true);
+        CMenu::ApplyMedalTexture(&m_MissMedal, MEDAL_NONE, iMedalType, true);
         m_MissTime.SetText("");
     }
 }
 
-void cInterface::ShowScore(const coreUint32 iScore, const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss)
+void CInterface::ShowScore(const coreUint32 iScore, const coreUint8 iMedal, const coreUint8 iMedalType, const coreFloat fGoalMiss)
 {
     // show default score banner
     this->ShowScore(coreData::ToChars(iScore), Core::Language->GetString("BONUS_TIME"), iMedal, iMedalType, fGoalMiss);
@@ -1682,7 +1682,7 @@ void cInterface::ShowScore(const coreUint32 iScore, const coreUint8 iMedal, cons
 
 // ****************************************************************
 // 
-void cInterface::ShowAlert()
+void CInterface::ShowAlert()
 {
     // 
     this->__PrepareBanner();
@@ -1738,20 +1738,20 @@ void cInterface::ShowAlert()
 
 // ****************************************************************
 // 
-void cInterface::OverrideBanner(const coreChar* pcMain, const coreUint8 iMedal, const coreUint8 iMedalType)
+void CInterface::OverrideBanner(const coreChar* pcMain, const coreUint8 iMedal, const coreUint8 iMedalType)
 {
     // 
     m_aBannerText[3].SetText(pcMain);
 
     // 
     ASSERT(iMedal != MEDAL_NONE)
-    cMenu::ApplyMedalTexture(&m_Medal, iMedal, iMedalType, true);
+    CMenu::ApplyMedalTexture(&m_Medal, iMedal, iMedalType, true);
 }
 
 
 // ****************************************************************
 // check for active banner
-coreBool cInterface::IsBannerActive()const
+coreBool CInterface::IsBannerActive()const
 {
     // compare with game-time offset
     return STATIC_ISVALID(g_pGame) && ((g_pGame->GetTimeTable()->GetTimeEvent() - m_fBannerStart) <= m_fBannerDuration);
@@ -1760,7 +1760,7 @@ coreBool cInterface::IsBannerActive()const
 
 // ****************************************************************
 // 
-void cInterface::ShowStory(const coreChar* pcRow1, const coreChar* pcRow2, const coreFloat fDuration, const coreFloat fSpeed)
+void CInterface::ShowStory(const coreChar* pcRow1, const coreChar* pcRow2, const coreFloat fDuration, const coreFloat fSpeed)
 {
     ASSERT(pcRow1 && pcRow2)
     const coreFloat fHeight = (pcRow2[0] ? 0.02f : 0.0f);
@@ -1784,7 +1784,7 @@ void cInterface::ShowStory(const coreChar* pcRow1, const coreChar* pcRow2, const
 
 // ****************************************************************
 // 
-coreBool cInterface::IsStoryActive()const
+coreBool CInterface::IsStoryActive()const
 {
     // 
     return STATIC_ISVALID(g_pGame) && ((g_pGame->GetTimeTable()->GetTimeEvent() - m_fStoryStart) <= m_fStoryDuration);
@@ -1793,7 +1793,7 @@ coreBool cInterface::IsStoryActive()const
 
 // ****************************************************************
 // 
-void cInterface::ShowFragment(const coreUint8 iNewIndex, const coreUint32 iOldBits)
+void CInterface::ShowFragment(const coreUint8 iNewIndex, const coreUint32 iOldBits)
 {
     if(iNewIndex == INTERFACE_FRAGMENT_TYPE_HIDE)
     {
@@ -1823,7 +1823,7 @@ void cInterface::ShowFragment(const coreUint8 iNewIndex, const coreUint32 iOldBi
     m_fAlphaFragment = 1.0f;
 }
 
-void cInterface::ShowFragment(const coreUint8 iNewIndex)
+void CInterface::ShowFragment(const coreUint8 iNewIndex)
 {
     // 
     coreUint32 iOldBits = 0u;
@@ -1840,7 +1840,7 @@ void cInterface::ShowFragment(const coreUint8 iNewIndex)
 
 // ****************************************************************
 // 
-coreBool cInterface::IsFragmentActive()const
+coreBool CInterface::IsFragmentActive()const
 {
     // 
     return STATIC_ISVALID(g_pGame) && ((g_pGame->GetTimeTable()->GetTimeEvent() - m_fFragmentStart) <= m_fFragmentDuration);
@@ -1849,12 +1849,12 @@ coreBool cInterface::IsFragmentActive()const
 
 // ****************************************************************
 // 
-void cInterface::UpdateLayout(const coreBool bForce)
+void CInterface::UpdateLayout(const coreBool bForce)
 {   
     const coreVector2 vCenter = coreVector2(0.5f,0.5f) - (g_CurConfig.Game.iHudType ? coreVector2(1.0f,1.0f) : Core::System->GetResolution().yx().LowRatio()) * 0.005f;
     // TODO 1: option 0.5f-0.45f, handle aspect ratio (for outside) (also up-down)
     
-    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (cInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
+    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (CInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
     const coreVector2 vAdd  = coreVector2((vFlip.x < 0.0f) ? 0.02f : 0.0f, (vFlip.y < 0.0f) ? 0.02f : 0.0f);
 
     // 
@@ -1880,7 +1880,7 @@ void cInterface::UpdateLayout(const coreBool bForce)
     // loop through all player views
     for(coreUintW i = 0u, ie = LOOP_NONZERO(m_iNumViews); i < ie; ++i)
     {
-        sPlayerView& oView = m_aView[i];
+        SPlayerView& oView = m_aView[i];
 
         // 
         const coreVector2 vSide = coreVector2(i ? vCenter.x : -vCenter.x, 0.0f);
@@ -1986,13 +1986,13 @@ void cInterface::UpdateLayout(const coreBool bForce)
 
 // ****************************************************************
 // 
-void cInterface::UpdateSpacing()
+void CInterface::UpdateSpacing()
 {
     
-    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (cInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
+    const coreVector2 vFlip = (g_CurConfig.Game.iHudType == 2u) ? (CInterface::__IsFlipped() ? coreVector2(-1.0f,1.0f) : coreVector2(1.0f,-1.0f)) : coreVector2(1.0f,1.0f);
     const coreVector2 vAdd  = coreVector2((vFlip.x < 0.0f) ? 0.02f : 0.0f, (vFlip.y < 0.0f) ? 0.02f : 0.0f);
     
-    const coreFloat fShift = -vAdd.y + LERPS(-0.005f, -0.04f, ((g_CurConfig.Game.iHudType == 1u) || !cInterface::__IsFlipped()) ? m_fAlphaBoss.Get() : 0.0f);
+    const coreFloat fShift = -vAdd.y + LERPS(-0.005f, -0.04f, ((g_CurConfig.Game.iHudType == 1u) || !CInterface::__IsFlipped()) ? m_fAlphaBoss.Get() : 0.0f);
     
     const auto nSetSpacingFunc = [&](coreObject2D* OUTPUT pObject, const coreFloat fOffset)
     {
@@ -2002,7 +2002,7 @@ void cInterface::UpdateSpacing()
     // 
     for(coreUintW i = 0u, ie = LOOP_NONZERO(m_iNumViews); i < ie; ++i)
     {
-        sPlayerView& oView = m_aView[i];
+        SPlayerView& oView = m_aView[i];
 
         // 
         nSetSpacingFunc(&oView.oScore,        0.0f);
@@ -2019,15 +2019,15 @@ void cInterface::UpdateSpacing()
 
 // ****************************************************************
 // 
-void cInterface::UpdateEnabled(const coreBool bForce)
+void CInterface::UpdateEnabled(const coreBool bForce)
 {
     const coreBool bInGame = STATIC_ISVALID(g_pGame) || bForce;
 
     // loop through all player views
     for(coreUintW i = 0u, ie = LOOP_NONZERO(m_iNumViews); i < ie; ++i)
     {
-        sPlayerView& oView   = m_aView[i];
-        cPlayer*     pPlayer = g_pGame->GetPlayer(i);
+        SPlayerView& oView   = m_aView[i];
+        CPlayer*     pPlayer = g_pGame->GetPlayer(i);
 
         if(!bInGame || pPlayer->HasStatus(PLAYER_STATUS_SHIELDED))
         {
@@ -2055,7 +2055,7 @@ void cInterface::UpdateEnabled(const coreBool bForce)
 
 // ****************************************************************
 // 
-void cInterface::MoveTimeless()
+void CInterface::MoveTimeless()
 {
     if(!STATIC_ISVALID(g_pGame)) return;
 
@@ -2068,7 +2068,7 @@ void cInterface::MoveTimeless()
 
 // ****************************************************************
 // 
-coreFloat cInterface::CalcGameCover(const coreObject2D** ppObject, const coreVector2* pvScale, const coreUintW iCount, const coreBool bStretch)
+coreFloat CInterface::CalcGameCover(const coreObject2D** ppObject, const coreVector2* pvScale, const coreUintW iCount, const coreBool bStretch)
 {
     ASSERT(ppObject && pvScale && iCount)
 
@@ -2097,7 +2097,7 @@ coreFloat cInterface::CalcGameCover(const coreObject2D** ppObject, const coreVec
         const coreVector2 vLowerLeft  = (vPosition - vBound * vScale) * vResolutionInv;
         const coreVector2 vUpperRight = (vPosition + vBound * vScale) * vResolutionInv;
 
-        g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW j)
+        g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW j)
         {
             const coreVector2 vReal = MapToAxis(g_pForeground->Project2D(pPlayer->GetPosition() - coreVector3(Core::Graphics->GetCamPosition().xy(), 0.0f)) * g_pPostProcessing->GetSize(), g_pPostProcessing->GetDirection());
 
@@ -2126,7 +2126,7 @@ coreFloat cInterface::CalcGameCover(const coreObject2D** ppObject, const coreVec
     return LERPH3(1.0f, 0.2f, fCover);
 }
 
-coreFloat cInterface::CalcGameCover(const coreObject2D* pObject, const coreVector2 vScale, const coreBool bStretch)
+coreFloat CInterface::CalcGameCover(const coreObject2D* pObject, const coreVector2 vScale, const coreBool bStretch)
 {
     const coreObject2D* apObjectList[] = {pObject};
     const coreVector2   avScaleList [] = {vScale};
@@ -2137,7 +2137,7 @@ coreFloat cInterface::CalcGameCover(const coreObject2D* pObject, const coreVecto
 
 // ****************************************************************
 // update object after modification
-void cInterface::__UpdateTranslate()
+void CInterface::__UpdateTranslate()
 {
     //m_aBannerText[2].SetText(pcSub);
     
@@ -2163,7 +2163,7 @@ void cInterface::__UpdateTranslate()
 
 // ****************************************************************
 // 
-void cInterface::__PrepareBanner()
+void CInterface::__PrepareBanner()
 {
     // hide banner initially (to prevent flickering)
     m_BannerShadow  .SetAlpha(0.0f);

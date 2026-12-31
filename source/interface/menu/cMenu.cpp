@@ -8,20 +8,20 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-coreVector3                              cMenu::s_vHighlightColor = COLOR_MENU_WHITE;
-coreVector3                              cMenu::s_vButtonColor    = COLOR_MENU_WHITE;
-coreMap<const void*, coreButton*>        cMenu::s_apCurButton     = {};
-coreMap<const void*, coreButton*>        cMenu::s_apNewButton     = {};
-cGuiButton*                              cMenu::s_pCurTab         = NULL;
-cGuiButton*                              cMenu::s_pNewTab         = NULL;
-cGuiObject*                              cMenu::s_pCurLine        = NULL;
-cGuiObject*                              cMenu::s_pNewLine        = NULL;
-coreMap<const void*, cMenu::sButtonData> cMenu::s_aButtonData     = {};
+coreVector3                              CMenu::s_vHighlightColor = COLOR_MENU_WHITE;
+coreVector3                              CMenu::s_vButtonColor    = COLOR_MENU_WHITE;
+coreMap<const void*, coreButton*>        CMenu::s_apCurButton     = {};
+coreMap<const void*, coreButton*>        CMenu::s_apNewButton     = {};
+UGuiButton*                              CMenu::s_pCurTab         = NULL;
+UGuiButton*                              CMenu::s_pNewTab         = NULL;
+UGuiObject*                              CMenu::s_pCurLine        = NULL;
+UGuiObject*                              CMenu::s_pNewLine        = NULL;
+coreMap<const void*, CMenu::SButtonData> CMenu::s_aButtonData     = {};
 
 
 // ****************************************************************
 // constructor
-cMenu::cMenu()noexcept
+CMenu::CMenu()noexcept
 : coreMenu             (SURFACE_MAX, SURFACE_INTRO)
 , m_iPauseFrame        (0u)
 , m_fNoticeSaveTime    (0.0f)
@@ -96,7 +96,7 @@ cMenu::cMenu()noexcept
     m_TransitionTime.SetTimeID(0u);
 
     // 
-    const coreList<sLanguage>& aLanguageList = cMenu::GetLanguageList();
+    const coreList<SLanguage>& aLanguageList = CMenu::GetLanguageList();
 
     // 
     m_apFontMap.emplace(MENU_FONT_DYNAMIC,  Core::Manager::Resource->Get(MENU_FONT_DYNAMIC));
@@ -134,8 +134,8 @@ cMenu::cMenu()noexcept
     }
 
     // 
-    cFigure       ::GlobalInit();
-    cMenuNavigator::GlobalInit();
+    CFigure       ::GlobalInit();
+    CMenuNavigator::GlobalInit();
 
     // 
     s_apCurButton.clear();
@@ -150,19 +150,19 @@ cMenu::cMenu()noexcept
 
 // ****************************************************************
 // destructor
-cMenu::~cMenu()
+CMenu::~CMenu()
 {
     // explicitly undefine to detach textures
     m_MixObject.Undefine();
 
     // 
-    cFigure::GlobalExit();
+    CFigure::GlobalExit();
 }
 
 
 // ****************************************************************
 // render the menu
-void cMenu::Render()
+void CMenu::Render()
 {
     if(!STATIC_ISVALID(g_pGame))
     {
@@ -204,7 +204,7 @@ void cMenu::Render()
         {
             g_MenuInput = {};
             Core::Input->ClearMouseButton(CORE_INPUT_LEFT);
-            if(cMenuNavigator::IsUsingAny()) Core::Input->SetMousePosition(MENUNAVIGATOR_IGNORE_MOUSE);
+            if(CMenuNavigator::IsUsingAny()) Core::Input->SetMousePosition(MENUNAVIGATOR_IGNORE_MOUSE);
             
             Timeless([&]()
             {
@@ -275,7 +275,7 @@ void cMenu::Render()
 
 // ****************************************************************
 // move the menu
-void cMenu::Move()
+void CMenu::Move()
 {
     if(!STATIC_ISVALID(g_pGame))
     {
@@ -292,8 +292,8 @@ void cMenu::Move()
     }
 
     // 
-    cFigure       ::GlobalUpdate();
-    cMenuNavigator::GlobalUpdate();
+    CFigure       ::GlobalUpdate();
+    CMenuNavigator::GlobalUpdate();
 
     // 
     m_TransitionTime.Update(1.0f);
@@ -937,10 +937,10 @@ void cMenu::Move()
     m_NoticeSave.Move();
 
     // 
-    const eSaveStatus eStatus = g_pSave->GetStatus();
+    const ESaveStatus eStatus = g_pSave->GetStatus();
     if((eStatus != SAVE_STATUS_OK) && !STATIC_ISVALID(g_pGame) && !m_MsgBox.IsVisible())
     {
-        m_MsgBox.ShowQuestion(PRINT("%s (%s)", Core::Language->GetString("QUESTION_ERROR_SAVE"), Core::Language->GetString(PRINT("ERROR_SAVE_%02u", eStatus))), [](const eMsgAnswer eAnswer)
+        m_MsgBox.ShowQuestion(PRINT("%s (%s)", Core::Language->GetString("QUESTION_ERROR_SAVE"), Core::Language->GetString(PRINT("ERROR_SAVE_%02u", eStatus))), [](const EMsgAnswer eAnswer)
         {
             if(eAnswer == MSGBOX_ANSWER_YES)
                  g_pSave->SaveFile();
@@ -949,7 +949,7 @@ void cMenu::Move()
     }
 
     // 
-    if((this->GetCurSurface() == SURFACE_SUMMARY) && ((m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_SOLO) || (m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_COOP)) && (!STATIC_ISVALID(g_pGame) || (g_pGame->GetCurMission()->GetID() != cAterMission::ID)))
+    if((this->GetCurSurface() == SURFACE_SUMMARY) && ((m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_SOLO) || (m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_COOP)) && (!STATIC_ISVALID(g_pGame) || (g_pGame->GetCurMission()->GetID() != CAterMission::ID)))
     {
         m_fVolume.UpdateMax0(-0.5f);
     }
@@ -988,7 +988,7 @@ void cMenu::Move()
     if(s_pCurLine != s_pNewLine)
     {
         s_pCurLine = s_pNewLine;
-        if(s_pCurLine && cMenuNavigator::IsUsingAny())
+        if(s_pCurLine && CMenuNavigator::IsUsingAny())
         {
             g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 0.9f, 1.0f, SOUND_MENU_CHANGE_LINE);
         }
@@ -1001,7 +1001,7 @@ void cMenu::Move()
 
 // ****************************************************************
 // 
-coreBool cMenu::IsPaused()const
+coreBool CMenu::IsPaused()const
 {
     return (this->GetCurSurface() != SURFACE_EMPTY)   &&
            (this->GetCurSurface() != SURFACE_REPLAY)  &&
@@ -1012,7 +1012,7 @@ coreBool cMenu::IsPaused()const
            (this->GetCurSurface() != SURFACE_BRIDGE || m_BridgeMenu.GetPaused()) && STATIC_ISVALID(g_pGame);
 }
 
-coreBool cMenu::IsPausedWithStep()
+coreBool CMenu::IsPausedWithStep()
 {
     if(!this->IsPaused() || Core::Manager::Resource->IsLoading()) this->InvokePauseStep();
     return (m_iPauseFrame + 1u < Core::System->GetCurFrame());
@@ -1021,7 +1021,7 @@ coreBool cMenu::IsPausedWithStep()
 
 // ****************************************************************
 // 
-coreBool cMenu::NeedsCursor()const
+coreBool CMenu::NeedsCursor()const
 {
     return ((this->GetCurSurface() != SURFACE_EMPTY)  &&
             (this->GetCurSurface() != SURFACE_SUMMARY || (this->GetCurSurface() == SURFACE_SUMMARY && (m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_SOLO || m_SummaryMenu.GetCurSurface() == SURFACE_SUMMARY_SEGMENT_COOP))) &&
@@ -1034,7 +1034,7 @@ coreBool cMenu::NeedsCursor()const
 
 // ****************************************************************
 // 
-void cMenu::ShiftSurface(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface, const coreFloat fSpeed, const coreUint8 iSound)
+void CMenu::ShiftSurface(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface, const coreFloat fSpeed, const coreUint8 iSound)
 {
     ASSERT(pMenu && fSpeed)
     
@@ -1042,7 +1042,7 @@ void cMenu::ShiftSurface(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface, co
 
     if(pMenu->ChangeSurface(iNewSurface, 1.0e06f))
     {
-        const sMenuInput oSave = g_MenuInput;
+        const SMenuInput oSave = g_MenuInput;
         const coreBool   bSave = Core::Input->GetMouseButton(CORE_INPUT_LEFT, CORE_INPUT_PRESS);
 
         g_MenuInput = {};
@@ -1076,7 +1076,7 @@ void cMenu::ShiftSurface(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface, co
 
 // ****************************************************************
 // 
-void cMenu::SetHighlightColor(const coreVector3 vColor)
+void CMenu::SetHighlightColor(const coreVector3 vColor)
 {
     // 
     if(s_vHighlightColor == vColor) return;
@@ -1089,7 +1089,7 @@ void cMenu::SetHighlightColor(const coreVector3 vColor)
 }
 
 
-void cMenu::SetButtonColor(const coreVector3 vColor)
+void CMenu::SetButtonColor(const coreVector3 vColor)
 {
     // 
     s_vButtonColor = vColor;
@@ -1098,7 +1098,7 @@ void cMenu::SetButtonColor(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-coreBool cMenu::SetTextWithFont(coreLabel* OUTPUT pLabel, const coreChar* pcText)
+coreBool CMenu::SetTextWithFont(coreLabel* OUTPUT pLabel, const coreChar* pcText)
 {
     ASSERT(m_apFontMap.size() >= 2u)
 
@@ -1129,7 +1129,7 @@ coreBool cMenu::SetTextWithFont(coreLabel* OUTPUT pLabel, const coreChar* pcText
 
 // ****************************************************************
 // 
-coreBool cMenu::CheckTextWithDynamicFont(const coreChar* pcText)
+coreBool CMenu::CheckTextWithDynamicFont(const coreChar* pcText)
 {
     ASSERT(m_apFontMap.size() >= 2u)
     return m_apFontMap[0]->AreGlyphsProvided(pcText);
@@ -1138,7 +1138,7 @@ coreBool cMenu::CheckTextWithDynamicFont(const coreChar* pcText)
 
 // ****************************************************************
 // 
-coreBool cMenu::CheckTextWithStandardFont(const coreChar* pcText)
+coreBool CMenu::CheckTextWithStandardFont(const coreChar* pcText)
 {
     ASSERT(m_apFontMap.size() >= 2u)
     return m_apFontMap[1]->AreGlyphsProvided(pcText);
@@ -1147,7 +1147,7 @@ coreBool cMenu::CheckTextWithStandardFont(const coreChar* pcText)
 
 // ****************************************************************
 // 
-coreFloat cMenu::GetVolume()const
+coreFloat CMenu::GetVolume()const
 {
     return (this->IsPaused() ? 0.3f : 1.0f) * LERPH3(0.5f, 1.0f, m_fVolume);
 }
@@ -1155,7 +1155,7 @@ coreFloat cMenu::GetVolume()const
 
 // ****************************************************************
 // 
-void cMenu::UpdateLanguageFont()
+void CMenu::UpdateLanguageFont()
 {
     // 
     const coreChar* pcName = Core::Language->HasString("FONT") ? Core::Language->GetString("FONT") : MENU_FONT_STANDARD;
@@ -1168,7 +1168,7 @@ void cMenu::UpdateLanguageFont()
 
 // ****************************************************************
 // 
-const coreList<sLanguage>& cMenu::GetLanguageList()
+const coreList<SLanguage>& CMenu::GetLanguageList()
 {
 ONCE_START
 
@@ -1193,7 +1193,7 @@ ONCE_START
     }
 
     // 
-    coreList<sLanguage> aOutput;
+    coreList<SLanguage> aOutput;
     aOutput.reserve(asAvailable.size());
 
     FOR_EACH(it, asAvailable)
@@ -1206,7 +1206,7 @@ ONCE_START
         sFont = coreData::StrFilename(sFont.c_str());
 
         // 
-        sLanguage oLanguage;
+        SLanguage oLanguage;
         oLanguage.sName = std::move(*asAvailable.get_key(it));
         oLanguage.sPath = std::move(*it);
         oLanguage.sFont = std::move(sFont);
@@ -1223,7 +1223,7 @@ ONCE_END
 
 // ****************************************************************
 // 
-void cMenu::ClearScreen()
+void CMenu::ClearScreen()
 {
     // 
     g_pPostProcessing->FixupOverdraw();
@@ -1240,7 +1240,7 @@ void cMenu::ClearScreen()
 
 // ****************************************************************
 // 
-const coreChar* cMenu::GetMissionLetters(const coreUintW iMissionIndex)
+const coreChar* CMenu::GetMissionLetters(const coreUintW iMissionIndex)
 {
     // 
     switch(iMissionIndex)
@@ -1254,10 +1254,10 @@ const coreChar* cMenu::GetMissionLetters(const coreUintW iMissionIndex)
 
 // ****************************************************************
 // 
-const coreChar* cMenu::GetSegmentLetters(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
+const coreChar* CMenu::GetSegmentLetters(const coreUintW iMissionIndex, const coreUintW iSegmentIndex)
 {
     // 
-    const coreChar* pcMissionLetter = cMenu::GetMissionLetters(iMissionIndex);
+    const coreChar* pcMissionLetter = CMenu::GetMissionLetters(iMissionIndex);
     const coreChar* pcSegmentLetter = (iSegmentIndex == 6u) ? "X" : MISSION_SEGMENT_IS_BOSS(iSegmentIndex) ? "B" : coreData::ToChars(iSegmentIndex + 1u);
 
     // 
@@ -1267,7 +1267,7 @@ const coreChar* cMenu::GetSegmentLetters(const coreUintW iMissionIndex, const co
 
 // ****************************************************************
 // 
-const coreChar* cMenu::GetStoreText()
+const coreChar* CMenu::GetStoreText()
 {
     static const coreBool bItch = coreData::FileExists("data/other/itch.txt");
     static const coreBool bEpic = coreData::FileExists("data/other/epic.txt");
@@ -1277,7 +1277,7 @@ const coreChar* cMenu::GetStoreText()
 
 // ****************************************************************
 // 
-void cMenu::OpenStoreLink()
+void CMenu::OpenStoreLink()
 {
     static const coreBool bItch = coreData::FileExists("data/other/itch.txt");
     static const coreBool bEpic = coreData::FileExists("data/other/epic.txt");
@@ -1287,14 +1287,14 @@ void cMenu::OpenStoreLink()
 
 // ****************************************************************
 // default button update routine
-void cMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const coreBool bFocused, const coreVector3 vFocusColor, const eMenuUpdate eUpdate)
+void CMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const coreBool bFocused, const coreVector3 vFocusColor, const EMenuUpdate eUpdate)
 {
     ASSERT(pButton)
 
     // 
     if(!s_aButtonData.count_bs(pButton))
     {
-        sButtonData oNewData;
+        SButtonData oNewData;
         oNewData.vPosition  = pButton->GetPosition();
         oNewData.vSize      = pButton->GetSize();
         oNewData.vTexOffset = pButton->GetTexOffset();
@@ -1304,7 +1304,7 @@ void cMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const co
         s_aButtonData.emplace_bs(pButton, oNewData);
     }
 
-    sButtonData& oData = s_aButtonData.at_bs(pButton);
+    SButtonData& oData = s_aButtonData.at_bs(pButton);
 
     // 
          if(bFocused)            oData.bGrow = true;
@@ -1351,23 +1351,23 @@ void cMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const co
     }
 }
 
-void cMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const coreBool bFocused, const eMenuUpdate eUpdate)
+void CMenu::UpdateButton(coreButton* OUTPUT pButton, const void* pMenu, const coreBool bFocused, const EMenuUpdate eUpdate)
 {
     // 
-    cMenu::UpdateButton(pButton, pMenu, bFocused, s_vButtonColor, eUpdate);
+    CMenu::UpdateButton(pButton, pMenu, bFocused, s_vButtonColor, eUpdate);
 }
 
 
 // ****************************************************************
 // 
-void cMenu::UpdateTab(cGuiButton* OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const coreVector3 vFocusColor, const eMenuUpdate eUpdate)
+void CMenu::UpdateTab(UGuiButton* OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const coreVector3 vFocusColor, const EMenuUpdate eUpdate)
 {
     ASSERT(pTab)
 
     // 
     if(!s_aButtonData.count_bs(pTab))
     {
-        sButtonData oNewData;
+        SButtonData oNewData;
         oNewData.vPosition  = pTab->GetPosition();
         oNewData.vSize      = pTab->GetSize();
         oNewData.vTexOffset = pTab->GetTexOffset();
@@ -1377,7 +1377,7 @@ void cMenu::UpdateTab(cGuiButton* OUTPUT pTab, const coreBool bLocked, const cor
         s_aButtonData.emplace_bs(pTab, oNewData);
     }
 
-    sButtonData& oData = s_aButtonData.at_bs(pTab);
+    SButtonData& oData = s_aButtonData.at_bs(pTab);
 
     // 
          if(bLocked || bFocused) oData.bGrow = true;
@@ -1410,16 +1410,16 @@ void cMenu::UpdateTab(cGuiButton* OUTPUT pTab, const coreBool bLocked, const cor
     if(!bLocked && bFocused) s_pNewTab = pTab;
 }
 
-void cMenu::UpdateTab(cGuiButton* OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const eMenuUpdate eUpdate)
+void CMenu::UpdateTab(UGuiButton* OUTPUT pTab, const coreBool bLocked, const coreBool bFocused, const EMenuUpdate eUpdate)
 {
     // 
-    cMenu::UpdateTab(pTab, bLocked, bFocused, s_vButtonColor, eUpdate);
+    CMenu::UpdateTab(pTab, bLocked, bFocused, s_vButtonColor, eUpdate);
 }
 
 
 // ****************************************************************
 // 
-void cMenu::UpdateSwitchBox(cGuiSwitchBox* OUTPUT pSwitchBox, const eMenuUpdate eUpdate)
+void CMenu::UpdateSwitchBox(UGuiSwitchBox* OUTPUT pSwitchBox, const EMenuUpdate eUpdate)
 {
     ASSERT(pSwitchBox)
 
@@ -1467,7 +1467,7 @@ void cMenu::UpdateSwitchBox(cGuiSwitchBox* OUTPUT pSwitchBox, const eMenuUpdate 
 
 // ****************************************************************
 // 
-void cMenu::UpdateLine(cGuiObject* OUTPUT pLine, const coreBool bInteract, const coreVector3 vFocusColor, const eMenuUpdate eUpdate)
+void CMenu::UpdateLine(UGuiObject* OUTPUT pLine, const coreBool bInteract, const coreVector3 vFocusColor, const EMenuUpdate eUpdate)
 {
     if(!TIME) return;   // for transitions
     if(!pLine->GetAlpha()) return;
@@ -1488,15 +1488,15 @@ void cMenu::UpdateLine(cGuiObject* OUTPUT pLine, const coreBool bInteract, const
     }
 }
 
-void cMenu::UpdateLine(cGuiObject* OUTPUT pLine, const coreBool bInteract, const eMenuUpdate eUpdate)
+void CMenu::UpdateLine(UGuiObject* OUTPUT pLine, const coreBool bInteract, const EMenuUpdate eUpdate)
 {
-    cMenu::UpdateLine(pLine, bInteract, s_vButtonColor, eUpdate);
+    CMenu::UpdateLine(pLine, bInteract, s_vButtonColor, eUpdate);
 }
 
 
 // ****************************************************************
 // 
-void cMenu::UpdateAnimateProgram(cGuiObject* OUTPUT pObject)
+void CMenu::UpdateAnimateProgram(UGuiObject* OUTPUT pObject)
 {
     ASSERT(pObject)
 
@@ -1518,7 +1518,7 @@ void cMenu::UpdateAnimateProgram(cGuiObject* OUTPUT pObject)
 
 // ****************************************************************
 // 
-void cMenu::ApplyMedalTexture(cGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType, const coreBool bHide)
+void CMenu::ApplyMedalTexture(UGuiObject* OUTPUT pObject, const coreUint8 iMedal, const coreUint8 iMedalType, const coreBool bHide)
 {
     ASSERT(pObject && (iMedal < MEDAL_MAX) && (iMedalType < MEDAL_TYPE_MAX))
 
@@ -1536,7 +1536,7 @@ void cMenu::ApplyMedalTexture(cGuiObject* OUTPUT pObject, const coreUint8 iMedal
 
 // ****************************************************************
 // 
-void cMenu::ChangeTab(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface)
+void CMenu::ChangeTab(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface)
 {
     ASSERT(pMenu)
 
@@ -1551,11 +1551,11 @@ void cMenu::ChangeTab(coreMenu* OUTPUT pMenu, const coreUint8 iNewSurface)
 
 // ****************************************************************
 // 
-void cMenu::ClearButtonTime(cGuiButton* OUTPUT pButton)
+void CMenu::ClearButtonTime(UGuiButton* OUTPUT pButton)
 {
     if(s_aButtonData.count_bs(pButton))
     {
-        sButtonData& oData = s_aButtonData.at_bs(pButton);
+        SButtonData& oData = s_aButtonData.at_bs(pButton);
 
         oData.fTime = 0.0f;
         oData.bGrow = false;
@@ -1570,7 +1570,7 @@ void cMenu::ClearButtonTime(cGuiButton* OUTPUT pButton)
 
 // ****************************************************************
 // reset with the resource manager
-void cMenu::__Reset(const coreResourceReset eInit)
+void CMenu::__Reset(const coreResourceReset eInit)
 {
     if(eInit)
     {
@@ -1593,7 +1593,7 @@ void cMenu::__Reset(const coreResourceReset eInit)
 
 // ****************************************************************
 // 
-void cMenu::__StartGame()
+void CMenu::__StartGame()
 {
     // 
     InitFramerate(GetCurUpdateFreq(), GetCurGameSpeed(), true);
@@ -1607,7 +1607,7 @@ void cMenu::__StartGame()
     m_GameMenu.RetrieveStartData(&iMissionID, &iTakeFrom, &iTakeTo, &iKind);
 
     // 
-    sGameOptions oOptions = {};
+    SGameOptions oOptions = {};
     oOptions.iKind        = iKind;
     oOptions.iType        = m_GameMenu.GetSelectedType      ();
     oOptions.iMode        = m_GameMenu.GetSelectedMode      ();
@@ -1645,7 +1645,7 @@ void cMenu::__StartGame()
 
 // ****************************************************************
 // 
-void cMenu::__EndGame()
+void CMenu::__EndGame()
 {
     // 
     if(!g_pSave->GetHeader().oProgress.bFirstPlay)

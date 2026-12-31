@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Calor mission
-void cCalorMission::__SetupOwn()
+void CCalorMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cCalorMission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cSnowBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CSnowBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -46,7 +46,7 @@ void cCalorMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 0u, 1u})
     {
-        cSnowBackground* pBackground = d_cast<cSnowBackground*>(g_pEnvironment->GetBackground());
+        CSnowBackground* pBackground = d_cast<CSnowBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetOutdoor()->LerpHeightNow(-0.5f, -34.0f);
         pBackground->SetGroundDensity(0u, 1.0f);
@@ -144,7 +144,7 @@ void cCalorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 81u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 81u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -345,7 +345,7 @@ void cCalorMission::__SetupOwn()
             iRecoverHit = 0u;
             if(STAGE_LIFETIME_AFTER(0.5f))
             {
-                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pBullet)
+                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pBullet)
                 {
                     const coreVector2 vDiff1 = pEnemy->GetPosition().xy() - (pBullet->GetPosition().xy() + pBullet->GetFlyMove());
                     const coreVector2 vDiff2 = pEnemy->GetPosition().xy() - (pBullet->GetPosition().xy());
@@ -355,7 +355,7 @@ void cCalorMission::__SetupOwn()
                        (vDiff2.LengthSq() < POW2(10.0f)) ||
                        (vDiff3.LengthSq() < POW2(10.0f)))
                     {
-                        cPlayer* pPlayer = d_cast<cPlayer*>(pBullet->GetOwner());
+                        CPlayer* pPlayer = d_cast<CPlayer*>(pBullet->GetOwner());
 
                         ADD_BIT(iRecoverHit, g_pGame->GetPlayerIndex(pPlayer))
 
@@ -381,7 +381,7 @@ void cCalorMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = pEnemy->AimAtPlayerDual(s_iTick % 2u).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
 
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                     }
@@ -396,7 +396,7 @@ void cCalorMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition().xy();
                         const coreVector2 vDir = pEnemy->AimAtPlayerDual(s_iTick % 2u).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
 
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                     }
@@ -525,8 +525,8 @@ void cCalorMission::__SetupOwn()
 
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 4.5f - 2.25f));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.7f);
                 }
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_GREEN);
@@ -599,7 +599,7 @@ void cCalorMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
 
         if(m_iStageSub == 4u)
         {
@@ -628,8 +628,8 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
     });
 
     // ################################################################
@@ -685,7 +685,7 @@ void cCalorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 35u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 35u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -694,7 +694,7 @@ void cCalorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cFreezerEnemy, 3u)
+        STAGE_ADD_SQUAD(pSquad2, CFreezerEnemy, 3u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -772,7 +772,7 @@ void cCalorMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_BLUE);
 
         if((m_iStageSub == 17u) && STAGE_BEGINNING2)
         {
@@ -785,13 +785,13 @@ void cCalorMission::__SetupOwn()
             this->EnableSnow();
         }
 
-        const auto nLineFunc = [this](const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const eSnowType eType)
+        const auto nLineFunc = [this](const coreVector2 vPosition, const coreFloat fSize, const coreBool bHorizontal, const ESnowType eType)
         {
             m_Snow.DrawLine(vPosition, fSize, bHorizontal, eType);
 
             if(eType)
             {
-                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                 {
                     const coreVector2 vDiff = pBullet->GetPosition().xy() - vPosition;
                     if(ABS(vDiff.arr(bHorizontal)) < fSize) pBullet->Deactivate(true);
@@ -799,13 +799,13 @@ void cCalorMission::__SetupOwn()
             }
         };
 
-        const auto nPointFunc = [this](const coreVector2 vPosition, const coreFloat fSize, const eSnowType eType)
+        const auto nPointFunc = [this](const coreVector2 vPosition, const coreFloat fSize, const ESnowType eType)
         {
             m_Snow.DrawPoint(vPosition, fSize, eType);
 
             if(eType)
             {
-                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](IBullet* OUTPUT pBullet)
                 {
                     const coreVector2 vDiff = pBullet->GetPosition().xy() - vPosition;
                     if(vDiff.LengthSq() < POW2(fSize)) pBullet->Deactivate(true);
@@ -813,7 +813,7 @@ void cCalorMission::__SetupOwn()
             }
         };
 
-        const auto nAllFunc = [this](const eSnowType eType)
+        const auto nAllFunc = [this](const ESnowType eType)
         {
             m_Snow.DrawAll(eType);
             if(eType != SNOW_TYPE_REMOVE) g_pGame->GetBulletManagerPlayer()->ClearBullets(true);
@@ -831,10 +831,10 @@ void cCalorMission::__SetupOwn()
 
                 const coreInt32 iDamage = s_iTick + 1;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(iDamage, 1.1f * fHailSpeed, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.7f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(iDamage, 1.1f * fHailSpeed, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.7f);
             }
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](cBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](IBullet* OUTPUT pBullet)
             {
                 const coreFloat   fOffset = SIN(pBullet->GetFlyTime() * fHailSpeed + I_TO_F(pBullet->GetDamage()) * GA);
                 const coreVector2 vDir    = coreVector2(fOffset, -1.5f).Normalized();
@@ -939,7 +939,7 @@ void cCalorMission::__SetupOwn()
                         {
                             nAllFunc(SNOW_TYPE_ADD);
 
-                            cSnowBackground* pBackground = d_cast<cSnowBackground*>(g_pEnvironment->GetBackground());
+                            CSnowBackground* pBackground = d_cast<CSnowBackground*>(g_pEnvironment->GetBackground());
 
                             pBackground->GetOutdoor()->LerpHeightNow(1.0f, 0.0f);
                             pBackground->SetGroundDensity(0u, 0.0f, true);
@@ -963,7 +963,7 @@ void cCalorMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_BLUE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1001,7 +1001,7 @@ void cCalorMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_BLUE);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1087,8 +1087,8 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
     });
 
     // ################################################################
@@ -1109,7 +1109,7 @@ void cCalorMission::__SetupOwn()
     // change background appearance
     STAGE_MAIN({TAKE_ALWAYS, 2u})
     {
-        cSnowBackground* pBackground = d_cast<cSnowBackground*>(g_pEnvironment->GetBackground());
+        CSnowBackground* pBackground = d_cast<CSnowBackground*>(g_pEnvironment->GetBackground());
 
         pBackground->GetOutdoor()->LerpHeightNow(1.0f, 0.0f);
         pBackground->SetGroundDensity(0u, 0.0f);
@@ -1142,7 +1142,7 @@ void cCalorMission::__SetupOwn()
     // - there should be no enemies outside the dungeon (except a special one), otherwise you can easily miss them
     // - bullets in dungeon are created in order to have consistent straight line overlap everywhere (bottom to top, left to right), corners are ignored and random though
     // - corners in dungeon have double-bullets, but they are important for collision handling
-    // - collision handling in the dungeon is extremely unstable, and can fail with slightly different parameters, should be fixed or not reused (possible issues: player collision handling, bullet collision range (player needs to touch cluster), global move, bullet test order, cGame callback being called later, ...)
+    // - collision handling in the dungeon is extremely unstable, and can fail with slightly different parameters, should be fixed or not reused (possible issues: player collision handling, bullet collision range (player needs to touch cluster), global move, bullet test order, CGame callback being called later, ...)
     // - background needs to move slower, to improve visual distinction with the moving bullets (could also be during a sandstorm, rainstorm or other visual distortion to completely remove the background movement)
     // - fullscreen arrow/cone (to show the current move direction) distracts too much from chests and the target arrow
     // TASK: collect hidden treasure-boxes in dungeons (open up when flying over it)
@@ -1170,7 +1170,7 @@ void cCalorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 64u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 64u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1212,7 +1212,7 @@ void cCalorMission::__SetupOwn()
             {
                 vGlobalOffset = coreVector2(0.0f,0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cQuadBullet>(true);
+                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CQuadBullet>(true);
                 g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_06);
                 g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
             }
@@ -1223,9 +1223,9 @@ void cCalorMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelperBlue = g_pGame->GetHelper(ELEMENT_BLUE);
-        cHelper* pHelperCyan = g_pGame->GetHelper(ELEMENT_CYAN);
-        cEnemy*  pDummy      = pSquad1->GetEnemy(0u);
+        CHelper* pHelperBlue = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelperCyan = g_pGame->GetHelper(ELEMENT_CYAN);
+        IEnemy*  pDummy      = pSquad1->GetEnemy(0u);
 
         constexpr coreFloat fScale = 0.1f;
 
@@ -1236,12 +1236,12 @@ void cCalorMission::__SetupOwn()
 
         const auto nAddBulletFunc = [&](const coreInt32 iDamage, const coreVector2 vPosition, const coreVector2 vDirection, const coreFloat fScale = 1.3f)
         {
-            return g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(iDamage, 0.0f, pDummy, vPosition, vDirection)->ChangeSize(fScale)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * 1.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
+            return g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(iDamage, 0.0f, pDummy, vPosition, vDirection)->ChangeSize(fScale)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * 1.0f)->AddStatus(BULLET_STATUS_IMMORTAL);
         };
 
         const auto nAddBulletWallFunc = [&](const coreInt32 iDamage, const coreVector2 vPosition, const coreVector2 vDirection, const coreFloat fScale = 1.3f)
         {
-            return g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(iDamage, 0.0f, pDummy, vPosition, vDirection)->ChangeSize(fScale)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * 1.5f)->AddStatus(BULLET_STATUS_IMMORTAL | BULLET_STATUS_GHOST);
+            return g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(iDamage, 0.0f, pDummy, vPosition, vDirection)->ChangeSize(fScale)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * 1.5f)->AddStatus(BULLET_STATUS_IMMORTAL | BULLET_STATUS_GHOST);
         };
 
         if((m_iStageSub == 9u) && (iCreationDelay < 6u))
@@ -1577,7 +1577,7 @@ void cCalorMission::__SetupOwn()
 
             const coreVector2 vBorder = (vGlobalOffset - vGlobalMove).Processed(FmodRange, 0.0f, FOREGROUND_AREA.x * 0.11f);
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
             {
                 const coreUintW iDamage = pBullet->GetDamage();
                 ASSERT((iDamage >= 1u) && (iDamage <= 4u))
@@ -1606,7 +1606,7 @@ void cCalorMission::__SetupOwn()
             {
                 vGlobalOffset = coreVector2(0.0f,0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cQuadBullet>(true);
+                g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CQuadBullet>(true);
                 g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_06);
                 g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
             });
@@ -1617,7 +1617,7 @@ void cCalorMission::__SetupOwn()
                 {
                     vGlobalOffset = coreVector2(0.0f,0.0f);
 
-                    g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cQuadBullet>(true);
+                    g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CQuadBullet>(true);
                     g_pSpecialEffects->PlaySound(SPECIAL_RELATIVE, 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_06);
                     g_pSpecialEffects->RumblePlayer(NULL, SPECIAL_RUMBLE_SMALL, 250u);
                 }
@@ -1630,7 +1630,7 @@ void cCalorMission::__SetupOwn()
                 iReset = 1u;
 
                 coreUint32 i = 0u - iTrapIndex;
-                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
                 {
                     if((ABS(pBullet->GetPosition().x) < FOREGROUND_AREA.x * 1.3f) &&
                        (ABS(pBullet->GetPosition().y) < FOREGROUND_AREA.y * 1.3f))
@@ -1751,7 +1751,7 @@ void cCalorMission::__SetupOwn()
             });
         }
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
         {
             coreVector2 vNewPos = pBullet->GetPosition().xy() + vGlobalMove;
 
@@ -1804,8 +1804,8 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
     });
 
     // ################################################################
@@ -1912,7 +1912,7 @@ void cCalorMission::__SetupOwn()
             pPath5->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 104u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 104u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1922,7 +1922,7 @@ void cCalorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cUfoEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad2, CUfoEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1983,7 +1983,7 @@ void cCalorMission::__SetupOwn()
         }
         else
         {
-            cHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+            CHelper* pHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
 
             if(STAGE_BEGINNING2)
             {
@@ -2130,8 +2130,8 @@ void cCalorMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos,  vDir)->ChangeSize(1.7f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos, -vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos,  vDir)->ChangeSize(1.7f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos, -vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_YELLOW);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2225,7 +2225,7 @@ void cCalorMission::__SetupOwn()
             const coreVector2 vPos = coreVector2(fSide * -1.3f, fHeight) * FOREGROUND_AREA;
             const coreVector2 vDir = coreVector2(fSide,         0.0f);
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.7f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.7f);
         }
 
         const coreBool  bActive = g_pGame->IsEasy() ? ((m_iStageSub == 2u) || (m_iStageSub == 3u)) : ((m_iStageSub == 1u) || (m_iStageSub == 2u) || (m_iStageSub == 3u) || (m_iStageSub == 5u));
@@ -2247,7 +2247,7 @@ void cCalorMission::__SetupOwn()
 
                     if(vPos.y > 0.0f)
                     {
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 3u, COLOR_ENERGY_YELLOW);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2269,8 +2269,8 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
     });
 
     // ################################################################
@@ -2362,7 +2362,7 @@ void cCalorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 63u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 63u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2372,7 +2372,7 @@ void cCalorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cWarriorEnemy, 9u)
+        STAGE_ADD_SQUAD(pSquad2, CWarriorEnemy, 9u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2392,8 +2392,8 @@ void cCalorMission::__SetupOwn()
             STAGE_GET_UINT (iAnyCatch)
         STAGE_GET_END
 
-        const cShip* pCatchObject1 = this->GetCatchObject(0u);
-        const cShip* pCatchObject2 = this->GetCatchObject(1u);
+        const IShip* pCatchObject1 = this->GetCatchObject(0u);
+        const IShip* pCatchObject2 = this->GetCatchObject(1u);
         STATIC_ASSERT(CALOR_STARS == 2u)
 
         if(pCatchObject1 && (pCatchObject1 != g_pGame->GetPlayer(0u))) ADD_BIT(iAnyCatch, 0u)
@@ -2438,7 +2438,7 @@ void cCalorMission::__SetupOwn()
             }
         }
 
-        cHelper* pHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+        CHelper* pHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
 
         if((m_iStageSub == 6u) && STAGE_BEGINNING2)
         {
@@ -2525,7 +2525,7 @@ void cCalorMission::__SetupOwn()
             {
                 if(InBetween(I_TO_F(i) * 0.2f, fPrePercent, fPercent))
                 {
-                    cPlayer* pPlayer = m_Zeroth.LastAttacker();
+                    CPlayer* pPlayer = m_Zeroth.LastAttacker();
                     this->AddExtraScore(pPlayer, 200u, pPlayer->GetPosition());
                 }
             }
@@ -2590,7 +2590,7 @@ void cCalorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
 
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
             }
@@ -2621,7 +2621,7 @@ void cCalorMission::__SetupOwn()
 
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 1.0f) * 20.0f) + (1.0f*PI));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.5f);
                 }
 
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -2630,7 +2630,7 @@ void cCalorMission::__SetupOwn()
 
         if((m_iStageSub >= 10u) && (m_iStageSub <= 13u) && STAGE_TICK_FREE(g_pGame->IsEasy() ? 1.5f : 2.0f, 0.0f))
         {
-            cEnemy* pDummy = pSquad1->GetEnemy(0u);
+            IEnemy* pDummy = pSquad1->GetEnemy(0u);
 
             for(coreUintW j = 30u; j--; )
             {
@@ -2639,11 +2639,11 @@ void cCalorMission::__SetupOwn()
                 const coreVector2 vPos = coreVector2((I_TO_F(j) - 14.5f + NEG(s_iTick % 2u) * 0.25f) * 0.08f, (j % 2u) ? 1.2f : 1.22f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(0.0f,-1.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.5f, pDummy, vPos, vDir)->ChangeSize(1.5f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.5f, pDummy, vPos, vDir)->ChangeSize(1.5f);
             }
         }
 
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([](cBullet* OUTPUT pBullet)   // prevent annoying multi-bounce (sound)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([](IBullet* OUTPUT pBullet)   // prevent annoying multi-bounce (sound)
         {
             if(pBullet->HasStatus(BULLET_STATUS_REFLECTED))
             {
@@ -2655,12 +2655,12 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
     });
 
     // ################################################################
@@ -2716,7 +2716,7 @@ void cCalorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2728,7 +2728,7 @@ void cCalorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cScoutEnemy, 16u)
+        STAGE_ADD_SQUAD(pSquad2, CScoutEnemy, 16u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2740,7 +2740,7 @@ void cCalorMission::__SetupOwn()
             STAGE_GET_FLOAT(fRotation, fRotation = 1.0f*PI)
         STAGE_GET_END
 
-        cEnemy* pKing = pSquad1->GetEnemy(0u);
+        IEnemy* pKing = pSquad1->GetEnemy(0u);
 
         if(STAGE_BEGINNING)
         {
@@ -2789,7 +2789,7 @@ void cCalorMission::__SetupOwn()
                         const coreVector2 vPos = m_aLoadRaw[j].GetPosition().xy();
                         const coreVector2 vDir = (g_pGame->FindPlayerDual(s_iTick % 2u)->GetPosition().xy() - vPos).Normalized();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.1f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.1f);
                     }
                 }
             }
@@ -2807,8 +2807,8 @@ void cCalorMission::__SetupOwn()
                     {
                         const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 30.0f) + fBase);
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.1f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.1f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.1f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.1f);
                     }
                 }
             }
@@ -2836,13 +2836,13 @@ void cCalorMission::__SetupOwn()
             {
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
             }
         });
 
         STAGE_COLL_ENEMY_BULLET(pEnemy, pBullet, vIntersection, bFirstHit, COLL_THIS)
         {
-            if(!bFirstHit || (pEnemy->GetID() != cWarriorEnemy::ID)) return;
+            if(!bFirstHit || (pEnemy->GetID() != CWarriorEnemy::ID)) return;
 
             this->BumpLoad(I_TO_F(pBullet->GetDamage()) * 0.03f / (I_TO_F(g_pGame->GetNumPlayers())));
 
@@ -2853,22 +2853,22 @@ void cCalorMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################
@@ -2891,7 +2891,7 @@ void cCalorMission::__SetupOwn()
         if(!this->IsStarEnabled(0u))
         {
             // 
-            g_pGame->ForEachPlayer([&](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([&](const CPlayer* pPlayer, const coreUintW i)
             {
                 this->EnableStar(i, pPlayer, coreVector2(0.0f,0.0f));
                 this->SetStarLength(i, 0.0f);
@@ -2946,7 +2946,7 @@ void cCalorMission::__SetupOwn()
     // story
     if(m_bStory) STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        cTracker* pTracker = g_pGame->GetTracker();
+        CTracker* pTracker = g_pGame->GetTracker();
 
         if(STAGE_BEGINNING)
         {
@@ -2980,7 +2980,7 @@ void cCalorMission::__SetupOwn()
 
             g_pPostProcessing->SetDirectionGame(coreVector2(0.0f,1.0f));
 
-            g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(0.0f);
 
             Core::Manager::Resource->UpdateWait();
@@ -2997,7 +2997,7 @@ void cCalorMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(0.0f);
 
-            g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pPostProcessing->SetFrameValue(1.95f);
             g_pPostProcessing->SetFrameAnimation(7.0f);
         }
@@ -3011,7 +3011,7 @@ void cCalorMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(1.5f);
 
-            g_pEnvironment->ChangeBackground(cDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CDarkBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
 
             Core::Manager::Resource->UpdateWait();
         }
@@ -3019,7 +3019,7 @@ void cCalorMission::__SetupOwn()
         {
             g_pPostProcessing->SetChroma(0.0f);
 
-            g_pEnvironment->ChangeBackground(cSnowBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+            g_pEnvironment->ChangeBackground(CSnowBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
             g_pEnvironment->SetTargetSpeedNow(ENVIRONMENT_DEFAULT_SPEED);
 
             Core::Manager::Resource->UpdateWait();

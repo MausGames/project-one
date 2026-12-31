@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Bonus1 mission
-void cBonus1Mission::__SetupOwn()
+void CBonus1Mission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -31,7 +31,7 @@ void cBonus1Mission::__SetupOwn()
     // start
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        g_pEnvironment->ChangeBackground(cDesertBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+        g_pEnvironment->ChangeBackground(CDesertBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
         g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
         g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -140,12 +140,12 @@ void cBonus1Mission::__SetupOwn()
             pPath4->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 100u)                            
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 100u)                            
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 1.6f);
-                pEnemy->Configure(4, cIntroMission::RetrieveEnemyColor(i));
+                pEnemy->Configure(4, CIntroMission::RetrieveEnemyColor(i));
             });
         });
 
@@ -195,8 +195,8 @@ void cBonus1Mission::__SetupOwn()
             fRotation = 0.0f;
         }
 
-        cHelper* pHelperBlue  = g_pGame->GetHelper(ELEMENT_BLUE);
-        cHelper* pHelperGreen = g_pGame->GetHelper(ELEMENT_GREEN);
+        CHelper* pHelperBlue  = g_pGame->GetHelper(ELEMENT_BLUE);
+        CHelper* pHelperGreen = g_pGame->GetHelper(ELEMENT_GREEN);
 
         if(STAGE_BEGINNING)
         {
@@ -232,7 +232,7 @@ void cBonus1Mission::__SetupOwn()
 
             (i ? pHelperBlue : pHelperGreen)->SetPosition(coreVector3(oShelter.GetPosition().xy() - vDir * 13.0f, 0.0f));
 
-            cPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, &oShelter, [](cPlayer* OUTPUT pPlayer, const coreObject3D* pShelter, const coreVector3& vIntersection, const coreBool bFirstHit)
+            CPlayer::TestCollision(PLAYER_TEST_NORMAL | PLAYER_TEST_FEEL | PLAYER_TEST_IGNORE, &oShelter, [](CPlayer* OUTPUT pPlayer, const coreObject3D* pShelter, const coreVector3& vIntersection, const coreBool bFirstHit)
             {
                 if(!bFirstHit) return;
 
@@ -246,7 +246,7 @@ void cBonus1Mission::__SetupOwn()
             });
 
             // TODO 1: MoveAfter collision required!    
-            Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &oShelter, [](cBullet* OUTPUT pBullet, const coreObject3D* pShelter, const coreVector3& vIntersection, const coreBool bFirstHit)
+            Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, &oShelter, [](IBullet* OUTPUT pBullet, const coreObject3D* pShelter, const coreVector3& vIntersection, const coreBool bFirstHit)
             {
                 if(!bFirstHit) return;
 
@@ -258,7 +258,7 @@ void cBonus1Mission::__SetupOwn()
 
         if(!InBetween(m_fBeamTime, 1.0f, 2.0f))
         {
-            cPlayer::TestCollision(PLAYER_TEST_NORMAL, &m_Beam, [this](cPlayer* OUTPUT pPlayer, const coreObject3D* pBeam, const coreVector3& vIntersection, const coreBool bFirstHit)
+            CPlayer::TestCollision(PLAYER_TEST_NORMAL, &m_Beam, [this](CPlayer* OUTPUT pPlayer, const coreObject3D* pBeam, const coreVector3& vIntersection, const coreBool bFirstHit)
             {
                 for(coreUintW i = 0u; i < BONUS1_SHELTERS; ++i)
                 {
@@ -469,22 +469,22 @@ void cBonus1Mission::__SetupOwn()
     STAGE_PRE()
     {
         // TODO 1              
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
-        //g_pGame->GetEnemyManager()->PrefetchEnemy<cMeteorEnemy>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
-        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
+        //g_pGame->GetEnemyManager()->PrefetchEnemy<CMeteorEnemy>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
+        //g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
     });
 
     // ################################################################

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cTooltip::cTooltip()noexcept
+CTooltip::CTooltip()noexcept
 : m_vOffset   (coreVector2(0.0f,0.0f))
 , m_iNumLines (0u)
 , m_bDisplay  (false)
@@ -37,13 +37,13 @@ cTooltip::cTooltip()noexcept
 
 // ****************************************************************
 // render the tooltip
-void cTooltip::Render()
+void CTooltip::Render()
 {
     if(!m_bDisplay) return;
     m_bDisplay = false;   // # display once
 
     // render the background
-    this->cGuiObject::Render();
+    this->UGuiObject::Render();
 
     // render all active text lines
     for(coreUintW i = 0u; i < m_iNumLines; ++i)
@@ -53,12 +53,12 @@ void cTooltip::Render()
 
 // ****************************************************************
 // move the tooltip
-void cTooltip::Move()
+void CTooltip::Move()
 {
     if(!m_bDisplay) return;
 
     // move the background
-    this->cGuiObject::Move();
+    this->UGuiObject::Move();
 
     // move all active text lines
     for(coreUintW i = 0u; i < m_iNumLines; ++i)
@@ -72,7 +72,7 @@ void cTooltip::Move()
 
 // ****************************************************************
 // 
-void cTooltip::ChangeOffset(const coreVector2 vOffset)
+void CTooltip::ChangeOffset(const coreVector2 vOffset)
 {
     // 
     m_vOffset = vOffset;
@@ -89,7 +89,7 @@ void cTooltip::ChangeOffset(const coreVector2 vOffset)
 
 // ****************************************************************
 // 
-void cTooltip::__ShowText(const coreFloat fWidth, const coreChar* pcText)
+void CTooltip::__ShowText(const coreFloat fWidth, const coreChar* pcText)
 {
     // 
     if(!m_aLine[0].GetFont().IsUsable())

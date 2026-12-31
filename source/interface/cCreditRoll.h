@@ -25,7 +25,7 @@
 #define CREDIT_HEADERS           (6u)                                      // 
 #define CREDIT_SPEED             (0.11f)                                   // 
 
-enum eCreditType : coreUint8
+enum ECreditType : coreUint8
 {
     CREDIT_TYPE_MENU   = 0u,   // 
     CREDIT_TYPE_NORMAL = 1u,   // 
@@ -157,53 +157,53 @@ alignas(ALIGNMENT_CACHE) static constexpr const coreChar* g_apcCreditEntryLibrar
 
 // ****************************************************************
 // credit roll class
-class cCreditRoll final : public cGuiObject
+class CCreditRoll final : public UGuiObject
 {
 private:
     coreViewBox m_ViewBox;                                   // 
 
-    cGuiObject m_GameLogo;                                   // 
-    cGuiObject m_GameLogoDemo;                               // 
-    cGuiObject m_GameLogoKana;                               // 
+    UGuiObject m_GameLogo;                                   // 
+    UGuiObject m_GameLogoDemo;                               // 
+    UGuiObject m_GameLogoKana;                               // 
 
-    cGuiLabel m_aName       [CREDIT_ENTRIES];                // 
-    cGuiLabel m_aDescription[CREDIT_ENTRIES];                // 
+    UGuiLabel m_aName       [CREDIT_ENTRIES];                // 
+    UGuiLabel m_aDescription[CREDIT_ENTRIES];                // 
 
-    cGuiLabel m_aSupportText[2];                             // 
+    UGuiLabel m_aSupportText[2];                             // 
 
-    cGuiLabel m_aOtherHeader   [CREDIT_HEADERS];             // 
-    cGuiLabel m_aOtherMusic    [CREDIT_ENTRIES_MUSIC];       // 
-    cGuiLabel m_aOtherSounds   [CREDIT_ENTRIES_SOUNDS];      // 
-    cGuiLabel m_aOtherTextures [CREDIT_ENTRIES_TEXTURES];    // 
-    cGuiLabel m_aOtherModels   [CREDIT_ENTRIES_MODELS];      // 
-    cGuiLabel m_aOtherFonts    [CREDIT_ENTRIES_FONTS];       // 
-    cGuiLabel m_aOtherLibraries[CREDIT_ENTRIES_LIBRARIES];   // 
+    UGuiLabel m_aOtherHeader   [CREDIT_HEADERS];             // 
+    UGuiLabel m_aOtherMusic    [CREDIT_ENTRIES_MUSIC];       // 
+    UGuiLabel m_aOtherSounds   [CREDIT_ENTRIES_SOUNDS];      // 
+    UGuiLabel m_aOtherTextures [CREDIT_ENTRIES_TEXTURES];    // 
+    UGuiLabel m_aOtherModels   [CREDIT_ENTRIES_MODELS];      // 
+    UGuiLabel m_aOtherFonts    [CREDIT_ENTRIES_FONTS];       // 
+    UGuiLabel m_aOtherLibraries[CREDIT_ENTRIES_LIBRARIES];   // 
 
-    cGuiLabel m_ThankYouText;                                // 
-    cGuiLabel m_EndText;                                     // 
+    UGuiLabel m_ThankYouText;                                // 
+    UGuiLabel m_EndText;                                     // 
 
     coreFlow  m_fOffset;                                     // 
     coreFloat m_fMaxOffset;                                  // 
 
-    eCreditType m_eType;                                     // 
+    ECreditType m_eType;                                     // 
     coreBool    m_bFinished;                                 // 
 
 
 public:
-    cCreditRoll()noexcept;
+    CCreditRoll()noexcept;
 
-    DISABLE_COPY(cCreditRoll)
+    DISABLE_COPY(CCreditRoll)
 
     // render and move the credit roll
     void Render()final;
     void Move  ()final;
 
     // 
-    void Start(const eCreditType eType);
+    void Start(const ECreditType eType);
     void End();
 
     // 
-    inline const eCreditType& GetType    ()const {return m_eType;}
+    inline const ECreditType& GetType    ()const {return m_eType;}
     inline const coreBool&    GetFinished()const {return m_bFinished;}
 };
 

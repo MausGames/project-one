@@ -35,7 +35,7 @@
 
 // ****************************************************************
 // water-surface class
-class cWater : public coreObject3D
+class CWater : public coreObject3D
 {
 protected:
     coreFlow  m_fAnimation;             // water animation value
@@ -50,10 +50,10 @@ protected:
 
 
 public:
-    explicit cWater(const coreHashString& sSkyTexture)noexcept;
-    virtual ~cWater()override;
+    explicit CWater(const coreHashString& sSkyTexture)noexcept;
+    virtual ~CWater()override;
 
-    DISABLE_COPY(cWater)
+    DISABLE_COPY(CWater)
 
     // render and move the water-surface
     void Render(coreFrameBuffer* pBackground);
@@ -61,7 +61,7 @@ public:
 
     // update water reflection and depth
     void UpdateReflection();
-    void UpdateDepth(cOutdoor* pOutdoor, const coreList<coreBatchList*>& apObjectList);
+    void UpdateDepth(COutdoor* pOutdoor, const coreList<coreBatchList*>& apObjectList);
 
     // set object properties
     inline void SetFlyOffset(const coreFloat fFlyOffset) {m_fFlyOffset = fFlyOffset;}
@@ -89,27 +89,27 @@ private:
 
 // ****************************************************************
 // underwater-surface class
-class cUnderWater final : public cWater
+class CUnderWater final : public CWater
 {
 public:
-    cUnderWater()noexcept;
+    CUnderWater()noexcept;
 
-    DISABLE_COPY(cUnderWater)
+    DISABLE_COPY(CUnderWater)
 };
 
 
 // ****************************************************************
 // ice-surface class
-class cIceWater final : public cWater
+class CIceWater final : public CWater
 {
 private:
     coreObject3D m_Ice;   // 
 
 
 public:
-    explicit cIceWater(const coreHashString& sSkyTexture)noexcept;
+    explicit CIceWater(const coreHashString& sSkyTexture)noexcept;
 
-    DISABLE_COPY(cIceWater)
+    DISABLE_COPY(CIceWater)
 
 
 private:
@@ -121,7 +121,7 @@ private:
 
 // ****************************************************************
 // rain-surface class
-class cRainWater final : public cWater
+class CRainWater final : public CWater
 {
 private:
     coreFrameBuffer m_WaveMap;           // 
@@ -135,10 +135,10 @@ private:
 
 
 public:
-    explicit cRainWater(const coreHashString& sSkyTexture)noexcept;
-    ~cRainWater()final;
+    explicit CRainWater(const coreHashString& sSkyTexture)noexcept;
+    ~CRainWater()final;
 
-    DISABLE_COPY(cRainWater)
+    DISABLE_COPY(CRainWater)
 
     void Reshape()final;
 
@@ -151,7 +151,7 @@ private:
 
 // ****************************************************************
 // lava-surface class
-class cLava final : public coreObject3D
+class CLava final : public coreObject3D
 {
 private:
     coreFlow  m_fAnimation;   // lava animation value
@@ -159,9 +159,9 @@ private:
 
 
 public:
-    cLava()noexcept;
+    CLava()noexcept;
 
-    DISABLE_COPY(cLava)
+    DISABLE_COPY(CLava)
 
     // render and move the lava-surface
     void Render()final;

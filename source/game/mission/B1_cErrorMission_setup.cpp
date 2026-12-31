@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // setup the Error mission
-void cErrorMission::__SetupOwn()
+void CErrorMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -19,7 +19,7 @@ void cErrorMission::__SetupOwn()
     {
         if(STAGE_BEGINNING)
         {
-            g_pEnvironment->ChangeBackground(cGrassBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+            g_pEnvironment->ChangeBackground(CGrassBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
             g_pEnvironment->SetTargetSpeedNow(6.0f);
 
             g_pGame->StartIntro();
@@ -44,7 +44,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 2u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 2u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -113,16 +113,16 @@ void cErrorMission::__SetupOwn()
             });                                                                         \
         }
 
-        SINGLE_ENEMY_SQUAD(cScoutEnemy,   COLOR_SHIP_YELLOW,  -0.7f)
-        SINGLE_ENEMY_SQUAD(cWarriorEnemy, COLOR_SHIP_ORANGE,  -0.5f)
-        SINGLE_ENEMY_SQUAD(cStarEnemy,    COLOR_SHIP_RED,     -0.3f)
-        SINGLE_ENEMY_SQUAD(cMinerEnemy,   COLOR_SHIP_MAGENTA, -0.1f)
-        SINGLE_ENEMY_SQUAD(cArrowEnemy,   COLOR_SHIP_PURPLE,   0.1f)
-        SINGLE_ENEMY_SQUAD(cFreezerEnemy, COLOR_SHIP_BLUE,     0.3f)
-        SINGLE_ENEMY_SQUAD(cCinderEnemy,  COLOR_SHIP_CYAN,     0.5f)
-        SINGLE_ENEMY_SQUAD(cCinderEnemy,  COLOR_SHIP_GREEN,    0.7f)
+        SINGLE_ENEMY_SQUAD(CScoutEnemy,   COLOR_SHIP_YELLOW,  -0.7f)
+        SINGLE_ENEMY_SQUAD(CWarriorEnemy, COLOR_SHIP_ORANGE,  -0.5f)
+        SINGLE_ENEMY_SQUAD(CStarEnemy,    COLOR_SHIP_RED,     -0.3f)
+        SINGLE_ENEMY_SQUAD(CMinerEnemy,   COLOR_SHIP_MAGENTA, -0.1f)
+        SINGLE_ENEMY_SQUAD(CArrowEnemy,   COLOR_SHIP_PURPLE,   0.1f)
+        SINGLE_ENEMY_SQUAD(CFreezerEnemy, COLOR_SHIP_BLUE,     0.3f)
+        SINGLE_ENEMY_SQUAD(CCinderEnemy,  COLOR_SHIP_CYAN,     0.5f)
+        SINGLE_ENEMY_SQUAD(CCinderEnemy,  COLOR_SHIP_GREEN,    0.7f)
 
-        SINGLE_ENEMY_SQUAD(cCinderEnemy,  COLOR_SHIP_BLACK,    10.0f)
+        SINGLE_ENEMY_SQUAD(CCinderEnemy,  COLOR_SHIP_BLACK,    10.0f)
 
         STAGE_WAVE(0u, "", {60.0f, 80.0f, 100.0f, 120.0f, 240.0f})
     });
@@ -143,7 +143,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 60u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 60u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -171,7 +171,7 @@ void cErrorMission::__SetupOwn()
                 //const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 //const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-               //g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
+               //g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
             }
         });
 
@@ -237,8 +237,8 @@ void cErrorMission::__SetupOwn()
                         const coreVector2 vDir = pEnemy->GetDirection().xy();
                         const coreVector2 vTan = vDir.Rotated90();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos + 1.0f*vTan, vDir)->ChangeSize(1.2f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos - 1.0f*vTan, vDir)->ChangeSize(1.2f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos + 1.0f*vTan, vDir)->ChangeSize(1.2f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos - 1.0f*vTan, vDir)->ChangeSize(1.2f);
                     }
                 }
                 else if(!pEnemy->HasStatus(ENEMY_STATUS_GHOST))
@@ -265,7 +265,7 @@ void cErrorMission::__SetupOwn()
 
                         //const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 2.5f) * 3.5f) + fBase);
 
-                        //g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
+                        //g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
                     }
             }
         });
@@ -288,7 +288,7 @@ void cErrorMission::__SetupOwn()
         //    pPath1->Refine();
         //});
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 22u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 22u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -298,7 +298,7 @@ void cErrorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCinderEnemy, 36u)
+        STAGE_ADD_SQUAD(pSquad2, CCinderEnemy, 36u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -376,7 +376,7 @@ void cErrorMission::__SetupOwn()
                 {
                     const coreUintW iIndex = iShift * iCount + j;
 
-                    cEnemy* pJunk = pSquad2->GetEnemy(iIndex);
+                    IEnemy* pJunk = pSquad2->GetEnemy(iIndex);
 
                     pJunk->SetPosition(pEnemy->GetPosition());
                     pJunk->Resurrect();
@@ -474,7 +474,7 @@ void cErrorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 44u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 44u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -495,7 +495,7 @@ void cErrorMission::__SetupOwn()
         }
 
         coreBool  bActive    = false;
-        cEnemy*   pTarget    = NULL;
+        IEnemy*   pTarget    = NULL;
         coreFloat fTargetVal = FLT_MAX;
 
         STAGE_FOREACH_ENEMY(pSquad1, pEnemy, i)
@@ -555,7 +555,7 @@ void cErrorMission::__SetupOwn()
 
         if(STAGE_TICK_FREE(2.0f, 0.0f))   // TODO 1: sub-time, STAGE_TICK_FREE2 ?
         {
-            cEnemy*     pEnemy;
+            IEnemy*     pEnemy;
             coreVector2 vPos;
             coreVector2 vDir;
 
@@ -582,7 +582,7 @@ void cErrorMission::__SetupOwn()
                 {
                     const coreVector2 vOffset = coreVector2::Direction(DEG_TO_RAD((I_TO_F(i) + 0.5f) * 45.0f));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.2f, pEnemy, vPos + 5.0f * vOffset, vDir)->ChangeSize(1.2f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.2f, pEnemy, vPos + 5.0f * vOffset, vDir)->ChangeSize(1.2f);
                 }
             }
         }
@@ -613,7 +613,7 @@ void cErrorMission::__SetupOwn()
         //    pPath1->Refine();
         //});
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 24u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 24u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -633,7 +633,7 @@ void cErrorMission::__SetupOwn()
         {
             coreVector2 vOffset = coreVector2(0.0f,0.0f);
 
-            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pBullet)
+            g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pBullet)
             {
                  coreVector2 vDiff  = vOffset - pBullet->GetPosition().xy(); vDiff.y *= 0.0f;
                 const coreFloat   fLenSq = vDiff.LengthSq();
@@ -661,7 +661,7 @@ void cErrorMission::__SetupOwn()
     // gets moved by shooting 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -731,7 +731,7 @@ void cErrorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 36u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 36u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -773,14 +773,14 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
-                if(i < 24u) g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.5f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
+                if(i < 24u) g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.5f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
             }
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cConeBullet>([](cConeBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CConeBullet>([](CConeBullet* OUTPUT pBullet)
         {
-            cShip* pOwner = pBullet->GetOwner();
+            IShip* pOwner = pBullet->GetOwner();
             const coreVector2 vDir = pBullet->GetFlyDir();
 
             if(IsHorizontal(vDir)) pBullet->SetPosition(coreVector3(pBullet->GetPosition().x, pOwner ->GetPosition().y, pBullet->GetPosition().z));
@@ -802,7 +802,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -832,7 +832,7 @@ void cErrorMission::__SetupOwn()
     // laying mines in path 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 6u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 6u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -864,7 +864,7 @@ void cErrorMission::__SetupOwn()
         {
             STAGE_LIFETIME(pEnemy, 1.0f, 0.0f)
 
-            const cPlayer*    pPlayer = pEnemy->NearestPlayerDual(0u);
+            const CPlayer*    pPlayer = pEnemy->NearestPlayerDual(0u);
             const coreVector2 vDiff   = pPlayer->GetPosition().xy() - pEnemy->GetPosition().xy();
 
             if(coreVector2::Dot(vDiff, pEnemy->GetDirection().xy()) <= 0.0f)
@@ -881,12 +881,12 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cMineBullet>(5, 0.0f, pEnemy, vPos, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CMineBullet>(5, 0.0f, pEnemy, vPos, vDir);
             }
         });
 
         // TODO 1: BulletBullet collision       
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](cBullet* OUTPUT pBulletPlayer, cBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](IBullet* OUTPUT pBulletPlayer, IBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             // 
             if(!g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
@@ -913,7 +913,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 24u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 24u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -940,11 +940,11 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 2.0f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 2.0f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
             }
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cConeBullet>([](cConeBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CConeBullet>([](CConeBullet* OUTPUT pBullet)
         {
             pBullet->SetPosition(pBullet->GetPosition() + coreVector3(0.0f, TIME * FOREGROUND_AREA.y * -1.5f, 0.0f));
         });
@@ -964,7 +964,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 6u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 6u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -997,8 +997,8 @@ void cErrorMission::__SetupOwn()
             const coreVector2 vPos = coreVector2(1.2f, fHeight) * FOREGROUND_AREA;
             const coreVector2 vDir = coreVector2(1.0f, 0.0f);
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.0f, NULL,  vPos, -vDir)->ChangeSize(1.2f); 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.0f, NULL, -vPos,  vDir)->ChangeSize(1.2f); 
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.0f, NULL,  vPos, -vDir)->ChangeSize(1.2f); 
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.0f, NULL, -vPos,  vDir)->ChangeSize(1.2f); 
         }
 
         STAGE_WAVE(0u, "", {60.0f, 80.0f, 100.0f, 120.0f, 240.0f})
@@ -1008,7 +1008,7 @@ void cErrorMission::__SetupOwn()
     // move to side when crossing player (Ikaruga) 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 6u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 6u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1038,7 +1038,7 @@ void cErrorMission::__SetupOwn()
 
         STAGE_FOREACH_ENEMY(pSquad1, pEnemy, i)
         {
-            const cPlayer*    pPlayer = pEnemy->NearestPlayerDual(0u);
+            const CPlayer*    pPlayer = pEnemy->NearestPlayerDual(0u);
             const coreVector2 vDiff   = pPlayer->GetPosition().xy() - pEnemy->GetPosition().xy();
 
             if(coreVector2::Dot(vDiff, pEnemy->GetDirection().xy()) <= 0.0f)
@@ -1057,7 +1057,7 @@ void cErrorMission::__SetupOwn()
     // main-enemy with surrounding sub-enemies 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1069,7 +1069,7 @@ void cErrorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cScoutEnemy, 5u)
+        STAGE_ADD_SQUAD(pSquad2, CScoutEnemy, 5u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1079,7 +1079,7 @@ void cErrorMission::__SetupOwn()
             });
         });
 
-        cEnemy*         pParent = pSquad1->GetEnemy(0u);
+        IEnemy*         pParent = pSquad1->GetEnemy(0u);
         const coreFloat fBase   = pParent->GetDirection().xy().Angle();
 
         if(pSquad2->IsFinished())
@@ -1116,7 +1116,7 @@ void cErrorMission::__SetupOwn()
     // shotting axis-aligned from all sides
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 7u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 7u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1186,8 +1186,8 @@ void cErrorMission::__SetupOwn()
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
                     const coreVector2 vTan = vDir.Rotated90();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.8f, pEnemy, vPos + vTan*1.5f, vDir)->ChangeSize(1.2f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.8f, pEnemy, vPos - vTan*1.5f, vDir)->ChangeSize(1.2f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.8f, pEnemy, vPos + vTan*1.5f, vDir)->ChangeSize(1.2f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.8f, pEnemy, vPos - vTan*1.5f, vDir)->ChangeSize(1.2f);
                 }
             }
         });
@@ -1215,7 +1215,7 @@ void cErrorMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1229,7 +1229,7 @@ void cErrorMission::__SetupOwn()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cStarEnemy, 20u)
+        STAGE_ADD_SQUAD(pSquad2, CStarEnemy, 20u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1269,8 +1269,8 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = coreVector2::Direction(fShootAngle);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.9f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.9f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.9f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.9f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
             }
         });
 
@@ -1288,7 +1288,7 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
                 const coreVector2 vDir = pEnemy->AimAtPlayerDual(0u).Normalized();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.1f, pEnemy, vPos, vDir)->ChangeSize(1.2f);
             }
         });
 
@@ -1307,12 +1307,12 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, 16u)
+        STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, 16u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->Configure(30, COLOR_SHIP_BLUE);
-                d_cast<cCinderEnemy*>(pEnemy)->SetAngle(I_TO_F(i));
+                d_cast<CCinderEnemy*>(pEnemy)->SetAngle(I_TO_F(i));
 
                 pEnemy->Resurrect();
             });
@@ -1335,8 +1335,8 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vDir = coreVector2(-SIGN(pEnemy->GetPosition().x), 0.0f);
                 const coreVector2 vTan = vDir.Rotated90() * FOREGROUND_AREA;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.5f, pEnemy, vPos + vTan * 0.05f, vDir)->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.5f, pEnemy, vPos - vTan * 0.05f, vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.5f, pEnemy, vPos + vTan * 0.05f, vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.5f, pEnemy, vPos - vTan * 0.05f, vDir)->ChangeSize(1.3f);
             }
         });
 
@@ -1355,7 +1355,7 @@ void cErrorMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cFreezerEnemy, 3u)
+        STAGE_ADD_SQUAD(pSquad1, CFreezerEnemy, 3u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1390,11 +1390,11 @@ void cErrorMission::__SetupOwn()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();//(StepRotated90(s_iTick % 4u) * FOREGROUND_AREA - vPos).Normalized();////pEnemy->AimAtPlayer().Normalized();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(0, 3.0f, pEnemy, vPos, vDir)->MakeWhite()->ChangeSize(2.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(0, 3.0f, pEnemy, vPos, vDir)->MakeWhite()->ChangeSize(2.0f);
             }
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([](cOrbBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([](COrbBullet* OUTPUT pBullet)
         {
             if(!g_pForeground->IsVisiblePoint(pBullet->GetPosition().xy()))
             {
@@ -1406,8 +1406,8 @@ void cErrorMission::__SetupOwn()
 
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(i) * 9.0f));
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.7f, pBullet->GetOwner(), vPos,  vDir)->ChangeSize(1.4f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 0.7f, pBullet->GetOwner(), vPos, -vDir)->ChangeSize(1.4f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.7f, pBullet->GetOwner(), vPos,  vDir)->ChangeSize(1.4f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 0.7f, pBullet->GetOwner(), vPos, -vDir)->ChangeSize(1.4f);
                     // TODO 1: lower purple balls get overlapped   
                 }
 
@@ -1430,7 +1430,7 @@ void cErrorMission::__SetupOwn()
     // TODO 1: !!! everyone awakes at the same time       
     STAGE_MAIN({TAKE_ALWAYS, 0u})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 16u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 16u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1519,7 +1519,7 @@ void cErrorMission::__SetupOwn()
                 
                 if(STAGE_LIFETIME_POINT(0.5f))
                 {
-                    const cPlayer* pPlayer = pEnemy->NearestPlayerDual(0u);   // TODO 1 
+                    const CPlayer* pPlayer = pEnemy->NearestPlayerDual(0u);   // TODO 1 
 
                     avJumpData[i].x = nSumFunc(pEnemy ->GetPosition().xy() * vGravity.Rotated90());
                     avJumpData[i].y = nSumFunc((pPlayer->GetPosition().xy() * 2.0f - pEnemy->GetPosition().xy()) * vGravity.Rotated90());
@@ -1568,7 +1568,7 @@ void cErrorMission::__SetupOwn()
                         
                         //const coreVector2 vTan = vDir.Rotated90();
         
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.4f, pEnemy, vPos, -vDir)->ChangeSize(1.25f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.4f, pEnemy, vPos, -vDir)->ChangeSize(1.25f);
                     }
                     
                 }
@@ -1601,7 +1601,7 @@ void UnusedWaves()
     // turning and constantly shooting enemy in center 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 3u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 3u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1639,8 +1639,8 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = vShootDir.Rotated90();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.9f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.9f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.9f, pEnemy, vPos,  vDir)->ChangeSize(1.2f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.9f, pEnemy, vPos, -vDir)->ChangeSize(1.2f);
             }
         });
 
@@ -1651,7 +1651,7 @@ void UnusedWaves()
     // infinity flying enemy shooting on teleport
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 3u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 3u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1678,10 +1678,10 @@ void UnusedWaves()
             {
                 const coreVector2 vTan = vDir.Rotated90();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos + vTan * 6.0f, vDir);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos + vTan * 2.0f, vDir);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos - vTan * 2.0f, vDir);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos - vTan * 6.0f, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos + vTan * 6.0f, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos + vTan * 2.0f, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos - vTan * 2.0f, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos - vTan * 6.0f, vDir);
             };
 
             coreVector2       vCurPos = pEnemy->GetPosition ().xy();
@@ -1703,7 +1703,7 @@ void UnusedWaves()
     // infinity flying enemy shooting from his side (TODO 1: Zero Ranger effect)  
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 3u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 3u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1742,8 +1742,8 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
             }
         });
 
@@ -1762,7 +1762,7 @@ void UnusedWaves()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 16u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 16u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1788,8 +1788,8 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
             }
 
             /*
@@ -1801,8 +1801,8 @@ void UnusedWaves()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.8f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.8f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
                 }
             }
             */
@@ -1815,7 +1815,7 @@ void UnusedWaves()
     // split by bullets into four areas 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 20u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 20u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1824,7 +1824,7 @@ void UnusedWaves()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cMinerEnemy, 2u)
+        STAGE_ADD_SQUAD(pSquad2, CMinerEnemy, 2u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1872,7 +1872,7 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
                 const coreVector2 vDir = (ABS(vPos.x) > ABS(vPos.y)) ? coreVector2(-SIGN(vPos.x), 0.0f) : coreVector2(0.0f, -SIGN(vPos.y));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos, vDir);
             }
         });
 
@@ -1883,7 +1883,7 @@ void UnusedWaves()
     // split by bullets into nine areas 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 20u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 20u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1891,7 +1891,7 @@ void UnusedWaves()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cMinerEnemy, 4u)
+        STAGE_ADD_SQUAD(pSquad2, CMinerEnemy, 4u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -1946,7 +1946,7 @@ void UnusedWaves()
             {
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, pEnemy, vPos, vDir);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, pEnemy, vPos, vDir);
             }
         });
 
@@ -1957,7 +1957,7 @@ void UnusedWaves()
     // move to last player location 
     STAGE_MAIN({TAKE_ALWAYS})
     {
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 1u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1985,8 +1985,8 @@ void UnusedWaves()
                     const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 9.0f));
 
                     // 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
                     // TODO 1: lower blue balls get overlapped 
                 }
             }
@@ -2013,14 +2013,14 @@ void UnusedWaves()
         {
             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 9.0f));
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, (j & 0x01u) ? 0.6f : 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, (j & 0x01u) ? 0.6f : 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, (j & 0x01u) ? 0.6f : 0.7f, pEnemy, vPos,  vDir)->ChangeSize(1.3f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, (j & 0x01u) ? 0.6f : 0.7f, pEnemy, vPos, -vDir)->ChangeSize(1.3f);
             // TODO 1: lower blue balls get overlapped 
         }
 */
 
 /*
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [this](cBullet* OUTPUT pBulletPlayer, cBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [this](IBullet* OUTPUT pBulletPlayer, IBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             // 
             if(!g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
@@ -2041,17 +2041,17 @@ void UnusedWaves()
             const coreVector2 vDir = vDirection;
             const coreVector2 vTan = vDirection.Rotated90();
 
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.2f, pEnemy, vPos + vTan *  4.0f, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.2f, pEnemy, vPos + vTan * -4.0f, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, pEnemy, vPos + vTan *  2.0f, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, pEnemy, vPos + vTan * -2.0f, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.6f, pEnemy, vPos + vTan *  0.0f, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.2f, pEnemy, vPos + vTan *  4.0f, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.2f, pEnemy, vPos + vTan * -4.0f, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, pEnemy, vPos + vTan *  2.0f, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, pEnemy, vPos + vTan * -2.0f, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.6f, pEnemy, vPos + vTan *  0.0f, vDir)->ChangeSize(1.7f);
 
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.3f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
-            //g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.6f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.2f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.3f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
+            //g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.6f, pEnemy, vPos, vDir)->ChangeSize(1.7f);
         };
 
         const coreVector2 vCurPos = pEnemy->GetPosition ().xy();
@@ -2075,7 +2075,7 @@ void UnusedWaves()
             {
                 if(j == i) continue;
 
-                //pSquad1->GetEnemy(j)->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<cPlayer*>(pBullet->GetOwner()));
+                //pSquad1->GetEnemy(j)->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<CPlayer*>(pBullet->GetOwner()));
             }
         });
 */
@@ -2120,7 +2120,7 @@ void UnusedWaves()
             {
                 const coreVector2 vShift = coreVector2::Direction(DEG_TO_RAD(I_TO_F(j) * 45.0f)); // TODO 1: StepRotated45 (or X)
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.4f, pEnemy, vPos + vShift * 5.0f, vDir)->ChangeSize(1.4f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.4f, pEnemy, vPos + vShift * 5.0f, vDir)->ChangeSize(1.4f);
             }
         }
 
@@ -2138,7 +2138,7 @@ void UnusedWaves()
 
                 if(!coreMath::IsNear(vPos.x, vSafePos.x * FOREGROUND_AREA.x, vSafeSize.x * FOREGROUND_AREA.x))
                 {
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.1f, pDummy, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.1f, pDummy, vPos, vDir)->ChangeSize(1.3f);
                 }
             }
 
@@ -2149,7 +2149,7 @@ void UnusedWaves()
 
                 if(!coreMath::IsNear(vPos.y, vSafePos.y * FOREGROUND_AREA.y, vSafeSize.y * FOREGROUND_AREA.y))
                 {
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.1f, pDummy, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.1f, pDummy, vPos, vDir)->ChangeSize(1.3f);
                 }
             }
         }
@@ -2167,7 +2167,7 @@ void UnusedWaves()
                 const coreVector2 vPos = coreVector2(fSide * -1.0f, (I_TO_F(i % 10u) - 4.5f) * ((fStageMiniTime < 5.0f) ? 0.05f : 0.1f) + FmodRange(fStageMiniTime * 0.7f, -1.0f, 1.1f)) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(fSide, 0.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.5f, pDummy, vPos, vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.5f, pDummy, vPos, vDir)->ChangeSize(1.3f);
             }
         }
 
@@ -2182,7 +2182,7 @@ void UnusedWaves()
 
                 const coreFloat fSpeed = 1.0f + I_TO_F((s_iTick % 2u) ? i : (4u - i)) * 0.03f;
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, fSpeed, pDummy, vPos, vDir)->ChangeSize(1.3f);
             }
         }
 */
@@ -2211,7 +2211,7 @@ void UnusedWaves()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 38u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 38u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2229,8 +2229,8 @@ void UnusedWaves()
 
         for(coreUintW i = 0u; i < ARRAY_SIZE(aaiPair); ++i)
         {
-            cEnemy* A = pSquad1->GetEnemy(aaiPair[i][0]);
-            cEnemy* B = pSquad1->GetEnemy(aaiPair[i][1]);
+            IEnemy* A = pSquad1->GetEnemy(aaiPair[i][0]);
+            IEnemy* B = pSquad1->GetEnemy(aaiPair[i][1]);
 
             if((A->GetCurHealth() == 0) && (B->GetCurHealth() == 0))
             {
@@ -2269,8 +2269,8 @@ void UnusedWaves()
                     const coreVector2 vDir = coreVector2(0.0f,-1.0f);
                     const coreVector2 vTan = vDir.Rotated90() * 1.5f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.25f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.2f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.25f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos + vTan, vDir)->ChangeSize(1.25f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.2f, pEnemy, vPos - vTan, vDir)->ChangeSize(1.25f);
                 }
             }
         });
@@ -2300,7 +2300,7 @@ void UnusedWaves()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 36u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 36u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2348,8 +2348,8 @@ void UnusedWaves()
                     const coreVector2 vPos = pEnemy->GetPosition ().xy();
                     const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos,  vDir)->ChangeSize(1.25f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos, -vDir)->ChangeSize(1.25f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.5f, pEnemy, vPos,  vDir)->ChangeSize(1.25f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.5f, pEnemy, vPos, -vDir)->ChangeSize(1.25f);
                 }
             }
         });
@@ -2376,7 +2376,7 @@ void UnusedWaves()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cCinderEnemy, 5u)
+        STAGE_ADD_SQUAD(pSquad1, CCinderEnemy, 5u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2385,7 +2385,7 @@ void UnusedWaves()
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cArrowEnemy, 28u)
+        STAGE_ADD_SQUAD(pSquad2, CArrowEnemy, 28u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -2449,7 +2449,7 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition ().xy();
                 const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.3f, pEnemy, vPos, vDir)->ChangeSize(1.1f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.3f, pEnemy, vPos, vDir)->ChangeSize(1.1f);
             }
 
             vLastPos = pEnemy->GetPosition().xy();
@@ -2457,7 +2457,7 @@ void UnusedWaves()
 
         STAGE_COLL_PLAYER_ENEMY(pPlayer, pEnemy, vIntersection, bFirstHit, COLL_THIS)
         {
-            if(!bFirstHit || (pEnemy->GetID() != cCinderEnemy::ID)) return;
+            if(!bFirstHit || (pEnemy->GetID() != CCinderEnemy::ID)) return;
 
             STAGE_BADGE(0u, BADGE_EASY, pPlayer->GetPosition())
             pEnemy->TakeDamage(100, ELEMENT_NEUTRAL, vIntersection.xy(), pPlayer);
@@ -2484,7 +2484,7 @@ void UnusedWaves()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 2u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 2u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2518,13 +2518,13 @@ void UnusedWaves()
                 const coreVector2 vPos = pEnemy->GetPosition().xy();
                 const coreVector2 vDir = pEnemy->AimAtPlayerSide().Normalized();       
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, 1.0f, pEnemy, vPos, vDir)->SetSize(coreVector3(1.0f,1.0f,1.0f) * 3.0f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, 1.0f, pEnemy, vPos, vDir)->SetSize(coreVector3(1.0f,1.0f,1.0f) * 3.0f);
             }
         });
 
 
 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](cBullet* OUTPUT pPlayerBullet, cBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](IBullet* OUTPUT pPlayerBullet, IBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             if(!g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
 
@@ -2540,9 +2540,9 @@ void UnusedWaves()
             }
         });
 #if 0
-        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const cBullet* pPlayerBullet)
+        g_pGame->GetBulletManagerPlayer()->ForEachBullet([&](const IBullet* pPlayerBullet)
         {
-            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](cBullet* OUTPUT pEnemyBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](IBullet* OUTPUT pEnemyBullet)
             {
                 pEnemyBullet->SetSize(coreVector3(1.0f,1.0f,1.0f) * (pEnemyBullet->GetSize().x + 0.02f));
                 
@@ -2550,27 +2550,27 @@ void UnusedWaves()
         });
 #endif
 #if 0
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cOrbBullet>([](cOrbBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<COrbBullet>([](COrbBullet* OUTPUT pBullet)
         {
             const coreFloat fNewSize = MIN(pBullet->GetSize().x + (7.0f * TIME), 15.0f);
 
             pBullet->SetSize(coreVector3(1.0f,1.0f,1.0f) * fNewSize);
         });
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cFlipBullet>([](cFlipBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CFlipBullet>([](CFlipBullet* OUTPUT pBullet)
         {
             const coreFloat fNewSize = MAX(pBullet->GetSize().x - (7.0f * TIME), 5.0f);
 
             pBullet->SetSize(coreVector3(1.0f,0.35f,1.0f) * fNewSize);
         });
 
-        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](cBullet* OUTPUT pPlayerBullet, cBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+        Core::Manager::Object->TestCollision(TYPE_BULLET_PLAYER, TYPE_BULLET_ENEMY, [](IBullet* OUTPUT pPlayerBullet, IBullet* OUTPUT pEnemyBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
             if(!g_pForeground->IsVisiblePoint(vIntersection.xy())) return;
 
             if(bFirstHit)
             {
-                if(pEnemyBullet->GetID() == cOrbBullet::ID)
+                if(pEnemyBullet->GetID() == COrbBullet::ID)
                 {
                     pEnemyBullet->SetSize(coreVector3(1.0f,1.0f,1.0f) * (pEnemyBullet->GetSize().x * POW(0.9f, I_TO_F(pPlayerBullet->GetDamage()))));
                 }
@@ -2617,7 +2617,7 @@ void UnusedWaves()
     // TODO 1: spieler explodiert nochmal oder dreht sich im kreis und rastet dann in nem anderen winkel ein
     STAGE_MAIN({TAKE_ALWAYS, 6u})
     {
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 32u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 32u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -2662,7 +2662,7 @@ void UnusedWaves()
 
             for(coreUintW j = coreMath::FloorAlign(i, iGroupNum), je = coreMath::CeilAlign(i + 1u, iGroupNum); j < je; ++j)
             {
-                if(i != j) pSquad1->GetEnemy(j)->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<cPlayer*>(pBullet->GetOwner()));
+                if(i != j) pSquad1->GetEnemy(j)->TakeDamage(pBullet->GetDamage(), pBullet->GetElement(), vIntersection.xy(), d_cast<CPlayer*>(pBullet->GetOwner()));
             }
         });
 #endif
@@ -2746,12 +2746,12 @@ void UnusedWaves()
                 //const coreVector2 vDir = StepRotated90(i % 4u);
                 const coreVector2 vTan = vDir.Rotated90() * NEG(i % 2u);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.2f, pEnemy, vPos, vTan)->ChangeSize(1.4f);   // fast enough to not run into it from behind
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.2f, pEnemy, vPos, vTan)->ChangeSize(1.4f);   // fast enough to not run into it from behind
             }
 
             if(pEnemy->ReachedDeath())
             {
-                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cWaveBullet>([&](cWaveBullet* OUTPUT pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CWaveBullet>([&](CWaveBullet* OUTPUT pBullet)
                 {
                     if(pBullet->GetOwner() == pEnemy) pBullet->Deactivate(true); vIntersection.xy()?
                 });
@@ -2780,14 +2780,14 @@ void UnusedWaves()
                 const coreVector2 vPos = coreVector2(0.0f,0.0f);
                 const coreVector2 vDir = coreVector2(1.0f,0.0f);
 
-                cBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.0f*0.0f, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(2.2f);
+                IBullet* pBullet = g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.0f*0.0f, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(2.2f);
                 pBullet->AddStatus(BULLET_STATUS_IMMORTAL);
 
                 aiSnakePtr[iSnakeNum++] = P_TO_UI(pBullet);
                 // beware of pointer reallocation
             }
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cWaveBullet>([&](cWaveBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CWaveBullet>([&](CWaveBullet* OUTPUT pBullet)
             {
                 const coreUintW i = coreData::RangeIndex(aiSnakePtr, aiSnakePtr + iSnakeNum, P_TO_UI(pBullet));
                 if(i >= iSnakeNum) return;
@@ -2803,7 +2803,7 @@ void UnusedWaves()
                 pBullet->SetFlyDir  (vDirection);
             });
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cWaveBullet>([&](cWaveBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CWaveBullet>([&](CWaveBullet* OUTPUT pBullet)
             {
                 const coreUintW i = coreData::RangeIndex(aiSnakePtr, aiSnakePtr + iSnakeNum, P_TO_UI(pBullet));
                 if(i >= iSnakeNum) return;
@@ -2857,8 +2857,8 @@ void UnusedWaves()
             const coreVector2 vPos = pEnemy->GetPosition ().xy();
             const coreVector2 vDir = pEnemy->GetDirection().xy().Rotated90();
 
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.4f);
-            g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos,  vDir)->ChangeSize(1.4f);
+            g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 1.0f, pEnemy, vPos, -vDir)->ChangeSize(1.4f);
         }
     }
 */

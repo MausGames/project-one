@@ -35,7 +35,7 @@
 
 // ****************************************************************
 // outline-style class
-class cOutlineStyle final : public cBindContainerIn
+class COutlineStyle final : public IBindContainer
 {
 private:
     coreProgramPtr m_pProgramSingle;      // shader-program for single outlined objects
@@ -43,9 +43,9 @@ private:
 
 
 public:
-    cOutlineStyle() = default;
+    COutlineStyle() = default;
 
-    DISABLE_COPY(cOutlineStyle)
+    DISABLE_COPY(COutlineStyle)
 
     // 
     void Construct(const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName);
@@ -63,16 +63,16 @@ public:
 
 // ****************************************************************
 // outline-layer class
-class cOutline final
+class COutline final
 {
 private:
-    cOutlineStyle m_aOutlineStyle[OUTLINE_STYLES];   // 
+    COutlineStyle m_aOutlineStyle[OUTLINE_STYLES];   // 
 
 
 public:
-    cOutline()noexcept;
+    COutline()noexcept;
 
-    DISABLE_COPY(cOutline)
+    DISABLE_COPY(COutline)
 
     // apply deferred outline-layer
     void Apply();
@@ -82,7 +82,7 @@ public:
     void ClearLists();
 
     // 
-    inline cOutlineStyle* GetStyle(const coreUintW iStyle) {ASSERT(iStyle < OUTLINE_STYLES) return &m_aOutlineStyle[iStyle];}
+    inline COutlineStyle* GetStyle(const coreUintW iStyle) {ASSERT(iStyle < OUTLINE_STYLES) return &m_aOutlineStyle[iStyle];}
 };
 
 

@@ -239,12 +239,12 @@
 #endif
 
 // 
-struct sVersion final
+struct SVersion final
 {
     const coreChar*  pcString;
     const coreUint16 iNumber;
 };
-constexpr sVersion g_aVersion[] =
+constexpr SVersion g_aVersion[] =
 {
     {"1.2.0",   1u},
     {"1.2.1",   2u},
@@ -267,10 +267,10 @@ constexpr sVersion g_aVersion[] =
     {"1.3.10", 19u},
     {"1.3.11", 20u}
 };
-constexpr sVersion g_Version = g_aVersion[ARRAY_SIZE(g_aVersion) - 1u];
+constexpr SVersion g_Version = g_aVersion[ARRAY_SIZE(g_aVersion) - 1u];
 
 // collision types
-enum eType : coreInt32
+enum EType : coreInt32
 {
     TYPE_PLAYER = 1,
     TYPE_ENEMY,
@@ -291,7 +291,7 @@ enum eType : coreInt32
 };
 
 // sound categories
-enum eSound : coreUint8
+enum ESound : coreUint8
 {
     SOUND_EFFECT = 1u,
     SOUND_AMBIENT,
@@ -299,7 +299,7 @@ enum eSound : coreUint8
 };
 
 // attack elements
-enum eElement : coreUint8
+enum EElement : coreUint8
 {
     ELEMENT_WHITE = 1u,
     ELEMENT_YELLOW,
@@ -314,7 +314,7 @@ enum eElement : coreUint8
 };
 
 // 
-enum eMedal : coreUint8
+enum EMedal : coreUint8
 {
     MEDAL_NONE = 0u,
     MEDAL_BRONZE,
@@ -336,7 +336,7 @@ enum eMedal : coreUint8
 };
 
 // 
-enum eBadge : coreUint8
+enum EBadge : coreUint8
 {
     BADGE_EASY = 1u,
     BADGE_NORMAL,
@@ -355,11 +355,11 @@ extern coreVector2 CalcFinalDirection();
 
 // ****************************************************************
 // forward declarations
-class cShip;
-class cPlayer;
-class cEnemy;
-class cBoss;
-class cMission;
+class IShip;
+class CPlayer;
+class IEnemy;
+class IBoss;
+class IMission;
 
 
 // ****************************************************************
@@ -407,14 +407,14 @@ extern coreMusicPlayer g_MusicPlayer;       // default music-player
 #include "visual/cLayer.h"
 #include "visual/cPostProcessing.h"
 
-extern cReplay*         const g_pReplay;           // 
-extern cSave*           const g_pSave;             // 
-extern cOutline*        const g_pOutline;          // main outline-layer object
-extern cGlow*           const g_pGlow;             // main glow-effect object
-extern cDistortion*     const g_pDistortion;       // main distortion-effect object
-extern cWindscreen*     const g_pWindscreen;       // 
-extern cSpecialEffects* const g_pSpecialEffects;   // main special-effects object
-extern cPostProcessing* const g_pPostProcessing;   // main post-processing object
+extern CReplay*         const g_pReplay;           // 
+extern CSave*           const g_pSave;             // 
+extern COutline*        const g_pOutline;          // main outline-layer object
+extern CGlow*           const g_pGlow;             // main glow-effect object
+extern CDistortion*     const g_pDistortion;       // main distortion-effect object
+extern CWindscreen*     const g_pWindscreen;       // 
+extern CSpecialEffects* const g_pSpecialEffects;   // main special-effects object
+extern CPostProcessing* const g_pPostProcessing;   // main post-processing object
 
 #include "environment/cOutdoor.h"
 #include "environment/cWater.h"
@@ -444,11 +444,11 @@ extern cPostProcessing* const g_pPostProcessing;   // main post-processing objec
 #include "game/cPlayer.h"
 #include "game/cGame.h"
 
-extern cForeground*  const g_pForeground;    // main foreground object
-extern cEnvironment* const g_pEnvironment;   // main environment object
-extern cLayer*       const g_pLayer;         // 
-extern cMenu*        const g_pMenu;          // main menu object
-extern cGame*        const g_pGame;          // main game object
+extern CForeground*  const g_pForeground;    // main foreground object
+extern CEnvironment* const g_pEnvironment;   // main environment object
+extern CLayer*       const g_pLayer;         // 
+extern CMenu*        const g_pMenu;          // main menu object
+extern CGame*        const g_pGame;          // main game object
 
 
 #endif // _P1_GUARD_MAIN_H_

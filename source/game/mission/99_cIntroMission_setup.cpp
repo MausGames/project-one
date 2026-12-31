@@ -14,7 +14,7 @@
 
 // ****************************************************************
 // setup the Intro mission
-void cIntroMission::__SetupOwn()
+void CIntroMission::__SetupOwn()
 {
     // ################################################################
     // 
@@ -59,9 +59,9 @@ void cIntroMission::__SetupOwn()
     {
         if(m_bFirstPlay && (g_pReplay->GetMode() != REPLAY_MODE_PLAYBACK))
         {
-            if(g_pEnvironment->GetBackground()->GetID() != cCloudBackground::ID)
+            if(g_pEnvironment->GetBackground()->GetID() != CCloudBackground::ID)
             {
-                g_pEnvironment->ChangeBackground(cCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+                g_pEnvironment->ChangeBackground(CCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
             }
 
             g_pEnvironment->SetTargetSpeedNow(LERP(ENVIRONMENT_DEFAULT_SPEED, 4.0f, MIN1(m_fStageTime * 0.12f)));
@@ -80,7 +80,7 @@ void cIntroMission::__SetupOwn()
         }
         else
         {
-            g_pEnvironment->ChangeBackground(cCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
+            g_pEnvironment->ChangeBackground(CCloudBackground::ID, ENVIRONMENT_MIX_CURTAIN, 1.0f, coreVector2(1.0f,0.0f));
 
             g_pEnvironment->SetTargetDirectionNow(ENVIRONMENT_DEFAULT_DIRECTION);
             g_pEnvironment->SetTargetSideNow     (ENVIRONMENT_DEFAULT_SIDE);
@@ -142,16 +142,16 @@ void cIntroMission::__SetupOwn()
             pPath2->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cStarEnemy, 36u)
+        STAGE_ADD_SQUAD(pSquad1, CStarEnemy, 36u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 1.4f);
-                pEnemy->Configure(4, cIntroMission::RetrieveEnemyColor(i));
+                pEnemy->Configure(4, CIntroMission::RetrieveEnemyColor(i));
             });
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cCinderEnemy, 4u)
+        STAGE_ADD_SQUAD(pSquad2, CCinderEnemy, 4u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -299,8 +299,8 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cStarEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cCinderEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CStarEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CCinderEnemy>();
     });
 
     // ################################################################
@@ -327,12 +327,12 @@ void cIntroMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cArrowEnemy, 60u)
+        STAGE_ADD_SQUAD(pSquad1, CArrowEnemy, 60u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 1.4f);
-                pEnemy->Configure(4, cIntroMission::RetrieveEnemyColor((i % 4u) + (i / 12u) * 4u));
+                pEnemy->Configure(4, CIntroMission::RetrieveEnemyColor((i % 4u) + (i / 12u) * 4u));
             });
         });
 
@@ -364,7 +364,7 @@ void cIntroMission::__SetupOwn()
             coreUint32& iInputState = aiInputState[i];
             coreFloat&  fInputDelay = afInputDelay[i];
 
-            if(pPlayer->GetWeapon(0u)->GetID() == cWaveWeapon::ID)
+            if(pPlayer->GetWeapon(0u)->GetID() == CWaveWeapon::ID)
             {
                 if(!HAS_BIT(iInputState, 0u) && !coreMath::IsNear(pPlayer->GetDirection().x, 0.0f))
                 {
@@ -442,7 +442,7 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = pEnemy->AimAtPlayerDual(pEnemy->LastAttackerIndex()).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                 }
@@ -464,7 +464,7 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vDir = pEnemy->GetDirection().xy();
                     const coreVector2 vTan = vDir.Rotated90() * NEG(s_iTick % 2u);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cConeBullet>(5, 1.5f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CConeBullet>(5, 1.5f, pEnemy, vPos, (vDir + vTan * 0.02f).Normalized())->ChangeSize(1.5f);
 
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                 }
@@ -477,7 +477,7 @@ void cIntroMission::__SetupOwn()
 
             if(pEnemy->ReachedDeath())
             {
-                const cPlayer*  pPlayer = pEnemy->LastAttacker();
+                const CPlayer*  pPlayer = pEnemy->LastAttacker();
                 const coreUintW iIndex  = g_pGame->GetPlayerIndex(pPlayer);
 
                 if(aiLastPack[iIndex] != 0xFFu)
@@ -518,9 +518,9 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cArrowEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cConeBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cFlipBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CArrowEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CConeBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CFlipBullet>();
     });
 
     // ################################################################
@@ -569,12 +569,12 @@ void cIntroMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cScoutEnemy, 32u)
+        STAGE_ADD_SQUAD(pSquad1, CScoutEnemy, 32u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 1.4f);
-                pEnemy->Configure(4, cIntroMission::RetrieveEnemyColor(i));
+                pEnemy->Configure(4, CIntroMission::RetrieveEnemyColor(i));
 
                 if(i >= 24u) pEnemy->AddStatus(ENEMY_STATUS_TOP);
             });
@@ -595,7 +595,7 @@ void cIntroMission::__SetupOwn()
             nInitFunc(31u, coreVector2(-1.2f,-1.2f), coreVector2( 1.0f, 1.0f).Normalized());
         });
 
-        STAGE_ADD_SQUAD(pSquad2, cFreezerEnemy, 8u)
+        STAGE_ADD_SQUAD(pSquad2, CFreezerEnemy, 8u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad2, pEnemy, i)
             {
@@ -665,7 +665,7 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = pEnemy->AimAtPlayerDual((i / 4u) % 2u).Normalized();
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.6f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.6f, pEnemy, vPos, vDir)->ChangeSize(1.6f);
 
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                 }
@@ -697,7 +697,7 @@ void cIntroMission::__SetupOwn()
                         const coreVector2 vPos = pEnemy->GetPosition ().xy();
                         const coreVector2 vDir = pEnemy->GetDirection().xy();
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.5f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
 
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
                     }
@@ -737,11 +737,11 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = coreVector2(0.0f,1.0f);
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cCardBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.7f)->AddStatus(BULLET_STATUS_GHOST);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CCardBullet>(5, 1.0f, pEnemy, vPos, vDir)->ChangeSize(1.7f)->AddStatus(BULLET_STATUS_GHOST);
                 }
             });
 
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cCardBullet>([&](cCardBullet* OUTPUT pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CCardBullet>([&](CCardBullet* OUTPUT pBullet)
             {
                 STAGE_FOREACH_PLAYER(pPlayer, i)
                 {
@@ -778,10 +778,10 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cScoutEnemy>();
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cFreezerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cSpearBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cTriangleBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CScoutEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CFreezerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CSpearBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CTriangleBullet>();
     });
 
     // ################################################################
@@ -832,12 +832,12 @@ void cIntroMission::__SetupOwn()
             pPath3->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 4u)
+        STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 4u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 2.0f);
-                pEnemy->Configure(120, cIntroMission::RetrieveEnemyColor(i + 4u));
+                pEnemy->Configure(120, CIntroMission::RetrieveEnemyColor(i + 4u));
             });
 
             pSquad1->GetEnemy(0u)->AddStatus(ENEMY_STATUS_IMMORTAL);
@@ -860,7 +860,7 @@ void cIntroMission::__SetupOwn()
 
         if(STAGE_BEGINNING)
         {
-            constexpr coreUint8 aiNewOrder[] = {cWaveBullet::ID, cViewBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CWaveBullet::ID, CViewBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         }
 
@@ -930,8 +930,8 @@ void cIntroMission::__SetupOwn()
 
                         const coreVector2 vDir = coreVector2::Direction(I_TO_F(j) / 50.0f * (1.0f*PI));
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.3f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.3f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.3f, pEnemy, vPos,  vDir)->ChangeSize(1.8f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.3f, pEnemy, vPos, -vDir)->ChangeSize(1.8f);
                     }
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), SPECIAL_SPLASH_TINY, COLOR_ENERGY_MAGENTA);
@@ -958,8 +958,8 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = coreVector2::Direction(I_TO_F(s_iTick) * DEG_TO_RAD(27.0f));
 
-                                           g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.7f);
-                    if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.7f);
+                                           g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos,  vDir)->ChangeSize(1.7f);
+                    if(!g_pGame->IsEasy()) g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, 1.1f, pEnemy, vPos, -vDir)->ChangeSize(1.7f);
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), 25.0f, 1u, COLOR_ENERGY_GREEN);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -998,10 +998,10 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cWaveBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cViewBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cCardBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CWaveBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CViewBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CCardBullet>();
     });
 
     // ################################################################
@@ -1041,12 +1041,12 @@ void cIntroMission::__SetupOwn()
             pPath1->Refine();
         });
 
-        STAGE_ADD_SQUAD(pSquad1, cMinerEnemy, 11u)
+        STAGE_ADD_SQUAD(pSquad1, CMinerEnemy, 11u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
                 pEnemy->SetSize  (coreVector3(1.0f,1.0f,1.0f) * 1.4f);
-                pEnemy->Configure(30, cIntroMission::RetrieveEnemyColor(i - (i >= 4u) - (i >= 6u)));
+                pEnemy->Configure(30, CIntroMission::RetrieveEnemyColor(i - (i >= 4u) - (i >= 6u)));
             });
         });
 
@@ -1082,7 +1082,7 @@ void cIntroMission::__SetupOwn()
 
         if(STAGE_BEGINNING)
         {
-            constexpr coreUint8 aiNewOrder[] = {cQuadBullet::ID, cOrbBullet::ID};
+            constexpr coreUint8 aiNewOrder[] = {CQuadBullet::ID, COrbBullet::ID};
             g_pGame->GetBulletManagerEnemy()->OverrideOrder(aiNewOrder, ARRAY_SIZE(aiNewOrder));
         }
 
@@ -1107,13 +1107,13 @@ void cIntroMission::__SetupOwn()
 
                     const coreVector2 vPos = (vDir * -1.3f - vDir.Rotated90() * ((I_TO_F(i) - 17.5f + fOffset) * 0.06f)) * FOREGROUND_AREA;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5u - iNum, fBulletSpeed, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.9f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5u - iNum, fBulletSpeed, pSquad1->GetEnemy(0u), vPos, vDir)->ChangeSize(1.9f);
                 }
             }
 
             if(g_pGame->IsTask())
             {
-                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](const cBullet* pBullet)
+                g_pGame->GetBulletManagerEnemy()->ForEachBullet([&](const IBullet* pBullet)
                 {
                     STAGE_FOREACH_PLAYER(pPlayer, i)
                     {
@@ -1181,8 +1181,8 @@ void cIntroMission::__SetupOwn()
 
                         const coreFloat fSpeed = fBulletSpeed - I_TO_F(j) * 0.01f;
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos + vTan, vDir)->ChangeSize(1.9f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cOrbBullet>(5, fSpeed, pEnemy, vPos - vTan, vDir)->ChangeSize(1.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos + vTan, vDir)->ChangeSize(1.9f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<COrbBullet>(5, fSpeed, pEnemy, vPos - vTan, vDir)->ChangeSize(1.9f);
                     }
                 }
 
@@ -1191,7 +1191,7 @@ void cIntroMission::__SetupOwn()
                     const coreVector2 vPos = pEnemy->GetPosition().xy();
                     const coreVector2 vDir = MapToAxis(coreVector2::Direction((I_TO_F((s_iTick * 2u) % 5u) - 2.0f) * 0.2f), pEnemy->GetDirection().xy());
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.5f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.5f, pEnemy, vPos, vDir)->ChangeSize(1.3f);
 
                     g_pSpecialEffects->CreateSplashColor(pEnemy->GetPosition(), 10.0f, 1u, COLOR_ENERGY_CYAN);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1238,9 +1238,9 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cMinerEnemy>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cOrbBullet>();
-        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<cQuadBullet>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CMinerEnemy>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<COrbBullet>();
+        g_pGame->GetBulletManagerEnemy()->PrefetchBullet<CQuadBullet>();
     });
 
     // ################################################################
@@ -1263,7 +1263,7 @@ void cIntroMission::__SetupOwn()
     // 
     STAGE_MAIN({TAKE_ALWAYS, 5u})
     {
-        UNUSED STAGE_ADD_SQUAD(pSquad1, cWarriorEnemy, 1u)
+        UNUSED STAGE_ADD_SQUAD(pSquad1, CWarriorEnemy, 1u)
         {
             STAGE_FOREACH_ENEMY_ALL(pSquad1, pEnemy, i)
             {
@@ -1277,7 +1277,7 @@ void cIntroMission::__SetupOwn()
     },
     STAGE_PRE()
     {
-        g_pGame->GetEnemyManager()->PrefetchEnemy<cWarriorEnemy>();
+        g_pGame->GetEnemyManager()->PrefetchEnemy<CWarriorEnemy>();
         g_pGame->PrefetchBoss();
     });
 

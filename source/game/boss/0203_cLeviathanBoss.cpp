@@ -51,7 +51,7 @@
 
 // ****************************************************************
 // constructor
-cLeviathanBoss::cLeviathanBoss()noexcept
+CLeviathanBoss::CLeviathanBoss()noexcept
 : m_Ray         (LEVIATHAN_RAYS)
 , m_RayWave     (LEVIATHAN_RAYS)
 , m_afRayTime   {}
@@ -166,7 +166,7 @@ cLeviathanBoss::cLeviathanBoss()noexcept
 
 // ****************************************************************
 // destructor
-cLeviathanBoss::~cLeviathanBoss()
+CLeviathanBoss::~CLeviathanBoss()
 {
     if(m_bSkipped) return;
 
@@ -181,7 +181,7 @@ cLeviathanBoss::~cLeviathanBoss()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::ResurrectDemo()
+void CLeviathanBoss::ResurrectDemo()
 {
     // 
     m_bForeshadow = true;
@@ -194,12 +194,12 @@ void cLeviathanBoss::ResurrectDemo()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__ResurrectOwn()
+void CLeviathanBoss::__ResurrectOwn()
 {
     // 
     for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
     {
-        cEnemy* pPart = this->__GetPart(i);
+        IEnemy* pPart = this->__GetPart(i);
 
         pPart->AddStatus(ENEMY_STATUS_HIDDEN);
         pPart->Resurrect();
@@ -220,9 +220,9 @@ void cLeviathanBoss::__ResurrectOwn()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__KillOwn(const coreBool bAnimated)
+void CLeviathanBoss::__KillOwn(const coreBool bAnimated)
 {
-    cNevoMission* pMission = d_cast<cNevoMission*>(g_pGame->GetCurMission());
+    CNevoMission* pMission = d_cast<CNevoMission*>(g_pGame->GetCurMission());
 
     // 
     for(coreUintW i = 0u; i < NEVO_TILES;  ++i) pMission->DisableTile (i, bAnimated);
@@ -256,7 +256,7 @@ void cLeviathanBoss::__KillOwn(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__RenderOwnBottom()
+void CLeviathanBoss::__RenderOwnBottom()
 {
     if(m_Ray.GetNumEnabled())
     {
@@ -270,7 +270,7 @@ void cLeviathanBoss::__RenderOwnBottom()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__RenderOwnUnder()
+void CLeviathanBoss::__RenderOwnUnder()
 {
     if(m_Ray.GetNumEnabled())
     {
@@ -292,7 +292,7 @@ void cLeviathanBoss::__RenderOwnUnder()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__RenderOwnOver()
+void CLeviathanBoss::__RenderOwnOver()
 {
     if(m_Ray.GetNumEnabled())
     {
@@ -315,9 +315,9 @@ void cLeviathanBoss::__RenderOwnOver()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__MoveOwn()
+void CLeviathanBoss::__MoveOwn()
 {
-    cNevoMission* pMission = d_cast<cNevoMission*>(g_pGame->GetCurMission());
+    CNevoMission* pMission = d_cast<CNevoMission*>(g_pGame->GetCurMission());
 
     // 
     this->_UpdateBoss();
@@ -352,12 +352,12 @@ void cLeviathanBoss::__MoveOwn()
 
         for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
         {
-            cEnemy* pPart = this->__GetPart(i);
+            IEnemy* pPart = this->__GetPart(i);
 
-            const coreFloat fAngle = m_fMovement - cLeviathanBoss::__GetPartDistance(i) * (0.4f*PI);
+            const coreFloat fAngle = m_fMovement - CLeviathanBoss::__GetPartDistance(i) * (0.4f*PI);
 
             coreVector3 vPos, vDir;
-            cLeviathanBoss::__CalcCurvePosDir(coreVector3(-1.0f, NEG(m_aiCounter[JUMP_SIDE] & 0x01u) * 0.5f, 0.0f).Normalized(), fAngle, coreVector3(50.0f,50.0f,35.0f), &vPos, &vDir);
+            CLeviathanBoss::__CalcCurvePosDir(coreVector3(-1.0f, NEG(m_aiCounter[JUMP_SIDE] & 0x01u) * 0.5f, 0.0f).Normalized(), fAngle, coreVector3(50.0f,50.0f,35.0f), &vPos, &vDir);
 
             vPos += coreVector3(0.0f, m_avVector[FALL_BEHIND].x - 20.0f, -20.0f);
 
@@ -386,12 +386,12 @@ void cLeviathanBoss::__MoveOwn()
         {
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
-                const coreFloat fAngle = (2.0f*PI) * fTime - cLeviathanBoss::__GetPartDistance(i) * (0.5f*PI) + (0.6f*PI);
+                const coreFloat fAngle = (2.0f*PI) * fTime - CLeviathanBoss::__GetPartDistance(i) * (0.5f*PI) + (0.6f*PI);
 
                 coreVector3 vPos, vDir;
-                cLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,1.0f,0.0f), fAngle, coreVector3(FOREGROUND_AREA * 0.8f, 20.0f), &vPos, &vDir);
+                CLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,1.0f,0.0f), fAngle, coreVector3(FOREGROUND_AREA * 0.8f, 20.0f), &vPos, &vDir);
 
                 vPos += coreVector3(0.0f,0.0f,-20.0f);
 
@@ -453,21 +453,21 @@ void cLeviathanBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
-                const coreFloat fOffset = cLeviathanBoss::__CalcAngle(cLeviathanBoss::__GetPartDistance(i) * 7.65f, fRadius);
+                const coreFloat fOffset = CLeviathanBoss::__CalcAngle(CLeviathanBoss::__GetPartDistance(i) * 7.65f, fRadius);
                 const coreFloat fAngle  = fBaseAngle * LERPS(0.5f, 1.0f, fCloseTime) - fOffset * (0.4f*PI);
 
                 coreVector3 vPos, vDir;
                 if(fAngle < 0.5f*PI)
                 {
-                    cLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,-1.0f,0.0f), fAngle + (1.0f*PI), coreVector3(LEVIATHAN_RADIUS_OUTER, fRadius, 20.0f), &vPos, &vDir);
+                    CLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,-1.0f,0.0f), fAngle + (1.0f*PI), coreVector3(LEVIATHAN_RADIUS_OUTER, fRadius, 20.0f), &vPos, &vDir);
 
                     vPos += coreVector3(0.0f, fRadius, -20.0f);
                 }
                 else
                 {
-                    cLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,0.0f,1.0f), fAngle, coreVector3(fRadius, fRadius, 1.0f), &vPos, &vDir);
+                    CLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,0.0f,1.0f), fAngle, coreVector3(fRadius, fRadius, 1.0f), &vPos, &vDir);
                 }
 
                 if((fTime >= fTurn) && m_aiCounter[CYCLE_COUNT])
@@ -581,7 +581,7 @@ void cLeviathanBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
                 if(pPart->GetCurHealth() > 0)
                 {
@@ -606,7 +606,7 @@ void cLeviathanBoss::__MoveOwn()
 
             if(!bComplete2)
             {
-                g_pGame->ForEachPlayerAll([&](cPlayer* OUTPUT pPlayer, const coreUintW j)
+                g_pGame->ForEachPlayerAll([&](CPlayer* OUTPUT pPlayer, const coreUintW j)
                 {
                     if(pPlayer->IsRolling()) return;
 
@@ -662,7 +662,7 @@ void cLeviathanBoss::__MoveOwn()
 
                 for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
                 {
-                    cEnemy* pPart = this->__GetPart(i);
+                    IEnemy* pPart = this->__GetPart(i);
 
                     if(pPart->GetCurHealth() > 0)
                     {
@@ -776,7 +776,7 @@ void cLeviathanBoss::__MoveOwn()
         {
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
                 const coreVector2 vForce = m_avVector[SCATTER_FORCE + i].xy() * TIME;
                 const coreVector3 vPos   = pPart->GetPosition();
@@ -872,7 +872,7 @@ void cLeviathanBoss::__MoveOwn()
             case 5: iArrow = 1u; break;
             }
 
-            cEnemy* pCurPart = &m_aBody[m_aiCounter[EMERGE_PART]];
+            IEnemy* pCurPart = &m_aBody[m_aiCounter[EMERGE_PART]];
 
             if(pCurPart->HasStatus(ENEMY_STATUS_HIDDEN))
             {
@@ -888,7 +888,7 @@ void cLeviathanBoss::__MoveOwn()
                 }
             }
 
-            pMission->SetCollEnemyBullet([COLL_THIS, COLL_VAL(pMission)](cEnemy* OUTPUT pEnemy, cBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
+            pMission->SetCollEnemyBullet([COLL_THIS, COLL_VAL(pMission)](IEnemy* OUTPUT pEnemy, IBullet* OUTPUT pBullet, const coreVector3 vIntersection, const coreBool bFirstHit)
             {
                 if(!bFirstHit) return;
 
@@ -899,7 +899,7 @@ void cLeviathanBoss::__MoveOwn()
 
                     if(iPack == pMission->GetArrowDir(0u))
                     {
-                        cPlayer*        pPlayer = d_cast<cPlayer*>(pBullet->GetOwner());
+                        CPlayer*        pPlayer = d_cast<CPlayer*>(pBullet->GetOwner());
                         const coreInt32 iDamage = pEnemy->GetMaxHealth() / 2;
 
                         if(pEnemy->TakeDamage(iDamage, ELEMENT_NEUTRAL, vIntersection.xy(), pPlayer, true))
@@ -941,8 +941,8 @@ void cLeviathanBoss::__MoveOwn()
 
                         const coreVector2 vDir = coreVector2::Direction(fTime * (4.0f*PI));
 
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 0.9f, this, vPos, vDir)->ChangeSize(1.4f);
-                        g_pGame->GetBulletManagerEnemy()->AddBullet<cTriangleBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.4f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 0.9f, this, vPos, vDir)->ChangeSize(1.4f);
+                        g_pGame->GetBulletManagerEnemy()->AddBullet<CTriangleBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.4f);
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 1u, COLOR_ENERGY_RED);
                         g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -959,7 +959,7 @@ void cLeviathanBoss::__MoveOwn()
                         {
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - I_TO_F(iNum - 1u) * 0.5f) * 5.0f) + fBase);
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CSpearBullet>(5, 1.0f, this, vPos, vDir)->ChangeSize(1.6f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_YELLOW);
@@ -976,8 +976,8 @@ void cLeviathanBoss::__MoveOwn()
 
                             const coreVector2 vDir = coreVector2::Direction(DEG_TO_RAD((I_TO_F(j) - 3.5f) * 4.5f + ((iTick % 2u) ? 22.5f : 0.0f)));
 
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.0f, this, vPos,  vDir)->ChangeSize(1.6f);
-                            g_pGame->GetBulletManagerEnemy()->AddBullet<cFlipBullet>(5, 1.0f, this, vPos, -vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.0f, this, vPos,  vDir)->ChangeSize(1.6f);
+                            g_pGame->GetBulletManagerEnemy()->AddBullet<CFlipBullet>(5, 1.0f, this, vPos, -vDir)->ChangeSize(1.6f);
                         }
 
                         g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_PURPLE);
@@ -1013,7 +1013,7 @@ void cLeviathanBoss::__MoveOwn()
 
                     for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
                     {
-                        cEnemy* pPart = this->__GetPart(i);
+                        IEnemy* pPart = this->__GetPart(i);
 
                         pPart->SetCollisionModifier(this->GetCollisionModifier());
                         pPart->RemoveStatus(ENEMY_STATUS_GHOST_PLAYER);
@@ -1050,7 +1050,7 @@ void cLeviathanBoss::__MoveOwn()
 
         for(coreUintW i = 0u; i < LEVIATHAN_PARTS_BODIES; ++i)
         {
-            cEnemy* pPart = &m_aBody[i];
+            IEnemy* pPart = &m_aBody[i];
 
             if(PHASE_BEGINNING2)
             {
@@ -1101,7 +1101,7 @@ void cLeviathanBoss::__MoveOwn()
                 const coreVector2 vPos = coreVector2((I_TO_F(((iTick % 4u) * 3u) % 5u) - 2.0f) * 0.3f + POS(iTick % 2u) * 0.03f, -1.2f) * FOREGROUND_AREA;
                 const coreVector2 vDir = coreVector2(0.0f,1.0f);
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cGrowBullet>(2, 0.5f, this, vPos, vDir)->ChangeSize(1.0f)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * (1.0f / 0.95f));   // start with 1.0f
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CGrowBullet>(2, 0.5f, this, vPos, vDir)->ChangeSize(1.0f)->ChangeCollisionModifier(coreVector3(1.0f,1.0f,1.0f) * (1.0f / 0.95f));   // start with 1.0f
             });
         }
         else if(m_aiCounter[SMOOTH_STATE] == 1)
@@ -1116,7 +1116,7 @@ void cLeviathanBoss::__MoveOwn()
 
                 const coreFloat fSpeed = 1.1f * (1.0f + 0.08f * I_TO_F(iTick % 10u));
 
-                g_pGame->GetBulletManagerEnemy()->AddBullet<cWaveBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.9f);
+                g_pGame->GetBulletManagerEnemy()->AddBullet<CWaveBullet>(5, fSpeed, this, vPos, vDir)->ChangeSize(1.9f);
 
                 g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 10.0f, 1u, COLOR_ENERGY_GREEN);
                 g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1143,7 +1143,7 @@ void cLeviathanBoss::__MoveOwn()
             for(coreUintW i = 0u; i < 3u; ++i)
                 this->__DisableRay(i + 1u, true);
 
-            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<cGrowBullet>(true);
+            g_pGame->GetBulletManagerEnemy()->ClearBulletsTyped<CGrowBullet>(true);
 
             g_pSpecialEffects->MacroExplosionColorSmall(m_Head.GetPosition(), COLOR_ENERGY_GREEN);
             g_pSpecialEffects->PlaySound(m_Head.GetPosition(), 1.0f, 1.0f, SOUND_ENEMY_EXPLOSION_10);
@@ -1230,9 +1230,9 @@ void cLeviathanBoss::__MoveOwn()
 
                 for(coreUintW i = 1u; i < LEVIATHAN_PARTS; ++i)
                 {
-                    cEnemy* pPart = this->__GetPart(i);
+                    IEnemy* pPart = this->__GetPart(i);
 
-                    pPart->SetPosition (coreVector3(m_Head.GetPosition().xy() - m_Head.GetDirection().xy() * cLeviathanBoss::__GetPartDistance(i) * FOREGROUND_AREA * 1.2f, 0.0f));
+                    pPart->SetPosition (coreVector3(m_Head.GetPosition().xy() - m_Head.GetDirection().xy() * CLeviathanBoss::__GetPartDistance(i) * FOREGROUND_AREA * 1.2f, 0.0f));
                     pPart->SetDirection(coreVector3(1.0f,0.0f,0.0f));
                 }
 
@@ -1248,7 +1248,7 @@ void cLeviathanBoss::__MoveOwn()
     {
         for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
         {
-            cEnemy* pPart = this->__GetPart(i);
+            IEnemy* pPart = this->__GetPart(i);
 
             const coreFloat fSpeed = LERP(35.0f, 20.0f, STEP(0.0f, 1700.0f, I_TO_F(this->GetCurHealth()))) * MIN1(m_fPhaseTime * 0.5f) * (g_pGame->IsEasy() ? 0.8f : 1.0f);
 
@@ -1318,7 +1318,7 @@ void cLeviathanBoss::__MoveOwn()
         {
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
                 pPart->SetColor3(COLOR_SHIP_BLACK);
                 pPart->AddStatus(ENEMY_STATUS_GHOST);
@@ -1339,12 +1339,12 @@ void cLeviathanBoss::__MoveOwn()
         {
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
-                const coreFloat fAngle = (2.0f*PI) * fTime - cLeviathanBoss::__GetPartDistance(i) * (0.5f*PI) + (0.6f*PI);
+                const coreFloat fAngle = (2.0f*PI) * fTime - CLeviathanBoss::__GetPartDistance(i) * (0.5f*PI) + (0.6f*PI);
 
                 coreVector3 vPos, vDir;
-                cLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,1.0f,0.0f), fAngle, coreVector3(FOREGROUND_AREA * 0.8f, 20.0f), &vPos, &vDir);
+                CLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,1.0f,0.0f), fAngle, coreVector3(FOREGROUND_AREA * 0.8f, 20.0f), &vPos, &vDir);
 
                 vPos += coreVector3(0.0f,0.0f,-20.0f);
 
@@ -1369,7 +1369,7 @@ void cLeviathanBoss::__MoveOwn()
     {
         PHASE_CONTROL_TICKER(0u, 4u, 2.5f, LERP_LINEAR)
         {
-            cEnemy* pPart = this->__GetPart(LEVIATHAN_PARTS - iTick - 1u);
+            IEnemy* pPart = this->__GetPart(LEVIATHAN_PARTS - iTick - 1u);
 
             pPart->Kill(false);
 
@@ -1432,7 +1432,7 @@ void cLeviathanBoss::__MoveOwn()
             this->__EnableRay(0u, false);
         }
 
-        cPlayer* pPlayer = g_pGame->GetPlayer(0u);
+        CPlayer* pPlayer = g_pGame->GetPlayer(0u);
 
         PHASE_CONTROL_TICKER(0u, 0u, 60.0f, LERP_LINEAR)
         {
@@ -1488,9 +1488,9 @@ void cLeviathanBoss::__MoveOwn()
 
             for(coreUintW i = 1u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
-                pPart->SetPosition (coreVector3(m_Head.GetPosition().xy() - m_Head.GetDirection().xy() * cLeviathanBoss::__GetPartDistance(i) * FOREGROUND_AREA * 1.2f, 0.0f));
+                pPart->SetPosition (coreVector3(m_Head.GetPosition().xy() - m_Head.GetDirection().xy() * CLeviathanBoss::__GetPartDistance(i) * FOREGROUND_AREA * 1.2f, 0.0f));
                 pPart->SetDirection(m_Head.GetDirection());
             }
 
@@ -1515,7 +1515,7 @@ void cLeviathanBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
                 // 
                 const coreVector3 vNewDir = vQuat.QuatApply(coreVector3(coreVector2::Direction(I_TO_F(i) * (0.4f*PI)), 0.0f));
@@ -1539,13 +1539,13 @@ void cLeviathanBoss::__MoveOwn()
 
             for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
             {
-                cEnemy* pPart = this->__GetPart(i);
+                IEnemy* pPart = this->__GetPart(i);
 
-                const coreFloat fOffset = cLeviathanBoss::__CalcAngle(cLeviathanBoss::__GetPartDistance(i) * 7.65f, fRadius);
+                const coreFloat fOffset = CLeviathanBoss::__CalcAngle(CLeviathanBoss::__GetPartDistance(i) * 7.65f, fRadius);
                 const coreFloat fAngle  = fBaseAngle - fOffset * (0.4f*PI);
 
                 coreVector3 vPos, vDir;
-                cLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,0.0f,1.0f), fAngle, coreVector3(fRadius, fRadius, 1.0f), &vPos, &vDir);
+                CLeviathanBoss::__CalcCurvePosDir(coreVector3(0.0f,0.0f,1.0f), fAngle, coreVector3(fRadius, fRadius, 1.0f), &vPos, &vDir);
 
                 pPart->SetPosition (vPos);
                 pPart->SetDirection(vDir);
@@ -1566,13 +1566,13 @@ void cLeviathanBoss::__MoveOwn()
 
                 for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
                 {
-                    const cEnemy* pPart = this->__GetPart(i);
+                    const IEnemy* pPart = this->__GetPart(i);
 
                     const coreVector2 vPos = pPart->GetPosition().xy();
                     const coreVector2 vDir = pPart->GetPosition().xy().Normalized() * -1.0f;
 
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.8f);
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cViewBullet>(5, 0.7f, this, vPos, vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.8f, this, vPos, vDir)->ChangeSize(1.8f);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CViewBullet>(5, 0.7f, this, vPos, vDir)->ChangeSize(1.8f);
 
                     g_pSpecialEffects->CreateSplashColor(coreVector3(vPos, 0.0f), 25.0f, 5u, COLOR_ENERGY_MAGENTA);
                     g_pSpecialEffects->PlaySound(coreVector3(vPos, 0.0f), 1.0f, 1.0f, SOUND_WEAPON_ENEMY);
@@ -1635,14 +1635,14 @@ void cLeviathanBoss::__MoveOwn()
 
                 if(vPos.x < m_avVector[CURTAIN_VALUE].x)
                 {
-                    g_pGame->GetBulletManagerEnemy()->AddBullet<cQuadBullet>(5, 0.0f, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
+                    g_pGame->GetBulletManagerEnemy()->AddBullet<CQuadBullet>(5, 0.0f, this, vPos, vDir)->ChangeSize(1.3f)->AddStatus(BULLET_STATUS_IMMORTAL);
                 }
             }
         });
 
-        pMission->SetCollBulletBullet([](const cBullet* pBulletPlayer, cBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
+        pMission->SetCollBulletBullet([](const IBullet* pBulletPlayer, IBullet* OUTPUT pBulletEnemy, const coreVector3 vIntersection, const coreBool bFirstHit)
         {
-            if(pBulletEnemy->GetID() != cQuadBullet::ID) return;
+            if(pBulletEnemy->GetID() != CQuadBullet::ID) return;
 
             pBulletEnemy->Deactivate(true, vIntersection.xy(), pBulletPlayer->GetFlyDir());
 
@@ -1651,7 +1651,7 @@ void cLeviathanBoss::__MoveOwn()
 
         const coreVector2 vMove1 = coreVector2(0.0f, -10.0f * fQuadSpeed) * TIME;
 
-        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cQuadBullet>([&](cQuadBullet* OUTPUT pBullet)
+        g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CQuadBullet>([&](CQuadBullet* OUTPUT pBullet)
         {
             const coreVector2 vNewPos = pBullet->GetPosition().xy() + vMove1;
 
@@ -1666,7 +1666,7 @@ void cLeviathanBoss::__MoveOwn()
         coreObject3D* pRay = (*m_Ray.List())[i];
         if(!pRay->IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
-        const cEnemy*     pPart = this->__GetPart(i);
+        const IEnemy*     pPart = this->__GetPart(i);
         const coreVector3 vPos  = pPart->GetPosition();
         const coreVector3 vDir  = pPart->GetDirection();
 
@@ -1709,7 +1709,7 @@ void cLeviathanBoss::__MoveOwn()
         const coreFloat fNewTime = m_afRayTime[i];
 
         // 
-        const cEnemy*     pPart = this->__GetPart(i);
+        const IEnemy*     pPart = this->__GetPart(i);
         const coreVector3 vPos  = pPart->GetPosition();
         const coreVector3 vDir  = pPart->GetDirection();
 
@@ -1724,7 +1724,7 @@ void cLeviathanBoss::__MoveOwn()
             const coreVector3 vRayDir = vDir;
 
             coreFloat fHit = 1.0f;
-            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<cGrowBullet>([&](const cGrowBullet* pBullet)
+            g_pGame->GetBulletManagerEnemy()->ForEachBulletTyped<CGrowBullet>([&](const CGrowBullet* pBullet)
             {
                 coreFloat fHitDistance = 0.0f;
                 coreUint8 iHitCount    = 1u;
@@ -1852,7 +1852,7 @@ void cLeviathanBoss::__MoveOwn()
                 const coreVector2 vRayDir = pRay->GetDirection().xy().Normalized();
                 const coreVector2 vRayPos = pRay->GetPosition ().xy() - vRayDir * pRay->GetSize().y;
 
-                cPlayer::TestCollision(PLAYER_TEST_NORMAL, vRayPos, vRayDir, pRay, [&](cPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
+                CPlayer::TestCollision(PLAYER_TEST_NORMAL, vRayPos, vRayDir, pRay, [&](CPlayer* OUTPUT pPlayer, const coreFloat* pfHitDistance, const coreUint8 iHitCount, const coreBool bFirstHit)
                 {
                     if(!bFirstHit) return;
                     if(pfHitDistance[0] <= 0.0f) return;
@@ -1887,7 +1887,7 @@ void cLeviathanBoss::__MoveOwn()
     // 
     for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
     {
-        cEnemy* pPart = this->__GetPart(i);
+        IEnemy* pPart = this->__GetPart(i);
 
         // 
         const coreVector3 vPos    = pPart->GetPosition();
@@ -1950,7 +1950,7 @@ void cLeviathanBoss::__MoveOwn()
         if(!oMark.IsEnabled(CORE_OBJECT_ENABLE_MOVE)) continue;
 
         // 
-        const cEnemy* pPart = this->__GetPart(i);
+        const IEnemy* pPart = this->__GetPart(i);
 
         // 
         const coreFloat   fOffset = I_TO_F(i) * (1.0f/7.0f);
@@ -2028,7 +2028,7 @@ void cLeviathanBoss::__MoveOwn()
     if((m_iPhase < 200u) && !this->HasStatus(ENEMY_STATUS_DEAD))
     {
     // 
-    cHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
+    CHelper* pYellowHelper = g_pGame->GetHelper(ELEMENT_YELLOW);
     if(!pYellowHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pYellowHelper->GetLifeTime() * 0.3f;
@@ -2039,7 +2039,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
+    CHelper* pOrangeHelper = g_pGame->GetHelper(ELEMENT_ORANGE);
     if(!pOrangeHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pOrangeHelper->GetLifeTime() * 0.5f;
@@ -2053,7 +2053,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
+    CHelper* pRedHelper = g_pGame->GetHelper(ELEMENT_RED);
     if(!pRedHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pRedHelper->GetLifeTime() * 0.3f;
@@ -2064,7 +2064,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
+    CHelper* pMagentaHelper = g_pGame->GetHelper(ELEMENT_MAGENTA);
     if(!pMagentaHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = MAX0(pMagentaHelper->GetLifeTime() * 0.5f - 0.6f);
@@ -2075,7 +2075,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
+    CHelper* pPurpleHelper = g_pGame->GetHelper(ELEMENT_PURPLE);
     if(!pPurpleHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat   fTime = STEP(0.0f*PI, 4.0f*PI, ABS(afCenterSpin[0]));
@@ -2088,7 +2088,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
+    CHelper* pBlueHelper = g_pGame->GetHelper(ELEMENT_BLUE);
     if(!pBlueHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pBlueHelper->GetLifeTime() * 0.2f;
@@ -2097,7 +2097,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
+    CHelper* pCyanHelper = g_pGame->GetHelper(ELEMENT_CYAN);
     if(!pCyanHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreVector2 vPos = m_aBody[2].GetPosition ().xy();
@@ -2116,7 +2116,7 @@ void cLeviathanBoss::__MoveOwn()
     }
 
     // 
-    cHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
+    CHelper* pGreenHelper = g_pGame->GetHelper(ELEMENT_GREEN);
     if(!pGreenHelper->HasStatus(HELPER_STATUS_DEAD))
     {
         const coreFloat fTime = pGreenHelper->GetLifeTime() * 0.5f;
@@ -2131,7 +2131,7 @@ void cLeviathanBoss::__MoveOwn()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__EnableRay(const coreUintW iIndex, const coreBool bAnimated)
+void CLeviathanBoss::__EnableRay(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < LEVIATHAN_RAYS)
     coreObject3D* pRay  = (*m_Ray    .List())[iIndex];
@@ -2163,7 +2163,7 @@ void cLeviathanBoss::__EnableRay(const coreUintW iIndex, const coreBool bAnimate
     if(bAnimated)
     {
         // 
-        const cEnemy*     pPart = this->__GetPart(iIndex);
+        const IEnemy*     pPart = this->__GetPart(iIndex);
         const coreVector3 vPos  = pPart->GetPosition();
         const coreVector3 vDir  = pPart->GetDirection();
 
@@ -2175,7 +2175,7 @@ void cLeviathanBoss::__EnableRay(const coreUintW iIndex, const coreBool bAnimate
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__DisableRay(const coreUintW iIndex, const coreBool bAnimated)
+void CLeviathanBoss::__DisableRay(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < LEVIATHAN_RAYS)
     coreObject3D* pRay  = (*m_Ray    .List())[iIndex];
@@ -2205,7 +2205,7 @@ void cLeviathanBoss::__DisableRay(const coreUintW iIndex, const coreBool bAnimat
     if(bAnimated)
     {
         // 
-        const cEnemy*     pPart = this->__GetPart(iIndex);
+        const IEnemy*     pPart = this->__GetPart(iIndex);
         const coreVector3 vPos  = pPart->GetPosition();
         const coreVector3 vDir  = pPart->GetDirection();
         const coreUintW   iNum  = F_TO_UI(pRay->GetSize().y * 1.5f);
@@ -2218,7 +2218,7 @@ void cLeviathanBoss::__DisableRay(const coreUintW iIndex, const coreBool bAnimat
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__BeginRay(const coreUintW iIndex)
+void CLeviathanBoss::__BeginRay(const coreUintW iIndex)
 {
     ASSERT(iIndex < LEVIATHAN_RAYS)
     coreObject3D* pRay  = (*m_Ray.List())[iIndex];
@@ -2244,7 +2244,7 @@ void cLeviathanBoss::__BeginRay(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__CreateOverdrive(const coreUintW iIndex, const coreVector3 vIntersect, const coreFloat fTime, const coreBool bGround)
+void CLeviathanBoss::__CreateOverdrive(const coreUintW iIndex, const coreVector3 vIntersect, const coreFloat fTime, const coreBool bGround)
 {
     ASSERT(iIndex < LEVIATHAN_RAYS)
 
@@ -2328,7 +2328,7 @@ void cLeviathanBoss::__CreateOverdrive(const coreUintW iIndex, const coreVector3
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__EnableMark(const coreUintW iIndex)
+void CLeviathanBoss::__EnableMark(const coreUintW iIndex)
 {
     ASSERT(iIndex < LEVIATHAN_MARKS)
     coreObject3D& oMark = m_aMarkRaw[iIndex];
@@ -2344,7 +2344,7 @@ void cLeviathanBoss::__EnableMark(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__DisableMark(const coreUintW iIndex, const coreBool bAnimated)
+void CLeviathanBoss::__DisableMark(const coreUintW iIndex, const coreBool bAnimated)
 {
     ASSERT(iIndex < LEVIATHAN_MARKS)
     coreObject3D& oMark = m_aMarkRaw[iIndex];
@@ -2362,14 +2362,14 @@ void cLeviathanBoss::__DisableMark(const coreUintW iIndex, const coreBool bAnima
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__UpdateHealth()
+void CLeviathanBoss::__UpdateHealth()
 {
     coreInt32 iNewDamage = 0;
 
     // 
     for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
     {
-        cEnemy* pPart = this->__GetPart(i);
+        IEnemy* pPart = this->__GetPart(i);
 
         // 
         iNewDamage += pPart->GetLostHealth();
@@ -2396,7 +2396,7 @@ void cLeviathanBoss::__UpdateHealth()
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__RefreshHealth(const coreInt32 iHead, const coreInt32 iBody, const coreInt32 iTail)
+void CLeviathanBoss::__RefreshHealth(const coreInt32 iHead, const coreInt32 iBody, const coreInt32 iTail)
 {
     // 
     const coreInt32 aiHealth[] = {iHead, iBody, iBody, iBody, iTail};
@@ -2407,7 +2407,7 @@ void cLeviathanBoss::__RefreshHealth(const coreInt32 iHead, const coreInt32 iBod
 
     for(coreUintW i = 0u; i < LEVIATHAN_PARTS; ++i)
     {
-        cEnemy* pPart = this->__GetPart(i);
+        IEnemy* pPart = this->__GetPart(i);
 
         // 
         pPart->RemoveStatus(ENEMY_STATUS_INVINCIBLE);
@@ -2434,7 +2434,7 @@ void cLeviathanBoss::__RefreshHealth(const coreInt32 iHead, const coreInt32 iBod
 
 // ****************************************************************
 // 
-void cLeviathanBoss::__CalcCurvePosDir(const coreVector3 vAxis, const coreFloat fAngle, const coreVector3 vScale, coreVector3* OUTPUT vPosition, coreVector3* OUTPUT vDirection)
+void CLeviathanBoss::__CalcCurvePosDir(const coreVector3 vAxis, const coreFloat fAngle, const coreVector3 vScale, coreVector3* OUTPUT vPosition, coreVector3* OUTPUT vDirection)
 {
     ASSERT(vAxis.IsNormalized() && vPosition && vDirection)
 
@@ -2451,7 +2451,7 @@ void cLeviathanBoss::__CalcCurvePosDir(const coreVector3 vAxis, const coreFloat 
 
 // ****************************************************************
 // 
-coreFloat cLeviathanBoss::__CalcAngle(const coreFloat fDistance, const coreFloat fRadius)
+coreFloat CLeviathanBoss::__CalcAngle(const coreFloat fDistance, const coreFloat fRadius)
 {
     return (fDistance * RCP(fRadius) * (2.0f*PI));
 }
@@ -2459,7 +2459,7 @@ coreFloat cLeviathanBoss::__CalcAngle(const coreFloat fDistance, const coreFloat
 
 // ****************************************************************
 // 
-cEnemy* cLeviathanBoss::__GetPart(const coreUintW iIndex)
+IEnemy* CLeviathanBoss::__GetPart(const coreUintW iIndex)
 {
     ASSERT(iIndex < LEVIATHAN_PARTS)
 
@@ -2474,7 +2474,7 @@ cEnemy* cLeviathanBoss::__GetPart(const coreUintW iIndex)
 
 // ****************************************************************
 // 
-coreFloat cLeviathanBoss::__GetPartDistance(const coreUintW iIndex)
+coreFloat CLeviathanBoss::__GetPartDistance(const coreUintW iIndex)
 {
     ASSERT(iIndex < LEVIATHAN_PARTS)
 

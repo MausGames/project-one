@@ -24,7 +24,7 @@
 
 // ****************************************************************
 // ink class
-class cInk final : public coreFullscreen
+class CInk final : public coreFullscreen
 {
 private:
     coreVector4 m_vBlotPosition;   // 
@@ -35,9 +35,9 @@ private:
 
 
 public:
-    cInk()noexcept;
+    CInk()noexcept;
 
-    DISABLE_COPY(cInk)
+    DISABLE_COPY(CInk)
 
     // render and move the ink
     void Render()final;

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cBridgeMenu::cBridgeMenu()noexcept
+CBridgeMenu::CBridgeMenu()noexcept
 : coreMenu       (SURFACE_BRIDGE_MAX, SURFACE_BRIDGE_ENTER)
 , m_fReturnTime  (0.0f)
 , m_bReturnState (false)
@@ -65,9 +65,9 @@ cBridgeMenu::cBridgeMenu()noexcept
 
 // ****************************************************************
 // move the bridge menu
-void cBridgeMenu::Move()
+void CBridgeMenu::Move()
 {
-    cArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
+    CArcadeInput* pArcadeInput = g_pMenu->GetArcadeInput();
 
     // move the menu
     this->coreMenu::Move();
@@ -133,12 +133,12 @@ void cBridgeMenu::Move()
                     if(m_bFade)
                     {
                         // 
-                        g_pEnvironment->ChangeBackground(cNoBackground::ID,           ENVIRONMENT_MIX_FADE,    0.0f);
+                        g_pEnvironment->ChangeBackground(CNoBackground::ID,           ENVIRONMENT_MIX_FADE,    0.0f);
                         g_pEnvironment->ChangeBackground(g_pEnvironment->GetLastID(), ENVIRONMENT_MIX_CURTAIN, 0.75f, coreVector2(1.0f,0.0f));
                         g_pPostProcessing->SetSoundVolume(1.0f);
 
                         // 
-                        cMenu::ClearScreen();
+                        CMenu::ClearScreen();
                     }
                 }
             }
@@ -153,7 +153,7 @@ void cBridgeMenu::Move()
             {
                 if(!pArcadeInput->GetText()[0])
                 {
-                    g_pMenu->GetMsgBox()->ShowQuestion("SKIP NAME ?", [&](const eMsgAnswer eAnswer)     
+                    g_pMenu->GetMsgBox()->ShowQuestion("SKIP NAME ?", [&](const EMsgAnswer eAnswer)     
                     {
                         if(eAnswer == MSGBOX_ANSWER_YES)
                         {
@@ -163,7 +163,7 @@ void cBridgeMenu::Move()
                 }
                 else
                 {
-                    g_pMenu->GetMsgBox()->ShowQuestion("SAVE REPLAY ?", [&](const eMsgAnswer eAnswer)     
+                    g_pMenu->GetMsgBox()->ShowQuestion("SAVE REPLAY ?", [&](const EMsgAnswer eAnswer)     
                     {
                         if(eAnswer == MSGBOX_ANSWER_YES)
                         {
@@ -257,11 +257,11 @@ void cBridgeMenu::Move()
                     m_bReturnState = false;
 
                     // 
-                    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+                    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
                     g_pPostProcessing->SetSoundVolume(1.0f);
 
                     // 
-                    cMenu::ClearScreen();
+                    CMenu::ClearScreen();
                 }
             }
         }
@@ -288,11 +288,11 @@ void cBridgeMenu::Move()
                     m_bReturnState = false;
 
                     // 
-                    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+                    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
                     g_pPostProcessing->SetSoundVolume(1.0f);
 
                     // 
-                    cMenu::ClearScreen();
+                    CMenu::ClearScreen();
                 }
             }
         }
@@ -326,11 +326,11 @@ void cBridgeMenu::Move()
                     m_bReturnState = false;
 
                     // 
-                    g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
+                    g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 0.0f);
                     g_pPostProcessing->SetSoundVolume(1.0f);
 
                     // 
-                    cMenu::ClearScreen();
+                    CMenu::ClearScreen();
                 }
             }
         }
@@ -351,7 +351,7 @@ void cBridgeMenu::Move()
 
 // ****************************************************************
 // 
-void cBridgeMenu::EnterGame(const coreBool bFade)
+void CBridgeMenu::EnterGame(const coreBool bFade)
 {
     ASSERT(!STATIC_ISVALID(g_pGame))
 
@@ -360,7 +360,7 @@ void cBridgeMenu::EnterGame(const coreBool bFade)
     m_bFade = bFade;
 
     // 
-    if(bFade) g_pEnvironment->ChangeBackground(cNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
+    if(bFade) g_pEnvironment->ChangeBackground(CNoBackground::ID, ENVIRONMENT_MIX_FADE, 1.0f);
 
     // 
     this->ChangeSurface(SURFACE_BRIDGE_ENTER, 0.0f);
@@ -369,7 +369,7 @@ void cBridgeMenu::EnterGame(const coreBool bFade)
 
 // ****************************************************************
 // 
-void cBridgeMenu::ReturnMenu(const coreUint8 iTarget, const coreBool bPaused, const coreBool bFade)
+void CBridgeMenu::ReturnMenu(const coreUint8 iTarget, const coreBool bPaused, const coreBool bFade)
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -395,7 +395,7 @@ void cBridgeMenu::ReturnMenu(const coreUint8 iTarget, const coreBool bPaused, co
 
 // ****************************************************************
 // 
-void cBridgeMenu::UseContinue()
+void CBridgeMenu::UseContinue()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -412,7 +412,7 @@ void cBridgeMenu::UseContinue()
 
 // ****************************************************************
 // 
-void cBridgeMenu::UseNext()
+void CBridgeMenu::UseNext()
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -431,7 +431,7 @@ void cBridgeMenu::UseNext()
 
 // ****************************************************************
 // 
-void cBridgeMenu::UseRestart(const coreBool bPaused)
+void CBridgeMenu::UseRestart(const coreBool bPaused)
 {
     ASSERT(STATIC_ISVALID(g_pGame))
 
@@ -455,7 +455,7 @@ void cBridgeMenu::UseRestart(const coreBool bPaused)
 
 // ****************************************************************
 // 
-void cBridgeMenu::ShowUnlocks(const coreFloat fTimeOffset)
+void CBridgeMenu::ShowUnlocks(const coreFloat fTimeOffset)
 {
     // 
     this->SetAlpha(0.0f);
@@ -499,7 +499,7 @@ void cBridgeMenu::ShowUnlocks(const coreFloat fTimeOffset)
 
 // ****************************************************************
 // 
-coreBool cBridgeMenu::HasUnlocks()
+coreBool CBridgeMenu::HasUnlocks()
 {
     if(g_bDemoVersion) return false;
 
@@ -532,7 +532,7 @@ coreBool cBridgeMenu::HasUnlocks()
 
 // ****************************************************************
 // 
-void cBridgeMenu::ApplyUnlocks()
+void CBridgeMenu::ApplyUnlocks()
 {
     // 
     ADD_BIT_EX(g_pSave->EditProgress()->aiUnlock, m_iUnlockIndex)
@@ -580,7 +580,7 @@ void cBridgeMenu::ApplyUnlocks()
 
 // ****************************************************************
 // 
-void cBridgeMenu::SetHighlightColor(const coreVector3 vColor)
+void CBridgeMenu::SetHighlightColor(const coreVector3 vColor)
 {
     // 
     m_UnlockHeader.SetColor3(vColor);
@@ -590,7 +590,7 @@ void cBridgeMenu::SetHighlightColor(const coreVector3 vColor)
 
 // ****************************************************************
 // 
-void cBridgeMenu::__ResetState()
+void CBridgeMenu::__ResetState()
 {
     // 
     m_fReturnTime  = 0.0f;

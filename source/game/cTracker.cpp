@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cTracker::cTracker()noexcept
+CTracker::CTracker()noexcept
 : m_fThrust    (0.0f)
 , m_fAnimation (0.0f)
 {
@@ -68,7 +68,7 @@ cTracker::cTracker()noexcept
 
 // ****************************************************************
 // destructor
-cTracker::~cTracker()
+CTracker::~CTracker()
 {
     // 
     this->Kill(false);
@@ -77,16 +77,16 @@ cTracker::~cTracker()
 
 // ****************************************************************
 // render the tracker
-void cTracker::Render()
+void CTracker::Render()
 {
     if(!HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD))
     {
         // 
-        cLodObject::RenderHighObject(this);
+        CLodObject::RenderHighObject(this);
     }
 }
 
-void cTracker::RenderBefore()
+void CTracker::RenderBefore()
 {
     if(!HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD))
     {
@@ -96,7 +96,7 @@ void cTracker::RenderBefore()
     }
 }
 
-void cTracker::RenderMiddle()
+void CTracker::RenderMiddle()
 {
     if(!HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD))
     {
@@ -104,7 +104,7 @@ void cTracker::RenderMiddle()
     }
 }
 
-void cTracker::RenderAfter()
+void CTracker::RenderAfter()
 {
     if(!HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD))
     {
@@ -119,7 +119,7 @@ void cTracker::RenderAfter()
 
 // ****************************************************************
 // move the tracker
-void cTracker::Move()
+void CTracker::Move()
 {
     // 
     this->_UpdateAlwaysBefore();
@@ -184,14 +184,14 @@ void cTracker::Move()
 
 // ****************************************************************
 // add tracker to the game
-void cTracker::Resurrect()
+void CTracker::Resurrect()
 {
     // resurrect tracker
     if(!HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD)) return;
     REMOVE_FLAG(m_iStatus, TRACKER_STATUS_DEAD)
 
     // add ship to global shadow and outline
-    cShadow::GetGlobalContainer()->BindObject(this);
+    CShadow::GetGlobalContainer()->BindObject(this);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->BindObject(this);
 
     // add ship to the game
@@ -201,7 +201,7 @@ void cTracker::Resurrect()
 
 // ****************************************************************
 // remove tracker from the game
-void cTracker::Kill(const coreBool bAnimated)
+void CTracker::Kill(const coreBool bAnimated)
 {
     // kill tracker
     if(HAS_FLAG(m_iStatus, TRACKER_STATUS_DEAD)) return;
@@ -222,7 +222,7 @@ void cTracker::Kill(const coreBool bAnimated)
     }
 
     // remove ship from global shadow and outline
-    cShadow::GetGlobalContainer()->UnbindObject(this);
+    CShadow::GetGlobalContainer()->UnbindObject(this);
     g_pOutline->GetStyle(OUTLINE_STYLE_FULL)->UnbindObject(this);
 
     // remove ship from the game
@@ -232,7 +232,7 @@ void cTracker::Kill(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cTracker::EnableRange()
+void CTracker::EnableRange()
 {
     WARN_IF(m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableRange();
 
@@ -247,7 +247,7 @@ void cTracker::EnableRange()
 
 // ****************************************************************
 // 
-void cTracker::DisableRange()
+void CTracker::DisableRange()
 {
     if(!m_Range.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -259,7 +259,7 @@ void cTracker::DisableRange()
 
 // ****************************************************************
 // 
-void cTracker::EnableWind()
+void CTracker::EnableWind()
 {
     WARN_IF(m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableWind();
 
@@ -274,7 +274,7 @@ void cTracker::EnableWind()
 
 // ****************************************************************
 // 
-void cTracker::DisableWind()
+void CTracker::DisableWind()
 {
     if(!m_Wind.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 
@@ -286,7 +286,7 @@ void cTracker::DisableWind()
 
 // ****************************************************************
 // 
-void cTracker::EnableExhaust()
+void CTracker::EnableExhaust()
 {
     WARN_IF(m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) this->DisableExhaust();
 
@@ -301,7 +301,7 @@ void cTracker::EnableExhaust()
 
 // ****************************************************************
 // 
-void cTracker::DisableExhaust()
+void CTracker::DisableExhaust()
 {
     if(!m_Exhaust.IsEnabled(CORE_OBJECT_ENABLE_ALL)) return;
 

@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // constructor
-cHeadlight::cHeadlight()noexcept
+CHeadlight::CHeadlight()noexcept
 : m_Flicker  (coreTimer(1.0f, 10.0f, 7u))
 , m_iShatter (0u)
 , m_fBlend   (0.0f)
@@ -45,7 +45,7 @@ cHeadlight::cHeadlight()noexcept
 
 // ****************************************************************
 // destructor
-cHeadlight::~cHeadlight()
+CHeadlight::~CHeadlight()
 {
     // explicitly undefine to detach textures
     this->Undefine();
@@ -57,7 +57,7 @@ cHeadlight::~cHeadlight()
 
 // ****************************************************************
 // 
-void cHeadlight::Render()
+void CHeadlight::Render()
 {
     // 
     this->coreFullscreen::Render();
@@ -69,7 +69,7 @@ void cHeadlight::Render()
 
 // ****************************************************************
 // 
-void cHeadlight::Move()
+void CHeadlight::Move()
 {
     if(m_Flicker.GetStatus())
     {
@@ -105,7 +105,7 @@ void cHeadlight::Move()
 
 // ****************************************************************
 // 
-void cHeadlight::Update()
+void CHeadlight::Update()
 {
     if(!m_aSpotCommand.empty() || !m_aPointCommand.empty())
     {
@@ -154,14 +154,14 @@ void cHeadlight::Update()
 
 // ****************************************************************
 // 
-void cHeadlight::UpdateDefault(const coreUint8 iType)
+void CHeadlight::UpdateDefault(const coreUint8 iType)
 {
     if(STATIC_ISVALID(g_pGame))
     {
         if(iType == 0u)
         {
             // 
-            g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
             {
                 if(HAS_BIT(m_iDefault, i)) this->DrawSpot(pPlayer->GetPosition(), coreVector2(60.0f,100.0f) * 1.2f, 49.0f * pPlayer->GetDirection().xy() * 1.15f);
             });
@@ -169,7 +169,7 @@ void cHeadlight::UpdateDefault(const coreUint8 iType)
         else
         {
             // 
-            g_pGame->ForEachPlayer([this](const cPlayer* pPlayer, const coreUintW i)
+            g_pGame->ForEachPlayer([this](const CPlayer* pPlayer, const coreUintW i)
             {
                 if(HAS_BIT(m_iDefault, i)) this->DrawPoint(pPlayer->GetPosition(), coreVector2(1.0f,1.0f) * 30.0f);
             });
@@ -185,10 +185,10 @@ void cHeadlight::UpdateDefault(const coreUint8 iType)
 
 // ****************************************************************
 // 
-void cHeadlight::DrawSpot(const coreVector3 vPosition, const coreVector2 vSize, const coreVector2 vOffset)
+void CHeadlight::DrawSpot(const coreVector3 vPosition, const coreVector2 vSize, const coreVector2 vOffset)
 {
     // 
-    sSpotCommand oCommand;
+    SSpotCommand oCommand;
     oCommand.vPosition  = (g_pForeground->Project2D(vPosition) + g_pForeground->Project2D(coreVector3(vOffset, 0.0f))) * HEADLIGHT_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR;   // separate
     oCommand.vSize      = (g_pForeground->Project2D(coreVector3(vSize, 0.0f)))                                         * HEADLIGHT_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR;
     oCommand.vDirection = vOffset.Normalized();
@@ -200,10 +200,10 @@ void cHeadlight::DrawSpot(const coreVector3 vPosition, const coreVector2 vSize, 
 
 // ****************************************************************
 // 
-void cHeadlight::DrawPoint(const coreVector3 vPosition, const coreVector2 vSize)
+void CHeadlight::DrawPoint(const coreVector3 vPosition, const coreVector2 vSize)
 {
     // 
-    sPointCommand oCommand;
+    SPointCommand oCommand;
     oCommand.vPosition = g_pForeground->Project2D(vPosition)                * HEADLIGHT_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR;
     oCommand.vSize     = g_pForeground->Project2D(coreVector3(vSize, 0.0f)) * HEADLIGHT_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR;
 
@@ -211,7 +211,7 @@ void cHeadlight::DrawPoint(const coreVector3 vPosition, const coreVector2 vSize)
     m_aPointCommand.push_back(oCommand);
 }
 
-void cHeadlight::DrawPoint(const coreObject3D* pObject)
+void CHeadlight::DrawPoint(const coreObject3D* pObject)
 {
     ASSERT(pObject)
 
@@ -222,7 +222,7 @@ void cHeadlight::DrawPoint(const coreObject3D* pObject)
 
 // ****************************************************************
 // 
-void cHeadlight::PlayFlicker(const coreUint8 iShatter)
+void CHeadlight::PlayFlicker(const coreUint8 iShatter)
 {
     // 
     if(!m_Flicker.GetStatus()) m_pFlickerSound->PlayRelative(this, 1.2f, (iShatter == HEADLIGHT_TYPE_ON) ? 1.1f : 1.0f, true, SOUND_EFFECT, CORE_AUDIO_EFFECT_NONE);
@@ -233,7 +233,7 @@ void cHeadlight::PlayFlicker(const coreUint8 iShatter)
     m_iShatter = iShatter;
 }
 
-void cHeadlight::PlayFlickerNow(const coreUint8 iShatter)
+void CHeadlight::PlayFlickerNow(const coreUint8 iShatter)
 {
     // 
     m_Spot.SetAlpha((iShatter == HEADLIGHT_TYPE_ON) ? 1.0f : 0.0f);
@@ -243,14 +243,14 @@ void cHeadlight::PlayFlickerNow(const coreUint8 iShatter)
     m_iShatter = iShatter;
 }
 
-void cHeadlight::StopFlicker()
+void CHeadlight::StopFlicker()
 {
     // 
     if(m_pFlickerSound->EnableRef(this)) m_pFlickerSound->Stop();
     m_Flicker.Stop();
 }
 
-void cHeadlight::ResetFlicker()
+void CHeadlight::ResetFlicker()
 {
     // 
     this->StopFlicker();
@@ -265,7 +265,7 @@ void cHeadlight::ResetFlicker()
 
 // ****************************************************************
 // reset with the resource manager
-void cHeadlight::__Reset(const coreResourceReset eInit)
+void CHeadlight::__Reset(const coreResourceReset eInit)
 {
     if(eInit) {m_FrameBuffer.Create(g_vGameResolution * HEADLIGHT_SCALE_FACTOR * ENVIRONMENT_SCALE_FACTOR, CORE_FRAMEBUFFER_CREATE_NORMAL); this->SetSize(coreVector2(1.0f,1.0f) * ENVIRONMENT_SCALE_FACTOR); this->Move();}
          else {m_FrameBuffer.Delete();}

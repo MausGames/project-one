@@ -8,14 +8,14 @@
 ///////////////////////////////////////////////////////
 #include "main.h"
 
-cRotaCache   cBullet      ::s_RotaCache = cRotaCache();
-coreObject3D cDebrisBullet::s_Wave      = coreObject3D();
-coreObject3D cMineBullet  ::s_Wave      = coreObject3D();
+CRotaCache   IBullet      ::s_RotaCache = CRotaCache();
+coreObject3D CDebrisBullet::s_Wave      = coreObject3D();
+coreObject3D CMineBullet  ::s_Wave      = coreObject3D();
 
 
 // ****************************************************************
 // constructor
-cBullet::cBullet()noexcept
+IBullet::IBullet()noexcept
 : m_iDamage    (0)
 , m_fSpeed     (0.0f)
 , m_pOwner     (NULL)
@@ -37,7 +37,7 @@ cBullet::cBullet()noexcept
 
 // ****************************************************************
 // move the bullet
-void cBullet::Move()
+void IBullet::Move()
 {
     // 
     if(m_fFlyTime) REMOVE_FLAG(m_iStatus, BULLET_STATUS_FRESH)
@@ -60,7 +60,7 @@ void cBullet::Move()
     // 
     if(HAS_FLAG(m_iStatus, BULLET_STATUS_ACTIVE))
     {
-        this->SetEnabled((bVisible && this->GetAlpha()) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_MOVE);   // alpha-check is only optimization for cTiltBullet
+        this->SetEnabled((bVisible && this->GetAlpha()) ? CORE_OBJECT_ENABLE_ALL : CORE_OBJECT_ENABLE_MOVE);   // alpha-check is only optimization for CTiltBullet
     }
 
     // move the 3d-object
@@ -70,7 +70,7 @@ void cBullet::Move()
 
 // ****************************************************************
 // prepare and start up bullet
-void cBullet::Activate(const coreInt32 iDamage, const coreFloat fSpeed, cShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection, const coreInt32 iType)
+void IBullet::Activate(const coreInt32 iDamage, const coreFloat fSpeed, IShip* pOwner, const coreVector2 vPosition, const coreVector2 vDirection, const coreInt32 iType)
 {
     // activate bullet and remove readiness
     if(HAS_FLAG(m_iStatus, BULLET_STATUS_ACTIVE)) return;
@@ -103,7 +103,7 @@ void cBullet::Activate(const coreInt32 iDamage, const coreFloat fSpeed, cShip* p
 
 // ****************************************************************
 // shut down bullet
-void cBullet::Deactivate(const coreBool bAnimated, const coreVector2 vImpact, const coreVector2 vForce)
+void IBullet::Deactivate(const coreBool bAnimated, const coreVector2 vImpact, const coreVector2 vForce)
 {
     // deactivate bullet (will be cleaned up by bullet manager)
     if(!HAS_FLAG(m_iStatus, BULLET_STATUS_ACTIVE)) return;
@@ -122,13 +122,13 @@ void cBullet::Deactivate(const coreBool bAnimated, const coreVector2 vImpact, co
     this->ChangeType(0);
 }
 
-void cBullet::Deactivate(const coreBool bAnimated, const coreVector2 vImpact)
+void IBullet::Deactivate(const coreBool bAnimated, const coreVector2 vImpact)
 {
     // 
     this->Deactivate(bAnimated, vImpact, coreVector2(0.0f,0.0f));
 }
 
-void cBullet::Deactivate(const coreBool bAnimated)
+void IBullet::Deactivate(const coreBool bAnimated)
 {
     // 
     this->Deactivate(bAnimated, this->GetPosition().xy());
@@ -137,7 +137,7 @@ void cBullet::Deactivate(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cBullet::Reflect(const coreObject3D* pObject, const coreVector2 vIntersection, const coreVector2 vForceNormal)
+void IBullet::Reflect(const coreObject3D* pObject, const coreVector2 vIntersection, const coreVector2 vForceNormal)
 {
     ASSERT(pObject && pObject->GetVolume()->GetNumClusters())
 
@@ -202,7 +202,7 @@ void cBullet::Reflect(const coreObject3D* pObject, const coreVector2 vIntersecti
 
 // ****************************************************************
 // 
-void cBullet::Ignore()
+void IBullet::Ignore()
 {
     // 
     this->AddStatus(BULLET_STATUS_GHOST);
@@ -211,7 +211,7 @@ void cBullet::Ignore()
 
 // ****************************************************************
 // 
-void cBullet::_EnableDepth(const coreProgramPtr& pProgram)const
+void IBullet::_EnableDepth(const coreProgramPtr& pProgram)const
 {
     if(!pProgram.IsUsable()) return;
     if(!pProgram->Enable())  return;
@@ -220,7 +220,7 @@ void cBullet::_EnableDepth(const coreProgramPtr& pProgram)const
     pProgram->SendUniform("u_v1Depth", m_fDepth);
 }
 
-void cBullet::_EnableDepth()const
+void IBullet::_EnableDepth()const
 {
     // 
     this->_EnableDepth(this->GetProgram());
@@ -229,7 +229,7 @@ void cBullet::_EnableDepth()const
 
 // ****************************************************************
 // constructor
-cBulletManager::sBulletSetGen::sBulletSetGen()noexcept
+CBulletManager::SBulletSetGen::SBulletSetGen()noexcept
 : oBulletActive ()
 , iCurBullet    (0u)
 , iOutlineStyle (0u)
@@ -239,7 +239,7 @@ cBulletManager::sBulletSetGen::sBulletSetGen()noexcept
 
 // ****************************************************************
 // constructor
-cBulletManager::cBulletManager(const coreInt32 iType)noexcept
+CBulletManager::CBulletManager(const coreInt32 iType)noexcept
 : m_apBulletSet {}
 , m_iType       (iType)
 , m_aiOrder     {}
@@ -251,7 +251,7 @@ cBulletManager::cBulletManager(const coreInt32 iType)noexcept
 
 // ****************************************************************
 // destructor
-cBulletManager::~cBulletManager()
+CBulletManager::~CBulletManager()
 {
     // 
     m_Outline.ClearLists();
@@ -264,7 +264,7 @@ cBulletManager::~cBulletManager()
 
 // ****************************************************************
 // render the bullet manager
-void cBulletManager::Render()
+void CBulletManager::Render()
 {
     // loop through all bullet sets
     for(coreUintW i = 0u; i < BULLET_SET_COUNT; ++i)
@@ -275,7 +275,7 @@ void cBulletManager::Render()
         // call individual preceding render routines
         FOR_EACH(it, *pBulletActive->List())
         {
-            d_cast<cBullet*>(*it)->__RenderOwnBefore();
+            d_cast<IBullet*>(*it)->__RenderOwnBefore();
         }
     }
     for(coreUintW i = 0u; i < BULLET_SET_COUNT; ++i)
@@ -295,7 +295,7 @@ void cBulletManager::Render()
 }
 
 
-void cBulletManager::RenderAfter()
+void CBulletManager::RenderAfter()
 {
     for(coreUintW i = 0u; i < BULLET_SET_COUNT; ++i)
     {
@@ -305,7 +305,7 @@ void cBulletManager::RenderAfter()
         // call individual subsequent render routines
         FOR_EACH(it, *pBulletActive->List())
         {
-            d_cast<cBullet*>(*it)->__RenderOwnAfter();
+            d_cast<IBullet*>(*it)->__RenderOwnAfter();
         }
         
         /*
@@ -320,7 +320,7 @@ void cBulletManager::RenderAfter()
                 
     
                 
-                d_cast<cBullet*>(*it)->_EnableDepth(g_pOutline->GetStyle(OUTLINE_STYLE_LIGHT_BULLET_THICK)->GetProgramSingle());
+                d_cast<IBullet*>(*it)->_EnableDepth(g_pOutline->GetStyle(OUTLINE_STYLE_LIGHT_BULLET_THICK)->GetProgramSingle());
                 g_pOutline->GetStyle(OUTLINE_STYLE_LIGHT_BULLET_THICK)->ApplyObject(*it);
     
                 
@@ -336,7 +336,7 @@ void cBulletManager::RenderAfter()
 
 // ****************************************************************
 // move the bullet manager
-void cBulletManager::Move()
+void CBulletManager::Move()
 {
     coreVector2 vPrevPos    = HIDDEN_POS;
     coreFloat   fPrevRadius = 0.0f;
@@ -351,7 +351,7 @@ void cBulletManager::Move()
         // loop through all bullets
         FOR_EACH_DYN(it, *pBulletActive->List())
         {
-            cBullet* pBullet = d_cast<cBullet*>(*it);
+            IBullet* pBullet = d_cast<IBullet*>(*it);
 
             // check current bullet status
             if(!pBullet->HasStatus(BULLET_STATUS_ACTIVE))
@@ -365,7 +365,7 @@ void cBulletManager::Move()
             }
             else
             {
-                if((m_aiOrder[i] == cTiltBullet::ID) || (m_aiOrder[i] == cFinalBullet::ID))
+                if((m_aiOrder[i] == CTiltBullet::ID) || (m_aiOrder[i] == CFinalBullet::ID))
                 {
                     pBullet->m_fDepth = (STEP(-350.0f, 100.0f, pBullet->GetPosition().z)) * 800.0f + (1.0f - STEP(0.0f, 250.0f, pBullet->GetPosition().xy().Length())) * 300.0f;
                     DYN_KEEP(it, *pBulletActive->List())
@@ -395,7 +395,7 @@ void cBulletManager::Move()
 
 // ****************************************************************
 // remove all bullets
-void cBulletManager::ClearBullets(const coreBool bAnimated)
+void CBulletManager::ClearBullets(const coreBool bAnimated)
 {
     // loop trough all bullet sets
     for(coreUintW i = 0u; i < BULLET_SET_COUNT; ++i)
@@ -406,7 +406,7 @@ void cBulletManager::ClearBullets(const coreBool bAnimated)
         // deactivate all active bullets
         FOR_EACH(it, *pBulletActive->List())
         {
-            cBullet* pBullet = d_cast<cBullet*>(*it);
+            IBullet* pBullet = d_cast<IBullet*>(*it);
 
             const coreVector2 vImpact = pBullet->GetPosition().xy();
             const coreVector2 vForce  = vImpact.IsNull() ? coreVector2(0.0f,1.0f) : vImpact.Normalized();
@@ -419,7 +419,7 @@ void cBulletManager::ClearBullets(const coreBool bAnimated)
 
 // ****************************************************************
 // 
-void cBulletManager::OverrideOrder(const coreUint8* piNewOrder, const coreUintW iSize)
+void CBulletManager::OverrideOrder(const coreUint8* piNewOrder, const coreUintW iSize)
 {
     ASSERT(piNewOrder && (iSize < BULLET_SET_COUNT))
 
@@ -453,7 +453,7 @@ void cBulletManager::OverrideOrder(const coreUint8* piNewOrder, const coreUintW 
 
 // ****************************************************************
 // 
-void cBulletManager::ResetOrder()
+void CBulletManager::ResetOrder()
 {
     // 
     for(coreUintW i = 0u; i < BULLET_SET_COUNT; ++i)
@@ -465,7 +465,7 @@ void cBulletManager::ResetOrder()
 
 // ****************************************************************
 // constructor
-cRayBullet::cRayBullet()noexcept
+CRayBullet::CRayBullet()noexcept
 : m_fScale (1.0f)
 {
     // load object resources
@@ -481,7 +481,7 @@ cRayBullet::cRayBullet()noexcept
 
 // ****************************************************************
 // 
-void cRayBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CRayBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f), 22.0f, ABS(m_iDamage), this->GetColor3());
@@ -490,7 +490,7 @@ void cRayBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce
 
 // ****************************************************************
 // 
-void cRayBullet::__ReflectOwn()
+void CRayBullet::__ReflectOwn()
 {
     // 
     this->SetPosition (coreVector3(this->GetPosition().xy() + m_vFlyDir * this->GetCollisionRange().y, this->GetPosition().z));   // move to tip, to account for resetting the length
@@ -508,14 +508,14 @@ void cRayBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the ray bullet
-void cRayBullet::__MoveOwn()
+void CRayBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), this->GetPosition().z));
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
 
     
-    const coreFloat fRelSpeed = m_fSpeed / (cRayBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
+    const coreFloat fRelSpeed = m_fSpeed / (CRayBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
 
     // update animation
     //m_fAnimation.UpdateMod(0.4f * fRelSpeed * m_fAnimSpeed, 1.0f);
@@ -539,7 +539,7 @@ void cRayBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cPulseBullet::cPulseBullet()noexcept
+CPulseBullet::CPulseBullet()noexcept
 : m_fScale (1.0f)
 {
     // load object resources
@@ -555,7 +555,7 @@ cPulseBullet::cPulseBullet()noexcept
 
 // ****************************************************************
 // 
-void cPulseBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CPulseBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f), 22.0f, ABS(m_iDamage), this->GetColor3());
@@ -564,7 +564,7 @@ void cPulseBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFor
 
 // ****************************************************************
 // 
-void cPulseBullet::__ReflectOwn()
+void CPulseBullet::__ReflectOwn()
 {
     // 
     this->SetPosition(coreVector3(this->GetPosition().xy() + m_vFlyDir * this->GetCollisionRange().y, this->GetPosition().z));   // move to tip, to account for resetting the length
@@ -581,13 +581,13 @@ void cPulseBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the pulse bullet
-void cPulseBullet::__MoveOwn()
+void CPulseBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition(coreVector3(this->GetPosition().xy() + this->GetFlyMove(), this->GetPosition().z));
 
 
-    const coreFloat fRelSpeed = m_fSpeed / (cPulseBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
+    const coreFloat fRelSpeed = m_fSpeed / (CPulseBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
     
     // update animation
     m_fAnimation.UpdateMod(0.1f * fRelSpeed * m_fAnimSpeed, 1.0f);
@@ -607,7 +607,7 @@ void cPulseBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cSurgeBullet::cSurgeBullet()noexcept
+CSurgeBullet::CSurgeBullet()noexcept
 : m_fScale (1.0f)
 {
     // load object resources
@@ -620,7 +620,7 @@ cSurgeBullet::cSurgeBullet()noexcept
 
 // ****************************************************************
 // 
-void cSurgeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CSurgeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f), 22.0f, ABS(m_iDamage), this->GetColor3());
@@ -629,7 +629,7 @@ void cSurgeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFor
 
 // ****************************************************************
 // 
-void cSurgeBullet::__ReflectOwn()
+void CSurgeBullet::__ReflectOwn()
 {
     // 
     this->SetPosition (coreVector3(this->GetPosition().xy() + m_vFlyDir * this->GetCollisionRange().y, this->GetPosition().z));   // move to tip, to account for resetting the length
@@ -647,7 +647,7 @@ void cSurgeBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the surge bullet
-void cSurgeBullet::__MoveOwn()
+void CSurgeBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), this->GetPosition().z));
@@ -658,7 +658,7 @@ void cSurgeBullet::__MoveOwn()
     //if(m_fScale <= 0.0f) this->Deactivate(false);
 
 
-    const coreFloat fRelSpeed = m_fSpeed / (cSurgeBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
+    const coreFloat fRelSpeed = m_fSpeed / (CSurgeBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
 
     // update animation
     m_fAnimation.UpdateMod(0.06f * m_fAnimSpeed, 1.0f);
@@ -684,7 +684,7 @@ void cSurgeBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cTeslaBullet::cTeslaBullet()noexcept
+CTeslaBullet::CTeslaBullet()noexcept
 : m_fScale         (1.0f)
 , m_fLightningTime (1.0f)
 , m_bLightningSide (false)
@@ -702,7 +702,7 @@ cTeslaBullet::cTeslaBullet()noexcept
 
 // ****************************************************************
 // 
-void cTeslaBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CTeslaBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
   //  g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f), 22.0f, ABS(m_iDamage), this->GetColor3());
@@ -713,7 +713,7 @@ void cTeslaBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFor
 
 // ****************************************************************
 // 
-void cTeslaBullet::__ReflectOwn()
+void CTeslaBullet::__ReflectOwn()
 {
     // 
     this->SetPosition(coreVector3(this->GetPosition().xy() + m_vFlyDir * this->GetCollisionRange().y, this->GetPosition().z));   // move to tip, to account for resetting the length
@@ -730,14 +730,14 @@ void cTeslaBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the tesla bullet
-void cTeslaBullet::__MoveOwn()
+void CTeslaBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), this->GetPosition().z));
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
 
 
-    const coreFloat fRelSpeed = m_fSpeed / (cTeslaBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
+    const coreFloat fRelSpeed = m_fSpeed / (CTeslaBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
 
     // update animation
     m_fAnimation.UpdateMod(-0.2f * fRelSpeed * m_fAnimSpeed, -1.0f);
@@ -768,7 +768,7 @@ void cTeslaBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cFinalBullet::cFinalBullet()noexcept
+CFinalBullet::CFinalBullet()noexcept
 : m_fScale    (1.0f)
 , m_vFlyDir3D (coreVector3(0.0f,0.0f,0.0f))
 {
@@ -782,7 +782,7 @@ cFinalBullet::cFinalBullet()noexcept
 
 // ****************************************************************
 // 
-void cFinalBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CFinalBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashColor(this->GetPosition(), 100.0f, 5u, this->GetColor3(), false, false, 2.0f, 0.7f);
@@ -791,7 +791,7 @@ void cFinalBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFor
 
 // ****************************************************************
 // move the final bullet
-void cFinalBullet::__MoveOwn()
+void CFinalBullet::__MoveOwn()
 {
     this->SetTexSize(coreVector2(0.5f,0.5f) * 0.3f);
     
@@ -801,7 +801,7 @@ void cFinalBullet::__MoveOwn()
     this->SetPosition(this->GetPosition() + m_vFlyDir3D * (m_fSpeed * TIME));
     
     
-    const coreFloat fRelSpeed = m_fSpeed / (cFinalBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
+    const coreFloat fRelSpeed = m_fSpeed / (CFinalBullet::ConfigSpeed()*BULLET_SPEED_FACTOR);
 
     // update animation
     m_fAnimation.UpdateMod(0.4f * fRelSpeed * m_fAnimSpeed, 1.0f);
@@ -826,7 +826,7 @@ void cFinalBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cOrbBullet::cOrbBullet()noexcept
+COrbBullet::COrbBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_orb.md3");
@@ -838,7 +838,7 @@ cOrbBullet::cOrbBullet()noexcept
 
 // ****************************************************************
 // 
-void cOrbBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void COrbBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -848,7 +848,7 @@ void cOrbBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce
 
 // ****************************************************************
 // move the orb bullet
-void cOrbBullet::__MoveOwn()
+void COrbBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -866,7 +866,7 @@ void cOrbBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cConeBullet::cConeBullet()noexcept
+CConeBullet::CConeBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_cone.md3");
@@ -878,7 +878,7 @@ cConeBullet::cConeBullet()noexcept
 
 // ****************************************************************
 // 
-void cConeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CConeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -888,7 +888,7 @@ void cConeBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // 
-void cConeBullet::__ReflectOwn()
+void CConeBullet::__ReflectOwn()
 {
     // 
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
@@ -897,7 +897,7 @@ void cConeBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the cone bullet
-void cConeBullet::__MoveOwn()
+void CConeBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -915,7 +915,7 @@ void cConeBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cWaveBullet::cWaveBullet()noexcept
+CWaveBullet::CWaveBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_wave.md3");
@@ -927,7 +927,7 @@ cWaveBullet::cWaveBullet()noexcept
 
 // ****************************************************************
 // 
-void cWaveBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CWaveBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -937,7 +937,7 @@ void cWaveBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // 
-void cWaveBullet::__ReflectOwn()
+void CWaveBullet::__ReflectOwn()
 {
     // 
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
@@ -946,7 +946,7 @@ void cWaveBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the wave bullet
-void cWaveBullet::__MoveOwn()
+void CWaveBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -964,7 +964,7 @@ void cWaveBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cSpearBullet::cSpearBullet()noexcept
+CSpearBullet::CSpearBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_spear.md3");
@@ -976,7 +976,7 @@ cSpearBullet::cSpearBullet()noexcept
 
 // ****************************************************************
 // 
-void cSpearBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CSpearBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -986,7 +986,7 @@ void cSpearBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFor
 
 // ****************************************************************
 // 
-void cSpearBullet::__ReflectOwn()
+void CSpearBullet::__ReflectOwn()
 {
     // 
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
@@ -995,7 +995,7 @@ void cSpearBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the spear bullet
-void cSpearBullet::__MoveOwn()
+void CSpearBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1013,7 +1013,7 @@ void cSpearBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cTriangleBullet::cTriangleBullet()noexcept
+CTriangleBullet::CTriangleBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_triangle.md3");
@@ -1025,7 +1025,7 @@ cTriangleBullet::cTriangleBullet()noexcept
 
 // ****************************************************************
 // 
-void cTriangleBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CTriangleBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -1035,7 +1035,7 @@ void cTriangleBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 v
 
 // ****************************************************************
 // move the triangle bullet
-void cTriangleBullet::__MoveOwn()
+void CTriangleBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition(coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1053,7 +1053,7 @@ void cTriangleBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cFlipBullet::cFlipBullet()noexcept
+CFlipBullet::CFlipBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_spear.md3");
@@ -1065,7 +1065,7 @@ cFlipBullet::cFlipBullet()noexcept
 
 // ****************************************************************
 // 
-void cFlipBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CFlipBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -1075,7 +1075,7 @@ void cFlipBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // move the flip bullet
-void cFlipBullet::__MoveOwn()
+void CFlipBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition(coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1093,7 +1093,7 @@ void cFlipBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cQuadBullet::cQuadBullet()noexcept
+CQuadBullet::CQuadBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_quad.md3");
@@ -1105,7 +1105,7 @@ cQuadBullet::cQuadBullet()noexcept
 
 // ****************************************************************
 // 
-void cQuadBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CQuadBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -1115,7 +1115,7 @@ void cQuadBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // move the quad bullet
-void cQuadBullet::__MoveOwn()
+void CQuadBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition(coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1133,7 +1133,7 @@ void cQuadBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cViewBullet::cViewBullet()noexcept
+CViewBullet::CViewBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_view.md3");
@@ -1145,7 +1145,7 @@ cViewBullet::cViewBullet()noexcept
 
 // ****************************************************************
 // 
-void cViewBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CViewBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            10.0f, 3u, this->GetColor3());
@@ -1155,7 +1155,7 @@ void cViewBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // 
-void cViewBullet::__ReflectOwn()
+void CViewBullet::__ReflectOwn()
 {
     // 
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
@@ -1164,7 +1164,7 @@ void cViewBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the view bullet
-void cViewBullet::__MoveOwn()
+void CViewBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1182,7 +1182,7 @@ void cViewBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cCardBullet::cCardBullet()noexcept
+CCardBullet::CCardBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("object_cube_top.md3");
@@ -1193,7 +1193,7 @@ cCardBullet::cCardBullet()noexcept
 
 // ****************************************************************
 // 
-void cCardBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CCardBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(vForce.IsNull()) g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f),                            25.0f, 10u, this->GetColor3());
@@ -1203,7 +1203,7 @@ void cCardBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // move the card bullet
-void cCardBullet::__MoveOwn()
+void CCardBullet::__MoveOwn()
 {
     // 
     m_fSpeed = m_fSpeed - 40.0f * TIME;
@@ -1224,7 +1224,7 @@ void cCardBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cDebrisBullet::cDebrisBullet()noexcept
+CDebrisBullet::CDebrisBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("ship_meteor.md3");
@@ -1239,7 +1239,7 @@ cDebrisBullet::cDebrisBullet()noexcept
 
 // ****************************************************************
 // 
-void cDebrisBullet::GlobalInit()
+void CDebrisBullet::GlobalInit()
 {
     // 
     s_Wave.DefineModel  (Core::Manager::Object->GetLowQuad());
@@ -1250,7 +1250,7 @@ void cDebrisBullet::GlobalInit()
 
 // ****************************************************************
 // 
-void cDebrisBullet::GlobalExit()
+void CDebrisBullet::GlobalExit()
 {
     // 
     s_Wave.Undefine();
@@ -1259,7 +1259,7 @@ void cDebrisBullet::GlobalExit()
 
 // ****************************************************************
 // 
-void cDebrisBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CDebrisBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashColor(coreVector3(vImpact, 0.0f), 25.0f, 5u, COLOR_ENERGY_YELLOW);
@@ -1268,7 +1268,7 @@ void cDebrisBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFo
 
 // ****************************************************************
 // 
-void cDebrisBullet::__RenderOwnBefore()
+void CDebrisBullet::__RenderOwnBefore()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -1287,7 +1287,7 @@ void cDebrisBullet::__RenderOwnBefore()
 
 // ****************************************************************
 // move the debris bullet
-void cDebrisBullet::__MoveOwn()
+void CDebrisBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition(coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1304,7 +1304,7 @@ void cDebrisBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cMineBullet::cMineBullet()noexcept
+CMineBullet::CMineBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_mine.md3");
@@ -1319,7 +1319,7 @@ cMineBullet::cMineBullet()noexcept
 
 // ****************************************************************
 // 
-void cMineBullet::GlobalInit()
+void CMineBullet::GlobalInit()
 {
     // 
     s_Wave.DefineModel  (Core::Manager::Object->GetLowQuad());
@@ -1330,7 +1330,7 @@ void cMineBullet::GlobalInit()
 
 // ****************************************************************
 // 
-void cMineBullet::GlobalExit()
+void CMineBullet::GlobalExit()
 {
     // 
     s_Wave.Undefine();
@@ -1339,7 +1339,7 @@ void cMineBullet::GlobalExit()
 
 // ****************************************************************
 // 
-void cMineBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CMineBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     if(this->GetSize().x >= 3.0f) g_pSpecialEffects->MacroExplosionPhysicalColorBig  (this->GetPosition(), COLOR_FIRE_ORANGE);
@@ -1349,7 +1349,7 @@ void cMineBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // 
-void cMineBullet::__RenderOwnBefore()
+void CMineBullet::__RenderOwnBefore()
 {
     glDisable(GL_DEPTH_TEST);
     {
@@ -1368,7 +1368,7 @@ void cMineBullet::__RenderOwnBefore()
 
 // ****************************************************************
 // move the mine bullet
-void cMineBullet::__MoveOwn()
+void CMineBullet::__MoveOwn()
 {
     // 
     m_fSpeed = MAX0(m_fSpeed * FrictionFactor(3.5f));
@@ -1389,7 +1389,7 @@ void cMineBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cRocketBullet::cRocketBullet()noexcept
+CRocketBullet::CRocketBullet()noexcept
 : m_pTarget (NULL)
 {
     // load object resources
@@ -1402,7 +1402,7 @@ cRocketBullet::cRocketBullet()noexcept
 
 // ****************************************************************
 // 
-void cRocketBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CRocketBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->MacroExplosionPhysicalColorSmall(this->GetPosition(), COLOR_FIRE_ORANGE);
@@ -1411,7 +1411,7 @@ void cRocketBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vFo
 
 // ****************************************************************
 // 
-void cRocketBullet::__ReflectOwn()
+void CRocketBullet::__ReflectOwn()
 {
     // 
     this->SetDirection(coreVector3(m_vFlyDir, 0.0f));
@@ -1420,7 +1420,7 @@ void cRocketBullet::__ReflectOwn()
 
 // ****************************************************************
 // move the rocket bullet
-void cRocketBullet::__MoveOwn()
+void CRocketBullet::__MoveOwn()
 {
     // 
     if(m_pTarget)
@@ -1464,7 +1464,7 @@ void cRocketBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cGrowBullet::cGrowBullet()noexcept
+CGrowBullet::CGrowBullet()noexcept
 {
     // load object resources
     this->DefineModel  ("bullet_orb.md3");   // # no volume
@@ -1475,7 +1475,7 @@ cGrowBullet::cGrowBullet()noexcept
 
 // ****************************************************************
 // 
-void cGrowBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CGrowBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     const coreBool bBig = (m_iDamage == 1);
 
@@ -1508,7 +1508,7 @@ void cGrowBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // move the grow bullet
-void cGrowBullet::__MoveOwn()
+void CGrowBullet::__MoveOwn()
 {
     // fly around
     this->SetPosition (coreVector3(this->GetPosition().xy() + this->GetFlyMove(), 0.0f));
@@ -1526,7 +1526,7 @@ void cGrowBullet::__MoveOwn()
 
 // ****************************************************************
 // constructor
-cTiltBullet::cTiltBullet()noexcept
+CTiltBullet::CTiltBullet()noexcept
 : m_vFlyDir3D (coreVector3(0.0f,0.0f,0.0f))
 {
     // load object resources
@@ -1542,7 +1542,7 @@ cTiltBullet::cTiltBullet()noexcept
 
 // ****************************************************************
 // 
-void cTiltBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
+void CTiltBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForce)
 {
     // 
     g_pSpecialEffects->CreateSplashDark(coreVector3(vImpact, this->GetPosition().z), 10.0f, 6u);
@@ -1551,7 +1551,7 @@ void cTiltBullet::__ImpactOwn(const coreVector2 vImpact, const coreVector2 vForc
 
 // ****************************************************************
 // 
-void cTiltBullet::__RenderOwnAfter()
+void CTiltBullet::__RenderOwnAfter()
 {
     if(this->GetPosition().z > 5.0f)   // render over player
     {
@@ -1576,7 +1576,7 @@ void cTiltBullet::__RenderOwnAfter()
 
 // ****************************************************************
 // move the tilt bullet
-void cTiltBullet::__MoveOwn()
+void CTiltBullet::__MoveOwn()
 {
     ASSERT(m_vFlyDir3D.z > 0.0f)
 

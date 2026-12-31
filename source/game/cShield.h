@@ -22,13 +22,13 @@
 
 // ****************************************************************
 // shield effect class
-class cShieldEffect final
+class CShieldEffect final
 {
 private:
     coreObject3D  m_aShield[SHIELD_SHIELDS];   // 
     coreBatchList m_ShieldList;                // 
 
-    const cEnemy* m_apOwner[SHIELD_SHIELDS];   // 
+    const IEnemy* m_apOwner[SHIELD_SHIELDS];   // 
 
     coreUintW m_iCurShield;                    // 
 
@@ -40,10 +40,10 @@ private:
 
 
 public:
-    cShieldEffect()noexcept;
-    ~cShieldEffect();
+    CShieldEffect()noexcept;
+    ~CShieldEffect();
 
-    DISABLE_COPY(cShieldEffect)
+    DISABLE_COPY(CShieldEffect)
 
     // 
     void Construct(const coreHashString& sModelName, const coreHashString& sProgramSingleName, const coreHashString& sProgramInstancedName, const coreFloat fScale, const coreFloat fTexScale, const coreVector3 vColor);
@@ -56,29 +56,29 @@ public:
     void ClearShields(const coreBool bAnimated);
 
     // 
-    template <typename F> FORCE_INLINE void ForEachShield(F&& nFunction);   // [](coreObject3D* OUTPUT pShield, const cEnemy* pOwner) -> void
+    template <typename F> FORCE_INLINE void ForEachShield(F&& nFunction);   // [](coreObject3D* OUTPUT pShield, const IEnemy* pOwner) -> void
 
     // 
     void SetActive(const coreBool bActive);
 
     // 
-    void BindEnemy  (cEnemy* pEnemy);
-    void UnbindEnemy(cEnemy* pEnemy);
+    void BindEnemy  (IEnemy* pEnemy);
+    void UnbindEnemy(IEnemy* pEnemy);
 };
 
 
 // ****************************************************************
 // shield manager class
-class cShieldManager final
+class CShieldManager final
 {
 private:
-    cShieldEffect m_aShieldEffect[SHIELD_EFFECTS];   // 
+    CShieldEffect m_aShieldEffect[SHIELD_EFFECTS];   // 
 
 
 public:
-    cShieldManager()noexcept;
+    CShieldManager()noexcept;
 
-    DISABLE_COPY(cShieldManager)
+    DISABLE_COPY(CShieldManager)
 
     // render and move the shield manager
     void Render();
@@ -91,13 +91,13 @@ public:
     void SetActive(const coreBool bActive);
 
     // 
-    inline cShieldEffect* GetEffect(const coreUintW iEffect) {ASSERT(iEffect < SHIELD_EFFECTS) return &m_aShieldEffect[iEffect];}
+    inline CShieldEffect* GetEffect(const coreUintW iEffect) {ASSERT(iEffect < SHIELD_EFFECTS) return &m_aShieldEffect[iEffect];}
 };
 
 
 // ****************************************************************
 // 
-template <typename F> FORCE_INLINE void cShieldEffect::ForEachShield(F&& nFunction)
+template <typename F> FORCE_INLINE void CShieldEffect::ForEachShield(F&& nFunction)
 {
     // 
     for(coreUintW i = 0u; i < SHIELD_SHIELDS; ++i)
