@@ -9,8 +9,8 @@
 
 
 // shader input
-flat varying float v_v1Tickness;   // 
-flat varying float v_v1Alpha;      // 
+flat varying mediump float v_v1Tickness;   // 
+flat varying mediump float v_v1Alpha;      // 
 
 
 void FragmentMain()

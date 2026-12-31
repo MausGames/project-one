@@ -10,8 +10,8 @@
 
 
 // shader output
-smooth varying float v_v1Strength;   // 
-flat   varying float v_v1Blink;      // 
+smooth varying mediump float v_v1Strength;   // 
+flat   varying mediump float v_v1Blink;      // 
 
 
 void VertexMain()

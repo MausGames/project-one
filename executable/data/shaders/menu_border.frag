@@ -11,9 +11,9 @@
 
 
 // shader input
-smooth varying vec4 v_v4Interior;   // raw object coordinates (xy = normal, zw = inverse)
-flat   varying vec4 v_v4Border;     // border distance values (xy = inner, zw = outer)
-smooth varying vec2 v_v2Factor;     // 
+smooth varying highp   vec4 v_v4Interior;   // raw object coordinates (xy = normal, zw = inverse)
+flat   varying highp   vec4 v_v4Border;     // border distance values (xy = inner, zw = outer)
+smooth varying mediump vec2 v_v2Factor;     // 
 
 
 void FragmentMain()

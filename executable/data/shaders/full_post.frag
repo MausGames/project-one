@@ -11,7 +11,7 @@
 
 
 // shader input
-smooth varying vec2 v_v2CenterCoord;   // 
+smooth varying mediump vec2 v_v2CenterCoord;   // 
 
 
 void FragmentMain()

@@ -11,19 +11,19 @@
 
 
 // shader uniforms
-uniform highp   mat4  u_m4ShadowMatrix;   // own shadow view-projection matrix (with coordinate adjustment)
-uniform mediump float u_v1Blink;          // 
-uniform mediump float u_v1Time;           // 
+uniform highp   mat4  u_m4ShadowMatrix;        // own shadow view-projection matrix (with coordinate adjustment)
+uniform mediump float u_v1Blink;               // 
+uniform mediump float u_v1Time;                // 
 
 // vertex attributes
-attribute float a_v1Blink;                // 
+attribute float a_v1Blink;                     // 
 
 // shader output
-smooth varying vec4 v_v4ShadowCoord;      // pixel coordinates viewed from the light source
-smooth varying vec2 v_v2Border;           // 
-flat   varying vec4 v_v4ShipLight;        // simplified light vector (w = base blink intensity (to highlight successful hits))
-smooth varying vec3 v_v3ShipView;         // simplified view vector
-smooth varying vec4 v_v4ShipNormal;       // simplified normal vector (w = depth darkening)
+smooth varying highp   vec4 v_v4ShadowCoord;   // pixel coordinates viewed from the light source
+smooth varying mediump vec2 v_v2Border;        // 
+flat   varying mediump vec4 v_v4ShipLight;     // simplified light vector (w = base blink intensity (to highlight successful hits))
+smooth varying highp   vec3 v_v3ShipView;      // simplified view vector
+smooth varying mediump vec4 v_v4ShipNormal;    // simplified normal vector (w = depth darkening)
 
 
 void VertexMain()

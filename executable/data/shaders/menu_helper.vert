@@ -12,7 +12,7 @@
 
 
 // shader output
-flat varying float v_v1Threshold;   // 
+flat varying mediump float v_v1Threshold;   // 
 
 
 void VertexMain()

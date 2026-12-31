@@ -10,7 +10,7 @@
 
 
 // shader output
-flat varying vec2 v_v2Tickness;   // 
+flat varying mediump vec2 v_v2Tickness;   // 
 
 
 void VertexMain()

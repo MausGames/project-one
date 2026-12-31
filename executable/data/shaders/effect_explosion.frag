@@ -9,7 +9,7 @@
 
 
 // shader input
-smooth varying float v_v1Light;   // 
+smooth varying mediump float v_v1Light;   // 
 
 
 void FragmentMain()

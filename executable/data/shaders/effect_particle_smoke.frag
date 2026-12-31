@@ -10,7 +10,7 @@
 
 
 // shader input
-flat varying vec2 v_v2Time;   // current simulation times (from 0.0 to 1.0)
+flat varying mediump vec2 v_v2Time;   // current simulation times (from 0.0 to 1.0)
 
 
 void FragmentMain()

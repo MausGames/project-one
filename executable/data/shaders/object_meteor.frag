@@ -9,7 +9,7 @@
 
 
 // shader input
-flat varying vec4 v_v4ShipLight;   // simplified light vector (w = base blink intensity (to highlight successful hits))
+flat varying mediump vec4 v_v4ShipLight;   // simplified light vector (w = base blink intensity (to highlight successful hits))
 
 
 void FragmentMain()
