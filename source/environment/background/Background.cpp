@@ -686,13 +686,13 @@ void IBackground::__Reshape()
 // ****************************************************************
 // 
 UNITY_BUILD
-#include "01_cGrassBackground.cpp"
-#include "02_cSeaBackground.cpp"
-#include "03_cDesertBackground.cpp"
-#include "04_cSpaceBackground.cpp"
-#include "05_cVolcanoBackground.cpp"
-#include "06_cSnowBackground.cpp"
-#include "07_cMossBackground.cpp"
-#include "08_cDarkBackground.cpp"
-#include "51_cStomachBackground.cpp"
-#include "99_cCloudBackground.cpp"
+#include "01_GrassBackground.cpp"
+#include "02_SeaBackground.cpp"
+#include "03_DesertBackground.cpp"
+#include "04_SpaceBackground.cpp"
+#include "05_VolcanoBackground.cpp"
+#include "06_SnowBackground.cpp"
+#include "07_MossBackground.cpp"
+#include "08_DarkBackground.cpp"
+#include "51_StomachBackground.cpp"
+#include "99_CloudBackground.cpp"
